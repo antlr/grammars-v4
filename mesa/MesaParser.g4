@@ -43,11 +43,16 @@ topDecl
 declaration
     : typeDecl
     | procDecl
+    | signalDecl
     | varDecl
     ;
 
 typeDecl
     : IDENTIFIER COLON TYPE EQ typeExpr
+    ;
+
+signalDecl
+    : IDENTIFIER COLON (SIGNAL | ERROR) paramList?
     ;
 
 varDecl
@@ -101,6 +106,7 @@ stmt
     | signalStmt
     | errorStmt
     | exitStmt
+    | continueStmt
     | localDecl
     ;
 
@@ -178,6 +184,10 @@ errorStmt
 
 exitStmt
     : EXIT
+    ;
+
+continueStmt
+    : CONTINUE
     ;
 
 // ---------- Expressions ----------
