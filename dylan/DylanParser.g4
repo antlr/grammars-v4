@@ -125,7 +125,7 @@ argTypeList
     ;
 
 defineDomain
-    : DEFINE adjective* DOMAIN name=operatorName LPAREN argTypeList? RPAREN SEMI
+    : DEFINE adjective* DOMAIN_KW name=operatorName LPAREN argTypeList? RPAREN SEMI
     ;
 
 defineMethod

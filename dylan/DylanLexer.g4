@@ -90,7 +90,7 @@ KEYWORD: 'keyword';
 REQUIRED: 'required';
 INHERITED: 'inherited';
 GENERIC: 'generic';
-DOMAIN: 'domain';
+DOMAIN_KW: 'domain';
 SEALED: 'sealed';
 METHOD: 'method';
 FUNCTION: 'function';
