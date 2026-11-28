@@ -48,12 +48,16 @@ more caution than most other grammars in this repo:
 - The original (7090-era) column-sensitive card format -- a label in
   columns 1-10, a comment flagged by `R` in column 11, statement text
   presumably starting at column 12, and a sequence number in columns
-  73-80 -- is not modeled column-by-column. Comments instead use the
-  later, free-form GOM convention of a line starting with `*`, plus an
-  adapted form of the original remark marker (a line starting with `R `)
-  checked by source-column-zero rather than card-column-eleven. Original
-  MAD's multi-card statement continuation mechanism is not implemented;
-  every statement here occupies exactly one source line.
+  73-80 -- is not modeled column-by-column. Comments instead use a
+  `;` line-comment convention (neither the original card-column-eleven
+  `R` marker nor GOM's leading-`*` convention could be expressed
+  portably: both need a "start of line" check, which in ANTLR4 requires
+  a lexer semantic predicate written in one specific target language,
+  so it cannot compile across every code-generation target this grammar
+  targets -- `;` needs no such check, since it is never otherwise used
+  by this grammar). Original MAD's multi-card statement continuation
+  mechanism is not implemented; every statement here occupies exactly
+  one source line.
 - Identifiers are not limited to the original 6-character maximum (this
   grammar instead follows GOM's more permissive, unbounded-length,
   underscore-allowing names), and are case-sensitive here while the real

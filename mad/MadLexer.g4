@@ -1,12 +1,14 @@
 lexer grammar MadLexer;
 
-// A line whose first non-blank character is the classic column-11 "R"
-// remark marker, adapted to free-form text as "R " at the start of a
-// logical source line. See README.md Notes.
-REMARK: {getCharPositionInLine() == 0}? 'R' ' ' ~[\r\n]* -> skip;
-
-// A GOM-style free-form comment line starting with '*'.
-STAR_COMMENT: {getCharPositionInLine() == 0}? '*' ~[\r\n]* -> skip;
+// `;` introduces a line comment. Neither the original column-11 "R"
+// remark marker nor GOM's leading-"*" convention can be expressed
+// portably here: both need a "start of line" check, and ANTLR lexer
+// semantic predicates for that (e.g. Java's getCharPositionInLine())
+// are host-language-specific and do not compile for every target this
+// grammar is generated for (Go, in particular, uses a differently-named
+// method). `;` is never otherwise used by this grammar, so it needs no
+// position check at all. See README.md Notes.
+LINE_COMMENT: ';' ~[\r\n]* -> skip;
 
 NEWLINE: ('\r'? '\n')+;
 WS: [ \t]+ -> skip;
