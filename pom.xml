@@ -96,7 +96,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.6.2</version>
+                <version>3.8.0</version>
                 <executions>
                     <execution>
                         <id>add-source</id>
@@ -180,6 +180,7 @@
 				<module>cerbac</module>
                 <module>chip8</module>
                 <module>chip8octo</module>
+				<module>clean</module>
 				<module>clazz</module>
 				<module>clf</module>
 				<module>clif</module>
@@ -190,7 +191,10 @@
 				<module>coc</module>
 				<module>codeql</module>
 				<module>cookie</module>
+				<module>coral66</module>
 				<module>corundum</module>
+				<module>cowsel</module>
+				<module>cpl</module>
 				<module>cpp</module>
 				<module>cql</module>
 				<module>cql3</module>
@@ -215,6 +219,7 @@
 				<module>doiurl</module>
 				<module>dot</module>
 				<module>dxf</module>
+				<module>dylan</module>
 				<module>ebnf</module>
 				<module>edif300</module>
 				<module>edifact</module>
@@ -223,6 +228,7 @@
 				<module>elixir</module>
 				<module>erlang</module>
 				<module>esolang</module>
+				<module>euclid</module>
 				<module>euler</module>
 				<module>evm-bytecode</module>
 				<module>falcon</module>
@@ -248,6 +254,7 @@
 				<module>gml</module>
 				<module>golang</module>
 				<module>gopher</module>
+				<module>gpss</module>
 				<module>graphql</module>
 				<module>graphstream-dgs</module>
 				<module>gtin</module>
@@ -268,6 +275,7 @@
 				<module>inf</module>
 				<module>informix</module>
 				<module>infosapient</module>
+				<module>ipl</module>
 				<module>iri</module>
 				<module>iso8601</module>
 				<module>istc</module>
@@ -281,11 +289,13 @@
 				<module>javadoc</module>
 				<module>javascript</module>
 				<module>joss</module>
+				<module>jovial</module>
 				<module>jpa</module>
 				<module>json</module>
 				<module>json5</module>
 				<module>karel</module>
 				<module>kirikiri-tjs</module>
+				<module>koka</module>
 				<module>kotlin</module>
 				<module>kql</module>
 				<module>kuka</module>
@@ -302,18 +312,21 @@
 				<module>lisa</module>
                 <module>lisp</module>
 				<module>llvm-ir</module>
+				<module>lobster</module>
 				<module>logo</module>
 				<module>lpc</module>
 				<module>lrc</module>
 				<module>ltl</module>
 				<module>lua</module>
 				<module>lucene</module>
+				<module>mad</module>
 				<module>makefile</module>
 				<module>maml</module>
 				<module>matlab</module>
 				<module>mckeeman-form</module>
 				<module>mdx</module>
 				<module>memcached_protocol</module>
+				<module>mesa</module>
 				<module>mermaid</module>
 				<module>metamath</module>
 				<module>metric</module>
@@ -331,9 +344,11 @@
 				<module>mumath</module>
 				<module>mumps</module>
 				<module>muparser</module>
+				<module>natural</module>
 				<module>newick</module>
 				<module>nock</module>
 				<module>oberon</module>
+				<module>occam</module>
 				<module>ocl</module>
                 <module>odin</module>
                 <module>orc</module>
@@ -356,6 +371,7 @@
 				<module>pharo</module>
 				<module>php</module>
 				<module>pii</module>
+				<module>pilot</module>
 				<!-- <module>pike</module> -->
 				<module>plantUML</module>
                 <module>plexil</module>
@@ -368,7 +384,10 @@
                 <module>pluscal</module>
 				<module>ply</module>
 				<module>pmmn</module>
+				<module>pop2</module>
+				<module>pop11</module>
 				<module>postalcode</module>
+				<module>postscript</module>
 				<module>powerbuilder</module>
 				<module>powerbuilderdw</module>
 				<module>powerquery</module>
@@ -386,6 +405,7 @@
 				<module>racket-bsl</module>
 				<module>racket-isl</module>
                 <module>rapid</module>
+				<module>ratfor</module>
 				<module>rcs</module>
                 <module>reaper</module>
 				<module>recfile</module>
@@ -403,7 +423,9 @@
                 <module>robotalk</module>
 				<module>romannumerals</module>
 				<module>ron</module>
+				<module>rpg3</module>
 				<module>rpn</module>
+				<module>ruby</module>
 				<module>ruleworks</module>
 				<module>rust</module>
                 <module>sapf</module>
@@ -413,12 +435,16 @@
 				<module>scotty</module>
 				<module>scss</module>
 				<module>sdl</module>
+				<module>self</module>
 				<module>semver</module>
+				<module>setl</module>
 				<module>sexpression</module>
 				<module>sgf</module>
 				<module>sharc</module>
+				<module>shortcode</module>
 				<module>sici</module>
 				<module>sieve</module>
+                <module>simscript</module>
                 <module>simula</module>
                 <module>small</module>
 				<module>smalltalk</module>
@@ -431,6 +457,7 @@
 				<module>spice</module>
                 <module>spk</module>
                 <module>spl</module>
+                <module>spss</module>
                 <module>squeak</module>
                 <module>sql</module>
                 <module>squirrel</module>
@@ -449,6 +476,7 @@
 				<module>swift-fin</module>
 				<module>sysml-v2</module>
 				<module>szf</module>
+				<module>tcl</module>
 				<module>tcpdump</module>
 				<module>tcpheader</module>
 				<module>teal</module>
@@ -482,6 +510,7 @@
 				<module>uuencoding</module>
 				<module>uxn</module>
 				<module>v</module>
+				<module>vale</module>
 				<module>vaxscan</module>
 				<module>vb6</module>
 				<module>vba</module>

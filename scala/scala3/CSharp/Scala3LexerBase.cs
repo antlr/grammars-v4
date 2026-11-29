@@ -53,10 +53,13 @@ public abstract class Scala3LexerBase : Lexer
 
     private int _previousPendingTokenType = 0;
     // Last token type sent on the default channel — used for canEndStat checks.
+    private int _secondToLastNonHiddenType = 0;
     private int _lastNonHiddenType = 0;
     // Two-token look-ahead.
     private IToken? _curToken = null;
     private IToken? _ffgToken = null;
+
+    private List<int> _remoteBlockOpeningBracketsCounts = new();
 
     protected Scala3LexerBase(ICharStream input) : base(input) { }
     protected Scala3LexerBase(ICharStream input, TextWriter output, TextWriter errorOutput)
@@ -85,10 +88,12 @@ public abstract class Scala3LexerBase : Lexer
         _regionStack         = new();
         _indentLengthStack   = new();
         _pendingTokens       = new();
+        _secondToLastNonHiddenType = 0;
         _previousPendingTokenType = 0;
         _lastNonHiddenType   = 0;
         _curToken            = null;
         _ffgToken            = null;
+        _remoteBlockOpeningBracketsCounts = new();
     }
 
     // -----------------------------------------------------------------------
@@ -120,6 +125,10 @@ public abstract class Scala3LexerBase : Lexer
 
             case Scala3Lexer.LPAREN:
             case Scala3Lexer.LBRACKET:
+                IncrementBracketCounters();
+                if(CanStartIndentAfterParam(_lastNonHiddenType)) {
+                    _remoteBlockOpeningBracketsCounts.Add(1);
+                }
                 _regionStack.Push(Region.InParens);
                 AddPendingToken(_curToken);
                 break;
@@ -139,6 +148,7 @@ public abstract class Scala3LexerBase : Lexer
 
             case Scala3Lexer.RPAREN:
             case Scala3Lexer.RBRACKET:
+                DecrementBracketCounters();
                 // Drain any Indented regions opened inside InParens (e.g. a
                 // colonArgument body whose closing ')' is on the same source
                 // line as the body text, so no NEWLINE-triggered DEDENT ran).
@@ -155,13 +165,21 @@ public abstract class Scala3LexerBase : Lexer
 
             case Scala3Lexer.LBRACE:
                 _regionStack.Push(Region.InBraces);
+                _indentLengthStack.Push(_indentLengthStack.Peek()); //adds and indent for the brace region. It will be updated in handleNewlineToken if neccesary.
                 AddPendingToken(_curToken);
                 break;
 
             case Scala3Lexer.RBRACE:
+                while (_regionStack.Count > 0 && _regionStack.Peek() == Region.Indented)
+                {
+                    _indentLengthStack.Pop();
+                    _regionStack.Pop();
+                    CreateAndAddPendingToken(Scala3Lexer.DEDENT, TokenConstants.DefaultChannel, "<DEDENT>", _curToken);
+                }
                 if (_regionStack.Count > 0 && _regionStack.Peek() == Region.InBraces)
                     _regionStack.Pop();
                 AddPendingToken(_curToken);
+                _indentLengthStack.Pop();
                 break;
 
             case TokenConstants.EOF:
@@ -231,6 +249,13 @@ public abstract class Scala3LexerBase : Lexer
         else
             newIndent = 0;
 
+        //Updates the indentation depth for the new brace region.
+        //This ensures that new indents inside the brace region are compared to the correct indent
+        if (_lastNonHiddenType == Scala3Lexer.LBRACE) {
+            _indentLengthStack.Pop();
+            _indentLengthStack.Push(newIndent);
+        }
+
         // Lines starting with '.' are method-chain continuations — suppress
         // NEWLINE as separator and INDENT, but still emit DEDENT(s).
         bool isDot = _ffgToken.Type == Scala3Lexer.DOT;
@@ -258,7 +283,7 @@ public abstract class Scala3LexerBase : Lexer
                               && _ffgToken!.Type != Scala3Lexer.WITH;
         bool willIndent = newIndent > curIndent
                        && !isDot
-                       && (CanStartIndent(_lastNonHiddenType) || rparenOpensIndent);
+                       && (CanStartIndent(_lastNonHiddenType, _secondToLastNonHiddenType) || rparenOpensIndent || CanStartIndentBlockAfterParam());
 
         // ---- Decide whether to surface the NEWLINE as a statement separator ----
         //
@@ -487,7 +512,7 @@ public abstract class Scala3LexerBase : Lexer
     };
 
     // canStartIndentTokens: previous tokens that allow INDENT emission.
-    private static bool CanStartIndent(int t) => t switch
+    private static bool CanStartIndent(int t, int prev) => t switch
     {
         Scala3Lexer.THEN     => true,
         Scala3Lexer.ELSE     => true,
@@ -509,7 +534,20 @@ public abstract class Scala3LexerBase : Lexer
         Scala3Lexer.THROW    => true,
         Scala3Lexer.RETURN   => true,
         _                    => false
+    } && prev != Scala3Lexer.END;
+
+    private static bool CanStartIndentAfterParam(int type) => type switch
+    {
+        Scala3Lexer.IF    => true,
+        Scala3Lexer.WHILE => true,
+        Scala3Lexer.FOR   => true,
+        _                 => false
     };
+
+    private bool CanStartIndentBlockAfterParam()
+    {
+        return _lastNonHiddenType == Scala3Lexer.RPAREN && _remoteBlockOpeningBracketsCounts.Any(value => value == 0);
+    }
 
     // -----------------------------------------------------------------------
     // Indentation length
@@ -537,8 +575,10 @@ public abstract class Scala3LexerBase : Lexer
     private void AddPendingToken(IToken token)
     {
         _previousPendingTokenType = token.Type;
-        if (token.Channel == TokenConstants.DefaultChannel)
+        if (token.Channel == TokenConstants.DefaultChannel) {
+            _secondToLastNonHiddenType = _lastNonHiddenType;
             _lastNonHiddenType = token.Type;
+        }
         _pendingTokens.AddLast(token);
     }
 
@@ -559,5 +599,21 @@ public abstract class Scala3LexerBase : Lexer
             StopIndex  = anchor.StartIndex - 1  // zero-length synthetic token
         };
         AddPendingToken(t);
+    }
+
+    private void IncrementBracketCounters()
+    {
+        _remoteBlockOpeningBracketsCounts.RemoveAll(count => count == 0);
+
+        for (int i = 0; i < _remoteBlockOpeningBracketsCounts.Count; i++)
+            _remoteBlockOpeningBracketsCounts[i]++;
+    }
+
+    private void DecrementBracketCounters()
+    {
+        _remoteBlockOpeningBracketsCounts.RemoveAll(count => count == 0);
+
+        for (int i = 0; i < _remoteBlockOpeningBracketsCounts.Count; i++)
+            _remoteBlockOpeningBracketsCounts[i]--;
     }
 }
