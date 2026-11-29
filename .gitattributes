@@ -99,6 +99,7 @@ rexx/examples/* eol=lf
 # standard Unix endings.
 abb/examples/*.sys eol=lf
 asl/examples/* eol=lf
+basic/minimalbasic/examples/* eol=lf
 css3/examples/*.css eol=lf
 gdscript/examples/*.gd eol=lf
 haskell/examples/*.hs eol=lf
@@ -136,7 +137,7 @@ gopher/examples/*.txt eol=crlf
 **/example/test_scripts/** linguist-vendored
 agc/notworking/** linguist-vendored
 asm/asmMASM/helloworld2.asm linguist-vendored
-basic/print.bas linguist-vendored
+basic/jvmBasic/print.bas linguist-vendored
 erlang/src/** linguist-vendored
 solidity/test.sol linguist-vendored
 sql/postgresql/examples.errors/** linguist-vendored
