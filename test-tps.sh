@@ -211,7 +211,8 @@ do
     if [ $quiet != "true" ]; then echo "Generating driver for $testname."; fi
     trgen_opts=(-t "$target")
     [[ -n "$antlr_version" ]] && trgen_opts+=(--antlr-version "$antlr_version")
-    bad=$(dotnet trash gen "${trgen_opts[@]}" 2>/dev/null)
+    trgen_log="$tmpdir/$(echo "$testname" | tr '/' '_')_trgen.txt"
+    bad=$(dotnet trash gen "${trgen_opts[@]}" 2>"$trgen_log")
     for i in $bad; do failed+=( "$testname/$target" ); done
 
     for d in `echo Generated-$target`
@@ -296,8 +297,170 @@ do
         action_count=$(printf '%s\n' "$action_counts" |
             awk -F: 'NF > 1 && $NF ~ /^[0-9]+$/ { sum += $NF } END { print sum+0 }')
 
+        # The interpreted parser cannot run target-language actions or a
+        # custom parser/lexer superclass. Build the tables once, outside the
+        # timed runs, and keep them in a temporary directory for all N runs.
+        ttt_stat='n.a.'
+        prt_stat='n.a.'
+        action_free=true
+        if (( action_count > 0 )) || grep -Eq 'superClass[[:space:]]*=' ../*.g4; then
+            action_free=false
+        fi
+        if [[ "$action_free" == true ]]; then
+            interp_dir="$tmpdir/$(echo "$testname" | tr '/' '_')_interp"
+            mkdir -p "$interp_dir"
+            interp_log="$tmpdir/$(echo "$testname" | tr '/' '_')_interp.txt"
+            if (set -o pipefail; cd .. && dotnet trash parse -t ANTLRv4 ./*.g4 |
+                dotnet trash interp -o "$interp_dir") > "$interp_log" 2>&1; then
+                if printf '%s\n' "${files[@]}" |
+                    trash parse --allstar -L "$interp_dir" --no-output -x > /dev/null 2>&1; then
+                    run_ttt=()
+                    run_prt=()
+                    allstar_ok=true
+                    for ((run=1; run<=N; run++)); do
+                        echo "=== $testname AllStar run $run/$N ==="
+                        runfile="$tmpdir/$(echo "$testname" | tr '/' '_')_allstar_run${run}.txt"
+                        printf '%s\n' "${files[@]}" |
+                            trash parse --allstar -L "$interp_dir" --perf --no-output -x 2>&1 |
+                            tee "$runfile"
+                        parse_status=${PIPESTATUS[1]}
+                        run_time=$(awk '/^TT:/{print $NF}' "$runfile" | tail -1)
+                        run_rate=$(awk '/^(PR|TPS):/{print $NF}' "$runfile" | tail -1)
+                        if (( parse_status != 0 )) || [[ -z "$run_time" || -z "$run_rate" ]]; then
+                            allstar_ok=false
+                            break
+                        fi
+                        run_ttt+=("$run_time")
+                        run_prt+=("$run_rate")
+                    done
+                    if [[ "$allstar_ok" == true ]]; then
+                        ttt_stat=$(compute_stats "${run_ttt[@]}")
+                        prt_stat=$(compute_stats "${run_prt[@]}")
+                    fi
+                else
+                    echo "AllStar warm-up failed for $testname; TT* is n.a." >&2
+                fi
+            else
+                echo "AllStar table generation failed for $testname; TT* is n.a. See $interp_log" >&2
+            fi
+        fi
+
+        # Build and time OphiRust only for grammars eligible for AllStar. The input
+        # paths from test.sh are relative to the grammar directory, while the
+        # Rust executable runs from Generated-OphiRust.
+        ttr_stat='n.a.'
+        prr_stat='n.a.'
+        if [[ "$action_free" == true ]]; then
+        rust_log="$tmpdir/$(echo "$testname" | tr '/' '_')_ophirust_build.txt"
+        if (cd .. && dotnet trash gen -t OphiRust --force) > "$rust_log" 2>&1 &&
+            (cd ../Generated-OphiRust && bash build.sh) >> "$rust_log" 2>&1; then
+            rust_exe=./target/release/test
+            [[ "$machine" == MinGw ]] && rust_exe+=.exe
+            if printf '../%s\n' "${files[@]}" |
+                (cd ../Generated-OphiRust && "$rust_exe" -x) > /dev/null 2>&1; then
+                run_ttr=()
+                run_prr=()
+                rust_ok=true
+                for ((run=1; run<=N; run++)); do
+                    echo "=== $testname OphiRust run $run/$N ==="
+                    runfile="$tmpdir/$(echo "$testname" | tr '/' '_')_ophirust_run${run}.txt"
+                    printf '../%s\n' "${files[@]}" |
+                        (cd ../Generated-OphiRust && "$rust_exe" -x --perf) 2>&1 |
+                        tee "$runfile"
+                    parse_status=${PIPESTATUS[1]}
+                    run_time=$(awk '/^TT:/{print $NF}' "$runfile" | tail -1)
+                    run_rate=$(awk '/^PR:/{print $NF}' "$runfile" | tail -1)
+                    if (( parse_status != 0 )) || [[ -z "$run_time" || -z "$run_rate" ]]; then
+                        rust_ok=false
+                        break
+                    fi
+                    run_ttr+=("$run_time")
+                    run_prr+=("$run_rate")
+                done
+                if [[ "$rust_ok" == true ]]; then
+                    ttr_stat=$(compute_stats "${run_ttr[@]}")
+                    prr_stat=$(compute_stats "${run_prr[@]}")
+                fi
+            else
+                echo "OphiRust warm-up failed for $testname; TTR and PRR are n.a." >&2
+            fi
+        else
+            echo "OphiRust build failed for $testname; TTR and PRR are n.a. See $rust_log" >&2
+        fi
+        fi
+
+        # Measure the other generated targets on the same inputs. Each target
+        # gets its own build and one discarded warm-up before the timed runs.
+        ttj_stat='n.a.'; prj_stat='n.a.'
+        ttd_stat='n.a.'; prd_stat='n.a.'
+        ttg_stat='n.a.'; prg_stat='n.a.'
+        for extra_target in Java Dart Go; do
+            extra_log="$tmpdir/$(echo "$testname" | tr '/' '_')_${extra_target}_build.txt"
+            if ! (cd .. && dotnet trash gen -t "$extra_target" --force) > "$extra_log" 2>&1 ||
+               ! (cd "../Generated-$extra_target" && bash build.sh) >> "$extra_log" 2>&1; then
+                echo "$extra_target build failed for $testname; TT and PR are n.a. See $extra_log" >&2
+                continue
+            fi
+            if ! printf '../%s\n' "${files[@]}" |
+                (cd "../Generated-$extra_target" && bash run.sh -x) > /dev/null 2>&1; then
+                echo "$extra_target warm-up failed for $testname; TT and PR are n.a." >&2
+                continue
+            fi
+
+            run_extra_tt=()
+            run_extra_pr=()
+            extra_ok=true
+            for ((run=1; run<=N; run++)); do
+                echo "=== $testname $extra_target run $run/$N ==="
+                runfile="$tmpdir/$(echo "$testname" | tr '/' '_')_${extra_target}_run${run}.txt"
+                printf '../%s\n' "${files[@]}" |
+                    (cd "../Generated-$extra_target" && bash run.sh -x --perf) 2>&1 |
+                    tee "$runfile"
+                parse_status=${PIPESTATUS[1]}
+                run_time=$(awk '/^TT:/{print $NF}' "$runfile" | tail -1)
+                run_rate=$(awk '/^PR:/{print $NF}' "$runfile" | tail -1)
+                if (( parse_status != 0 )) || [[ -z "$run_time" || -z "$run_rate" ]]; then
+                    extra_ok=false
+                    break
+                fi
+                run_extra_tt+=("$run_time")
+                run_extra_pr+=("$run_rate")
+            done
+            if [[ "$extra_ok" == true ]]; then
+                extra_tt_stat=$(compute_stats "${run_extra_tt[@]}")
+                extra_pr_stat=$(compute_stats "${run_extra_pr[@]}")
+                case "$extra_target" in
+                    Java) ttj_stat=$extra_tt_stat; prj_stat=$extra_pr_stat ;;
+                    Dart) ttd_stat=$extra_tt_stat; prd_stat=$extra_pr_stat ;;
+                    Go)   ttg_stat=$extra_tt_stat; prg_stat=$extra_pr_stat ;;
+                esac
+            else
+                echo "$extra_target parse failed for $testname; TT and PR are n.a." >&2
+            fi
+        done
+
+        # Match the top-level parser selected by trgen to its source .g4.
+        # A combined grammar named Foo produces the top-level FooParser.
+        combined=no
+        top_level_names=$(sed -n 's/^Top-level grammars //p' "$trgen_log" |
+            tr -d '\r' | tr '\n' ' ')
+        combined_xpath='//grammarSpec[not(grammarDecl/grammarType/LEXER or grammarDecl/grammarType/PARSER) and not(prequelConstruct/optionsSpec/option[identifier/text() = "tokenVocab"])]'
+        for grammar_file in ../*.g4; do
+            [[ -f "$grammar_file" ]] || continue
+            grammar_name=${grammar_file##*/}
+            grammar_name=${grammar_name%.g4}
+            [[ " $top_level_names " == *" ${grammar_name}Parser "* ]] || continue
+            combined_count=$(dotnet trash parse -t ANTLRv4 "$grammar_file" 2>/dev/null |
+                MSYS2_ARG_CONV_EXCL='//' dotnet trash xpath "$combined_xpath" |
+                dotnet trash text --text -c 2>/dev/null)
+            if [[ "$combined_count" == 1 ]]; then
+                combined=yes
+                break
+            fi
+        done
+
         row_number=$((${#table_rows[@]} + 1))
-        table_rows+=("| ${row_number} | ${testname} | ${pt_stat} | ${ot_stat} | ${tt_stat} | ${tps_stat} | ${warm_tps_stat} | ${speedup_stat} | ${ambiguity_count} | ${action_count} |")
+        table_rows+=("| ${row_number} | ${testname} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${ambiguity_count} | ${action_count} | ${combined} |")
         popd > /dev/null
     done
     popd > /dev/null
@@ -315,24 +478,35 @@ if [ ${#table_rows[@]} -gt 0 ]; then
     {
         printf '## Performance Summary (N=%s runs, mean ± SEM)\n\n' "$N"
         printf 'Git commit: `%s`\n\nGit tag: `%s`\n\n' "$git_commit" "$git_tags"
+	printf '\n'
+	dotnet trash machine
+	printf '\n'
         cat <<'EOF'
+
 ### Column key
 
 | Label | Description |
 |---|---|
 | `Number` | Current row position in the Results table |
-| `PT` | **Parse time** — sum of the parse-only time across all input files |
-| `OT` | **Overhead time** — `TT − PT`; time spent on file I/O, lexer/parser construction, and post-parse work |
-| `TT` | **Total time** — overall wall-clock time for the entire run |
-| `PR` | **Parse rate** — `total tokens / PT`; pure parse throughput across all files |
-| `Post-warmup PR` | PR computed from files 2…N only, excluding the first (warm-up) run; `n.a.` if only one file was parsed |
-| `Post-warmup Speed Up` | Ratio of Post-warmup PR to first-file PR, showing the JIT/runtime warm-up benefit; `n.a.` if only one file was parsed |
+| `TTC` | **Total time, native C#** — overall wall-clock time for the generated C# parser run |
+| `TT*` | **Total time, table-driven interpreter** — overall wall-clock time for `dotnet trash parse --allstar`; `n.a.` when the grammar requires target-language actions or a custom superclass |
+| `TTR` | **Total time, OphiRust** — overall wall-clock time for the generated OphiRust parser; `n.a.` when the grammar requires target-language actions or a custom superclass, or when generation, build, or parse fails |
+| `TTJ` | **Total time, Java** — overall wall-clock time for the generated Java parser; `n.a.` when generation, build, or parse fails |
+| `TTD` | **Total time, Dart** — overall wall-clock time for the generated Dart parser; `n.a.` when generation, build, or parse fails |
+| `TTG` | **Total time, Go** — overall wall-clock time for the generated Go parser; `n.a.` when generation, build, or parse fails |
+| `PRC` | **Parse rate, native C#** — `total tokens / PT` for the generated C# parser |
+| `PR*` | **Parse rate, table-driven interpreter** — `total tokens / PT` for `dotnet trash parse --allstar`; `n.a.` when `TT*` is unavailable |
+| `PRR` | **Parse rate, OphiRust** — `total tokens / PT` for the generated OphiRust parser; `n.a.` when TTR is unavailable |
+| `PRJ` | **Parse rate, Java** — `total tokens / PT` for the generated Java parser; `n.a.` when TTJ is unavailable |
+| `PRD` | **Parse rate, Dart** — `total tokens / PT` for the generated Dart parser; `n.a.` when TTD is unavailable |
+| `PRG` | **Parse rate, Go** — `total tokens / PT` for the generated Go parser; `n.a.` when TTG is unavailable |
+| `Combined` | `yes` if the top-level grammar is combined and has no `tokenVocab` option; otherwise `no` |
 
 ### Results
 
 EOF
-        echo "| Number | Grammar | PT (s) | OT (s) | TT (s) | PR (t/s) | Post-warmup PR (t/s) | Post-warmup Speed Up | Ambiguities | Actions |"
-        echo "|--------|---------|--------|--------|--------|-----|-----------------|----------------------|-------------|---------|"
+        echo "| Number | Grammar Name | TTC (s) | TT* (s) | TTR (s) | TTJ (s) | TTD (s) | TTG (s) | PRC (t/s) | PR* (t/s) | PRR (t/s) | PRJ (t/s) | PRD (t/s) | PRG (t/s) | Ambiguities | Actions | Combined |"
+        echo "|--------|--------------|---------|---------|---------|---------|---------|---------|-----------|-----------|-----------|-----------|-----------|-----------|-------------|---------|----------|"
         for row in "${table_rows[@]}"; do
             echo "$row"
         done
