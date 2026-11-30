@@ -182,7 +182,7 @@ jobs:
         }
 
   build-bash:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
     - name: Info
       shell: bash
