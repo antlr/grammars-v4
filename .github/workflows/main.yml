@@ -49,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
         language: ${{ fromJson(needs.setup.outputs.mymatrix) }}
     steps:
     - name: Info
@@ -179,9 +179,103 @@ jobs:
             _scripts/test.ps1 -target ${{ matrix.language }} -pc "$Before" -cc "$After"
         } elseif ("${{ matrix.os }}" -eq "windows-latest") {
             _scripts/test.ps1 -target ${{ matrix.language }} -pc "$Before" -cc "$After"
-        } elseif ("${{ matrix.os }}" -eq "macos-latest") {
-            _scripts/test.ps1 -target ${{ matrix.language }} -pc "$Before" -cc "$After" -buildonly:1
         }
+
+  build-bash:
+    runs-on: macos-latest
+    steps:
+    - name: Info
+      shell: bash
+      run: |
+        arch
+        uname -a
+        export
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Test Dotnet
+      run: |
+        dotnet --version
+        dotnet --info
+        dotnet --list-runtimes
+        dotnet --list-sdks
+    - name: Install Java
+      uses: actions/setup-java@v6.3.0
+      with:
+        java-version: '11'
+        distribution: 'zulu'
+    - name: Test Java
+      run: |
+        java --version
+        javac --version
+    - name: Install Dart
+      uses: dart-lang/setup-dart@v1.8.2
+    - name: Test Dart
+      run: dart --version
+    - name: Install Go
+      uses: actions/setup-go@v7
+      with:
+        go-version: '^1.21.0'
+        cache: false
+    - name: Test Go
+      run: go version
+    - name: Install Python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.10'
+    - name: Upgrade Pip
+      run: python -m ensurepip --upgrade
+    - name: Install Antlr tool
+      run: |
+        pip install _scripts/antlr4-tools
+        pip show antlr4-tools
+    - name: Install JavaScript
+      uses: actions/setup-node@v7.1.0
+      with:
+        node-version: '22.12.0'
+    - name: Install TypeScript tools
+      run: |
+        npm i -g ts-node typescript tsx
+        ts-node --version
+        tsc --version
+        npx tsx -v
+    - name: Install Trash
+      run: dotnet tool restore
+    - name: Test Trash install
+      run: dotnet trash --help
+    - name: Install Antlr-ng
+      shell: bash
+      run: |
+        git clone https://github.com/mike-lischke/antlr-ng.git "$HOME/antlr-ng"
+        cd "$HOME/antlr-ng"
+        git checkout 4975d4a7b556e34c38c2e53b9815c8c4c802236f
+        npm i
+        npm run build
+    - name: Test Rust
+      run: rustup --version
+    - name: Cache antlr4-rust-gen
+      id: cache-antlr4-rust-gen
+      uses: actions/cache@v6
+      with:
+        path: ~/.cargo/bin/antlr4-rust-gen
+        key: antlr4-rust-gen-v0.33.1-${{ runner.os }}-${{ runner.arch }}
+    - name: Install antlr4-rust-gen
+      if: steps.cache-antlr4-rust-gen.outputs.cache-hit != 'true'
+      run: |
+        git clone --depth 1 --branch v0.33.1 https://github.com/ophi-dev/antlr-rust-runtime /tmp/antlr-rust-runtime
+        cargo install --locked --path /tmp/antlr-rust-runtime/crates/antlr-rust-codegen --bin antlr4-rust-gen
+    - name: Test
+      shell: bash
+      run: |
+        if [ "${{ github.event_name }}" = "pull_request" ]; then
+          Before="${{ github.event.pull_request.base.sha }}"
+          After="${{ github.event.pull_request.head.sha }}"
+        else
+          Before="${{ github.event.before }}"
+          After="${{ github.event.after }}"
+        fi
+        bash _scripts/test.sh -f diff "$Before" "$After"
 
   stale-links:
     runs-on: ubuntu-latest
