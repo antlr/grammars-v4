@@ -1,6 +1,8 @@
 #!/usr/bin/bash
 #set -x
 
+date
+
 myrealpath ()                                                                                                                                                                                   
 {                                                                                                                                                                                             
     f=$@;                                                                                                                                                                                     
@@ -560,6 +562,10 @@ EOF
         failed+=( "perf2.html" )
     fi
 fi
+
+date
+
+myrealpath ()                                                                                                                                                                                   
 
 if [[ "$failed" == "" ]]
 then
