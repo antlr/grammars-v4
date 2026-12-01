@@ -3,12 +3,16 @@
    <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;Python3;TypeScript</targets>
    <entry-point>queries</entry-point>
    <test>
-      <inputs>examples/**/*.sql;!examples/version_comment.sql</inputs>
+      <inputs>examples/**/*.sql;!examples/version_comment.sql;!examples/function_keyword_at_eof.sql</inputs>
    </test>
    <test>
       <!-- Go (#4954) and Python3 (#5216) do not handle version comments yet. -->
       <name>version-comment</name>
       <targets>Antlr4ng;Cpp;CSharp;Dart;Java;JavaScript;TypeScript</targets>
       <inputs>examples/version_comment.sql</inputs>
+   </test>
+   <test>
+      <name>Negative</name>
+      <inputs>examples/function_keyword_at_eof.sql</inputs>
    </test>
 </desc>

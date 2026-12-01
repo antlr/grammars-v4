@@ -15,7 +15,8 @@
 # Always excludes .git/ directory.
 #
 # Timeouts (HTTP 000) are reported separately and do not cause failure.
-# Only actual HTTP errors (404, 500, etc.) are counted as stale links.
+# HTTP 503 is treated as temporary and does not cause failure.
+# Other HTTP errors (404, 500, etc.) are counted as stale links.
 
 set -euo pipefail
 
@@ -138,9 +139,9 @@ check_url() {
     log_verbose "URL: $url returned HTTP code: $http_code"
 
     # Consider various status codes
-    # 401/403 mean the URL exists but requires authentication - not stale
+    # 401/403 require authentication; 503 is a temporary server failure.
     case "$http_code" in
-        200|201|202|203|204|301|302|303|307|308|401|403)
+        200|201|202|203|204|301|302|303|307|308|401|403|503)
             URL_CACHE["$url"]=0
             return 0
             ;;
@@ -168,7 +169,7 @@ check_url_standalone() {
 
     # Consider various status codes
     case "$http_code" in
-        200|201|202|203|204|301|302|303|307|308|401|403|418|429)
+        200|201|202|203|204|301|302|303|307|308|401|403|418|429|503)
             echo -e "OK\t$http_code\t$url"
             ;;
         000|000000|504)
