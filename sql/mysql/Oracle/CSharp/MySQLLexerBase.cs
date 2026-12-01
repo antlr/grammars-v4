@@ -138,15 +138,13 @@ public class MySQLLexerBase : Lexer {
      */
     protected int determineFunction(int proposed)
     {
-        // Skip any whitespace character if the sql mode says they should be ignored,
-        // before actually trying to match the open parenthesis.
-        var input = (char)this.InputStream.LA(1);
+        // With IGNORE_SPACE, look past whitespace (the characters of the WHITESPACE rule) for the open parenthesis.
+        // The whitespace stays in the input, to be lexed as WHITESPACE after this token.
+        var i = 1;
+        var input = this.InputStream.LA(i);
         if (this.isSqlModeActive(SqlMode.IgnoreSpace)) {
-            while (input == ' ' || input == '\t' || input == '\r' || input == '\n') {
-                this.Interpreter.Consume((ICharStream)this.InputStream);
-                this.Channel = Hidden;
-                this.Type = MySQLLexer.WHITESPACE;
-                input = (char)this.InputStream.LA(1);
+            while (input == ' ' || input == '\t' || input == '\f' || input == '\r' || input == '\n') {
+                input = this.InputStream.LA(++i);
             }
         }
 
@@ -323,6 +321,8 @@ public class MySQLLexerBase : Lexer {
     public void doDateSub() => Type = determineFunction(MySQLLexer.DATE_SUB_SYMBOL);
     public void doExtract() => Type = determineFunction(MySQLLexer.EXTRACT_SYMBOL);
     public void doGroupConcat() => Type = determineFunction(MySQLLexer.GROUP_CONCAT_SYMBOL);
+    public void doJsonArrayagg() => Type = determineFunction(MySQLLexer.JSON_ARRAYAGG_SYMBOL);
+    public void doJsonObjectagg() => Type = determineFunction(MySQLLexer.JSON_OBJECTAGG_SYMBOL);
     public void doMax() => Type = determineFunction(MySQLLexer.MAX_SYMBOL);
     public void doMid() => Type = determineFunction(MySQLLexer.SUBSTRING_SYMBOL);
     public void doMin() => Type = determineFunction(MySQLLexer.MIN_SYMBOL);
