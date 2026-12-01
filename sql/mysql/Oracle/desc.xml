@@ -6,9 +6,9 @@
       <inputs>examples/**/*.sql;!examples/version_comment.sql;!examples/function_keyword_at_eof.sql</inputs>
    </test>
    <test>
-      <!-- Go (#4954) and Python3 (#5216) do not handle version comments yet. -->
+      <!-- Go (#4954) does not handle version comments yet. -->
       <name>version-comment</name>
-      <targets>Antlr4ng;Cpp;CSharp;Dart;Java;JavaScript;TypeScript</targets>
+      <targets>Antlr4ng;Cpp;CSharp;Dart;Java;JavaScript;Python3;TypeScript</targets>
       <inputs>examples/version_comment.sql</inputs>
    </test>
    <test>
