@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Convert a Markdown file with tables into an HTML page.
-The last (largest) table is made sortable; earlier tables are static."""
+The Results table is sortable; other tables are static."""
 import re, sys, html as html_mod
+from pathlib import Path
 from urllib.parse import quote
 
 def md_inline(s):
@@ -29,7 +30,7 @@ lines = src.splitlines()
 
 h = html_mod.escape
 
-# Preserve Markdown blocks in their original order. The largest table is sortable.
+# Preserve Markdown blocks in their original order.
 title = ""
 blocks = []       # ('heading', level, text), ('paragraph', text), ('table', table)
 tables = []
@@ -88,8 +89,9 @@ flush_table()
 if not tables:
     sys.exit("No tables found in " + sys.argv[1])
 
-# The sortable table is the one with the most rows
-sortable_idx = max(range(len(tables)), key=lambda i: len(tables[i]['rows']))
+# Prefer the Results table even when a small run has fewer rows than the column key.
+sortable_idx = next((i for i, tbl in enumerate(tables) if tbl['heading'] == 'Results'),
+                    max(range(len(tables)), key=lambda i: len(tables[i]['rows'])))
 
 def is_numeric_col(rows, i):
     values = [r[i].strip() for r in rows if i < len(r)]
@@ -246,6 +248,6 @@ out = f"""<!DOCTYPE html>
 </html>
 """
 
-out_path = sys.argv[1].replace('.md', '.html')
+out_path = str(Path(sys.argv[1]).with_suffix('.html'))
 open(out_path, 'w', encoding='utf-8', newline='\n').write(out)
 print(f"Written: {out_path}")
