@@ -33,7 +33,7 @@ if($compile_exit_code -ne 0){
 \}
 }>
 
-$(& npm install -g typescript ts-node ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
+$(& npm install -g typescript tsx ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
 if($compile_exit_code -ne 0){
     exit $compile_exit_code
 \}

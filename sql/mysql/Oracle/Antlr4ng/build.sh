@@ -1,7 +1,7 @@
 # Generated from trgen 0.23.7
 set -e
 rm -rf node_modules package-lock.json
-npm install -g typescript ts-node
+npm install -g typescript tsx
 npm install
 
 if [ -f transformGrammar.py ]; then python3 transformGrammar.py ; fi
