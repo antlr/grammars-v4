@@ -1,6 +1,8 @@
 #!/usr/bin/bash
 #set -x
 
+date
+
 myrealpath ()                                                                                                                                                                                   
 {                                                                                                                                                                                             
     f=$@;                                                                                                                                                                                     
@@ -93,7 +95,8 @@ skipped=""
 grammars=()
 targets=()
 tests=()
-table_rows=()
+table_time_rows=()
+table_rate_rows=()
 
 # Get "root" of the repo clone.
 cwd=`pwd`
@@ -257,6 +260,22 @@ do
             continue
         fi
 	popd > /dev/null
+        test_file_count=${#files[@]}
+
+        # Coverage is measured once per grammar, outside the timed runs.
+        # test-cover.sh can exit successfully even when trcover fails, so
+        # require a fresh report with its expected final line.
+        coverage='n.a.'
+        coverage_log="$tmpdir/$(echo "$testname" | tr '/' '_')_coverage.txt"
+        rm -f cover.html
+        if [[ -f test-cover.sh ]] && bash test-cover.sh > "$coverage_log" 2>&1 && [[ -f cover.html ]]; then
+            coverage_value=$(tail -n 1 cover.html | tr -d '\r' |
+                sed -nE 's/^Percent rules covered[[:space:]]+([0-9]+([.][0-9]+)?)$/\1/p')
+            [[ -n "$coverage_value" ]] && coverage="${coverage_value}%"
+        fi
+        if [[ "$coverage" == 'n.a.' ]]; then
+            echo "Coverage unavailable for $testname; see $coverage_log" >&2
+        fi
 
 	# Warmup run (discarded): lets Windows AV pre-scan the executable.
         printf '%s\n' "${files[@]}" | trash parse -p Generated-$target --no-output -x
@@ -345,48 +364,49 @@ do
             fi
         fi
 
-        # Build and time OphiRust only for grammars eligible for AllStar. The input
-        # paths from test.sh are relative to the grammar directory, while the
-        # Rust executable runs from Generated-OphiRust.
+        # OphiRust can only run grammars without target-language actions or
+        # custom superclasses. Its input paths are relative to Generated-OphiRust.
         ttr_stat='n.a.'
         prr_stat='n.a.'
         if [[ "$action_free" == true ]]; then
-        rust_log="$tmpdir/$(echo "$testname" | tr '/' '_')_ophirust_build.txt"
-        if (cd .. && dotnet trash gen -t OphiRust --force) > "$rust_log" 2>&1 &&
-            (cd ../Generated-OphiRust && bash build.sh) >> "$rust_log" 2>&1; then
-            rust_exe=./target/release/test
-            [[ "$machine" == MinGw ]] && rust_exe+=.exe
-            if printf '../%s\n' "${files[@]}" |
-                (cd ../Generated-OphiRust && "$rust_exe" -x) > /dev/null 2>&1; then
-                run_ttr=()
-                run_prr=()
-                rust_ok=true
-                for ((run=1; run<=N; run++)); do
-                    echo "=== $testname OphiRust run $run/$N ==="
-                    runfile="$tmpdir/$(echo "$testname" | tr '/' '_')_ophirust_run${run}.txt"
-                    printf '../%s\n' "${files[@]}" |
-                        (cd ../Generated-OphiRust && "$rust_exe" -x --perf) 2>&1 |
-                        tee "$runfile"
-                    parse_status=${PIPESTATUS[1]}
-                    run_time=$(awk '/^TT:/{print $NF}' "$runfile" | tail -1)
-                    run_rate=$(awk '/^PR:/{print $NF}' "$runfile" | tail -1)
-                    if (( parse_status != 0 )) || [[ -z "$run_time" || -z "$run_rate" ]]; then
-                        rust_ok=false
-                        break
+            rust_log="$tmpdir/$(echo "$testname" | tr '/' '_')_ophirust_build.txt"
+            if (cd .. && dotnet trash gen -t OphiRust --force) > "$rust_log" 2>&1 &&
+                (cd ../Generated-OphiRust && bash build.sh) >> "$rust_log" 2>&1; then
+                rust_exe=./target/release/test
+                [[ "$machine" == MinGw ]] && rust_exe+=.exe
+                if printf '../%s\n' "${files[@]}" |
+                    (cd ../Generated-OphiRust && "$rust_exe" -x) > /dev/null 2>&1; then
+                    run_ttr=()
+                    run_prr=()
+                    rust_ok=true
+                    for ((run=1; run<=N; run++)); do
+                        echo "=== $testname OphiRust run $run/$N ==="
+                        runfile="$tmpdir/$(echo "$testname" | tr '/' '_')_ophirust_run${run}.txt"
+                        printf '../%s\n' "${files[@]}" |
+                            (cd ../Generated-OphiRust && "$rust_exe" -x --perf) 2>&1 |
+                            tee "$runfile"
+                        parse_status=${PIPESTATUS[1]}
+                        run_time=$(awk '/^TT:/{print $NF}' "$runfile" | tail -1)
+                        run_rate=$(awk '/^PR:/{print $NF}' "$runfile" | tail -1)
+                        if (( parse_status != 0 )) || [[ -z "$run_time" || -z "$run_rate" ]]; then
+                            rust_ok=false
+                            break
+                        fi
+                        run_ttr+=("$run_time")
+                        run_prr+=("$run_rate")
+                    done
+                    if [[ "$rust_ok" == true ]]; then
+                        ttr_stat=$(compute_stats "${run_ttr[@]}")
+                        prr_stat=$(compute_stats "${run_prr[@]}")
+                    else
+                        echo "OphiRust parse failed for $testname; TTR and PRR are n.a." >&2
                     fi
-                    run_ttr+=("$run_time")
-                    run_prr+=("$run_rate")
-                done
-                if [[ "$rust_ok" == true ]]; then
-                    ttr_stat=$(compute_stats "${run_ttr[@]}")
-                    prr_stat=$(compute_stats "${run_prr[@]}")
+                else
+                    echo "OphiRust warm-up failed for $testname; TTR and PRR are n.a." >&2
                 fi
             else
-                echo "OphiRust warm-up failed for $testname; TTR and PRR are n.a." >&2
+                echo "OphiRust build failed for $testname; TTR and PRR are n.a. See $rust_log" >&2
             fi
-        else
-            echo "OphiRust build failed for $testname; TTR and PRR are n.a. See $rust_log" >&2
-        fi
         fi
 
         # Measure the other generated targets on the same inputs. Each target
@@ -459,15 +479,16 @@ do
             fi
         done
 
-        row_number=$((${#table_rows[@]} + 1))
-        table_rows+=("| ${row_number} | ${testname} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${ambiguity_count} | ${action_count} | ${combined} |")
+        row_number=$((${#table_time_rows[@]} + 1))
+        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} |")
+        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} |")
         popd > /dev/null
     done
     popd > /dev/null
 done
 
-# Write the markdown report in the repository root.
-if [ ${#table_rows[@]} -gt 0 ]; then
+# Write both Markdown reports and render their sortable HTML counterparts.
+if [ ${#table_time_rows[@]} -gt 0 ]; then
     git_commit=$(git -C "$prefix" rev-parse HEAD 2>/dev/null) || git_commit="unknown"
     git_tags="none"
     if [[ "$git_commit" != "unknown" ]]; then
@@ -475,12 +496,13 @@ if [ ${#table_rows[@]} -gt 0 ]; then
             awk 'NF { printf "%s%s", separator, $0; separator=", " }')
         [[ -n "$tags_at_commit" ]] && git_tags="$tags_at_commit"
     fi
-    {
-        printf '## Performance Summary (N=%s runs, mean ± SEM)\n\n' "$N"
+    machine_info=$(dotnet trash machine)
+
+    write_common_header() {
+        local metric=$1
+        printf '## Performance Summary: %s (N=%s runs, mean \u00b1 SEM)\n\n' "$metric" "$N"
         printf 'Git commit: `%s`\n\nGit tag: `%s`\n\n' "$git_commit" "$git_tags"
-	printf '\n'
-	dotnet trash machine
-	printf '\n'
+        printf '%s\n\n' "$machine_info"
         cat <<'EOF'
 
 ### Column key
@@ -488,30 +510,62 @@ if [ ${#table_rows[@]} -gt 0 ]; then
 | Label | Description |
 |---|---|
 | `Number` | Current row position in the Results table |
+| `Grammar Name` | Grammar directory in grammars-v4 |
+| `Combined` | `yes` if the top-level grammar is combined and has no `tokenVocab` option; otherwise `no` |
+| `Test files` | Number of inputs in the selected `files` array |
+| `Coverage` | Percentage of parser rules covered by the C# test corpus according to `test-cover.sh`; `n.a.` if no report was produced |
+| `Actions` | Number of grammar action and argument-action blocks |
+| `Ambiguities` | Ambiguities found by the separate C# profiling run |
+EOF
+    }
+
+    {
+        write_common_header 'Total time'
+        cat <<'EOF'
 | `TTC` | **Total time, native C#** — overall wall-clock time for the generated C# parser run |
 | `TT*` | **Total time, table-driven interpreter** — overall wall-clock time for `dotnet trash parse --allstar`; `n.a.` when the grammar requires target-language actions or a custom superclass |
-| `TTR` | **Total time, OphiRust** — overall wall-clock time for the generated OphiRust parser; `n.a.` when the grammar requires target-language actions or a custom superclass, or when generation, build, or parse fails |
-| `TTJ` | **Total time, Java** — overall wall-clock time for the generated Java parser; `n.a.` when generation, build, or parse fails |
-| `TTD` | **Total time, Dart** — overall wall-clock time for the generated Dart parser; `n.a.` when generation, build, or parse fails |
-| `TTG` | **Total time, Go** — overall wall-clock time for the generated Go parser; `n.a.` when generation, build, or parse fails |
-| `PRC` | **Parse rate, native C#** — `total tokens / PT` for the generated C# parser |
-| `PR*` | **Parse rate, table-driven interpreter** — `total tokens / PT` for `dotnet trash parse --allstar`; `n.a.` when `TT*` is unavailable |
-| `PRR` | **Parse rate, OphiRust** — `total tokens / PT` for the generated OphiRust parser; `n.a.` when TTR is unavailable |
-| `PRJ` | **Parse rate, Java** — `total tokens / PT` for the generated Java parser; `n.a.` when TTJ is unavailable |
-| `PRD` | **Parse rate, Dart** — `total tokens / PT` for the generated Dart parser; `n.a.` when TTD is unavailable |
-| `PRG` | **Parse rate, Go** — `total tokens / PT` for the generated Go parser; `n.a.` when TTG is unavailable |
-| `Combined` | `yes` if the top-level grammar is combined and has no `tokenVocab` option; otherwise `no` |
+| `TTR` | **Total time, OphiRust** — `n.a.` when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails |
+| `TTJ` | **Total time, Java** — `n.a.` when generation, build, or parse fails |
+| `TTD` | **Total time, Dart** — `n.a.` when generation, build, or parse fails |
+| `TTG` | **Total time, Go** — `n.a.` when generation, build, or parse fails |
 
 ### Results
 
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | TTC (s) | TT* (s) | TTR (s) | TTJ (s) | TTD (s) | TTG (s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
-        echo "| Number | Grammar Name | TTC (s) | TT* (s) | TTR (s) | TTJ (s) | TTD (s) | TTG (s) | PRC (t/s) | PR* (t/s) | PRR (t/s) | PRJ (t/s) | PRD (t/s) | PRG (t/s) | Ambiguities | Actions | Combined |"
-        echo "|--------|--------------|---------|---------|---------|---------|---------|---------|-----------|-----------|-----------|-----------|-----------|-----------|-------------|---------|----------|"
-        for row in "${table_rows[@]}"; do
-            echo "$row"
-        done
-    } > "$prefix/performance.md"
+        printf '%s\n' "${table_time_rows[@]}"
+    } > "$prefix/perf1.md"
+
+    {
+        write_common_header 'Parse rate'
+        cat <<'EOF'
+| `PRC` | **Parse rate, native C#** — `total tokens / PT` for the generated C# parser |
+| `PR*` | **Parse rate, table-driven interpreter** — `total tokens / PT` for `dotnet trash parse --allstar`; `n.a.` when `TT*` is unavailable |
+| `PRR` | **Parse rate, OphiRust** — `n.a.` when `TTR` is unavailable |
+| `PRJ` | **Parse rate, Java** — `n.a.` when generation, build, or parse fails |
+| `PRD` | **Parse rate, Dart** — `n.a.` when generation, build, or parse fails |
+| `PRG` | **Parse rate, Go** — `n.a.` when generation, build, or parse fails |
+
+### Results
+
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | PRC (t/s) | PR* (t/s) | PRR (t/s) | PRJ (t/s) | PRD (t/s) | PRG (t/s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+EOF
+        printf '%s\n' "${table_rate_rows[@]}"
+    } > "$prefix/perf2.md"
+
+    if ! python3 "$prefix/md_to_sortable_html.py" "$prefix/perf1.md"; then
+        failed+=( "perf1.html" )
+    fi
+    if ! python3 "$prefix/md_to_sortable_html.py" "$prefix/perf2.md"; then
+        failed+=( "perf2.html" )
+    fi
 fi
+
+date
+
+myrealpath ()                                                                                                                                                                                   
 
 if [[ "$failed" == "" ]]
 then
