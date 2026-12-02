@@ -11,12 +11,12 @@
     },
     "scripts": {
         "generate": "antlr4ng -Dlanguage=TypeScript -o ./generated -no-visitor -no-listener -package antlr4 -Xexact-output-dir ../MySQLLexer.g4 ../MySQLParser.g4",
-        "demo": "node --no-warnings=ExperimentalWarning --loader ts-node/esm demo.ts"
+        "demo": "tsx demo.ts"
     },
     "devDependencies": {
         "antlr4ng": "3.0.4",
         "antlr4ng-cli": "2.0.0",
-        "ts-node": "^10.9.2",
+        "tsx": "^4.0.0",
         "typescript": "5.4.3"
     }
 }

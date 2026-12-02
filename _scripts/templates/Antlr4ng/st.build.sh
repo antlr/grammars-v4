@@ -3,7 +3,7 @@ set -e
 #set -x
 rm -rf node_modules package-lock.json
 if [ "${ANTLR_GENERATION_ONLY:-0}" != "1" ]; then
-npm install -g typescript ts-node
+npm install -g typescript tsx
 npm install
 fi
 

@@ -120,10 +120,9 @@ jobs:
     - name: Test JavaScript
       run: |
         node --version
-    - name: ts-node typescript tsx
+    - name: TypeScript and tsx
       run: |
-        npm i -g ts-node typescript tsx
-        ts-node --version
+        npm i -g typescript tsx
         tsc --version
         npx -v
         npx tsx -v
@@ -240,8 +239,7 @@ jobs:
         node-version: '22.12.0'
     - name: Install TypeScript tools
       run: |
-        npm i -g ts-node typescript tsx
-        ts-node --version
+        npm i -g typescript tsx
         tsc --version
         npx tsx -v
     - name: Install Trash
