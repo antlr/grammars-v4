@@ -4,4 +4,3 @@ An ANTLR4 grammar for [Miranda](https://www.cs.kent.ac.uk/people/staff/dat/miran
 
 ## Reference
 * [pldb](https://pldb.io/concepts/miranda)
-

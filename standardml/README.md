@@ -22,4 +22,3 @@ the same entry point for Trash Toolkit drivers.
 
 ## Reference
 * [pldb](https://pldb.io/concepts/standard-ml)
-

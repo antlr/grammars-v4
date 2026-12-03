@@ -45,4 +45,3 @@ and otherwise falls back to the monadic reading (`FN B`).
 
 ## Reference
 * [pldb](https://pldb.io/concepts/apl)
-

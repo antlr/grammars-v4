@@ -4,4 +4,3 @@ An ANTLR4 grammar for [HAL/S](https://web.archive.org/web/20090226213557/http://
 
 ## Reference
 * [pldb](https://pldb.io/concepts/hal-s)
-

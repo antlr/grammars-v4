@@ -107,4 +107,3 @@ XPath sample instead of treating that experimental syntax as valid iXML.
 
 ## Reference
 * [pldb](https://pldb.io/concepts/ixml)
-

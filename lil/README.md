@@ -4,4 +4,3 @@ A simple ANTLR4 grammar for [lil](https://en.wikipedia.org/wiki/Little_Implement
 
 ## Reference
 * [pldb](https://pldb.io/concepts/lil-lang)
-

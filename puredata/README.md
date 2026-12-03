@@ -6,4 +6,3 @@ Examples from: [TheLeadingZero](https://github.com/theleadingzero)
 
 ## Reference
 * [pldb](https://pldb.io/concepts/puredata)
-

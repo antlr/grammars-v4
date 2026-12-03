@@ -12,4 +12,3 @@ See the original language report: R.M. Burstall, D.B. MacQueen, D.T. Sannella,
 
 ## Reference
 * [pldb](https://pldb.io/concepts/hope)
-

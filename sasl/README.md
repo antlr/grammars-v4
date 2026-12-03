@@ -4,4 +4,3 @@ An ANTLR4 grammar for [SASL](https://en.wikipedia.org/wiki/SASL_(programming_lan
 
 ## Reference
 * [pldb](https://pldb.io/concepts/sasl)
-

@@ -26,4 +26,3 @@ Reference: <https://pharo.org/>
 
 ## Reference
 * [pldb](https://pldb.io/concepts/pharo)
-

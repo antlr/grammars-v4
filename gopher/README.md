@@ -15,4 +15,3 @@ with the whole listing terminated by a line containing only a period.
 
 ## Reference
 * [pldb](https://pldb.io/concepts/gopher)
-

@@ -4,4 +4,3 @@ An ANTLR4 grammar for [CSP](https://en.wikipedia.org/wiki/Communicating_sequenti
 
 ## Reference
 * [pldb](https://pldb.io/concepts/csp)
-

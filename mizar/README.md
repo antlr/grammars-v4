@@ -15,4 +15,3 @@ so this grammar gives them pragmatic lexical definitions of its own.
 
 ## Reference
 * [pldb](https://pldb.io/concepts/mizar)
-

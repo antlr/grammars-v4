@@ -6,4 +6,3 @@ An ANTLR4 grammar for [orc](https://en.wikipedia.org/wiki/Orc_(programming_langu
 
 ## Reference
 * [pldb](https://pldb.io/concepts/orc-lang)
-

@@ -6,4 +6,3 @@ Examples from [here](https://people.math.sc.edu/Burkardt/data/dxf/dxf.html)
 
 ## Reference
 * [pldb](https://pldb.io/concepts/dxf)
-

@@ -77,4 +77,3 @@ bash test.sh
 
 ## Reference
 * [pldb](https://pldb.io/concepts/xquery)
-

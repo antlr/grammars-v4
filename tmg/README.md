@@ -8,4 +8,3 @@ Example from [here](https://multicians.org/tmg.html)
 
 ## Reference
 * [pldb](https://pldb.io/concepts/tmg)
-

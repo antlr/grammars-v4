@@ -6,4 +6,3 @@ https://www.ibm.com/support/pages/db2-version-115-linux-unix-and-windows-english
 
 ## Reference
 * [pldb](https://pldb.io/concepts/ibm-db2)
-

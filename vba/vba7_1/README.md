@@ -10,4 +10,3 @@ Line endings, whitespace, and comments are traditionally removed from parsers, b
 
 ## Reference
 * [pldb](https://pldb.io/concepts/vba)
-

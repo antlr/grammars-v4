@@ -4,4 +4,3 @@ An ANTLR4 grammar for [fantom](https://en.wikipedia.org/wiki/Fantom_(programming
 
 ## Reference
 * [pldb](https://pldb.io/concepts/fantom)
-

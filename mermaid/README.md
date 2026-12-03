@@ -26,4 +26,3 @@ drivers.
 
 ## Reference
 * [pldb](https://pldb.io/concepts/mermaid)
-

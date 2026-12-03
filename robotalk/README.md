@@ -6,4 +6,3 @@ Example bot is from the RoboWar [Source code](http://robowar.sourceforge.net/Rob
 
 ## Reference
 * [pldb](https://pldb.io/concepts/robotalk)
-

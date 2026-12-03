@@ -26,4 +26,3 @@ Reference: <https://lean-lang.org/>
 
 ## Reference
 * [pldb](https://pldb.io/concepts/lean)
-

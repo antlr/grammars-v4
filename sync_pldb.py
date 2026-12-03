@@ -22,7 +22,7 @@ import re
 import glob as globmod
 
 ANTLR_BASE_URL = "https://github.com/antlr/grammars-v4/tree/master"
-PLDB_BASE_URL = "http://pldb.io/concepts"
+PLDB_BASE_URL = "https://pldb.io/concepts"
 
 # Regex to match any existing PLDB link in readmes
 # Covers: pldb.io, pldb.io, pldb.pub, pldb.com, and archive.org wrapping any of those
@@ -419,9 +419,9 @@ def _create_new_readme(grammars_dir, grammar_dir, concept, dry_run):
     basename = grammar_dir.split("/")[-1]
     title = basename.replace("-", " ").replace("_", " ").title()
 
-    lines = [f"# {title}", "", "## Reference", ""]
+    lines = [f"# {title}", "", "## Reference"]
     if concept:
-        lines.insert(3, make_pldb_link_line(concept))
+        lines.append(make_pldb_link_line(concept))
 
     content = "\n".join(lines) + "\n"
     new_path = os.path.join(grammars_dir, grammar_dir, "readme.md")
@@ -443,7 +443,9 @@ def _update_existing_readme(readme_path, readme_name, grammar_dir, concept, dry_
     lines, c = _handle_pldb_links(lines, concept); changes.extend(c)
     lines, c = _ensure_reference_section(lines, concept); changes.extend(c)
 
-    new_text = "\n".join(lines)
+    if not changes:
+        return None
+    new_text = "\n".join(lines).rstrip("\n") + "\n"
     if new_text == text:
         return None
 

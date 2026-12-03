@@ -4,4 +4,3 @@ An ANTLR4 grammar for [croc](https://web.archive.org/web/20160105032938/http://j
 
 ## Reference
 * [pldb](https://pldb.io/concepts/croc)
-
