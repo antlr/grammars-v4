@@ -3,13 +3,13 @@
    <antlr-version>^4.10</antlr-version>
    <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;OphiRust;Python3;Rust;TypeScript</targets>
    <test>
-      <name>Positive<name>
+      <name>Positive</name>
       <inputs>examples/**/*.{pl1,PL1,PLI};!examples/Arstruc.pl1;!examples/BUG.PL1;!examples/COPY_BLK.PL1;!examples/DISGUISE.PL1;!examples/DUMP_BLK.PL1;!examples/ENCRYPT.PL1;!examples/ERRLIST.PL1;!examples/FATAL.PL1;!examples/HDR.PL1;!examples/INITTASK.PL1;!examples/INITY.PL1;!examples/LOCT_BLK.PL1;!examples/ppppp.pl1</inputs>
       <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;OphiRust;Python3;Rust;TypeScript</targets>
    </test>
    <test>
-      <name>Negative<name>
-      <inputs>examples/**/*.{pl1,PL1,PLI};!examples/Arstruc.pl1;!examples/BUG.PL1;!examples/COPY_BLK.PL1;!examples/DISGUISE.PL1;!examples/DUMP_BLK.PL1;!examples/ENCRYPT.PL1;!examples/ERRLIST.PL1;!examples/FATAL.PL1;!examples/HDR.PL1;!examples/INITTASK.PL1;!examples/INITY.PL1;!examples/LOCT_BLK.PL1;!examples/ppppp.pl1</inputs>
-      <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;Python3;Rust;TypeScript</targets>
+      <name>Negative</name>
+      <inputs>examples/Arstruc.pl1;examples/BUG.PL1;examples/COPY_BLK.PL1;examples/DISGUISE.PL1;examples/DUMP_BLK.PL1;examples/ENCRYPT.PL1;examples/ERRLIST.PL1;examples/FATAL.PL1;examples/HDR.PL1;examples/INITTASK.PL1;examples/INITY.PL1;examples/LOCT_BLK.PL1;examples/ppppp.pl1</inputs>
+      <targets>Java</targets>
    </test>
 </desc>

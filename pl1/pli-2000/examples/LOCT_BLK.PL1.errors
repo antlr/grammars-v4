@@ -1,2 +1,2 @@
 line 23:43 mismatched input 'init' expecting {';', ','}
-line 23:52 mismatched input ';' expecting '='
+line 23:52 mismatched input ';' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
