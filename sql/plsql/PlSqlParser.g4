@@ -6324,7 +6324,39 @@ join_clause
         join_on_part
         | join_using_part
     )*
+    | join_to_one_clause
+    | join_to_one_table_clause
     | (CROSS | OUTER) APPLY table_ref_aux
+    ;
+
+join_to_one_clause
+    : JOIN TO ONE '(' jto_join_list ')'
+    ;
+
+join_to_one_table_clause
+    : JOIN TO ONE jto_table_with_optional_on_clause
+    ;
+
+jto_join_list
+    : jto_join_spec? jto_table_with_optional_on_clause (jto_list_delimiter jto_table_with_optional_on_clause)*
+    ;
+
+jto_join_spec
+    : LEFT? OUTER JOIN
+    | INNER JOIN
+    ;
+
+jto_table_with_optional_on_clause
+    : jto_table_expression (ON condition)?
+    ;
+
+jto_list_delimiter
+    : ','
+    | jto_join_spec
+    ;
+
+jto_table_expression
+    : tableview_name flashback_query_clause* table_alias?
     ;
 
 join_on_part
