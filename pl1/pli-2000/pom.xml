@@ -40,7 +40,7 @@
 					<entryPoint>program</entryPoint>
 					<grammarName>PLI2000</grammarName>
 					<packageName></packageName>
-					<exampleFiles>examples/</exampleFiles>
+					<exampleFiles>examples/positive/</exampleFiles>
 				</configuration>
 				<executions>
 					<execution>
