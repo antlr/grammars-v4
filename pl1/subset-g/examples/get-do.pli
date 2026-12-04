@@ -1,0 +1,3 @@
+T: PROCEDURE;
+GET LIST ((A(I,J) DO I = 1 TO M), N);
+END T;
