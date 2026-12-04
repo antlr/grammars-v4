@@ -23,31 +23,31 @@ line 16:13 token recognition error at: '�'
 line 16:14 token recognition error at: '�'
 line 43:29 extraneous input ';' expecting {'PROC', 'PROCEDURE', 'RECURSIVE', 'END', '(', 'OPTIONS', 'RETURNS', 'STOP', 'LEAVE', 'BEGIN', 'DO', 'LOOP', 'WHILE', 'UNTIL', 'REPEAT', 'TO', 'BY', 'SELECT', 'WHEN', 'OTHERWISE', 'OTHER', 'IF', 'THEN', 'ELSE', 'DCL', 'DECLARE', 'BIN', 'BINARY', 'DEC', 'DECIMAL', 'CHAR', 'CHARACTER', 'BIT', 'PIC', 'PICTURE', 'FIXED', 'FLOAT', 'VARYING', 'VARIABLE', 'STATIC', 'AUTOMATIC', 'VAR', 'PTR', 'BUILTIN', 'DEF', 'EXT', 'BASED', 'DEFINED', 'POINTER', 'FILE', 'ENTRY', 'ALIGNED', 'UNALIGNED', 'VOLATILE', 'INTERNAL', 'EXTERNAL', 'INITIAL', 'LIKE', 'NAME', 'CALL', 'RETURN', 'GO', 'GOTO', 'SIGNAL', 'ON', 'ALLOCATE', 'SET', 'FREE', 'PUT', 'GET', 'LIST', 'EDIT', 'OPEN', 'CLOSE', 'READ', 'WRITE', 'REWRITE', 'DELETE', 'STRING', 'FROM', 'INTO', 'KEY', 'KEYTO', 'KEYFROM', 'SIZETO', 'SKIP', 'LINE', 'COLUMN', 'TAB', 'PAGE', 'TITLE', 'LINESIZE', 'PAGESIZE', 'RECORD', 'STREAM', 'INPUT', 'OUTPUT', 'UPDATE', 'DIRECT', 'SEQUENTIAL', 'FLOATING', 'PRINT', 'NONPRINT', 'KEYED', NUMBER, ID}
 line 52:10 extraneous input 's$cleanup_task' expecting {';', ','}
-line 52:51 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 53:44 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 54:61 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 55:50 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 56:45 mismatched input 'var' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
+line 52:51 mismatched input ',' expecting '='
+line 53:44 mismatched input ',' expecting '='
+line 54:61 mismatched input ',' expecting '='
+line 55:50 mismatched input ',' expecting '='
+line 56:45 mismatched input 'var' expecting ')'
 line 56:50 mismatched input 'entry' expecting 'BY'
-line 56:65 mismatched input ')' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 57:65 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 58:60 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 59:40 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 60:49 mismatched input 'var' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
+line 56:65 mismatched input ')' expecting '='
+line 57:65 mismatched input ',' expecting '='
+line 58:60 mismatched input ',' expecting '='
+line 59:40 mismatched input ',' expecting '='
+line 60:49 mismatched input 'var' expecting ')'
 line 60:54 mismatched input 'bin' expecting 'BY'
-line 60:62 mismatched input ')' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 61:39 mismatched input 'var' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
+line 60:62 mismatched input ')' expecting '='
+line 61:39 mismatched input 'var' expecting ')'
 line 61:44 mismatched input 'bin' expecting 'BY'
-line 61:52 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 61:62 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 62:23 mismatched input ')' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
+line 61:52 mismatched input ',' expecting '='
+line 61:62 mismatched input ',' expecting '='
+line 62:23 mismatched input ')' expecting '='
 line 63:64 extraneous input '*' expecting {'PROC', 'PROCEDURE', 'RECURSIVE', 'END', '(', ')', 'OPTIONS', 'RETURNS', 'STOP', 'LEAVE', 'BEGIN', 'DO', 'LOOP', 'WHILE', 'UNTIL', 'REPEAT', 'TO', 'BY', 'SELECT', 'WHEN', 'OTHERWISE', 'OTHER', 'IF', 'THEN', 'ELSE', 'DCL', 'DECLARE', 'BIN', 'BINARY', 'DEC', 'DECIMAL', 'CHAR', 'CHARACTER', 'BIT', 'PIC', 'PICTURE', 'FIXED', 'FLOAT', 'VARYING', 'VARIABLE', 'STATIC', 'AUTOMATIC', 'VAR', 'PTR', 'BUILTIN', 'DEF', 'EXT', 'BASED', 'DEFINED', 'POINTER', 'FILE', 'ENTRY', 'ALIGNED', 'UNALIGNED', 'VOLATILE', 'INTERNAL', 'EXTERNAL', 'INITIAL', 'LIKE', 'NAME', 'CALL', 'RETURN', 'GO', 'GOTO', 'SIGNAL', 'ON', 'ALLOCATE', 'SET', 'FREE', 'PUT', 'GET', 'LIST', 'EDIT', 'OPEN', 'CLOSE', 'READ', 'WRITE', 'REWRITE', 'DELETE', 'STRING', 'FROM', 'INTO', 'KEY', 'KEYTO', 'KEYFROM', 'SIZETO', 'SKIP', 'LINE', 'COLUMN', 'TAB', 'PAGE', 'TITLE', 'LINESIZE', 'PAGESIZE', 'RECORD', 'STREAM', 'INPUT', 'OUTPUT', 'UPDATE', 'DIRECT', 'SEQUENTIAL', 'FLOATING', 'PRINT', 'NONPRINT', 'KEYED', '+', '-', '^', '.', BITSTRING, STRING, NUMBER, ID}
-line 64:24 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 65:68 mismatched input 'ptr' expecting {'(', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
+line 64:24 mismatched input ',' expecting '='
+line 65:68 mismatched input 'ptr' expecting ')'
 line 66:15 mismatched input 'bin' expecting 'BY'
-line 66:23 mismatched input ',' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 66:33 mismatched input ')' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
-line 86:67 mismatched input ';' expecting {'(', ',', ')', '=', '*', '+', '-', '**', '/', '||', '^=', '<', '>', '<=', '>=', '^<', '^>', '&', '|', '->', '.'}
+line 66:23 mismatched input ',' expecting '='
+line 66:33 mismatched input ')' expecting '='
+line 86:67 mismatched input ';' expecting '='
 line 93:0 token recognition error at: '�'
 line 93:1 token recognition error at: '�'
 line 93:2 token recognition error at: '�'
