@@ -1,6 +1,5 @@
 /*
- * Experimental syntax grammar for the subset implemented by PLI-2000.
- * Derived from Compiler Source/PASS1.C, TOKENS.H and SCANNER.C.
+ * Grammar of PL/1 for the subset implemented by PLI-2000.
  * Semantic validation, preprocessing and the compiler's contextual keyword
  * disambiguation are not represented here.
  */
