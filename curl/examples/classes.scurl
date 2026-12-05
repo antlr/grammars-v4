@@ -1,0 +1,47 @@
+|| Classes: fields, constructors, factories, methods, getters and setters
+
+{define-class public abstract Shape
+  field protected name:String
+  field private _visible?:bool = true
+
+  {constructor public {default name:String}
+    set self.name = name
+  }
+
+  {getter public {visible?}:bool
+    {return self._visible?}
+  }
+
+  {setter public {visible? v:bool}:void
+    set self._visible? = v
+  }
+
+  {method public abstract {area}:double}
+
+  {method public {describe}:String
+    {return self.name & ": " & {self.area}}
+  }
+}
+
+{define-class public Rect {inherits Shape}
+  field public constant w:double
+  field public constant h:double
+
+  {constructor public {default w:double, h:double}
+    {construct-super "rect"}
+    set self.w = w
+    set self.h = h
+  }
+
+  {constructor public {square side:double}
+    {construct-super.default side, side}
+  }
+
+  {factory public {from-string s:String}:Rect
+    {return {Rect 1.0, 2.0}}
+  }
+
+  {method public {area}:double
+    {return self.w * self.h}
+  }
+}

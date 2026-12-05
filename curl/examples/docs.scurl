@@ -1,0 +1,21 @@
+||| A line comment (three bars are fine too)
+|# A comment
+   over several lines #|
+|old# A tagged comment that contains |# and #| #old|
+
+{doc-next
+    {purpose
+        Returns the larger of two values. See also {docref min-of}.
+    }
+    {parameter a, the first value}
+    {parameter b, the second value}
+    {return-vals the larger value}
+}
+{define-proc public {max-of a:int, b:int}:int
+    || a when they are equal
+    {return {if a >= b then a else b}}
+}
+
+{define-proc public {banner}:String
+    {return |"=== {banner} ==="|}
+}
