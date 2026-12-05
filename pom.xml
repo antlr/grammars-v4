@@ -207,6 +207,7 @@
 				<module>csv</module>
 				<module>ctl</module>
 				<module>cto</module>
+				<module>curl</module>
 				<module>cypher</module>
 				<module>d2</module>
 				<module>dart2</module>

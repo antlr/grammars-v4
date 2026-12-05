@@ -1,0 +1,40 @@
+|| Procedures, variables and expressions
+
+{define-proc public {area w:double, h:double = 1.0}:double
+    {return w * h}
+}
+
+{define-proc {sum ...:int}:int
+    let total:int = 0
+    {for x in ... do
+        {inc total, x}
+    }
+    {return total}
+}
+
+{define-proc {min-max a:int, b:int}:(int, int)
+    {if a < b then
+        {return a, b}
+     else
+        {return b, a}
+    }
+}
+
+{def twice = {proc {x:int}:int {return x * 2}}}
+
+{define-proc {describe n:int, label:#String = null}:String
+    let (lo:int, hi:int) = {min-max n, 10}
+    set lo = lo - 1
+    {dec hi, 2}
+    def ratio = n / 3
+    def whole = n div 3
+    def odd? = n mod 2 == 1 and not (n == 0)
+    def name = label asa String
+    {return "n=" & n & " lo=" & lo & " hi=" & hi & ", " & name}
+}
+
+{let sizes:{Array-of Distance} = {{Array-of Distance} 10pt, 2.5in, -3mm}}
+{let quote:char = '"'}
+{let raw:String = |"C:\temp\{x}"|}
+{let table:{HashTable-of String, int} = {{HashTable-of String, int} "a", 1, "b", 2}}
+{let ok?:bool = {area 2.0, h = 3.0} > 5.0 or table.size == 0}
