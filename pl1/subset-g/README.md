@@ -26,15 +26,8 @@ semantic validation. The other examples are small, synthetic inputs designed
 to exercise the chapter 2 productions. They test parsing, not semantic
 validity.
 
-To regenerate the C# parser and measure parser-rule coverage:
+## Resources
 
-```sh
-trgen -t CSharp --force
-cd Generated-CSharp
-bash build.sh
-bash test-cover.sh
-tail -1 cover.html
-```
-
-The PDF used to prepare this grammar is licensed to its owner and is not
-included here.
+* Specification https://webstore.ansi.org/standards/incits/ansiincits741987r1998?srsltid=AY6E960nRmrmZwsGFr6EuvtRfuRD601w_LG1pivgnEUIgwFocleQo34n
+* Wikipedia: https://en.wikipedia.org/wiki/PL/I
+* PLDB: https://pldb.io/concepts/pl-i.html
