@@ -44,14 +44,26 @@ attributes : attribute+ ;
 attribute
     : ('BIN' | 'BINARY' | 'DEC' | 'DECIMAL' | 'CHAR' | 'CHARACTER'
        | 'BIT' | 'PIC' | 'PICTURE') (STRING | '(' ('*' | expressionList)? ')')?
+    | initialAttribute
     | ('FIXED' | 'FLOAT' | 'VARYING' | 'VARIABLE' | 'STATIC'
        | 'AUTOMATIC' | 'VAR' | 'PTR' | 'BUILTIN' | 'DEF' | 'EXT' | 'BASED' | 'DEFINED' | 'POINTER' | 'FILE'
        | 'ENTRY' | 'ALIGNED' | 'UNALIGNED' | 'VOLATILE' | 'INTERNAL'
-       | 'EXTERNAL' | 'INITIAL' | 'LIKE' | 'RETURNS' | 'RECURSIVE')
+       | 'EXTERNAL' | 'LIKE' | 'RETURNS' | 'RECURSIVE')
       ('(' attributeArguments? ')')?
     ;
 attributeArguments : attributeArgument (',' attributeArgument)* ;
 attributeArgument : attributes | expression ;
+
+/* INITIAL has its own syntax; it is not an ordinary attribute argument. */
+initialAttribute : ('INITIAL' | 'INIT') ('(' (arrayInitializer | initialElement (',' initialElement)*) ')')? ;
+arrayInitializer : '(' '*' ')' (initialConstant | '(' initialConstant ')' | '(' expression ')')? ;
+initialElement
+    : '*'
+    | initialConstant
+    | '(' initialElement (',' initialElement)* ')'
+    | '(' expression ')' (initialConstant | '*' | '(' initialElement (',' initialElement)* ')')?
+    ;
+initialConstant : ('+' | '-' | '^')? (STRING | BITSTRING | NUMBER | reference) ;
 
 assignment : reference '=' expression (',' 'BY' 'NAME')? ';' ;
 callStatement : 'CALL' reference ';' ;
@@ -82,16 +94,16 @@ formatItems : formatItem (',' formatItem)* ;
 formatItem : NUMBER? name (STRING | '(' expressionList? ')')? | '(' NUMBER ')' formatItem | '(' formatItems ')' ;
 
 expressionList : expression (',' expression)* ;
-expression
-    : ('+' | '-' | '^') expression
-    | expression ('**' | '*' | '/') expression
-    | expression ('+' | '-' | '||') expression
-    | expression ('=' | '^=' | '<' | '>' | '<=' | '>=' | '^<' | '^>') expression
-    | expression '&' expression
-    | expression '|' expression
-    | '(' expression ')'
-    | reference
-    ;
+/* PASS1.C reduces equal-priority binary operators from left to right.
+ * SCANNER.C assigns priorities 1..6 (low to high). It has no ** token. */
+expression : orExpression ;
+orExpression : andExpression | orExpression '|' andExpression ;
+andExpression : comparisonExpression | andExpression '&' comparisonExpression ;
+comparisonExpression : concatenationExpression | comparisonExpression ('=' | '^=' | '<' | '>' | '<=' | '>=' | '^<' | '^>' | '^<=' | '^>=') concatenationExpression ;
+concatenationExpression : additiveExpression | concatenationExpression '||' additiveExpression ;
+additiveExpression : multiplicativeExpression | additiveExpression ('+' | '-') multiplicativeExpression ;
+multiplicativeExpression : primaryExpression | multiplicativeExpression ('*' | '/') primaryExpression ;
+primaryExpression : '(' expression ')' | reference ;
 reference : reference ('->' | '.') (name | NUMBER) subscripts*
           | reference subscripts | name | literal ;
 subscripts : '(' expressionList? ')' ;
@@ -117,10 +129,10 @@ keyword
     | 'FIXED' | 'FLOAT' | 'VARYING' | 'VARIABLE' | 'STATIC'
     | 'AUTOMATIC' | 'VAR' | 'PTR' | 'BASED' | 'DEFINED' | 'POINTER' | 'ENTRY'
     | 'ALIGNED' | 'UNALIGNED' | 'VOLATILE' | 'INTERNAL'
-    | 'EXTERNAL' | 'INITIAL' | 'LIKE' | 'NAME'
+    | 'EXTERNAL' | 'INITIAL' | 'INIT' | 'LIKE' | 'NAME'
     ;
 
-PREPROCESSOR : '%' ~[;]* ';' -> skip ;
+PREPROCESSOR : '%' ('\'' ('\'\'' | ~'\'')* '\'' | ~[';])* ';' -> skip ;
 BITSTRING : '\'' ('\'\'' | ~'\'')* '\'' 'B' ;
 STRING : '\'' ('\'\'' | ~'\'')* '\'' ;
 NUMBER : [0-9]+ ('.' [0-9]*)? ('E' [+-]? [0-9]+)? ;

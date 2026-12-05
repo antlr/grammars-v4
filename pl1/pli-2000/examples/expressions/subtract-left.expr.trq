@@ -1,0 +1,3 @@
+if (exists(//additiveExpression[additiveExpression/additiveExpression and multiplicativeExpression]))
+then ""
+else "Subtraction must associate to the left."

@@ -1,0 +1,4 @@
+P: PROC;
+%replace MSG by 'hello;world';
+PUT LIST('done');
+END P;

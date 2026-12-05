@@ -379,6 +379,7 @@
 				<module>pl0</module>
                 <module>pl1/kednos-pl1</module>
 		<module>pl1/pli-2000</module>
+                <module>pl1/subset-g</module>
                 <module>pl360</module>
 				<module>plucid</module>
                 <module>plus</module>

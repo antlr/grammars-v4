@@ -12,4 +12,10 @@
       <inputs>examples/negative/**/*.{pl1,PL1,PLI}</inputs>
       <targets>CSharp</targets>
    </test>
+   <test>
+      <name>Expressions</name>
+      <inputs>examples/expressions/**/*.expr</inputs>
+      <entry-point>expression</entry-point>
+      <targets>CSharp</targets>
+   </test>
 </desc>
