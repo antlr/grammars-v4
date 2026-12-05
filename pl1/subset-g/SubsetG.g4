@@ -312,12 +312,12 @@ specificationText
 
 // CH50
 initialAttribute
-    : 'INITIAL' ('(' initialElement (',' initialElement)* ')' arrayInit?)?
+    : 'INITIAL' ('(' (arrayInit | initialElement (',' initialElement)*) ')')?
     ;
 
 // CH51
 arrayInit
-    : '(' '*' ')' (initialConstant | parenthesizedExpression)
+    : '(' '*' ')' (initialConstant | parenthesizedExpression)*
     ;
 
 // CH52, CH55 (iteration expression collapsed)
@@ -331,7 +331,7 @@ initialElement
 
 // CH53-54 (combined)
 initialConstant
-    : ('+' | '-')? (STRING | BITSTRING | reference | NUMBER)
+    : ('+' | '-')? (STRING | BITSTRING | reference | NUMBER | INTEGER)
     ;
 
 /* CH56-76: procedure, package, block, DO, SELECT, END. */

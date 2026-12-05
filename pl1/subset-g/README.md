@@ -16,22 +16,24 @@ specifications and skips `%INCLUDE` directives; it does not fetch included
 text. Keywords are also accepted as identifiers where the syntax expects a
 name, though full contextual and semantic checks still require a later pass.
 
-The `examples/` files use short examples from the standard. `figure7.pli`
-is the complete procedure in Figure 7 (printed page 53). `figure8.pli` and
-`figure10.pli` wrap the statement fragments of Figures 8 and 10 (printed
-pages 54 and 56) in a procedure. `get-do.pli` wraps the corrected GET example
-from section 1.4.3 (printed page 7). `concrete-only.pli` wraps the example
-from section 2.2.1 (printed page 41) that is valid concrete syntax but
-invalid after semantic validation.
+Five examples are adapted from the standard. `figure7.pli` is the complete
+procedure in Figure 7 (printed page 53). `figure8.pli` and `figure10.pli`
+wrap the statement fragments of Figures 8 and 10 (printed pages 54 and 56)
+in a procedure. `get-do.pli` wraps the corrected GET example from section
+1.4.3 (printed page 7). `concrete-only.pli` wraps the example from section
+2.2.1 (printed page 41) that is valid concrete syntax but invalid after
+semantic validation. The other examples are small, synthetic inputs designed
+to exercise the chapter 2 productions. They test parsing, not semantic
+validity.
 
-To generate and test with ANTLR4:
+To regenerate the C# parser and measure parser-rule coverage:
 
 ```sh
-antlr4 SubsetG.g4
-javac -cp "$ANTLR_JAR" SubsetG*.java
-for f in examples/*.pli; do
-  java -cp ".:$ANTLR_JAR" org.antlr.v4.gui.TestRig SubsetG translationUnit "$f"
-done
+trgen -t CSharp --force
+cd Generated-CSharp
+bash build.sh
+bash test-cover.sh
+tail -1 cover.html
 ```
 
 The PDF used to prepare this grammar is licensed to its owner and is not
