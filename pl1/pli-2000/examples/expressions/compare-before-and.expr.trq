@@ -1,0 +1,3 @@
+if (exists(//andExpression[andExpression/comparisonExpression/comparisonExpression and comparisonExpression]))
+then ""
+else "Comparison must group inside AND."
