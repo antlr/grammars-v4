@@ -312,7 +312,11 @@ offset
 
 elem
     : LPAR ELEM var_? offset var_* RPAR
-    | LPAR ELEM bind_var? DECLARE? (LPAR TABLE var_ RPAR)? offset? ref_type? (LPAR ITEM expr RPAR | expr | var_)* RPAR
+    | LPAR ELEM bind_var? DECLARE? (LPAR TABLE var_ RPAR)? offset? ref_type? (
+        LPAR ITEM expr RPAR
+        | expr
+        | var_
+    )* RPAR
     ;
 
 table

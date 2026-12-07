@@ -45,55 +45,67 @@ I64_TYPE   : 'i64';
 VALUE_TYPE : NXX | 'v128';
 CONST      : NXX '.const';
 
-FUNCREF : 'funcref';
-REF_TYPE : 'externref' | 'anyref' | 'eqref' | 'i31ref' | 'structref' | 'arrayref' | 'nullref' | 'nullfuncref' | 'nullexternref' | 'exnref' | 'nullexnref';
-HEAP_TYPE : 'any' | 'eq' | 'i31' | 'none' | 'nofunc' | 'exn' | 'noexn' | 'extern' | 'noextern';
-MUT     : 'mut';
-REF     : 'ref';
-NULL_   : 'null';
-REC     : 'rec';
-SUB     : 'sub';
-FINAL   : 'final';
-STRUCT_ : 'struct';
-ARRAY   : 'array';
-FIELD   : 'field';
+FUNCREF: 'funcref';
+REF_TYPE:
+    'externref'
+    | 'anyref'
+    | 'eqref'
+    | 'i31ref'
+    | 'structref'
+    | 'arrayref'
+    | 'nullref'
+    | 'nullfuncref'
+    | 'nullexternref'
+    | 'exnref'
+    | 'nullexnref'
+;
+HEAP_TYPE   : 'any' | 'eq' | 'i31' | 'none' | 'nofunc' | 'exn' | 'noexn' | 'extern' | 'noextern';
+MUT         : 'mut';
+REF         : 'ref';
+NULL_       : 'null';
+REC         : 'rec';
+SUB         : 'sub';
+FINAL       : 'final';
+STRUCT_     : 'struct';
+ARRAY       : 'array';
+FIELD       : 'field';
 PACKED_TYPE : 'i8' | 'i16';
-SHARED  : 'shared';
-TAG     : 'tag';
-DECLARE : 'declare';
-ITEM    : 'item';
+SHARED      : 'shared';
+TAG         : 'tag';
+DECLARE     : 'declare';
+ITEM        : 'item';
 
-NOP           : 'nop';
-UNREACHABLE   : 'unreachable';
-DROP          : 'drop';
-BLOCK         : 'block';
-LOOP          : 'loop';
-END           : 'end';
-BR            : 'br';
-BR_IF         : 'br_if';
-BR_TABLE      : 'br_table';
-RETURN        : 'return';
-IF            : 'if';
-THEN          : 'then';
-ELSE          : 'else';
-SELECT        : 'select';
-CALL          : 'call';
-CALL_INDIRECT : 'call_indirect';
-CALL_REF : 'call_ref';
-RETURN_CALL : 'return_call';
+NOP                  : 'nop';
+UNREACHABLE          : 'unreachable';
+DROP                 : 'drop';
+BLOCK                : 'block';
+LOOP                 : 'loop';
+END                  : 'end';
+BR                   : 'br';
+BR_IF                : 'br_if';
+BR_TABLE             : 'br_table';
+RETURN               : 'return';
+IF                   : 'if';
+THEN                 : 'then';
+ELSE                 : 'else';
+SELECT               : 'select';
+CALL                 : 'call';
+CALL_INDIRECT        : 'call_indirect';
+CALL_REF             : 'call_ref';
+RETURN_CALL          : 'return_call';
 RETURN_CALL_INDIRECT : 'return_call_indirect';
-RETURN_CALL_REF : 'return_call_ref';
-BR_ON_NULL : 'br_on_null';
-BR_ON_NON_NULL : 'br_on_non_null';
-BR_ON_CAST : 'br_on_cast';
-BR_ON_CAST_FAIL : 'br_on_cast_fail';
-THROW : 'throw';
-THROW_REF : 'throw_ref';
-TRY_TABLE : 'try_table';
-CATCH : 'catch';
-CATCH_REF : 'catch_ref';
-CATCH_ALL : 'catch_all';
-CATCH_ALL_REF : 'catch_all_ref';
+RETURN_CALL_REF      : 'return_call_ref';
+BR_ON_NULL           : 'br_on_null';
+BR_ON_NON_NULL       : 'br_on_non_null';
+BR_ON_CAST           : 'br_on_cast';
+BR_ON_CAST_FAIL      : 'br_on_cast_fail';
+THROW                : 'throw';
+THROW_REF            : 'throw_ref';
+TRY_TABLE            : 'try_table';
+CATCH                : 'catch';
+CATCH_REF            : 'catch_ref';
+CATCH_ALL            : 'catch_all';
+CATCH_ALL_REF        : 'catch_all_ref';
 
 LOCAL_GET  : 'local.get';
 LOCAL_SET  : 'local.set';
@@ -215,11 +227,11 @@ ASSERT_EXHAUSTION            : 'assert_exhaustion';
 INPUT                        : 'input';
 OUTPUT                       : 'output';
 
-ANNOTATION_OPEN: '(@' (~[ \t\r\n()"]+ | String_) -> more, pushMode(ANNOTATION);
-LANE_TYPE : 'i8x16' | 'i16x8' | 'i32x4' | 'i64x2' | 'f32x4' | 'f64x2';
+ANNOTATION_OPEN : '(@' (~[ \t\r\n()"]+ | String_) -> more, pushMode(ANNOTATION);
+LANE_TYPE       : 'i8x16' | 'i16x8' | 'i32x4' | 'i64x2' | 'f32x4' | 'f64x2';
 // WebAssembly 3.0 dotted instruction names (from wasm-tools/wast core/expr.rs).
-OPCODE
-    : 'any.convert_extern'
+OPCODE:
+    'any.convert_extern'
     | 'array.copy'
     | 'array.fill'
     | 'array.get'
@@ -674,13 +686,13 @@ OPCODE
     | 'v128.store64_lane'
     | 'v128.store8_lane'
     | 'v128.xor'
-    ;
+;
 VAR: Name;
 
 SPACE: [ \t\r\n] -> skip;
 
-LINE_COMMENT: ';;' ~[\r\n]* -> skip;
-BLOCK_COMMENT_OPEN: '(;' -> more, pushMode(BLOCK_COMMENT);
+LINE_COMMENT       : ';;' ~[\r\n]* -> skip;
+BLOCK_COMMENT_OPEN : '(;'          -> more, pushMode(BLOCK_COMMENT);
 
 fragment Symbol:
     '.'
@@ -769,42 +781,42 @@ fragment Utf8Enc:
 
 mode BLOCK_COMMENT;
 
-BLOCK_COMMENT_NEST: '(;' -> more, pushMode(NESTED_BLOCK_COMMENT);
-BLOCK_COMMENT_END: ';)' -> skip, popMode;
-BLOCK_COMMENT_CHAR: . -> more;
-UNCLOSED_BLOCK_COMMENT: EOF;
+BLOCK_COMMENT_NEST     : '(;' -> more, pushMode(NESTED_BLOCK_COMMENT);
+BLOCK_COMMENT_END      : ';)' -> skip, popMode;
+BLOCK_COMMENT_CHAR     : .    -> more;
+UNCLOSED_BLOCK_COMMENT : EOF;
 
 mode NESTED_BLOCK_COMMENT;
 
-NESTED_BLOCK_COMMENT_NEST: '(;' -> more, pushMode(NESTED_BLOCK_COMMENT);
-NESTED_BLOCK_COMMENT_END: ';)' -> more, popMode;
-NESTED_BLOCK_COMMENT_CHAR: . -> more;
-UNCLOSED_NESTED_BLOCK_COMMENT: EOF -> type(UNCLOSED_BLOCK_COMMENT);
+NESTED_BLOCK_COMMENT_NEST     : '(;' -> more, pushMode(NESTED_BLOCK_COMMENT);
+NESTED_BLOCK_COMMENT_END      : ';)' -> more, popMode;
+NESTED_BLOCK_COMMENT_CHAR     : .    -> more;
+UNCLOSED_NESTED_BLOCK_COMMENT : EOF  -> type(UNCLOSED_BLOCK_COMMENT);
 
 // Annotations are whitespace in the core text format, including when nested.
 mode ANNOTATION;
 
-ANNOTATION_STRING: String_ -> more;
-ANNOTATION_LINE_COMMENT: ';;' ~[\r\n]* -> more;
-ANNOTATION_BLOCK_OPEN: '(;' -> more, pushMode(ANNOTATION_BLOCK_COMMENT);
-ANNOTATION_NEST: '(' -> more, pushMode(NESTED_ANNOTATION);
-ANNOTATION_END: ')' -> skip, popMode;
-ANNOTATION_CHAR: . -> more;
-UNCLOSED_ANNOTATION: EOF;
+ANNOTATION_STRING       : String_       -> more;
+ANNOTATION_LINE_COMMENT : ';;' ~[\r\n]* -> more;
+ANNOTATION_BLOCK_OPEN   : '(;'          -> more, pushMode(ANNOTATION_BLOCK_COMMENT);
+ANNOTATION_NEST         : '('           -> more, pushMode(NESTED_ANNOTATION);
+ANNOTATION_END          : ')'           -> skip, popMode;
+ANNOTATION_CHAR         : .             -> more;
+UNCLOSED_ANNOTATION     : EOF;
 
 mode NESTED_ANNOTATION;
 
-NESTED_ANNOTATION_STRING: String_ -> more;
-NESTED_ANNOTATION_LINE_COMMENT: ';;' ~[\r\n]* -> more;
-NESTED_ANNOTATION_BLOCK_OPEN: '(;' -> more, pushMode(ANNOTATION_BLOCK_COMMENT);
-NESTED_ANNOTATION_NEST: '(' -> more, pushMode(NESTED_ANNOTATION);
-NESTED_ANNOTATION_END: ')' -> more, popMode;
-NESTED_ANNOTATION_CHAR: . -> more;
-UNCLOSED_NESTED_ANNOTATION: EOF -> type(UNCLOSED_ANNOTATION);
+NESTED_ANNOTATION_STRING       : String_       -> more;
+NESTED_ANNOTATION_LINE_COMMENT : ';;' ~[\r\n]* -> more;
+NESTED_ANNOTATION_BLOCK_OPEN   : '(;'          -> more, pushMode(ANNOTATION_BLOCK_COMMENT);
+NESTED_ANNOTATION_NEST         : '('           -> more, pushMode(NESTED_ANNOTATION);
+NESTED_ANNOTATION_END          : ')'           -> more, popMode;
+NESTED_ANNOTATION_CHAR         : .             -> more;
+UNCLOSED_NESTED_ANNOTATION     : EOF           -> type(UNCLOSED_ANNOTATION);
 
 mode ANNOTATION_BLOCK_COMMENT;
 
-ANNOTATION_BLOCK_COMMENT_NEST: '(;' -> more, pushMode(ANNOTATION_BLOCK_COMMENT);
-ANNOTATION_BLOCK_COMMENT_END: ';)' -> more, popMode;
-ANNOTATION_BLOCK_COMMENT_CHAR: . -> more;
-UNCLOSED_ANNOTATION_BLOCK_COMMENT: EOF -> type(UNCLOSED_ANNOTATION);
+ANNOTATION_BLOCK_COMMENT_NEST     : '(;' -> more, pushMode(ANNOTATION_BLOCK_COMMENT);
+ANNOTATION_BLOCK_COMMENT_END      : ';)' -> more, popMode;
+ANNOTATION_BLOCK_COMMENT_CHAR     : .    -> more;
+UNCLOSED_ANNOTATION_BLOCK_COMMENT : EOF  -> type(UNCLOSED_ANNOTATION);
