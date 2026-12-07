@@ -52,10 +52,26 @@ name
 
 value_type
     : VALUE_TYPE
+    | I64_TYPE
+    | ref_type
     ;
 
 elem_type
+    : ref_type
+    ;
+
+ref_type
     : FUNCREF
+    | REF_TYPE
+    | LPAR REF NULL_? heap_type RPAR
+    ;
+
+heap_type
+    : HEAP_TYPE
+    | FUNC
+    | STRUCT_
+    | ARRAY
+    | var_
     ;
 
 global_type
@@ -65,6 +81,19 @@ global_type
 
 def_type
     : LPAR FUNC func_type RPAR
+    | LPAR STRUCT_ field_type* RPAR
+    | LPAR ARRAY field_type RPAR
+    ;
+
+field_type
+    : LPAR FIELD bind_var? (storage_type | LPAR MUT storage_type RPAR) RPAR
+    | storage_type
+    | LPAR MUT storage_type RPAR
+    ;
+
+storage_type
+    : PACKED_TYPE
+    | value_type
     ;
 
 func_type
@@ -72,11 +101,11 @@ func_type
     ;
 
 table_type
-    : NAT NAT? elem_type
+    : I64_TYPE? NAT NAT? elem_type
     ;
 
 memory_type
-    : NAT NAT?
+    : I64_TYPE? (NAT NAT SHARED | NAT NAT?)
     ;
 
 type_use
@@ -114,30 +143,58 @@ plain_instr
     | NOP
     | DROP
     | SELECT
+    | SELECT LPAR RESULT value_type+ RPAR
     | BR var_
     | BR_IF var_
     | BR_TABLE var_+
     | RETURN
     | CALL var_
+    | CALL_REF var_?
+    | RETURN_CALL var_
+    | RETURN_CALL_INDIRECT var_? type_use? call_instr_params
+    | RETURN_CALL_REF var_?
+    | BR_ON_NULL var_
+    | BR_ON_NON_NULL var_
+    | BR_ON_CAST var_ ref_type ref_type
+    | BR_ON_CAST_FAIL var_ ref_type ref_type
+    | THROW var_
+    | THROW_REF
     | LOCAL_GET var_
     | LOCAL_SET var_
     | LOCAL_TEE var_
     | GLOBAL_GET var_
     | GLOBAL_SET var_
-    | LOAD OFFSET_EQ_NAT? ALIGN_EQ_NAT?
-    | STORE OFFSET_EQ_NAT? ALIGN_EQ_NAT?
-    | MEMORY_SIZE
-    | MEMORY_GROW
+    | LOAD var_? OFFSET_EQ_NAT? ALIGN_EQ_NAT?
+    | STORE var_? OFFSET_EQ_NAT? ALIGN_EQ_NAT?
+    | MEMORY_SIZE var_?
+    | MEMORY_GROW var_?
     | CONST literal
     | TEST
     | COMPARE
     | UNARY
     | BINARY
     | CONVERT
+    | OPCODE immediate*
+    ;
+
+immediate
+    : var_
+    | INT
+    | FLOAT
+    | VALUE_TYPE
+    | I64_TYPE
+    | LANE_TYPE
+    | heap_type
+    | ref_type
+    | OFFSET_EQ_NAT
+    | ALIGN_EQ_NAT
+    | LPAR TYPE var_ RPAR
+    | LPAR PARAM value_type* RPAR
+    | LPAR RESULT value_type* RPAR
     ;
 
 call_instr
-    : CALL_INDIRECT type_use? call_instr_params
+    : CALL_INDIRECT var_? type_use? call_instr_params
     ;
 
 call_instr_params
@@ -145,7 +202,7 @@ call_instr_params
     ;
 
 call_instr_instr
-    : CALL_INDIRECT type_use? call_instr_params_instr
+    : CALL_INDIRECT var_? type_use? call_instr_params_instr
     ;
 
 call_instr_params_instr
@@ -159,10 +216,17 @@ call_instr_results_instr
 block_instr
     : (BLOCK | LOOP) bind_var? block END bind_var?
     | IF bind_var? block (ELSE bind_var? instr_list)? END bind_var?
+    | TRY_TABLE bind_var? block_type? catch_clause* instr_list END bind_var?
+    ;
+
+catch_clause
+    : LPAR (CATCH | CATCH_REF) var_ var_ RPAR
+    | LPAR (CATCH_ALL | CATCH_ALL_REF) var_ RPAR
     ;
 
 block_type
-    : LPAR RESULT value_type RPAR
+    : type_use
+    | (LPAR PARAM value_type* RPAR)* (LPAR RESULT value_type* RPAR)+
     ;
 
 block
@@ -175,10 +239,11 @@ expr
 
 expr1
     : plain_instr expr*
-    | CALL_INDIRECT call_expr_type
+    | CALL_INDIRECT var_? call_expr_type
     | BLOCK bind_var? block
     | LOOP bind_var? block
     | IF bind_var? if_block
+    | TRY_TABLE bind_var? block_type? catch_clause* expr*
     ;
 
 call_expr_type
@@ -247,6 +312,7 @@ offset
 
 elem
     : LPAR ELEM var_? offset var_* RPAR
+    | LPAR ELEM bind_var? DECLARE? (LPAR TABLE var_ RPAR)? offset? ref_type? (LPAR ITEM expr RPAR | expr | var_)* RPAR
     ;
 
 table
@@ -254,7 +320,7 @@ table
     ;
 
 table_fields
-    : table_type
+    : table_type expr?
     | inline_import table_type
     | inline_export table_fields
     | elem_type LPAR ELEM var_* RPAR
@@ -262,6 +328,7 @@ table_fields
 
 data
     : LPAR DATA var_? offset STRING_* RPAR
+    | LPAR DATA bind_var? (LPAR MEMORY var_ RPAR)? offset? STRING_* RPAR
     ;
 
 memory
@@ -293,6 +360,7 @@ import_desc
     | LPAR TABLE bind_var? table_type RPAR
     | LPAR MEMORY bind_var? memory_type RPAR
     | LPAR GLOBAL bind_var? global_type RPAR
+    | LPAR TAG bind_var? tag_type RPAR
     ;
 
 simport
@@ -308,6 +376,7 @@ export_desc
     | LPAR TABLE var_ RPAR
     | LPAR MEMORY var_ RPAR
     | LPAR GLOBAL var_ RPAR
+    | LPAR TAG var_ RPAR
     ;
 
 export_
@@ -322,10 +391,20 @@ inline_export
 
 type_
     : def_type
+    | LPAR SUB FINAL? var_* def_type RPAR
     ;
 
 type_def
     : LPAR TYPE bind_var? type_ RPAR
+    | LPAR REC type_def+ RPAR
+    ;
+
+tag_type
+    : type_use? (LPAR PARAM value_type* RPAR)*
+    ;
+
+tag
+    : LPAR TAG bind_var? (inline_import | inline_export)* tag_type RPAR
     ;
 
 start_
@@ -334,6 +413,7 @@ start_
 
 module_field
     : type_def
+    | tag
     | sglobal
     | table
     | memory
@@ -346,7 +426,7 @@ module_field
     ;
 
 module_
-    : LPAR MODULE VAR? module_field* RPAR
+    : LPAR MODULE bind_var? module_field* RPAR
     ;
 
 /* Scripts */
