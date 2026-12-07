@@ -196,7 +196,8 @@ VAR: Name;
 
 SPACE: [ \t\r\n] -> skip;
 
-COMMENT: ( '(;' .*? ';)' | ';;' .*? '\n') -> skip;
+LINE_COMMENT: ';;' ~[\r\n]* -> skip;
+BLOCK_COMMENT_OPEN: '(;' -> more, pushMode(BLOCK_COMMENT);
 
 fragment Symbol:
     '.'
@@ -282,3 +283,17 @@ fragment Utf8Enc:
     | [\u00f4] [\u0080-\u008f] Utf8Cont Utf8Cont
     | [\u00f1-\u00f3] Utf8Cont Utf8Cont Utf8Cont
 ;
+
+mode BLOCK_COMMENT;
+
+BLOCK_COMMENT_NEST: '(;' -> more, pushMode(NESTED_BLOCK_COMMENT);
+BLOCK_COMMENT_END: ';)' -> skip, popMode;
+BLOCK_COMMENT_CHAR: . -> more;
+UNCLOSED_BLOCK_COMMENT: EOF;
+
+mode NESTED_BLOCK_COMMENT;
+
+NESTED_BLOCK_COMMENT_NEST: '(;' -> more, pushMode(NESTED_BLOCK_COMMENT);
+NESTED_BLOCK_COMMENT_END: ';)' -> more, popMode;
+NESTED_BLOCK_COMMENT_CHAR: . -> more;
+UNCLOSED_NESTED_BLOCK_COMMENT: EOF -> type(UNCLOSED_BLOCK_COMMENT);
