@@ -1,0 +1,6 @@
+#!/usr/bin/env blyx
+//! Minimal Blyx hello-world program.
+
+fn main() {
+    println!("Hello, Blyx!");
+}

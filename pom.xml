@@ -168,6 +168,7 @@
                 <module>bison</module>
                 <module>bliss</module>
                 <module>blueprint</module>
+                <module>blyx</module>
                 <module>bms</module>
 				<module>bnf</module>
 				<module>c</module>

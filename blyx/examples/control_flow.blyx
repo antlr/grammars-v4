@@ -1,0 +1,52 @@
+//! Control flow, pattern matching, and assertions in Blyx.
+
+const SCALE: i64 = 2;
+
+/// Scores positive integers and guards non-positive inputs.
+fn score(n: i64) -> i64 {
+    if n < 0 {
+        return 0;
+    } else if n == 0 {
+        return 1;
+    } else {
+        return n * SCALE;
+    }
+}
+
+fn classify(x: i64) -> str {
+    match x {
+        -1 => "negative-one",
+        0 => "zero",
+        n if n > 10 => "large",
+        _ => "small",
+    }
+}
+
+fn main() {
+    let mut acc: i64 = 0;
+    for i in 1..=5 {
+        acc += score(i);
+    }
+
+    let mut count = 0;
+    while count < 3 {
+        count += 1;
+    }
+
+    let mut steps = 0;
+    loop {
+        steps += 1;
+        if steps == 2 {
+            continue;
+        }
+        if steps >= 4 {
+            break;
+        }
+    }
+
+    let combined = if acc > 20 { 10 } else { 5 } + count;
+    assert!(combined == 13);
+    assert_eq!(acc, 30);
+    assert_eq!(steps, 4);
+    println!(classify(acc));
+}
