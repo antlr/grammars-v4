@@ -1,0 +1,129 @@
+|| Panes of the sales dashboard (included by a page with {include "sales_panes.scurl"})
+|| - Shared by several pages, so what differs per page (the status bar, the redraw procedures, whether the user is an administrator) is passed in
+|| - Names from the package COM.EXAMPLE.SALES (sales, pivot, view-kinds, the macros) come from the import of the including page
+
+|| ---------------------------------------------------------------------------
+|| Panes
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose Makes the content of a pane (a table or a chart) for the view kind.}
+}
+{define-proc {make-view kind:String, field:String, region:String}:Graphic
+    def data = {pivot field, region}
+    def x-axis = {ChartDataSeries data, "quarter"}
+    {switch kind
+     case "Table" do
+        {return
+            {RecordGrid
+                width = 7cm,
+                height = 5cm,
+                record-source =
+                    {if region == "All regions" then
+                        sales
+                     else
+                        {RecordView sales, filter = {RecordData region = region}}
+                    }
+            }
+        }
+     case "Bar chart" do
+        {return
+            {LayeredChart
+                width = 7cm,
+                height = 5cm,
+                {BarLayer data, "Mid West", "North East", "South", "West", x-axis-data = x-axis}
+            }
+        }
+     case "Line chart" do
+        {return
+            {LayeredChart
+                width = 7cm,
+                height = 5cm,
+                {LineLayer data, "Mid West", "North East", "South", "West", x-axis-data = x-axis}
+            }
+        }
+     else
+        {return
+            {LayeredChart
+                width = 7cm,
+                height = 5cm,
+                {BarLayer
+                    data, "Mid West", "North East", "South", "West",
+                    x-axis-data = x-axis,
+                    stacking-mode = ChartStackingMode.stacked
+                }
+            }
+        }
+    }
+}
+
+{doc-next
+    {purpose Makes one pane (a title bar, the content and the selectors below). Changing a selection remakes the content.}
+}
+{define-proc {make-pane
+                 title:String,
+                 field:String,
+                 initial-view:String,
+                 status:TextDisplay,
+                 redraws:{Array-of {proc-type {}:void}}
+             }:Graphic
+    def body = {Frame width = 7cm, height = 5cm, background = "white"}
+    def region-list =
+        {DropdownList width = 2.6cm, value = "All regions", "All regions", "Mid West", "North East", "South", "West"}
+    def year-list = {DropdownList width = 1.8cm, value = "2002", "2001", "2002"}
+    def view-list = {DropdownList width = 3cm, value = initial-view, {splice view-kinds}}
+    def refresh =
+        {proc {}:void
+            {with-status status, title & ": redrawing..." do
+                {body.add
+                    replace? = true,
+                    {make-view view-list.value asa String, field, region-list.value asa String}
+                }
+            }
+        }
+    {region-list.add-event-handler {on ValueFinished do {refresh}}}
+    {view-list.add-event-handler {on ValueFinished do {refresh}}}
+    {refresh}
+    || Redraw this pane too when the figures are fetched again
+    {redraws.append refresh}
+    {return
+        {VBox
+            border-width = 1px,
+            border-color = "#7a8aa8",
+            {HBox
+                background = "#dbe4f3",
+                spacing = 4pt,
+                {bold {value title}},
+                {Fill}
+            },
+            body,
+            {HBox spacing = 2pt, region-list, year-list, view-list}
+        }
+    }
+}
+
+{doc-next
+    {purpose Makes the 3 x 2 panes of one tab. Administrators (for-admin? is true) also see a sixth pane.}
+}
+{define-proc {make-grid
+                 prefix:String,
+                 field:String,
+                 status:TextDisplay,
+                 redraws:{Array-of {proc-type {}:void}},
+                 for-admin?:bool
+             }:Graphic
+    {return
+        {Table
+            columns = 3,
+            cell-margin = 4pt,
+            {make-pane prefix & " (by region)", field, "Table", status, redraws},
+            {make-pane prefix & " (by quarter)", field, "Bar chart", status, redraws},
+            {make-pane prefix & " (trend)", field, "Line chart", status, redraws},
+            {make-pane prefix & " (breakdown)", field, "Stacked bar chart", status, redraws},
+            {make-pane prefix & " (comparison)", field, "Bar chart", status, redraws},
+            {only-if for-admin? then
+                {make-pane prefix & " (administrator)", field, "Table", status, redraws}
+            }
+        }
+    }
+}

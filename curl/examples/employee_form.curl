@@ -1,0 +1,297 @@
+{curl 8.0 applet}
+{curl-file-attributes character-encoding = "utf8"}
+{applet manifest = "manifest.mcurl"}
+
+{import * from CURL.GUI.STANDARD}
+
+|| Employee registration form
+|| - Input validation (required fields, lengths, formats, rules that depend on the department and the employment type)
+|| - Builds XML from the input
+|| - Sends the XML with an HTTP POST and shows the result from the response
+
+{let constant API-URL:String = "https://example.com/api/employees"}
+
+{def name-field = {TextField width = 2in, prompt = "Taro Yamada"}}
+{def number-field = {TextField width = 1in, max-chars = 6, prompt = "200123"}}
+{def mail-field = {TextField width = 2in, prompt = "taro@example.co.jp"}}
+{def dept-list = {DropdownList width = 2in, value = "Development", "Sales", "Development", "General Affairs"}}
+{def employment =
+    {RadioFrame value = "full",
+        {VBox
+            {RadioButton label = "Full-time", radio-value = "full"},
+            {RadioButton label = "Contract", radio-value = "contract"},
+            {RadioButton label = "Part-time", radio-value = "part"}
+        }
+    }
+}
+{def note-area = {TextArea width = 4in, height = 1in}}
+{def send-mail-check = {CheckButton label = "Send mail after registering", value = true}}
+{def status = {TextDisplay width = 4in, value = "Not sent"}}
+
+|| ---------------------------------------------------------------------------
+|| Validation
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose Validates the input and returns the error messages.}
+    {return-vals An array of error messages; empty when there are no errors.}
+}
+{define-proc {validate-employee}:{Array-of String}
+    def errors = {new {Array-of String}}
+    def name = name-field.value
+    def number = number-field.value
+    def mail = mail-field.value
+    def note = note-area.value
+    def dept = dept-list.value asa String
+    def kind = employment.value asa String
+
+    || Name: required, up to 20 characters
+    {if name.size == 0 then
+        {errors.append "Enter a name"}
+     elseif name.size > 20 then
+        {errors.append "The name must be 20 characters or fewer"}
+    }
+
+    || Employee number: 6 digits, starting with the department code (Sales 1, Development 2, General Affairs 3)
+    let dept-code:char = '3'
+    {switch dept
+     case "Sales" do
+        set dept-code = '1'
+     case "Development" do
+        set dept-code = '2'
+    }
+    {if number.size != 6 then
+        {errors.append "The employee number must have 6 digits"}
+     else
+        let digits?:bool = true
+        {for c in number do
+            {if c < '0' or c > '9' then
+                set digits? = false
+                {break}
+            }
+        }
+        {if not digits? then
+            {errors.append "The employee number must contain digits only"}
+         elseif number[0] != dept-code then
+            {errors.append "The employee number does not start with the code of the department (" & dept & ")"}
+        }
+    }
+
+    || Mail: required unless part-time, or when mail is to be sent.
+    || Checks the format (one @, something before the @, a . in the domain), and the company domain for Sales
+    {if mail.size == 0 then
+        {if kind != "part" or send-mail-check.value then
+            {errors.append "Enter a mail address"}
+        }
+     else
+        let at-count:int = 0
+        {for c in mail do
+            {if c == '@' then
+                {inc at-count}
+            }
+        }
+        def at = {mail.find '@'}
+        {if at-count != 1 or at == 0 then
+            {errors.append "The mail address is not well formed"}
+         else
+            def domain = {mail.tail at + 1}
+            {if {domain.find '.'} < 1 or {domain.suffix? "."} then
+                {errors.append "The domain of the mail address is not valid"}
+             elseif dept == "Sales" and not {domain.suffix? "example.co.jp"} then
+                {errors.append "Sales must use a company mail address (example.co.jp)"}
+            }
+        }
+    }
+
+    || Employment type and notes: contract employees write the contract period, part-timers in General Affairs their working hours
+    {if kind == "contract" and {note.find-string "contract period"} < 0 then
+        {errors.append "Contract employees must write the contract period in the notes"}
+     elseif kind == "part" and dept == "General Affairs" and note.size == 0 then
+        {errors.append "Part-timers in General Affairs must write their working hours in the notes"}
+    }
+    {return errors}
+}
+
+|| ---------------------------------------------------------------------------
+|| Building the XML
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose Replaces the XML special characters (< > & ") with entity references.}
+}
+{define-proc {xml-escape s:String}:String
+    def buf = {StringBuf}
+    {for c in s do
+        {switch c
+         case '<' do
+            {buf.concat "&lt;"}
+         case '>' do
+            {buf.concat "&gt;"}
+         case '&' do
+            {buf.concat "&amp;"}
+         case '"' do
+            {buf.concat "&quot;"}
+         else
+            {buf.append c}
+        }
+    }
+    {return {buf.to-String}}
+}
+
+{define-proc {xml-element tag:String, value:String}:String
+    {return "  <" & tag & ">" & {xml-escape value} & "</" & tag & ">\n"}
+}
+
+{doc-next
+    {purpose Builds the XML to send from the input.}
+}
+{define-proc {build-employee-xml}:String
+    def buf = {StringBuf}
+    {buf.concat "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"}
+    {buf.concat
+        "<employee number=\"" & {xml-escape number-field.value} &
+        "\" type=\"" & (employment.value asa String) & "\">\n"
+    }
+    {buf.concat {xml-element "name", name-field.value}}
+    {buf.concat {xml-element "department", dept-list.value asa String}}
+    {if mail-field.value.size > 0 then
+        {buf.concat {xml-element "mail", mail-field.value}}
+    }
+    {if note-area.value.size > 0 then
+        {buf.concat {xml-element "note", note-area.value}}
+    }
+    {buf.concat {xml-element "notify", {if send-mail-check.value then "true" else "false"}}}
+    {buf.concat "</employee>\n"}
+    {return {buf.to-String}}
+}
+
+|| ---------------------------------------------------------------------------
+|| Sending over HTTP
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose The XML data sent with POST (UTF-8).}
+}
+{define-class public XmlRequestData {inherits HttpRequestData}
+  field private body:{Array-of byte} = {new {Array-of byte}}
+
+  {constructor public {default xml:String}
+    def bytes = {ByteVec max-size = xml.size * 4}
+    {encode-characters xml, bytes, CharEncoding.utf8}
+    {for b in bytes do
+        {self.body.append b}
+    }
+  }
+
+  {getter public {content-type}:#String
+    {return "application/xml; charset=utf-8"}
+  }
+
+  {method public {request-data}:{Array-of byte}
+    {return self.body}
+  }
+}
+
+{doc-next
+    {purpose Sends the XML and returns a message with the result.}
+    {details The request succeeded if the response contains <result>OK</result>. Communication errors are returned as messages.}
+}
+{define-proc {send-employee xml:String}:String
+    let stream:#HttpTextInputStream = null
+    {try
+        set stream =
+            {({{url API-URL}.instantiate-File} asa HttpFile).http-read-open
+                request-method = HttpRequestMethod.post,
+                request-data = {XmlRequestData xml},
+                request-headers = {HttpRequestHeaders "X-Client", "employee-form"},
+                character-encoding = CharEncoding.utf8
+            }
+        def response = {stream.read-one-string}
+        {if {response.find-string "<result>OK</result>"} >= 0 then
+            {return "Sent (employee number " & number-field.value & ")"}
+         else
+            {return "The server returned an error: " & {response.to-String}}
+        }
+     catch e:HttpException do
+        {return "Communication error: " & e.message}
+     finally
+        {if stream != null then
+            {stream.close}
+        }
+    }
+}
+
+|| ---------------------------------------------------------------------------
+|| Form actions
+|| ---------------------------------------------------------------------------
+
+{define-proc {submit-employee}:void
+    def errors = {validate-employee}
+    {if errors.size > 0 then
+        def msg = {StringBuf}
+        {for e key i in errors do
+            {if i > 0 then
+                {msg.concat "\n"}
+            }
+            {msg.concat "- " & e}
+        }
+        set status.value = errors.size & " errors"
+        {popup-message {msg.to-String}}
+        {return}
+    }
+    set status.value = "Sending..."
+    set status.value = {send-employee {build-employee-xml}}
+}
+
+{define-proc {clear-form}:void
+    set name-field.value = ""
+    set number-field.value = ""
+    set mail-field.value = ""
+    set note-area.value = ""
+    set status.value = "Not sent"
+}
+
+{title heading? = false, Employee Registration}
+
+Fill in the required fields and press Send.
+
+{VBox
+    spacing = 6pt,
+    {MenuBar
+        {SubMenu label = "File",
+            {MenuAction label = "New", {on Action do {clear-form}}},
+            {MenuAction label = "Send", {on Action do {submit-employee}}}
+        },
+        {SubMenu label = "Help",
+            {MenuAction label = "About"}
+        }
+    },
+    {TabContainer
+        width = 5in,
+        {TabPane label = "Basic",
+            {Table columns = 2, cell-margin = 3pt,
+                "Name", name-field,
+                "Employee number", number-field,
+                "Mail", mail-field,
+                "Department", dept-list
+            }
+        },
+        {TabPane label = "Employment type",
+            employment
+        },
+        {TabPane label = "Notes",
+            note-area
+        }
+    },
+    {Frame
+        border-width = 1px, border-color = "gray", margin = 4pt,
+        {HBox
+            spacing = 4pt,
+            send-mail-check,
+            {Fill},
+            {CommandButton label = "Clear", {on Action do {clear-form}}},
+            {CommandButton label = "Send", {on Action do {submit-employee}}}
+        }
+    },
+    status
+}
