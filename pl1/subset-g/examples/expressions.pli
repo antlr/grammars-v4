@@ -1,0 +1,13 @@
+T: PROCEDURE;
+A = ((B+C)*D**2 - E/3) || 'X';
+A = B > C & D < E | F = G;
+A = ^B + 3;
+A = B ^> C;
+A = B |: C & D;
+A = DECLARESIZE(:B:);
+A = NULL(:POINTER:);
+A = MAXVAL(:BINARY FIXED:);
+A = MINVAL(:BINARY FIXED:);
+A = EPSILON(:FLOAT:);
+A = RADIX(:BINARY:);
+END T;
