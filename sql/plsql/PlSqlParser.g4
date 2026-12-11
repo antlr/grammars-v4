@@ -108,6 +108,7 @@ sql_unit
     | alter_view
     | call_statement
     | create_analytic_view
+    | create_assertion
     | create_attribute_dimension
     | create_audit_policy
     | create_cluster
@@ -1260,6 +1261,32 @@ create_analytic_view
         SHARING '=' (METADATA | NONE)
     )? classification_clause* cav_using_clause? dim_by_clause? measures_clause? default_measure_clause? default_aggregate_clause? cache_clause?
         fact_columns_clause? qry_transform_clause?
+    ;
+
+// https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-assertion.html
+create_assertion
+    : CREATE ASSERTION (IF NOT EXISTS)? (schema_name '.')? id_expression CHECK '(' (
+        existential_expression
+        | universal_expression
+    ) ')' assertions_constraint_state?
+    ;
+
+existential_expression
+    : NOT? EXISTS '(' subquery ')'
+    ;
+
+universal_expression
+    : ALL '(' subquery ')' table_alias SATISFY '(' (existential_expression | condition) ')'
+    ;
+
+assertions_constraint_state
+    : (
+        NOT? DEFERRABLE (INITIALLY (DEFERRED | IMMEDIATE))?
+        | INITIALLY (DEFERRED | IMMEDIATE) (NOT? DEFERRABLE)?
+    ) ((ENABLE | DISABLE) (VALIDATE | NOVALIDATE)? | VALIDATE | NOVALIDATE)?
+    | (ENABLE | DISABLE) (VALIDATE | NOVALIDATE)?
+    | VALIDATE
+    | NOVALIDATE
     ;
 
 classification_clause
@@ -6297,7 +6324,39 @@ join_clause
         join_on_part
         | join_using_part
     )*
+    | join_to_one_clause
+    | join_to_one_table_clause
     | (CROSS | OUTER) APPLY table_ref_aux
+    ;
+
+join_to_one_clause
+    : JOIN TO ONE '(' jto_join_list ')'
+    ;
+
+join_to_one_table_clause
+    : JOIN TO ONE jto_table_with_optional_on_clause
+    ;
+
+jto_join_list
+    : jto_join_spec? jto_table_with_optional_on_clause (jto_list_delimiter jto_table_with_optional_on_clause)*
+    ;
+
+jto_join_spec
+    : LEFT? OUTER JOIN
+    | INNER JOIN
+    ;
+
+jto_table_with_optional_on_clause
+    : jto_table_expression (ON condition)?
+    ;
+
+jto_list_delimiter
+    : ','
+    | jto_join_spec
+    ;
+
+jto_table_expression
+    : tableview_name flashback_query_clause* table_alias?
     ;
 
 join_on_part
@@ -8043,6 +8102,7 @@ non_reserved_keywords_in_12c
     | ARCHIVAL
     | ARCHIVED
     | ASIS
+    | ASSERTION
     | ASSIGN
     | AUTO_LOGIN
     | AUTO_REOPTIMIZE
@@ -8319,6 +8379,7 @@ non_reserved_keywords_in_12c
     | ROLESET
     | ROWID_MAPPING_TABLE
     | RUNNING
+    | SATISFY
     | SAVE
     | SCRUB
     | SDO_GEOM_MBR
