@@ -1,0 +1,50 @@
+//! Top-level declarations and expression forms accepted by the Blyx parser.
+
+use std::io;
+mod helpers;
+
+pub type Scalar = f64;
+
+pub struct Point {
+    x: Scalar,
+    y: Scalar,
+}
+
+pub enum Mode {
+    Fast,
+    Accurate,
+}
+
+pub trait Measurable {
+    fn weight(target: self) -> f64 {
+        1.0
+    }
+}
+
+impl Measurable for Point {
+    fn weight(target: self) -> f64 {
+        2.0
+    }
+}
+
+pub actor Worker {
+    id: i64,
+}
+
+pub task run_batch(count: i64) -> i64 {
+    count * 2
+}
+
+pub async fn identity<T: Copy>(value: T) -> T {
+    value
+}
+
+fn main() {
+    let inc = |x| x + 1;
+    let empty_tuple = ();
+    let pair = (1, 2);
+    let a = generate("model", "prompt");
+    let b = reason("context");
+    let c = orchestrate(a, b);
+    println!(inc(1));
+}
