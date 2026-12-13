@@ -201,6 +201,7 @@
 				<module>cql3</module>
 				<module>creole</module>
                 <module>croc</module>
+				<module>csharp/v15</module>
 				<module>csharp/v6</module>
 				<module>csharp/v7</module>
 				<module>csharp/v8-spec</module>
