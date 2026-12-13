@@ -40,7 +40,8 @@ export abstract class CSharpParserBase extends Parser {
     protected IsLocalVariableDeclaration(): boolean {
         if (this._noSemantics.has("IsLocalVariableDeclaration")) return true;
         const local_var_decl = this.context as Local_variable_declarationContext | null;
-        if (local_var_decl == null) return true;
+        // During prediction the context can be another rule's (the predicate is reached through closure).
+        if (!(local_var_decl instanceof Local_variable_declarationContext)) return true;
         const local_variable_type = local_var_decl.local_variable_type();
         if (local_variable_type == null) return true;
         if (local_variable_type.getText() === "var") return false;
