@@ -202,6 +202,7 @@
                 <module>croc</module>
 				<module>csharp/v6</module>
 				<module>csharp/v7</module>
+				<module>csharp/v8-spec</module>
                 <module>csp</module>
 				<module>css3</module>
 				<module>csv</module>

@@ -133,6 +133,11 @@ func (l *CSharpLexerBase) isActive() bool {
 // NextToken override — intercepts DIRECTIVE-channel tokens
 // -------------------------------------------------------------------------
 func (l *CSharpLexerBase) NextToken() antlr.Token {
+	// The generated constructor does not call init(), so do it on the first token:
+	// a nil symbols map would panic at the first #define.
+	if l.symbols == nil {
+		l.init()
+	}
 	if len(l.pending) > 0 {
 		tok := l.pending[0]
 		l.pending = l.pending[1:]
