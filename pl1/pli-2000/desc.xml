@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<desc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://github.com/kaby76/Trash/raw/refs/heads/main/desc.xsd">
+   <antlr-version>^4.10</antlr-version>
+   <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;OphiRust;Python3;Rust;TypeScript</targets>
+   <test>
+      <name>Positive</name>
+      <inputs>examples/positive/**/*.{pl1,PL1,PLI}</inputs>
+      <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;OphiRust;Python3;Rust;TypeScript</targets>
+   </test>
+   <test>
+      <name>Negative</name>
+      <inputs>examples/negative/**/*.{pl1,PL1,PLI}</inputs>
+      <targets>CSharp</targets>
+   </test>
+   <test>
+      <name>Expressions</name>
+      <inputs>examples/expressions/**/*.expr</inputs>
+      <entry-point>expression</entry-point>
+      <targets>CSharp</targets>
+   </test>
+</desc>

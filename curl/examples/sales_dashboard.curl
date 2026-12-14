@@ -1,0 +1,99 @@
+{curl 8.0 applet}
+{curl-file-attributes character-encoding = "utf8"}
+{applet manifest = "manifest.mcurl"}
+
+{import * from CURL.GUI.STANDARD}
+{import * from CURL.GUI.CHARTS}
+{import * from CURL.XML.SAX.BASE}
+{import * from COM.EXAMPLE.SALES, location = "sales_lib.scurl"}
+
+|| Sales dashboard (an example across several files)
+|| - Data and logic come from the package COM.EXAMPLE.SALES (sales_lib.scurl), which is imported
+||   (the macros with-status, only-if, if-null and for-each-region, the regions, the sales RecordSet, XML loading, totals)
+|| - The panes are made by sales_panes.scurl, which is shared by several pages and included
+|| - At start-up and on "Load latest figures", fetches the sales XML over HTTP and redraws every pane
+
+|| ---------------------------------------------------------------------------
+|| State
+|| ---------------------------------------------------------------------------
+
+{def status-text = {TextDisplay width = 4in, value = "Loading..."}}
+{let admin?:bool = true}
+{let user-name:#String = null}
+
+|| Where the sales XML is, and the procedures that redraw the panes after fetching it (one per pane)
+{let constant SALES-URL:String = "sales-2002.xml"}
+{def refreshers = {new {Array-of {proc-type {}:void}}}}
+
+|| Includes the procedures that make the panes (make-view, make-pane, make-grid)
+{include "sales_panes.scurl"}
+
+|| ---------------------------------------------------------------------------
+|| Loading
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose
+        Fetches the latest figures over HTTP and redraws every pane (with a busy cursor while loading, and never twice at once).
+        Communication and XML errors are shown in the status bar.
+    }
+}
+{let loading?:bool = false}
+{define-proc {load-latest}:void
+    {unless not loading? do
+        {return}
+    }
+    let message:String = ""
+    {with loading? = true do
+        {with-busy-cursor
+            {with-status status-text, "Loading the latest figures..." do
+                {try
+                    def count = {load-sales SALES-URL}
+                    {for refresh in refreshers do
+                        {refresh}
+                    }
+                    set message = count & " records loaded"
+                 catch e:HttpException do
+                    set message = "Communication error: " & e.message
+                 catch e:SAXParseException do
+                    set message = "Cannot read the XML: " & e.message
+                }
+            }
+        }
+    }
+    || Show the result after with-status has restored the status bar
+    set status-text.value = message
+}
+
+|| ---------------------------------------------------------------------------
+|| Layout
+|| ---------------------------------------------------------------------------
+
+{VBox
+    width = 23cm,
+    {HBox
+        background = "#1f3a68",
+        margin = 4pt,
+        {Fill},
+        {big color = "white", {bold Sales Information System}},
+        {Fill}
+    },
+    {TabContainer
+        {TabPane label = "Sales", {make-grid "Sales", "sales", status-text, refreshers, admin?}},
+        {TabPane label = "Cost", {make-grid "Cost", "cost", status-text, refreshers, admin?}},
+        {TabPane label = "Profit", {make-grid "Profit", "profit", status-text, refreshers, admin?}}
+    },
+    {HBox
+        spacing = 6pt,
+        background = "#eef1f6",
+        status-text,
+        {Fill},
+        {text Signed in as: {value {if-null user-name then "guest"}}},
+        {CommandButton label = "Load latest figures", {on Action do {load-latest}}}
+    }
+}
+
+|| Fetch the latest figures once the page is shown
+{after 0s do
+    {load-latest}
+}

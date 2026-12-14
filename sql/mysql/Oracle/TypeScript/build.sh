@@ -14,7 +14,7 @@ antlr4 -v $version -encoding utf-8 -Dlanguage=TypeScript   MySQLParser.g4
 
 rm -rf original
 
-npm install -g typescript ts-node
+npm install -g typescript tsx
 npm install
 tsc -p tsconfig.json --pretty
 exit 0

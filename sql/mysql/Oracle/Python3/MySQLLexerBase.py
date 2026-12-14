@@ -62,21 +62,22 @@ class MySQLLexerBase(Lexer):
         return False
 
     def determineFunction(self, proposed):
-        input_char = chr(self._input.LA(1))
+        # With IGNORE_SPACE, look past whitespace (the characters of the WHITESPACE rule) for the open parenthesis.
+        # The whitespace stays in the input, to be lexed as WHITESPACE after this token.
+        i = 1
+        input_char = self._input.LA(i)
         if self.isSqlModeActive(SqlMode.IgnoreSpace):
-            while input_char in " \t\r\n":
-                self._input.consume()
-                self._channel = Lexer.HIDDEN
-                self._type = self.WHITESPACE
-                input_char = chr(self._input.LA(1))
+            while input_char in (ord(' '), ord('\t'), ord('\f'), ord('\r'), ord('\n')):
+                i += 1
+                input_char = self._input.LA(i)
 
-        return proposed if input_char == '(' else self.IDENTIFIER
+        return proposed if input_char == ord('(') else self.IDENTIFIER
 
     def determineNumericType(self, text):
         if text is None:
             return MySQLParser.INT_NUMBER
 
-        length = len(text) - 1
+        length = len(text)
         if length < MySQLLexerBase.longLength:
             return MySQLParser.INT_NUMBER
 
@@ -84,7 +85,7 @@ class MySQLLexerBase(Lexer):
         index = 1 if text[0] in '+-' else 0
         length -= index
 
-        while text[index] == '0' and length > 0:
+        while length > 0 and text[index] == '0':
             index += 1
             length -= 1
 
@@ -113,7 +114,11 @@ class MySQLLexerBase(Lexer):
             elif length < MySQLLexerBase.longLongLength:
                 return self.LONG_NUMBER
             elif length > MySQLLexerBase.longLongLength:
-                return self.DECIMAL_NUMBER if length > MySQLLexerBase.unsignedLongLongLength else self.ULONGLONG_NUMBER
+                if length > MySQLLexerBase.unsignedLongLongLength:
+                    return self.DECIMAL_NUMBER
+                cmp = MySQLLexerBase.unsignedLongLongString
+                smaller = self.ULONGLONG_NUMBER
+                bigger = self.DECIMAL_NUMBER
             else:
                 cmp = MySQLLexerBase.longLongString
                 smaller = self.LONG_NUMBER
@@ -123,7 +128,7 @@ class MySQLLexerBase(Lexer):
             if text[index + idx] != char:
                 break
 
-        return smaller if text[index + idx - 1] <= cmp[idx - 1] else bigger
+        return smaller if text[index + idx] <= cmp[idx] else bigger
 
     def checkCharset(self, text):
         return self.UNDERSCORE_CHARSET if text in self.charSets else self.IDENTIFIER
@@ -201,7 +206,7 @@ class MySQLLexerBase(Lexer):
         self._type = self.CONCAT_PIPES_SYMBOL if self.isSqlModeActive(SqlMode.PipesAsConcat) else self.LOGICAL_OR_OPERATOR
 
     def doIntNumber(self):
-        self._type = self.determineNumericType(self._text)
+        self._type = self.determineNumericType(self.text)
 
     def doAdddate(self):
         self._type = self.determineFunction(self.ADDDATE_SYMBOL)
@@ -244,6 +249,12 @@ class MySQLLexerBase(Lexer):
 
     def doGroupConcat(self):
         self._type = self.determineFunction(self.GROUP_CONCAT_SYMBOL)
+
+    def doJsonArrayagg(self):
+        self._type = self.determineFunction(self.JSON_ARRAYAGG_SYMBOL)
+
+    def doJsonObjectagg(self):
+        self._type = self.determineFunction(self.JSON_OBJECTAGG_SYMBOL)
 
     def doMax(self):
         self._type = self.determineFunction(self.MAX_SYMBOL)
@@ -309,13 +320,13 @@ class MySQLLexerBase(Lexer):
         self._type = self.determineFunction(self.VAR_SAMP_SYMBOL)
 
     def doUnderscoreCharset(self):
-        self._type = self.checkCharset(self._text)
+        self._type = self.checkCharset(self.text)
 
     def doDollarQuotedStringText(self):
         return self.serverVersion >= 80034 and self.supportMle;
 
     def isVersionComment(self):
-        return self.checkMySQLVersion(self._text)
+        return self.checkMySQLVersion(self.text)
 
     def isBackTickQuotedId(self):
         return not self.isSqlModeActive(SqlMode.NoBackslashEscapes)

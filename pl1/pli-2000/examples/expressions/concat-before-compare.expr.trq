@@ -1,0 +1,3 @@
+if (exists(//comparisonExpression[comparisonExpression/concatenationExpression/concatenationExpression and concatenationExpression]))
+then ""
+else "Concatenation must group inside comparison."

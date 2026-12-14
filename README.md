@@ -10,7 +10,7 @@ The root directory name is the all-lowercase name of the language or file format
 
 ## Performance
 
-[Grammar performance table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/performance.html) (sortable by column header).
+[Grammar total-time table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf1.html) and [grammar parse-rate table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf2.html) (both sortable by column header).
 
 ## FAQ
 

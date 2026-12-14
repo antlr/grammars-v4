@@ -361,6 +361,7 @@ EXTERNAL_OAUTH_SNOWFLAKE_USER_MAPPING_ATTRIBUTE:
 EXTERNAL_OAUTH_TOKEN_USER_MAPPING_CLAIM : 'EXTERNAL_OAUTH_TOKEN_USER_MAPPING_CLAIM';
 EXTERNAL_OAUTH_TYPE                     : 'EXTERNAL_OAUTH_TYPE';
 EXTERNAL_STAGE                          : 'EXTERNAL_STAGE';
+EXTRACT                                 : 'EXTRACT';
 FACTS                                   : 'FACTS';
 FAILOVER                                : 'FAILOVER';
 // FAILOVER_MODE:                                         'FAILOVER_MODE';
@@ -1219,7 +1220,8 @@ LINE_COMMENT   : '--' ~[\r\n]*                 -> channel(HIDDEN);
 LINE_COMMENT_2 : '//' ~[\r\n]*                 -> channel(HIDDEN);
 
 // TODO: ID can be not only Latin.
-DOUBLE_QUOTE_ID    : '"' ~'"'+ '"';
+// A doubled quote inside a quoted identifier is an escaped quote ("a""b").
+DOUBLE_QUOTE_ID    : '"' (~'"' | '""')+ '"';
 DOUBLE_QUOTE_BLANK : '""';
 SINGLE_QUOTE       : '\'';
 

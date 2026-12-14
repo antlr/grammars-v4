@@ -262,12 +262,15 @@ fragment Not_Slash_Or_Asterisk
 // ║     | '\u000C'  // form feed
 // ║     ;
 // ║ 
+// CHANGED: also skips U+FEFF. The specification leaves a byte order mark to the decoding of the
+// file, but most targets' readers decode it as this character, which no other rule matches.
 // [SKIP]
 Whitespace
     : ( [\p{Zs}]  // any character with Unicode class Zs
       | '\u0009'  // horizontal tab
       | '\u000B'  // vertical tab
       | '\u000C'  // form feed
+      | '\uFEFF'  // byte order mark
       ) -> skip
     ;
 

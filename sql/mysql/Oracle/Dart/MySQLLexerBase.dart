@@ -105,15 +105,13 @@ abstract class MySQLLexerBase extends Lexer
      * @returns If a function call is found then return the proposed token type, otherwise just IDENTIFIER.
      */
     int determineFunction(int proposed) {
-        var input = this.inputStream.LA(1) ?? 0;
+        // With IGNORE_SPACE, look past whitespace (the characters of the WHITESPACE rule) for the open parenthesis.
+        // The whitespace stays in the input, to be lexed as WHITESPACE after this token.
+        var i = 1;
+        var input = this.inputStream.LA(i) ?? 0;
         if (isSqlModeActive(SqlMode.ignoreSpace)) {
-            while ([' ', '\t', '\r', '\n'].contains(String.fromCharCode(input))) {
-                // Consume logic based on InputStream equivalent.
-                this.interpreter?.consume(this.inputStream);
-                this.channel = Lexer.HIDDEN;
-                this.type = MySQLLexer.TOKEN_WHITESPACE;
-                var c = this.inputStream.LA(1);
-                input = c ?? 0;
+            while (' \t\f\r\n'.codeUnits.contains(input)) {
+                input = this.inputStream.LA(++i) ?? 0;
             }
         }
         var r = input == '('.codeUnitAt(0) ? proposed : MySQLLexer.TOKEN_IDENTIFIER;
@@ -132,7 +130,7 @@ abstract class MySQLLexerBase extends Lexer
         // The original code checks for leading +/- but actually that can never happen, neither in the
         // server parser (as a digit is used to trigger processing in the lexer) nor in our parser
         // as our rules are defined without signs. But we do it anyway for maximum compatibility.
-        var length = text.length - 1;
+        var length = text.length;
         if (length < MySQLLexerBase.longLength) { // quick normal case
             return MySQLLexer.TOKEN_INT_NUMBER;
         }
@@ -148,7 +146,7 @@ abstract class MySQLLexerBase extends Lexer
             negative = true;
         }
 
-        while (text[index] == '0' && length > 0) {
+        while (length > 0 && text[index] == '0') {
             ++index;
             --length;
         }
@@ -285,6 +283,8 @@ abstract class MySQLLexerBase extends Lexer
     void doDateSub() => this.type = determineFunction(MySQLLexer.TOKEN_DATE_SUB_SYMBOL);
     void doExtract() => this.type = determineFunction(MySQLLexer.TOKEN_EXTRACT_SYMBOL);
     void doGroupConcat() => this.type = determineFunction(MySQLLexer.TOKEN_GROUP_CONCAT_SYMBOL);
+    void doJsonArrayagg() => this.type = determineFunction(MySQLLexer.TOKEN_JSON_ARRAYAGG_SYMBOL);
+    void doJsonObjectagg() => this.type = determineFunction(MySQLLexer.TOKEN_JSON_OBJECTAGG_SYMBOL);
     void doMax() => this.type = determineFunction(MySQLLexer.TOKEN_MAX_SYMBOL);
     void doMid() => this.type = determineFunction(MySQLLexer.TOKEN_SUBSTRING_SYMBOL);
     void doMin() => this.type = determineFunction(MySQLLexer.TOKEN_MIN_SYMBOL);

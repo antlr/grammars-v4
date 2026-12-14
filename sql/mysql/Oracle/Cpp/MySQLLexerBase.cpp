@@ -60,11 +60,13 @@ bool MySQLLexerBase::checkMySQLVersion(std::string text) {
 }
 
 int MySQLLexerBase::determineFunction(int proposed) {
-    char input = static_cast<char>(_input->LA(1));
+    // With IGNORE_SPACE, look past whitespace (the characters of the WHITESPACE rule) for the open parenthesis.
+    // The whitespace stays in the input, to be lexed as WHITESPACE after this token.
+    ssize_t i = 1;
+    size_t input = _input->LA(i);
     if (isSqlModeActive(SqlMode::IgnoreSpace)) {
-        while (isspace(input)) {
-            this->getInterpreter<antlr4::atn::LexerATNSimulator>()->consume(_input);
-            input = static_cast<char>(_input->LA(1));
+        while (input == ' ' || input == '\t' || input == '\f' || input == '\r' || input == '\n') {
+            input = _input->LA(++i);
         }
     }
 
@@ -72,7 +74,7 @@ int MySQLLexerBase::determineFunction(int proposed) {
 }
 
 int MySQLLexerBase::determineNumericType(std::string text) {
-    int length = text.length() - 1;
+    int length = text.length();
     if (length < longLength) return MySQLLexer::INT_NUMBER;
 
     bool negative = false;
@@ -85,7 +87,7 @@ int MySQLLexerBase::determineNumericType(std::string text) {
         negative = true;
     }
 
-    while (text[index] == '0' && length > 0) {
+    while (length > 0 && text[index] == '0') {
         ++index; --length;
     }
 
@@ -128,8 +130,7 @@ int MySQLLexerBase::determineNumericType(std::string text) {
     }
 
     int cmpIndex = 0;
-    while (index < text.length() && text[index] == cmp[cmpIndex]) {
-        ++index; ++cmpIndex;
+    while (index < text.length() && cmp[cmpIndex++] == text[index++]) {
     }
 
     return (text[index - 1] <= cmp[cmpIndex - 1]) ? smaller : bigger;
@@ -195,6 +196,8 @@ void MySQLLexerBase::doDateAdd() { this->type = this->determineFunction(MySQLLex
 void MySQLLexerBase::doDateSub() { this->type = this->determineFunction(MySQLLexer::DATE_SUB_SYMBOL); }
 void MySQLLexerBase::doExtract() { this->type = this->determineFunction(MySQLLexer::EXTRACT_SYMBOL); }
 void MySQLLexerBase::doGroupConcat() { this->type = this->determineFunction(MySQLLexer::GROUP_CONCAT_SYMBOL); }
+void MySQLLexerBase::doJsonArrayagg() { this->type = this->determineFunction(MySQLLexer::JSON_ARRAYAGG_SYMBOL); }
+void MySQLLexerBase::doJsonObjectagg() { this->type = this->determineFunction(MySQLLexer::JSON_OBJECTAGG_SYMBOL); }
 void MySQLLexerBase::doMax() { this->type = this->determineFunction(MySQLLexer::MAX_SYMBOL); }
 void MySQLLexerBase::doMid() { this->type = this->determineFunction(MySQLLexer::SUBSTRING_SYMBOL); }
 void MySQLLexerBase::doMin() { this->type = this->determineFunction(MySQLLexer::MIN_SYMBOL); }
@@ -218,7 +221,7 @@ void MySQLLexerBase::doVarPop() { this->type = this->determineFunction(MySQLLexe
 void MySQLLexerBase::doVarSamp() { this->type = this->determineFunction(MySQLLexer::VAR_SAMP_SYMBOL); }
 void MySQLLexerBase::doUnderscoreCharset() { this->type = this->checkCharset(this->getText()); }
 bool MySQLLexerBase::doDollarQuotedStringText() { return this->serverVersion >= 80034 && this->supportMle; }
-bool MySQLLexerBase::isVersionComment() { return inVersionComment; }
+bool MySQLLexerBase::isVersionComment() { return this->checkMySQLVersion(this->getText()); }
 bool MySQLLexerBase::isBackTickQuotedId() { return !this->isSqlModeActive(SqlMode::NoBackslashEscapes); }
 bool MySQLLexerBase::isDoubleQuotedText() { return !this->isSqlModeActive(SqlMode::NoBackslashEscapes); }
 bool MySQLLexerBase::isSingleQuotedText() { return !this->isSqlModeActive(SqlMode::NoBackslashEscapes); }

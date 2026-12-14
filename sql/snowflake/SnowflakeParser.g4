@@ -130,7 +130,7 @@ delete_statement
     ;
 
 values_builder
-    : VALUES '(' expr_list ')' (COMMA '(' expr_list ')')?
+    : VALUES '(' expr_list ')' (COMMA '(' expr_list ')')*
     ;
 
 other_command
@@ -4079,7 +4079,9 @@ non_reserved_words
     | AES
     | ALLOW_OVERLAPPING_EXECUTION
     | ARRAY_AGG
+    | BRANCHES
     | CA
+    | CHANNELS
     | CHECKSUM
     | COLLECTION
     | COMMENT
@@ -4106,6 +4108,7 @@ non_reserved_words
     | EXPIRY_DATE
     | EXPR
     | EXTENSION
+    | EXTRACT
     | FACTS
     | FILE
     | FILES
@@ -4140,6 +4143,7 @@ non_reserved_words
     | MEDIUM
     | METRIC
     | METRICS
+    | MIDDLE_NAME
     | MODE
     | NAME
     | NETWORK
@@ -4185,6 +4189,7 @@ non_reserved_words
     | RECURSIVE
     | REFERENCES
     | REFRESH_MODE
+    | REGIONS
     | RELATIONSHIPS
     | RESOURCE
     | RESOURCES
@@ -4222,6 +4227,7 @@ non_reserved_words
     | VERSIONS
     | VISIBILITY
     | VOLUME
+    | WAREHOUSE_SIZE
     | WAREHOUSE_TYPE
     | YEAR
     ;
@@ -4533,6 +4539,7 @@ function_call
     | to_date = ( TO_DATE | DATE) LR_BRACKET expr RR_BRACKET
     | length = ( LENGTH | LEN) LR_BRACKET expr RR_BRACKET
     | TO_BOOLEAN LR_BRACKET expr RR_BRACKET
+    | (EXTRACT | DATE_PART) LR_BRACKET id_ FROM expr RR_BRACKET
     ;
 
 param_assoc_list

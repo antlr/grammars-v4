@@ -223,13 +223,13 @@ VL     : '|';
 VLVL   : '||';
 
 BINARY_BASE          : '\'' [sS]? [bB]       -> pushMode(BINARY_NUMBER_MODE);
-BLOCK_COMMENT        : '/*' ASCII_ANY*? '*/' -> channel(COMMENTS);
+BLOCK_COMMENT        : '/*' .*? '*/' -> channel(COMMENTS);
 DECIMAL_BASE         : '\'' [sS]? [dD]       -> pushMode(DECIMAL_NUMBER_MODE);
 ESCAPED_IDENTIFIER   : '\\' ASCII_PRINTABLE_NO_SPACE* [ \t\r\n];
 EXPONENTIAL_NUMBER   : UNSIGNED_NUMBER ( '.' UNSIGNED_NUMBER)? [eE] [+\-]? UNSIGNED_NUMBER;
 FIXED_POINT_NUMBER   : UNSIGNED_NUMBER '.' UNSIGNED_NUMBER;
 HEX_BASE             : '\'' [sS]? [hH]        -> pushMode(HEX_NUMBER_MODE);
-LINE_COMMENT         : '//' ASCII_NO_NEWLINE* -> channel(COMMENTS);
+LINE_COMMENT         : '//' ~[\r\n]* -> channel(COMMENTS);
 OCTAL_BASE           : '\'' [sS]? [oO]        -> pushMode(OCTAL_NUMBER_MODE);
 SIMPLE_IDENTIFIER    : [a-zA-Z_] [a-zA-Z0-9_$]*;
 STRING               : '"' ( ASCII_NO_NEWLINE_QUOTE_BACKSLASH | ESC_SPECIAL_CHAR)* '"';
@@ -390,7 +390,7 @@ MACRO_ESC_NEWLINE : ESC_NEWLINE                                          -> chan
 MACRO_ESC_QUOTE   : '`\\`"'                                              -> channel(DIRECTIVES);
 MACRO_ESC_SEQ     : ESC_ASCII_NO_NEWLINE                                 -> channel(DIRECTIVES), type(MACRO_TEXT);
 MACRO_QUOTE       : '`"'                                                 -> channel(DIRECTIVES);
-MACRO_TEXT        : ASCII_NO_NEWLINE_QUOTE_SLASH_BACKSLASH_GRAVE_ACCENT+ -> channel(DIRECTIVES);
+MACRO_TEXT        : ~[\r\n"\\`/]+ -> channel(DIRECTIVES);
 NEWLINE_4         : NEWLINE                                              -> channel(HIDDEN), type(WHITE_SPACE), popMode;
 SL_2              : SL                                                   -> more;
 STRING_0          : STRING                                               -> channel(DIRECTIVES), type(STRING);

@@ -1,0 +1,31 @@
+#!/usr/bin/env blyx
+//! Numerical vectors, nested block comments, and literal formats.
+
+/* Outer block comment
+   /* Nested block comment */
+   Closing outer comment
+*/
+const EPS: f64 = 1.0e-6;
+
+/// Computes a weighted dot product over two 4-element vectors.
+fn weighted_dot(a: vector, b: vector) -> f64 {
+    let raw = parallel_dot(a, b);
+    let total = parallel_sum(a);
+    raw + total * 0.5
+}
+
+fn main() {
+    let left = [1.0, 2.0, 3.0, 4.0];
+    let right = [0.5, 1.5, 2.5, 3.5];
+    let hex_mask = 0xFF & 0b0000_1111 | 0o10;
+    let shifted = (hex_mask << 1) >> 1;
+    let label = "vector\tcheck\u{21}";
+    let sep = '/';
+
+    assert!(weighted_dot(left, right) > EPS);
+    assert_eq!(len(left), 4);
+    assert_eq!(at(left, 2), 3.0);
+    assert_eq!(shifted, 15);
+    println!(label);
+    println!(sep);
+}

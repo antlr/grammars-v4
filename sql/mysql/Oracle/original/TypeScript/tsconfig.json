@@ -15,10 +15,6 @@
         "strictPropertyInitialization": true,
         "removeComments": false,
     },
-    "ts-node": {
-        "esm": true,
-        "experimentalSpecifierResolution": "node"
-    },
     "include": [
         "**/*.ts"
     ],

@@ -1,0 +1,3 @@
+if (exists(//orExpression[orExpression/andExpression/andExpression and andExpression]))
+then ""
+else "AND must group inside OR."

@@ -6,5 +6,13 @@
    priority.
 -->
    <targets>Cpp;CSharp;Dart;Go;Java;OphiRust;Rust;TypeScript</targets>
-   <inputs>examples/**/*.java</inputs>
+   <test>
+      <inputs>examples/**/*.java;!examples/Foo4391.java;!examples/negative/**/*.java</inputs>
+      <targets>Cpp;CSharp;Dart;Go;Java;OphiRust;Rust;TypeScript</targets>
+   </test>
+   <test>
+      <name>Negative</name>
+      <inputs>examples/Foo4391.java;examples/negative/**/*.java</inputs>
+      <targets>Cpp;CSharp;Dart;Go;Java;Rust;TypeScript</targets>
+   </test>
 </desc>

@@ -1,5 +1,6 @@
 # Generated from trgen <version>
 set -e
+if [ "${ANTLR_GENERATION_ONLY:-0}" = "1" ]; then set -x; fi
 
 if [ -f transformGrammar.py ]; then python3 transformGrammar.py ; fi
 
@@ -26,7 +27,9 @@ antlr4 -v $version -encoding <antlr_encoding> -Dlanguage=TypeScript <x.AntlrArgs
 <endif>
 } >
 
-npm install -g typescript ts-node
+if [ "${ANTLR_GENERATION_ONLY:-0}" = "1" ]; then exit 0; fi
+
+npm install -g typescript tsx
 npm install
 tsc -p tsconfig.json --pretty
 exit 0

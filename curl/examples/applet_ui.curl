@@ -1,0 +1,31 @@
+{curl 8.0 applet}
+{curl-file-attributes character-encoding = "utf8"}
+{applet manifest = "manifest.mcurl"}
+
+{import * from CURL.GUI.STANDARD}
+
+|| Type a name and press the button to show a greeting
+{def name-field = {TextField width = 2in, value = "Curl"}}
+
+{define-proc {greet name:String}:void
+    {popup-message "Hello, " & name & "!"}
+}
+
+{title heading? = false, Sample Applet}
+
+Type a name and press the button.
+
+{VBox
+    spacing = 4pt,
+    name-field,
+    {CommandButton
+        label = "Greet",
+        {on Action do
+            {greet name-field.value}
+        }
+    },
+    {HBox
+        {CheckButton label = "Remember", value = true},
+        {Fill}
+    }
+}

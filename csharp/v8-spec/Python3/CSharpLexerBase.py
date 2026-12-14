@@ -222,8 +222,9 @@ class CSharpLexerBase(Lexer):
             stream.consume()
             text.append(chr(c))
 
-        tok = CommonToken(type=CSharpLexer.SKIPPED_SECTION, text="".join(text))
-        tok.channel = Lexer.HIDDEN
+        # CommonToken takes no text argument in the Python runtime: set it after.
+        tok = CommonToken(type=CSharpLexer.SKIPPED_SECTION, channel=Token.HIDDEN_CHANNEL)
+        tok.text = "".join(text)
         tok.line = startLine
         return tok
 
