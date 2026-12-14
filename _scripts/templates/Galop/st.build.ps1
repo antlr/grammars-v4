@@ -11,7 +11,7 @@ foreach ($grammar in @(<tool_grammar_files:{g | "<g>" }; separator=",">)) {
     }
 }
 $galop = if ($env:GALOP) { $env:GALOP } else { 'galop' }
-& $galop -o . -package main <tool_grammar_files:{g | "<g>" }; separator=" ">
+& dotnet trash wdog -t 420 $galop -o . -package main <tool_grammar_files:{g | "<g>" }; separator=" ">
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & go build -o <if(os_win)>Test.exe<else>Test<endif> .
 exit $LASTEXITCODE

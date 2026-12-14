@@ -11,5 +11,5 @@ for grammar in <tool_grammar_files:{g | "<g>" }; separator=" ">; do
     fi
 done
 GALOP=${GALOP:-galop}
-"$GALOP" -o . -package main <tool_grammar_files:{g | "<g>" }; separator=" ">
+dotnet trash wdog -t 420 "$GALOP" -o . -package main <tool_grammar_files:{g | "<g>" }; separator=" ">
 go build -o <if(os_win)>Test.exe<else>Test<endif> .
