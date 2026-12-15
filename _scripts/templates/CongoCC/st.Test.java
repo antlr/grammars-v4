@@ -20,10 +20,20 @@ public final class Test {
         boolean perFile = false;
         boolean quiet = false;
         boolean showTree = false;
+        String bundleGlob = null;
+        String bundleStopAfter = null;
         for (int i = 0; i \< args.length; i++) {
             switch (args[i]) {
                 case "-x": fromStdin = true; break;
                 case "--per-file": perFile = true; break;
+                case "--bundle-glob":
+                    if (++i == args.length) throw new IllegalArgumentException("missing bundle glob");
+                    bundleGlob = args[i];
+                    break;
+                case "--bundle-stop-after":
+                    if (++i == args.length) throw new IllegalArgumentException("missing last bundle member");
+                    bundleStopAfter = args[i];
+                    break;
                 case "--no-output": case "-q": quiet = true; break;
                 case "-tree": case "--tree": showTree = true; break;
                 case "--input": case "-i":
@@ -31,7 +41,7 @@ public final class Test {
                     inputs.add(new Input("input", args[i]));
                     break;
                 case "--help": case "-h":
-                    System.out.println("Usage: java -cp classes Test [--input TEXT | -x | FILE ...] [--per-file] [--no-output] [-tree]");
+                    System.out.println("Usage: java -cp classes Test [--input TEXT | -x | --bundle-glob PATTERN | FILE ...] [--bundle-stop-after MEMBER] [--per-file] [--no-output] [-tree]");
                     return;
                 default:
                     if (args[i].startsWith("-")) throw new IllegalArgumentException("unknown option: " + args[i]);
@@ -39,41 +49,61 @@ public final class Test {
             }
         }
         if (fromStdin) {
+            if (bundleGlob != null) throw new IllegalArgumentException("--bundle-glob cannot be combined with -x");
             BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
             String path;
             while ((path = reader.readLine()) != null) {
                 if (!path.isBlank()) inputs.add(new Input(path.trim(), null));
             }
         }
-        if (inputs.isEmpty()) {
+        if (bundleStopAfter != null && bundleGlob == null) throw new IllegalArgumentException("--bundle-stop-after requires --bundle-glob");
+        if (bundleGlob != null) {
+            if (!inputs.isEmpty()) throw new IllegalArgumentException("--bundle-glob cannot be combined with file names or --input");
+        }
+        if (inputs.isEmpty() && bundleGlob == null) {
             System.err.println("No input supplied; use --input, file names, or -x.");
             System.exit(2);
         }
         long totalStart = System.nanoTime();
-        int failures = 0;
-        int index = 0;
+        int[] failures = {0};
+        int[] index = {0};
         String rulePrefix = Files.readString(Path.of("parser-rule-prefix.txt"));
         String startRule = rulePrefix + "<start_symbol>";
         java.lang.reflect.Method startMethod = generated.<parser_name>.class.getMethod(startRule);
-        for (Input input : inputs) {
-            long start = System.nanoTime();
-            try {
-                String text = input.text != null ? input.text : Files.readString(Path.of(input.name));
-                generated.<parser_name> parser = new generated.<parser_name>(text);
-                startMethod.invoke(parser);
-                if (showTree) System.err.println(toStringTree(parser.rootNode(), rulePrefix));
-                if (perFile) System.err.printf("CongoCC %d %s success %.6f s%n", index, input.name,
-                    (System.nanoTime() - start) / 1_000_000_000.0);
-            } catch (Exception ex) {
-                failures++;
-                Throwable cause = ex instanceof java.lang.reflect.InvocationTargetException
-                    ? ((java.lang.reflect.InvocationTargetException) ex).getTargetException() : ex;
-                System.err.printf("CongoCC %d %s failed: %s%n", index, input.name, cause.getMessage());
+        final boolean reportTree = showTree;
+        final boolean reportPerFile = perFile;
+        if (bundleGlob != null) {
+            BundleInput.read(bundleGlob, bundleStopAfter, (name, body) -> {
+                if (parseOne(new Input(name, body), index[0]++, startMethod, rulePrefix,
+                        reportTree, reportPerFile)) failures[0]++;
+            });
+        } else {
+            for (Input input : inputs) {
+                if (parseOne(input, index[0]++, startMethod, rulePrefix,
+                        reportTree, reportPerFile)) failures[0]++;
             }
-            index++;
         }
         if (!quiet) System.err.printf("TT: %.6f%n", (System.nanoTime() - totalStart) / 1_000_000_000.0);
-        if (failures != 0) System.exit(1);
+        if (failures[0] != 0) System.exit(1);
+    }
+
+    private static boolean parseOne(Input input, int index, java.lang.reflect.Method startMethod,
+            String rulePrefix, boolean showTree, boolean perFile) {
+        long start = System.nanoTime();
+        try {
+            String text = input.text != null ? input.text : Files.readString(Path.of(input.name));
+            generated.<parser_name> parser = new generated.<parser_name>(text);
+            startMethod.invoke(parser);
+            if (showTree) System.err.println(toStringTree(parser.rootNode(), rulePrefix));
+            if (perFile) System.err.printf("CongoCC %d %s success %.6f s%n", index, input.name,
+                (System.nanoTime() - start) / 1_000_000_000.0);
+            return false;
+        } catch (Exception ex) {
+            Throwable cause = ex instanceof java.lang.reflect.InvocationTargetException
+                ? ((java.lang.reflect.InvocationTargetException) ex).getTargetException() : ex;
+            System.err.printf("CongoCC %d %s failed: %s%n", index, input.name, cause.getMessage());
+            return true;
+        }
     }
 
     private static String toStringTree(generated.Node root, String rulePrefix) {
