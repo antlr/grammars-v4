@@ -409,6 +409,50 @@ do
             fi
         fi
 
+        # Galop also requires action-free grammars. Generate and build once,
+        # then discard one warm-up run before measuring the same input corpus.
+        ttgalop_stat='n.a.'
+        prgalop_stat='n.a.'
+        if [[ "$action_free" == true ]]; then
+            galop_log="$tmpdir/$(echo "$testname" | tr '/' '_')_galop_build.txt"
+            if (cd .. && dotnet trash gen -t Galop --force \
+                --template-sources-directory "$prefix/_scripts/templates") > "$galop_log" 2>&1 &&
+                (cd ../Generated-Galop && bash build.sh) >> "$galop_log" 2>&1; then
+                if printf '../%s\n' "${files[@]}" |
+                    (cd ../Generated-Galop && bash run.sh -x -q) > /dev/null 2>&1; then
+                    run_galop_tt=()
+                    run_galop_pr=()
+                    galop_ok=true
+                    for ((run=1; run<=N; run++)); do
+                        echo "=== $testname Galop run $run/$N ==="
+                        runfile="$tmpdir/$(echo "$testname" | tr '/' '_')_galop_run${run}.txt"
+                        printf '../%s\n' "${files[@]}" |
+                            (cd ../Generated-Galop && bash run.sh -x --perf) 2>&1 |
+                            tee "$runfile"
+                        parse_status=${PIPESTATUS[1]}
+                        run_time=$(awk '/^TT:/{print $NF}' "$runfile" | tail -1)
+                        run_rate=$(awk '/^PR:/{print $NF}' "$runfile" | tail -1)
+                        if (( parse_status != 0 )) || [[ -z "$run_time" || -z "$run_rate" ]]; then
+                            galop_ok=false
+                            break
+                        fi
+                        run_galop_tt+=("$run_time")
+                        run_galop_pr+=("$run_rate")
+                    done
+                    if [[ "$galop_ok" == true ]]; then
+                        ttgalop_stat=$(compute_stats "${run_galop_tt[@]}")
+                        prgalop_stat=$(compute_stats "${run_galop_pr[@]}")
+                    else
+                        echo "Galop parse failed for $testname; TTGalop and PRGalop are n.a." >&2
+                    fi
+                else
+                    echo "Galop warm-up failed for $testname; TTGalop and PRGalop are n.a." >&2
+                fi
+            else
+                echo "Galop build failed for $testname; TTGalop and PRGalop are n.a. See $galop_log" >&2
+            fi
+        fi
+
         # Measure the other generated targets on the same inputs. Each target
         # gets its own build and one discarded warm-up before the timed runs.
         ttj_stat='n.a.'; prj_stat='n.a.'
@@ -480,8 +524,8 @@ do
         done
 
         row_number=$((${#table_time_rows[@]} + 1))
-        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} |")
-        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} |")
+        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${ttgalop_stat} |")
+        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${prgalop_stat} |")
         popd > /dev/null
     done
     popd > /dev/null
@@ -528,11 +572,12 @@ EOF
 | `TTJ` | **Total time, Java** — `n.a.` when generation, build, or parse fails |
 | `TTD` | **Total time, Dart** — `n.a.` when generation, build, or parse fails |
 | `TTG` | **Total time, Go** — `n.a.` when generation, build, or parse fails |
+| `TTGalop` | **Total time, Galop** — `n.a.` when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails |
 
 ### Results
 
-| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | TTC (s) | TT* (s) | TTR (s) | TTJ (s) | TTD (s) | TTG (s) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | TTC (s) | TT* (s) | TTR (s) | TTJ (s) | TTD (s) | TTG (s) | TTGalop (s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_time_rows[@]}"
     } > "$prefix/perf1.md"
@@ -546,11 +591,12 @@ EOF
 | `PRJ` | **Parse rate, Java** — `n.a.` when generation, build, or parse fails |
 | `PRD` | **Parse rate, Dart** — `n.a.` when generation, build, or parse fails |
 | `PRG` | **Parse rate, Go** — `n.a.` when generation, build, or parse fails |
+| `PRGalop` | **Parse rate, Galop** — `n.a.` when `TTGalop` is unavailable |
 
 ### Results
 
-| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | PRC (t/s) | PR* (t/s) | PRR (t/s) | PRJ (t/s) | PRD (t/s) | PRG (t/s) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | PRC (t/s) | PR* (t/s) | PRR (t/s) | PRJ (t/s) | PRD (t/s) | PRG (t/s) | PRGalop (t/s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_rate_rows[@]}"
     } > "$prefix/perf2.md"

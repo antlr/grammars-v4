@@ -37,6 +37,8 @@ public class Program
     static bool quiet = false;
     static bool perf = false;
     static bool per_file = false;
+    static string bundle_glob = null;
+    static string bundle_stop_after = null;
     static bool sll = false;
     static string output_dir = null;
     static long total_tokens = 0;
@@ -95,6 +97,7 @@ public class Program
             }
             else if (args[i] == "-x")
             {
+                if (args.Contains("--bundle-glob")) throw new ArgumentException("--bundle-glob cannot be combined with -x.");
                 for (; ; )
                 {
                     var line = System.Console.In.ReadLine();
@@ -119,6 +122,16 @@ public class Program
             {
                 per_file = true;
             }
+            else if (args[i] == "--bundle-glob")
+            {
+                if (++i >= args.Length) throw new ArgumentException("--bundle-glob requires a pattern.");
+                bundle_glob = args[i];
+            }
+            else if (args[i] == "--bundle-stop-after")
+            {
+                if (++i >= args.Length) throw new ArgumentException("--bundle-stop-after requires a member name.");
+                bundle_stop_after = args[i];
+            }
             else if (args[i] == "--sll")
             {
                 sll = true;
@@ -133,14 +146,27 @@ public class Program
                 is_fns.Add(true);
             }
         }
-        if (inputs.Count() == 0)
+        if (bundle_stop_after != null && bundle_glob == null) throw new ArgumentException("--bundle-stop-after requires --bundle-glob.");
+        if (inputs.Count() == 0 && bundle_glob == null)
         {
             ParseStdin();
         }
         else
         {
             DateTime before = DateTime.Now;
-            for (int f = 0; f \< inputs.Count(); ++f)
+            if (bundle_glob != null)
+            {
+                if (inputs.Count != 0) throw new ArgumentException("--bundle-glob cannot be combined with file names or -input.");
+                BundleInput.Read(bundle_glob, bundle_stop_after, (name, text) =>
+                {
+                    int row = inputs.Count;
+                    inputs.Add(name);
+                    var stream = new Antlr4.Runtime.AntlrInputStream(
+                        new MemoryStream(Encoding.UTF8.GetBytes(text)));
+                    DoParse(stream, name, row);
+                });
+            }
+            else for (int f = 0; f \< inputs.Count(); ++f)
             {
                 if (is_fns[f])
                     ParseFilename(inputs[f], f);

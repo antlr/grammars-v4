@@ -68,4 +68,4 @@ printf '%s' "$CONGOCC_RULE_PREFIX" > parser-rule-prefix.txt
 rm -rf generated classes
 "$JAVA" -jar "$CONGOCC_JAR" <grammar_name>.ccc
 mkdir -p classes
-"$JAVAC" -d classes Test.java generated/*.java generated/ast/*.java
+"$JAVAC" -d classes Test.java BundleInput.java generated/*.java generated/ast/*.java
