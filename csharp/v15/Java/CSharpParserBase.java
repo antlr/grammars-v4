@@ -609,8 +609,7 @@ public abstract class CSharpParserBase extends Parser
         if (s.Kind() == CSharpLexer.AWAIT) return true;
         if (ScanType(s) == ScanTypeFlags.NotType || !IsIdentifier(s.Kind())) return true;
         int next = s.Peek(1);
-        return next != CSharpLexer.ASSIGNMENT && next != CSharpLexer.SEMICOLON && next != CSharpLexer.COMMA
-            && next != CSharpLexer.CLOSE_PARENS;
+        return next != CSharpLexer.ASSIGNMENT && next != CSharpLexer.SEMICOLON && next != CSharpLexer.COMMA;
     }
 
     protected boolean IsNotElse() { return _input.LA(1) != CSharpLexer.ELSE; }
@@ -661,6 +660,7 @@ public abstract class CSharpParserBase extends Parser
     protected boolean IsConstantPattern()
     {
         Scanner s = new Scanner(_input);
+        if (s.Kind() == CSharpLexer.NAMEOF && s.Peek(1) == CSharpLexer.OPEN_PARENS) return true;
         if (s.Kind() == CSharpLexer.OPEN_BRACKET || !IsNotVar()) return false;
         if (s.Kind() == CSharpLexer.OPEN_PARENS)
         {
@@ -699,7 +699,58 @@ public abstract class CSharpParserBase extends Parser
     {
         int kind = _input.LA(1);
         if (kind == CSharpLexer.NOT || kind == CSharpLexer.OPEN_PARENS) return false;
+        if (kind == CSharpLexer.NAMEOF && _input.LA(2) == CSharpLexer.OPEN_PARENS) return false;
         return IsNotVar();
+    }
+
+    protected boolean IsImplicitObjectCreation()
+    {
+        Scanner s = new Scanner(_input);
+        if (s.Kind() != CSharpLexer.OPEN_PARENS) return false;
+        if (ScanTupleType(s) == ScanTypeFlags.NotType) return true;
+        int kind = s.Kind();
+        return kind != CSharpLexer.INTERR && kind != CSharpLexer.OPEN_BRACKET && kind != CSharpLexer.OPEN_PARENS;
+    }
+
+    protected boolean IsDeconstructionDeclaration()
+    {
+        int kind = _input.LA(1);
+        if (kind != CSharpLexer.VAR && !IsPredefinedType(kind)) return false;
+        Scanner s = new Scanner(_input, 2);
+        if (s.Kind() != CSharpLexer.OPEN_PARENS || !ScanDesignation(s, true)) return false;
+        return s.Kind() == CSharpLexer.ASSIGNMENT || s.Kind() == CSharpLexer.IN;
+    }
+
+    protected boolean IsOutDeclaration()
+    {
+        Scanner s = new Scanner(_input);
+        return ScanType(s) != ScanTypeFlags.NotType && IsIdentifier(s.Kind());
+    }
+
+    protected boolean IsDeclarationInTuple()
+    {
+        Scanner s = new Scanner(_input);
+        int first = s.Kind();
+        if (first == CSharpLexer.AWAIT || ScanType(s) == ScanTypeFlags.NotType) return false;
+        boolean permitTuple = s.GetPosition() == 2 && (first == CSharpLexer.VAR || IsPredefinedType(first));
+        if (!ScanDesignation(s, permitTuple)) return false;
+        return s.Kind() == CSharpLexer.COMMA || s.Kind() == CSharpLexer.CLOSE_PARENS;
+    }
+
+    private static boolean ScanDesignation(Scanner s, boolean permitTuple)
+    {
+        if (IsIdentifier(s.Kind())) { s.Next(); return true; }
+        if (s.Kind() != CSharpLexer.OPEN_PARENS || !permitTuple) return false;
+        boolean sawComma = false;
+        while (true)
+        {
+            s.Next();
+            if (!ScanDesignation(s, true)) return false;
+            if (s.Kind() == CSharpLexer.COMMA) { sawComma = true; continue; }
+            if (s.Kind() != CSharpLexer.CLOSE_PARENS) return false;
+            s.Next();
+            return sawComma;
+        }
     }
 
     protected boolean IsNotParenthesizedPattern()

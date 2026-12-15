@@ -186,6 +186,20 @@ function scanTupleType(s: Scanner): ScanTypeFlags {
     }
 }
 
+function scanDesignation(s: Scanner, permitTuple: boolean): boolean {
+    if (isIdentifier(s.kind())) { s.next(); return true; }
+    if (s.kind() !== CSharpLexer.OPEN_PARENS || !permitTuple) return false;
+    let sawComma = false;
+    while (true) {
+        s.next();
+        if (!scanDesignation(s, true)) return false;
+        if (s.kind() === CSharpLexer.COMMA) { sawComma = true; continue; }
+        if (s.kind() !== CSharpLexer.CLOSE_PARENS) return false;
+        s.next();
+        return sawComma;
+    }
+}
+
 function scanFunctionPointerType(s: Scanner): ScanTypeFlags {
     s.next();
     s.next();
@@ -456,8 +470,7 @@ export default abstract class CSharpParserBase extends Parser {
         if (s.kind() === CSharpLexer.AWAIT) return true;
         if (scanType(s) === ScanTypeFlags.NotType || !isIdentifier(s.kind())) return true;
         const next = s.peek(1);
-        return next !== CSharpLexer.ASSIGNMENT && next !== CSharpLexer.SEMICOLON && next !== CSharpLexer.COMMA
-            && next !== CSharpLexer.CLOSE_PARENS;
+        return next !== CSharpLexer.ASSIGNMENT && next !== CSharpLexer.SEMICOLON && next !== CSharpLexer.COMMA;
     }
 
     protected IsNotElse(): boolean { return this._input.LA(1) !== CSharpLexer.ELSE; }
@@ -498,6 +511,7 @@ export default abstract class CSharpParserBase extends Parser {
 
     protected IsConstantPattern(): boolean {
         const s = new Scanner(this._input);
+        if (s.kind() === CSharpLexer.NAMEOF && s.peek(1) === CSharpLexer.OPEN_PARENS) return true;
         if (s.kind() === CSharpLexer.OPEN_BRACKET || !this.IsNotVar()) return false;
         if (s.kind() === CSharpLexer.OPEN_PARENS) {
             if (!skipBalanced(s)) return true;
@@ -511,7 +525,38 @@ export default abstract class CSharpParserBase extends Parser {
     protected IsTypeInPattern(): boolean {
         const kind = this._input.LA(1);
         if (kind === CSharpLexer.NOT || kind === CSharpLexer.OPEN_PARENS) return false;
+        if (kind === CSharpLexer.NAMEOF && this._input.LA(2) === CSharpLexer.OPEN_PARENS) return false;
         return this.IsNotVar();
+    }
+
+    protected IsImplicitObjectCreation(): boolean {
+        const s = new Scanner(this._input);
+        if (s.kind() !== CSharpLexer.OPEN_PARENS) return false;
+        if (scanTupleType(s) === ScanTypeFlags.NotType) return true;
+        const kind = s.kind();
+        return kind !== CSharpLexer.INTERR && kind !== CSharpLexer.OPEN_BRACKET && kind !== CSharpLexer.OPEN_PARENS;
+    }
+
+    protected IsDeconstructionDeclaration(): boolean {
+        const kind = this._input.LA(1);
+        if (kind !== CSharpLexer.VAR && !isPredefinedType(kind)) return false;
+        const s = new Scanner(this._input, 2);
+        if (s.kind() !== CSharpLexer.OPEN_PARENS || !scanDesignation(s, true)) return false;
+        return s.kind() === CSharpLexer.ASSIGNMENT || s.kind() === CSharpLexer.IN;
+    }
+
+    protected IsOutDeclaration(): boolean {
+        const s = new Scanner(this._input);
+        return scanType(s) !== ScanTypeFlags.NotType && isIdentifier(s.kind());
+    }
+
+    protected IsDeclarationInTuple(): boolean {
+        const s = new Scanner(this._input);
+        const first = s.kind();
+        if (first === CSharpLexer.AWAIT || scanType(s) === ScanTypeFlags.NotType) return false;
+        const permitTuple = s.k === 2 && (first === CSharpLexer.VAR || isPredefinedType(first));
+        if (!scanDesignation(s, permitTuple)) return false;
+        return s.kind() === CSharpLexer.COMMA || s.kind() === CSharpLexer.CLOSE_PARENS;
     }
 
     protected IsNotParenthesizedPattern(): boolean {

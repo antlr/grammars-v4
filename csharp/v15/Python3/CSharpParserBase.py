@@ -241,6 +241,27 @@ def _scan_tuple_type(s):
         return TUPLE_TYPE
 
 
+def _scan_designation(s, permit_tuple):
+    L = _L
+    if s.kind() in _IDENTIFIER:
+        s.next()
+        return True
+    if s.kind() != L.OPEN_PARENS or not permit_tuple:
+        return False
+    saw_comma = False
+    while True:
+        s.next()
+        if not _scan_designation(s, True):
+            return False
+        if s.kind() == L.COMMA:
+            saw_comma = True
+            continue
+        if s.kind() != L.CLOSE_PARENS:
+            return False
+        s.next()
+        return saw_comma
+
+
 def _scan_function_pointer_type(s):
     L = _L
     s.next()
@@ -464,7 +485,7 @@ class CSharpParserBase(Parser):
             return True
         if _scan_type(s) == NOT_TYPE or s.kind() not in _IDENTIFIER:
             return True
-        return s.peek(1) not in (L.ASSIGNMENT, L.SEMICOLON, L.COMMA, L.CLOSE_PARENS)
+        return s.peek(1) not in (L.ASSIGNMENT, L.SEMICOLON, L.COMMA)
 
     def IsNotElse(self):
         return self._input.LA(1) != _L.ELSE
@@ -499,6 +520,8 @@ class CSharpParserBase(Parser):
     def IsConstantPattern(self):
         L = _L
         s = _Scanner(self._input)
+        if s.kind() == L.NAMEOF and s.peek(1) == L.OPEN_PARENS:
+            return True
         if s.kind() == L.OPEN_BRACKET or not self.IsNotVar():
             return False
         if s.kind() == L.OPEN_PARENS:
@@ -515,7 +538,43 @@ class CSharpParserBase(Parser):
         kind = self._input.LA(1)
         if kind == _L.NOT or kind == _L.OPEN_PARENS:
             return False
+        if kind == _L.NAMEOF and self._input.LA(2) == _L.OPEN_PARENS:
+            return False
         return self.IsNotVar()
+
+    def IsImplicitObjectCreation(self):
+        L = _L
+        s = _Scanner(self._input)
+        if s.kind() != L.OPEN_PARENS:
+            return False
+        if _scan_tuple_type(s) == NOT_TYPE:
+            return True
+        return s.kind() not in (L.INTERR, L.OPEN_BRACKET, L.OPEN_PARENS)
+
+    def IsDeconstructionDeclaration(self):
+        L = _L
+        kind = self._input.LA(1)
+        if kind != L.VAR and kind not in _PREDEFINED:
+            return False
+        s = _Scanner(self._input, 2)
+        if s.kind() != L.OPEN_PARENS or not _scan_designation(s, True):
+            return False
+        return s.kind() == L.ASSIGNMENT or s.kind() == L.IN
+
+    def IsOutDeclaration(self):
+        s = _Scanner(self._input)
+        return _scan_type(s) != NOT_TYPE and s.kind() in _IDENTIFIER
+
+    def IsDeclarationInTuple(self):
+        L = _L
+        s = _Scanner(self._input)
+        first = s.kind()
+        if first == L.AWAIT or _scan_type(s) == NOT_TYPE:
+            return False
+        permit_tuple = s.k == 2 and (first == L.VAR or first in _PREDEFINED)
+        if not _scan_designation(s, permit_tuple):
+            return False
+        return s.kind() == L.COMMA or s.kind() == L.CLOSE_PARENS
 
     def IsNotParenthesizedPattern(self):
         L = _L

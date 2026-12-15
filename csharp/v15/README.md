@@ -47,8 +47,12 @@ each predicate follows, where there is one.
 | `IsNotCast` | `ScanCast` | once `(A)` is a cast, it is not a parenthesized expression either: `(A)!` and `(A) with { }` are errors |
 | `IsAwaitIdentifier` | `IsInAsync` | `await` is a name only outside async methods, local functions, lambdas and top-level statements |
 | `IsLocalVariableDeclaration` | | `var a = 1, b = 2;` is an error: an implicitly typed local has one declarator (see [Known differences from Roslyn](#known-differences-from-roslyn)) |
-| `IsConstantPattern`, `IsTypeInPattern`, `IsNotParenthesizedPattern` | `ParsePrimaryPattern` | `x is A;` and `case Point(0, 0):` are type and recursive patterns, `x is (1)` is a parenthesized pattern, `(int, int) p` is a positional pattern |
-| `IsNotVar`, `IsNotLocalDeclaration` | `IsPossibleLocalDeclarationStatement` | `var x`, `var (a, b)` and `(A<B, C> d, e)` declare, also in arguments, tuples and `foreach` |
+| `IsConstantPattern`, `IsTypeInPattern`, `IsNotParenthesizedPattern` | `ParsePrimaryPattern`, `LooksLikeTypeOfPattern` | `x is A;` and `case Point(0, 0):` are type and recursive patterns, `x is (1)` is a parenthesized pattern, `(int, int) p` is a positional pattern, `case nameof(A):` is a constant pattern |
+| `IsNotVar`, `IsNotLocalDeclaration` | `IsPossibleLocalDeclarationStatement` | `var x` and `A<B> c = d;` declare, also in arguments, tuples and `foreach` |
+| `IsDeconstructionDeclaration` | `IsPossibleDeconstructionLeft` | `var (a, b) = t;` and `foreach (var (k, v) in d)` declare `a`, `b`, `k` and `v`; `var(a, b)` is otherwise a call of a method named `var` |
+| `IsDeclarationInTuple` | `IsPossibleDeclarationExpression` | `(A<B, C> d, e)` and `(var (a, b), c)` declare; `(F(a, b), c)` holds a call |
+| `IsOutDeclaration` | `ParseArgumentExpression` | `F(out var x)` declares `x`; `F(out G(a, b))` passes a call (of a method that returns by reference) |
+| `IsImplicitObjectCreation` | `IsImplicitObjectCreation` | `new(a.B, c.D) { }` is a target-typed `new` with two arguments; `new (int, int)[2]` creates an array of a tuple type |
 | `IsNotRangeOperand`, `IsNotSpreadOrWith`, `IsNotContextualModifier`, `IsNotGlobalAttribute`, `IsAfterCoalescing` | | `a..^1` is a range to `^1`; `..x` and `with(...)` in `[...]` are a spread and a with element; `async` and `partial` before a lambda or member are modifiers; `[assembly: A]` is a global attribute; `throw` is an operand only after `??` |
 | `IsRightShift`, `IsRightArrow`, `AreAdjacent3`, ... | | `>>`, `=>`, `>>>` are written without spaces between the tokens |
 
@@ -100,6 +104,9 @@ the generated lexer and does what `CSharpLexerBase.NextToken` does. A program of
 ## Tests
 
 - `examples/*.cs`: one file per group of features. Each was checked to have no syntax errors in Roslyn (C# 15).
+- `examples/RoslynNodeKinds.cs.tree`: the expected parse tree of `RoslynNodeKinds.cs`, so every target checks the
+  node kinds of shapes that read the same tokens as another construct (`var (a, b) = t`, `nameof(A)` as a pattern,
+  `(F(a, b), c)`, `new(a.B, c.D) { }`, `out G(a, b)`).
 - `examples/errors/*.cs`: code that Roslyn rejects. The `Negative` test expects the errors listed next to each
   file. See [examples/errors/README.md](examples/errors/README.md).
 
@@ -128,7 +135,10 @@ parsed one by one.
 | Invalid expressions accepted (one token removed or swapped) | 0 |
 
 The spans compared are those of binary operators, assignments, `is`, `as`, `..`, switch, `with`, casts, unary
-and postfix operators, `?:` and lambdas.
+and postfix operators, `?:` and lambdas. Spans do not tell two nodes over the same tokens apart: in `var (a, b) = t`,
+the operands of `=` are the same whether the left one is a declaration or a call of `var`. The node kinds of such
+shapes follow the methods of Roslyn's `LanguageParser` named in [How the base classes decide](#how-the-base-classes-decide);
+`examples/RoslynNodeKinds.cs` holds one of each.
 
 ### Performance
 
@@ -184,6 +194,8 @@ two exceptions. Both are errors in C# either way: the grammar reports them while
   declarator). `IsLocalVariableDeclaration` checks it, as in v7; `--no-semantics` turns it off.
 - Accepted, like Roslyn's parser: declarations in any tuple, such as `(int a, b)`. Whether a tuple is the left side
   of a deconstruction is known only after its `)`.
+- Accepted, like Roslyn's parser: a predefined type before a parenthesized designation, as in `int (a, b) = t;` and
+  `foreach (int (a, b) in pairs)` (CS8136, only `var` is allowed there).
 - Not checked, as in Roslyn's parser: what needs names and types, for example that the left side of an assignment
   is a variable.
 
