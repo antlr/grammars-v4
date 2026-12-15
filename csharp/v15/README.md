@@ -104,7 +104,7 @@ the generated lexer and does what `CSharpLexerBase.NextToken` does. A program of
 ## Tests
 
 - `examples/*.cs`: one file per group of features. Each was checked to have no syntax errors in Roslyn (C# 15).
-- `examples/RoslynNodeKinds.cs.tree`: the expected parse tree of `RoslynNodeKinds.cs`, so every target checks the
+- `examples/RoslynNodeKinds.cs.trq`: an XQuery over the parse tree of `RoslynNodeKinds.cs`, so every target checks the
   node kinds of shapes that read the same tokens as another construct (`var (a, b) = t`, `nameof(A)` as a pattern,
   `(F(a, b), c)`, `new(a.B, c.D) { }`, `out G(a, b)`).
 - `examples/errors/*.cs`: code that Roslyn rejects. The `Negative` test expects the errors listed next to each

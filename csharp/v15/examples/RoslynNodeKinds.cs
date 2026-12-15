@@ -1,5 +1,5 @@
 // Shapes that read the same tokens as another construct, each parsed as Roslyn parses it.
-// RoslynNodeKinds.cs.tree holds the expected tree, so every target checks the node kinds.
+// RoslynNodeKinds.cs.trq checks the node kinds of each shape in every target.
 using System.Collections.Generic;
 
 class NodeKinds
