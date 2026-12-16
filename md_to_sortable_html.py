@@ -151,12 +151,7 @@ def render_sortable_table(tbl, table_id, export_name):
     numeric_cols = [hdr != 'Combined' and is_numeric_col(rows, i)
                     for i, hdr in enumerate(headers)]
 
-    out = '<div class="table-tools" role="group" aria-label="Export results">\n'
-    out += '<span>Export table:</span>\n'
-    for fmt, label in [('csv', 'CSV'), ('xlsx', 'Excel'), ('tsv', 'TSV'), ('json', 'JSON')]:
-        out += f'<button type="button" data-export="{fmt}">{label}</button>\n'
-    out += '<span class="table-hint">Drag column headers to reorder.</span>\n</div>\n'
-    out += (f'<table id="{h(table_id)}" data-sortable="true" '
+    out = (f'<table id="{h(table_id)}" data-sortable="true" '
             f'data-export-name="{h(export_name)}">\n<thead><tr>\n')
     for i, hdr in enumerate(headers):
         cls = ' class="row-number"' if hdr == 'Number' else ''
@@ -175,6 +170,11 @@ def render_sortable_table(tbl, table_id, export_name):
     return out
 
 SORTABLE_JS = Path(__file__).with_name('sortable_table.js').read_text(encoding='utf-8')
+toolbar = '<div class="table-tools" role="group" aria-label="Export report">\n'
+toolbar += '<span>Export report:</span>\n'
+for fmt, label in [('csv', 'CSV'), ('xlsx', 'Excel'), ('tsv', 'TSV'), ('json', 'JSON')]:
+    toolbar += f'<button type="button" data-export="{fmt}">{label}</button>\n'
+toolbar += '<span class="table-hint">Drag column headers to reorder.</span>\n</div>\n'
 
 body = ''
 for block in blocks:
@@ -221,7 +221,9 @@ out = f"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-{body}</body>
+{toolbar}<main id="report-content">
+{body}</main>
+</body>
 </html>
 """
 

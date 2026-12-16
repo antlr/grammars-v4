@@ -99,6 +99,38 @@
     return [headerRow, ...rows];
   }
 
+  function currentSummary() {
+    const summary = [];
+    const report = document.getElementById('report-content');
+    for (const element of report.children) {
+      if (element === table) break;
+      if (/^H[1-6]$/.test(element.tagName)) {
+        summary.push({type: 'heading', level: Number(element.tagName.slice(1)),
+          text: element.textContent.trim()});
+      } else if (element.tagName === 'P') {
+        summary.push({type: 'paragraph', text: element.textContent.trim()});
+      } else if (element.tagName === 'TABLE') {
+        summary.push({type: 'table',
+          headers: Array.from(element.tHead.rows[0].cells, cell => cell.textContent.trim()),
+          rows: Array.from(element.tBodies[0].rows, row =>
+            Array.from(row.cells, cell => cell.textContent.trim()))});
+      }
+    }
+    return summary;
+  }
+
+  function summaryRows(summary) {
+    const rows = [];
+    for (const block of summary) {
+      if (block.type === 'table') {
+        rows.push(block.headers, ...block.rows, []);
+      } else {
+        rows.push([block.text]);
+      }
+    }
+    return rows;
+  }
+
   function download(data, name, type) {
     const blob = data instanceof Blob ? data : new Blob([data], {type});
     const url = URL.createObjectURL(blob);
@@ -182,7 +214,7 @@
     });
   }
 
-  function excelFile(data) {
+  function worksheetXml(data) {
     const cells = data.map((row, rowIndex) => {
       const items = row.map((value, columnIndex) => {
         const ref = columnName(columnIndex) + (rowIndex + 1);
@@ -193,9 +225,12 @@
       }).join('');
       return `<row r="${rowIndex + 1}">${items}</row>`;
     }).join('');
-    const worksheet = '<?xml version="1.0" encoding="UTF-8"?>' +
+    return '<?xml version="1.0" encoding="UTF-8"?>' +
       '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
       `<sheetData>${cells}</sheetData></worksheet>`;
+  }
+
+  function excelFile(summary, data) {
     return zipFiles({
       '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8"?>' +
         '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
@@ -203,6 +238,7 @@
         '<Default Extension="xml" ContentType="application/xml"/>' +
         '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
         '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
         '</Types>',
       '_rels/.rels': '<?xml version="1.0" encoding="UTF-8"?>' +
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
@@ -211,12 +247,15 @@
       'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8"?>' +
         '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-        '<sheets><sheet name="Results" sheetId="1" r:id="rId1"/></sheets></workbook>',
+        '<sheets><sheet name="Summary" sheetId="1" r:id="rId1"/>' +
+        '<sheet name="Results" sheetId="2" r:id="rId2"/></sheets></workbook>',
       'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8"?>' +
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
         '</Relationships>',
-      'xl/worksheets/sheet1.xml': worksheet
+      'xl/worksheets/sheet1.xml': worksheetXml(summaryRows(summary)),
+      'xl/worksheets/sheet2.xml': worksheetXml(data)
     });
   }
 
@@ -224,16 +263,19 @@
   tools.querySelectorAll('button[data-export]').forEach(button => {
     button.addEventListener('click', () => {
       const data = currentData();
+      const summary = currentSummary();
       const format = button.dataset.export;
       if (format === 'xlsx') {
-        download(excelFile(data), `${baseName}.xlsx`);
+        download(excelFile(summary, data), `${baseName}.xlsx`);
       } else if (format === 'json') {
         const records = data.slice(1).map(row =>
           Object.fromEntries(data[0].map((name, i) => [name, row[i] ?? ''])));
-        download(JSON.stringify(records, null, 2) + '\n', `${baseName}.json`, 'application/json;charset=utf-8');
+        download(JSON.stringify({summary, results: records}, null, 2) + '\n',
+          `${baseName}.json`, 'application/json;charset=utf-8');
       } else {
         const separator = format === 'csv' ? ',' : '\t';
-        const text = data.map(row => row.map(value => {
+        const rows = [...summaryRows(summary), [], ...data];
+        const text = rows.map(row => row.map(value => {
           // Keep CSV values inert when opened in a spreadsheet.
           const safe = /^[\s]*[=+@]/.test(value) ? "'" + value : value;
           return format === 'csv' ? '"' + safe.replace(/"/g, '""') + '"'

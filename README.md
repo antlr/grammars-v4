@@ -10,7 +10,7 @@ The root directory name is the all-lowercase name of the language or file format
 
 ## Performance
 
-[Grammar total-time table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf1.html) and [grammar parse-rate table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf2.html) (both sortable by column header, with drag-to-reorder columns and CSV, Excel, TSV, and JSON exports).
+[Grammar total-time table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf1.html) and [grammar parse-rate table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf2.html) (both sortable by column header, with drag-to-reorder columns and CSV, Excel, TSV, and JSON report exports). Excel exports put the summary and results on separate sheets; CSV and TSV exports place the summary above the results table.
 
 ## FAQ
 
