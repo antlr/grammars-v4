@@ -247,15 +247,16 @@
       'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8"?>' +
         '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-        '<sheets><sheet name="Summary" sheetId="1" r:id="rId1"/>' +
-        '<sheet name="Results" sheetId="2" r:id="rId2"/></sheets></workbook>',
+        '<bookViews><workbookView activeTab="0"/></bookViews>' +
+        '<sheets><sheet name="Results" sheetId="1" r:id="rId1"/>' +
+        '<sheet name="Summary" sheetId="2" r:id="rId2"/></sheets></workbook>',
       'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8"?>' +
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
         '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
         '</Relationships>',
-      'xl/worksheets/sheet1.xml': worksheetXml(summaryRows(summary)),
-      'xl/worksheets/sheet2.xml': worksheetXml(data)
+      'xl/worksheets/sheet1.xml': worksheetXml(data),
+      'xl/worksheets/sheet2.xml': worksheetXml(summaryRows(summary))
     });
   }
 
