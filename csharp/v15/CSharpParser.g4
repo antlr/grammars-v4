@@ -116,18 +116,26 @@ argument_list
     : argument (',' argument)*
     ;
 
-// A declaration expression is an argument only after out (F(out var x), F(out int x)).
+// A declaration expression is an argument only after out (F(out var x), F(out int x)). As in Roslyn, it declares
+// one name: F(out G(a, b)) passes the result of a call (of a method that returns by reference).
 argument
-    : (identifier ':')? refout = OUT (VAR | {this.IsNotVar()}? type_) variable_designation
-    | (identifier ':')? refout = (REF | OUT | IN)? expression
+    : (identifier ':')? (
+        refout = OUT (
+            {this.IsOutDeclaration()}? (VAR | {this.IsNotVar()}? type_) variable_designation
+            | {!this.IsOutDeclaration()}? expression
+        )
+        | refout = (REF | IN)? expression
+    )
     ;
 
 // A tuple element can also declare variables, for a deconstruction: (int a, var b) = t.
-// Roslyn parses such an element in any tuple and reports a misplaced one later.
+// Roslyn parses such an element in any tuple and reports a misplaced one later. A type and a designation declare
+// only before ',' or ')', and a parenthesized designation follows only var or a predefined type: (F(a, b), c)
+// holds a call.
 tuple_element_expression
     : (identifier ':')? (
-        (VAR | {this.IsNotVar()}? type_) variable_designation
-        | {this.IsNotLocalDeclaration()}? expression
+        {this.IsDeclarationInTuple()}? (VAR | {this.IsNotVar()}? type_) variable_designation
+        | {!this.IsDeclarationInTuple()}? expression
     )
     ;
 
@@ -260,7 +268,8 @@ primary_expression // Null-conditional operators C# 6: https://msdn.microsoft.co
 
 primary_expression_start
     : literal # literalExpression
-    | identifier (
+    | {this.IsDeconstructionDeclaration()}? (VAR | predefined_type) parenthesized_variable_designation # declarationExpression // var (a, b) = t, not a call of var
+    | {!this.IsDeconstructionDeclaration()}? identifier (
         {this.IsTypeArgumentList()}? (type_argument_list | generic_dimension_specifier)
         | {!this.IsTypeArgumentList()}?
     )                                                         # simpleNameExpression
@@ -274,7 +283,7 @@ primary_expression_start
         | '[' expression_list ']'
     ) # baseAccessExpression
     | NEW (
-        type_ (
+        {!this.IsImplicitObjectCreation()}? type_ (
             object_creation_expression
             | object_or_collection_initializer
             | '[' expression_list ']' rank_specifier* array_initializer?
@@ -282,7 +291,7 @@ primary_expression_start
         )
         | anonymous_object_initializer
         | rank_specifier array_initializer
-        | object_creation_expression // C# 9: target-typed new(...)
+        | {this.IsImplicitObjectCreation()}? object_creation_expression // C# 9: target-typed new(...), also new(a.B, c.D) { }
     )                                                                                               # objectCreationExpression
     | OPEN_PARENS tuple_element_expression (',' tuple_element_expression)+ CLOSE_PARENS             # tupleExpression
     | TYPEOF OPEN_PARENS (unbound_type_name | type_ | VOID) CLOSE_PARENS                            # typeofExpression
@@ -586,8 +595,8 @@ foreach_variable
 
 // foreach (var (a, b) in pairs) and foreach ((var a, var b) in pairs)
 foreach_deconstruction
-    : VAR parenthesized_variable_designation
-    | {this.IsNotVar()}? expression
+    : (VAR | predefined_type) parenthesized_variable_designation
+    | {this.IsNotVar()}? {!this.IsDeconstructionDeclaration()}? expression
     ;
 
 block

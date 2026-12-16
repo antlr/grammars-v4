@@ -189,6 +189,20 @@ _ScanTypeFlags _scanTupleType(_Scanner s) {
     }
 }
 
+bool _scanDesignation(_Scanner s, bool permitTuple) {
+    if (_isIdentifier(s.kind())) { s.next(); return true; }
+    if (s.kind() != CSharpLexer.TOKEN_OPEN_PARENS || !permitTuple) return false;
+    var sawComma = false;
+    while (true) {
+        s.next();
+        if (!_scanDesignation(s, true)) return false;
+        if (s.kind() == CSharpLexer.TOKEN_COMMA) { sawComma = true; continue; }
+        if (s.kind() != CSharpLexer.TOKEN_CLOSE_PARENS) return false;
+        s.next();
+        return sawComma;
+    }
+}
+
 _ScanTypeFlags _scanFunctionPointerType(_Scanner s) {
     s.next();
     s.next();
@@ -458,8 +472,7 @@ abstract class CSharpParserBase extends Parser {
         if (s.kind() == CSharpLexer.TOKEN_AWAIT) return true;
         if (_scanType(s) == _ScanTypeFlags.NotType || !_isIdentifier(s.kind())) return true;
         final next = s.peek(1);
-        return next != CSharpLexer.TOKEN_ASSIGNMENT && next != CSharpLexer.TOKEN_SEMICOLON && next != CSharpLexer.TOKEN_COMMA
-            && next != CSharpLexer.TOKEN_CLOSE_PARENS;
+        return next != CSharpLexer.TOKEN_ASSIGNMENT && next != CSharpLexer.TOKEN_SEMICOLON && next != CSharpLexer.TOKEN_COMMA;
     }
 
     bool IsNotElse() { return this.tokenStream.LA(1)! != CSharpLexer.TOKEN_ELSE; }
@@ -500,6 +513,7 @@ abstract class CSharpParserBase extends Parser {
 
     bool IsConstantPattern() {
         final s = new _Scanner(this.tokenStream);
+        if (s.kind() == CSharpLexer.TOKEN_NAMEOF && s.peek(1) == CSharpLexer.TOKEN_OPEN_PARENS) return true;
         if (s.kind() == CSharpLexer.TOKEN_OPEN_BRACKET || !this.IsNotVar()) return false;
         if (s.kind() == CSharpLexer.TOKEN_OPEN_PARENS) {
             if (!_skipBalanced(s)) return true;
@@ -513,7 +527,38 @@ abstract class CSharpParserBase extends Parser {
     bool IsTypeInPattern() {
         final kind = this.tokenStream.LA(1)!;
         if (kind == CSharpLexer.TOKEN_NOT || kind == CSharpLexer.TOKEN_OPEN_PARENS) return false;
+        if (kind == CSharpLexer.TOKEN_NAMEOF && this.tokenStream.LA(2)! == CSharpLexer.TOKEN_OPEN_PARENS) return false;
         return this.IsNotVar();
+    }
+
+    bool IsImplicitObjectCreation() {
+        final s = new _Scanner(this.tokenStream);
+        if (s.kind() != CSharpLexer.TOKEN_OPEN_PARENS) return false;
+        if (_scanTupleType(s) == _ScanTypeFlags.NotType) return true;
+        final kind = s.kind();
+        return kind != CSharpLexer.TOKEN_INTERR && kind != CSharpLexer.TOKEN_OPEN_BRACKET && kind != CSharpLexer.TOKEN_OPEN_PARENS;
+    }
+
+    bool IsDeconstructionDeclaration() {
+        final kind = this.tokenStream.LA(1)!;
+        if (kind != CSharpLexer.TOKEN_VAR && !_isPredefinedType(kind)) return false;
+        final s = new _Scanner(this.tokenStream, 2);
+        if (s.kind() != CSharpLexer.TOKEN_OPEN_PARENS || !_scanDesignation(s, true)) return false;
+        return s.kind() == CSharpLexer.TOKEN_ASSIGNMENT || s.kind() == CSharpLexer.TOKEN_IN;
+    }
+
+    bool IsOutDeclaration() {
+        final s = new _Scanner(this.tokenStream);
+        return _scanType(s) != _ScanTypeFlags.NotType && _isIdentifier(s.kind());
+    }
+
+    bool IsDeclarationInTuple() {
+        final s = new _Scanner(this.tokenStream);
+        final first = s.kind();
+        if (first == CSharpLexer.TOKEN_AWAIT || _scanType(s) == _ScanTypeFlags.NotType) return false;
+        final permitTuple = s.k == 2 && (first == CSharpLexer.TOKEN_VAR || _isPredefinedType(first));
+        if (!_scanDesignation(s, permitTuple)) return false;
+        return s.kind() == CSharpLexer.TOKEN_COMMA || s.kind() == CSharpLexer.TOKEN_CLOSE_PARENS;
     }
 
     bool IsNotParenthesizedPattern() {

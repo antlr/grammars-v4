@@ -676,8 +676,7 @@ public abstract class CSharpParserBase : Parser
         if (s.Kind == CSharpLexer.AWAIT) return true; // 'await x;' is an expression in async code
         if (ScanType(s) == ScanTypeFlags.NotType || !IsIdentifier(s.Kind)) return true;
         int next = s.Peek(1);
-        return next != CSharpLexer.ASSIGNMENT && next != CSharpLexer.SEMICOLON && next != CSharpLexer.COMMA
-            && next != CSharpLexer.CLOSE_PARENS; // a tuple element: (A<B, C> d, e) declares d, as in Roslyn
+        return next != CSharpLexer.ASSIGNMENT && next != CSharpLexer.SEMICOLON && next != CSharpLexer.COMMA;
     }
 
     // The two predicates below only speed up LL prediction; they choose what the grammar's alternative order
@@ -750,10 +749,12 @@ public abstract class CSharpParserBase : Parser
     // reads the same tokens to the end of the pattern: a type (x is A;, case A.B:), a type with a positional
     // clause (case Point(0, 0):), parentheses (case (1, 2):, x is (1)), a list pattern ([_]) or a var pattern
     // (var (a, b)). Both read the same tokens, and binding tells a type from a constant. A constant that goes on
-    // after the parentheses or the type is still a constant: case (int)Kind.A:, case A.B + 1:.
+    // after the parentheses or the type is still a constant: case (int)Kind.A:, case A.B + 1:. nameof(x) is a
+    // constant (LooksLikeTypeOfPattern), not a recursive pattern of a type named nameof.
     protected bool IsConstantPattern()
     {
         var s = new Scanner(TokenStream);
+        if (s.Kind == CSharpLexer.NAMEOF && s.Peek(1) == CSharpLexer.OPEN_PARENS) return true;
         if (s.Kind == CSharpLexer.OPEN_BRACKET || !IsNotVar()) return false;
         if (s.Kind == CSharpLexer.OPEN_PARENS)
         {
@@ -789,12 +790,77 @@ public abstract class CSharpParserBase : Parser
     }
 
     // Roslyn: ParsePrimaryPattern. A type pattern does not start with 'not', '(' or the keyword 'var':
-    // (int, int) p is a positional pattern, var x and var (a, b) are var patterns.
+    // (int, int) p is a positional pattern, var x and var (a, b) are var patterns. Nor with 'nameof(':
+    // case nameof(A): is a constant pattern (LooksLikeTypeOfPattern).
     protected bool IsTypeInPattern()
     {
         int kind = TokenStream.LA(1);
         if (kind == CSharpLexer.NOT || kind == CSharpLexer.OPEN_PARENS) return false;
+        if (kind == CSharpLexer.NAMEOF && TokenStream.LA(2) == CSharpLexer.OPEN_PARENS) return false;
         return IsNotVar();
+    }
+
+    // Roslyn: IsImplicitObjectCreation. At '(' after 'new': new (A, B) creates a tuple type only before '?', '['
+    // or '(' (new (int, int)[2], new (A, B)()); otherwise the parentheses are the arguments of a target-typed
+    // new, also when they look like a tuple type: new(a.B, c.D) { X = 1 }.
+    protected bool IsImplicitObjectCreation()
+    {
+        var s = new Scanner(TokenStream);
+        if (s.Kind != CSharpLexer.OPEN_PARENS) return false;
+        if (ScanTupleType(s) == ScanTypeFlags.NotType) return true;
+        int kind = s.Kind;
+        return kind != CSharpLexer.INTERR && kind != CSharpLexer.OPEN_BRACKET && kind != CSharpLexer.OPEN_PARENS;
+    }
+
+    // Roslyn: IsPossibleDeconstructionLeft. 'var' or a predefined type followed by a parenthesized designation and
+    // '=' declares the variables of a deconstruction: var (a, b) = t;, not an assignment to a call of 'var'.
+    // Also before 'in' in foreach (int (a, b) in pairs). A type other than var is an error in binding (CS8136).
+    protected bool IsDeconstructionDeclaration()
+    {
+        int kind = TokenStream.LA(1);
+        if (kind != CSharpLexer.VAR && !IsPredefinedType(kind)) return false;
+        var s = new Scanner(TokenStream, 2);
+        if (s.Kind != CSharpLexer.OPEN_PARENS || !ScanDesignation(s, true)) return false;
+        return s.Kind == CSharpLexer.ASSIGNMENT || s.Kind == CSharpLexer.IN;
+    }
+
+    // Roslyn: ParseArgumentExpression, IsPossibleDeclarationExpression. After 'out', a type and a name declare a
+    // variable: out var x, out int y. A parenthesized designation is not permitted there, so out F(a, b) is a call
+    // (of a method that returns by reference).
+    protected bool IsOutDeclaration()
+    {
+        var s = new Scanner(TokenStream);
+        return ScanType(s) != ScanTypeFlags.NotType && IsIdentifier(s.Kind);
+    }
+
+    // Roslyn: IsPossibleDeclarationExpression, for a tuple element. A type and a designation followed by ',' or
+    // ')' declare: (A<B, C> d, e), (var (a, b), c). A parenthesized designation follows only 'var' or a
+    // predefined type, so (F(a, b), c) holds a call.
+    protected bool IsDeclarationInTuple()
+    {
+        var s = new Scanner(TokenStream);
+        int first = s.Kind;
+        if (first == CSharpLexer.AWAIT || ScanType(s) == ScanTypeFlags.NotType) return false;
+        bool permitTuple = s.Position == 2 && (first == CSharpLexer.VAR || IsPredefinedType(first));
+        if (!ScanDesignation(s, permitTuple)) return false;
+        return s.Kind == CSharpLexer.COMMA || s.Kind == CSharpLexer.CLOSE_PARENS;
+    }
+
+    // Roslyn: ScanDesignation. identifier | '(' designation (',' designation)+ ')'
+    private static bool ScanDesignation(Scanner s, bool permitTuple)
+    {
+        if (IsIdentifier(s.Kind)) { s.Next(); return true; }
+        if (s.Kind != CSharpLexer.OPEN_PARENS || !permitTuple) return false;
+        bool sawComma = false;
+        while (true)
+        {
+            s.Next();
+            if (!ScanDesignation(s, true)) return false;
+            if (s.Kind == CSharpLexer.COMMA) { sawComma = true; continue; }
+            if (s.Kind != CSharpLexer.CLOSE_PARENS) return false;
+            s.Next();
+            return sawComma;
+        }
     }
 
     // Roslyn: ParsePrimaryPattern. '(' p ')' with one unnamed pattern and nothing after it that belongs to a

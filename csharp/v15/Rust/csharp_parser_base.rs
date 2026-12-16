@@ -269,6 +269,33 @@ fn scan_type_argument_list<'input, I: TokenStream<'input, TF = CommonTokenFactor
     }
 }
 
+// Roslyn: ScanDesignation. identifier | '(' designation (',' designation)+ ')'
+fn scan_designation<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(s: &mut Scanner<I>, permit_tuple: bool) -> bool {
+    if is_identifier(s.kind()) {
+        s.next();
+        return true;
+    }
+    if s.kind() != OPEN_PARENS || !permit_tuple {
+        return false;
+    }
+    let mut saw_comma = false;
+    loop {
+        s.next();
+        if !scan_designation(s, true) {
+            return false;
+        }
+        if s.kind() == COMMA {
+            saw_comma = true;
+            continue;
+        }
+        if s.kind() != CLOSE_PARENS {
+            return false;
+        }
+        s.next();
+        return saw_comma;
+    }
+}
+
 // '(' type identifier? (',' type identifier?)+ ')'
 fn scan_tuple_type<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(s: &mut Scanner<I>) -> ScanTypeFlags {
     s.next();
@@ -635,7 +662,7 @@ pub fn is_not_local_declaration<'input, I: TokenStream<'input, TF = CommonTokenF
     }
     let next = s.peek(1);
     // a tuple element: (A<B, C> d, e) declares d, as in Roslyn
-    next != ASSIGNMENT && next != SEMICOLON && next != COMMA && next != CLOSE_PARENS
+    next != ASSIGNMENT && next != SEMICOLON && next != COMMA
 }
 
 pub fn is_not_else<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
@@ -682,8 +709,11 @@ pub fn is_not_contextual_modifier<'input, I: TokenStream<'input, TF = CommonToke
     kind != ASYNC && kind != PARTIAL
 }
 
-// Roslyn: ParsePrimaryPattern. Whether a constant pattern can start here.
+// Roslyn: ParsePrimaryPattern. Whether a constant pattern can start here. nameof(x) is a constant.
 pub fn is_constant_pattern<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
+    if la(input, 1) == NAMEOF && la(input, 2) == OPEN_PARENS {
+        return true;
+    }
     if la(input, 1) == OPEN_BRACKET || !is_not_var(input) {
         return false;
     }
@@ -703,13 +733,61 @@ pub fn is_constant_pattern<'input, I: TokenStream<'input, TF = CommonTokenFactor
     !ends_pattern(s.kind())
 }
 
-// Roslyn: ParsePrimaryPattern. A type pattern does not start with 'not', '(' or the keyword 'var'.
+// Roslyn: ParsePrimaryPattern. A type pattern does not start with 'not', '(', 'nameof(' or the keyword 'var'.
 pub fn is_type_in_pattern<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
     let kind = la(input, 1);
     if kind == NOT || kind == OPEN_PARENS {
         return false;
     }
+    if kind == NAMEOF && la(input, 2) == OPEN_PARENS {
+        return false;
+    }
     is_not_var(input)
+}
+
+// Roslyn: IsImplicitObjectCreation. After 'new', '(' starts a tuple type only before '?', '[' or '('.
+pub fn is_implicit_object_creation<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
+    let mut s = Scanner::new(input);
+    if s.kind() != OPEN_PARENS {
+        return false;
+    }
+    if scan_tuple_type(&mut s) == NotType {
+        return true;
+    }
+    !matches!(s.kind(), INTERR | OPEN_BRACKET | OPEN_PARENS)
+}
+
+// Roslyn: IsPossibleDeconstructionLeft. var (a, b) = t; declares; also before 'in' in foreach.
+pub fn is_deconstruction_declaration<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
+    let kind = la(input, 1);
+    if kind != VAR && !is_predefined_type(kind) {
+        return false;
+    }
+    let mut s = Scanner::at(input, 2);
+    if s.kind() != OPEN_PARENS || !scan_designation(&mut s, true) {
+        return false;
+    }
+    s.kind() == ASSIGNMENT || s.kind() == IN
+}
+
+// Roslyn: ParseArgumentExpression. After 'out', a type and a name declare: out var x. out F(a, b) is a call.
+pub fn is_out_declaration<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
+    let mut s = Scanner::new(input);
+    scan_type(&mut s) != NotType && is_identifier(s.kind())
+}
+
+// Roslyn: IsPossibleDeclarationExpression. A tuple element that declares: (A<B, C> d, e), (var (a, b), c).
+pub fn is_declaration_in_tuple<'input, I: TokenStream<'input, TF = CommonTokenFactory>>(input: &mut I) -> bool {
+    let mut s = Scanner::new(input);
+    let first = s.kind();
+    if first == AWAIT || scan_type(&mut s) == NotType {
+        return false;
+    }
+    let permit_tuple = s.k == 2 && (first == VAR || is_predefined_type(first));
+    if !scan_designation(&mut s, permit_tuple) {
+        return false;
+    }
+    s.kind() == COMMA || s.kind() == CLOSE_PARENS
 }
 
 // Roslyn: ParsePrimaryPattern. '(' p ')' with one unnamed pattern and nothing after it that belongs to a

@@ -293,6 +293,32 @@ func csScanTypeArgumentList(s *csScanner) csScanTypeFlags {
 	}
 }
 
+func csScanDesignation(s *csScanner, permitTuple bool) bool {
+	if csIsIdentifier(s.kind()) {
+		s.next()
+		return true
+	}
+	if s.kind() != CSharpLexerOPEN_PARENS || !permitTuple {
+		return false
+	}
+	sawComma := false
+	for {
+		s.next()
+		if !csScanDesignation(s, true) {
+			return false
+		}
+		if s.kind() == CSharpLexerCOMMA {
+			sawComma = true
+			continue
+		}
+		if s.kind() != CSharpLexerCLOSE_PARENS {
+			return false
+		}
+		s.next()
+		return sawComma
+	}
+}
+
 func csScanTupleType(s *csScanner) csScanTypeFlags {
 	s.next()
 	elements := 0
@@ -581,8 +607,7 @@ func (p *CSharpParserBase) IsNotLocalDeclaration() bool {
 		return true
 	}
 	next := s.peek(1)
-	return next != CSharpLexerASSIGNMENT && next != CSharpLexerSEMICOLON && next != CSharpLexerCOMMA &&
-		next != CSharpLexerCLOSE_PARENS
+	return next != CSharpLexerASSIGNMENT && next != CSharpLexerSEMICOLON && next != CSharpLexerCOMMA
 }
 
 func (p *CSharpParserBase) IsNotElse() bool { return p.la(1) != CSharpLexerELSE }
@@ -625,6 +650,9 @@ func (p *CSharpParserBase) IsNotContextualModifier() bool {
 
 func (p *CSharpParserBase) IsConstantPattern() bool {
 	s := newCsScanner(p.GetTokenStream(), 1)
+	if s.kind() == CSharpLexerNAMEOF && s.peek(1) == CSharpLexerOPEN_PARENS {
+		return true
+	}
 	if s.kind() == CSharpLexerOPEN_BRACKET || !p.IsNotVar() {
 		return false
 	}
@@ -658,7 +686,52 @@ func (p *CSharpParserBase) IsTypeInPattern() bool {
 	if kind == CSharpLexerNOT || kind == CSharpLexerOPEN_PARENS {
 		return false
 	}
+	if kind == CSharpLexerNAMEOF && p.la(2) == CSharpLexerOPEN_PARENS {
+		return false
+	}
 	return p.IsNotVar()
+}
+
+func (p *CSharpParserBase) IsImplicitObjectCreation() bool {
+	s := newCsScanner(p.GetTokenStream(), 1)
+	if s.kind() != CSharpLexerOPEN_PARENS {
+		return false
+	}
+	if csScanTupleType(s) == csNotType {
+		return true
+	}
+	kind := s.kind()
+	return kind != CSharpLexerINTERR && kind != CSharpLexerOPEN_BRACKET && kind != CSharpLexerOPEN_PARENS
+}
+
+func (p *CSharpParserBase) IsDeconstructionDeclaration() bool {
+	kind := p.la(1)
+	if kind != CSharpLexerVAR && !csIsPredefinedType(kind) {
+		return false
+	}
+	s := newCsScanner(p.GetTokenStream(), 2)
+	if s.kind() != CSharpLexerOPEN_PARENS || !csScanDesignation(s, true) {
+		return false
+	}
+	return s.kind() == CSharpLexerASSIGNMENT || s.kind() == CSharpLexerIN
+}
+
+func (p *CSharpParserBase) IsOutDeclaration() bool {
+	s := newCsScanner(p.GetTokenStream(), 1)
+	return csScanType(s) != csNotType && csIsIdentifier(s.kind())
+}
+
+func (p *CSharpParserBase) IsDeclarationInTuple() bool {
+	s := newCsScanner(p.GetTokenStream(), 1)
+	first := s.kind()
+	if first == CSharpLexerAWAIT || csScanType(s) == csNotType {
+		return false
+	}
+	permitTuple := s.k == 2 && (first == CSharpLexerVAR || csIsPredefinedType(first))
+	if !csScanDesignation(s, permitTuple) {
+		return false
+	}
+	return s.kind() == CSharpLexerCOMMA || s.kind() == CSharpLexerCLOSE_PARENS
 }
 
 func (p *CSharpParserBase) IsNotParenthesizedPattern() bool {

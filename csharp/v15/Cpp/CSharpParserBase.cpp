@@ -145,6 +145,22 @@ namespace
         }
     }
 
+    bool scanDesignation(Scanner &s, bool permitTuple)
+    {
+        if (isIdentifier(s.kind())) { s.next(); return true; }
+        if (s.kind() != L::OPEN_PARENS || !permitTuple) return false;
+        bool sawComma = false;
+        while (true)
+        {
+            s.next();
+            if (!scanDesignation(s, true)) return false;
+            if (s.kind() == L::COMMA) { sawComma = true; continue; }
+            if (s.kind() != L::CLOSE_PARENS) return false;
+            s.next();
+            return sawComma;
+        }
+    }
+
     ScanTypeFlags scanFunctionPointerType(Scanner &s)
     {
         s.next();
@@ -505,7 +521,7 @@ bool CSharpParserBase::IsNotLocalDeclaration()
     if (s.kind() == L::AWAIT) return true;
     if (scanType(s) == ScanTypeFlags::NotType || !isIdentifier(s.kind())) return true;
     size_t next = s.peek(1);
-    return next != L::ASSIGNMENT && next != L::SEMICOLON && next != L::COMMA && next != L::CLOSE_PARENS;
+    return next != L::ASSIGNMENT && next != L::SEMICOLON && next != L::COMMA;
 }
 
 bool CSharpParserBase::IsNotElse() { return _input->LA(1) != L::ELSE; }
@@ -552,6 +568,7 @@ bool CSharpParserBase::IsNotContextualModifier()
 bool CSharpParserBase::IsConstantPattern()
 {
     Scanner s(_input);
+    if (s.kind() == L::NAMEOF && s.peek(1) == L::OPEN_PARENS) return true;
     if (s.kind() == L::OPEN_BRACKET || !IsNotVar()) return false;
     if (s.kind() == L::OPEN_PARENS)
     {
@@ -569,7 +586,42 @@ bool CSharpParserBase::IsTypeInPattern()
 {
     size_t kind = _input->LA(1);
     if (kind == L::NOT || kind == L::OPEN_PARENS) return false;
+    if (kind == L::NAMEOF && _input->LA(2) == L::OPEN_PARENS) return false;
     return IsNotVar();
+}
+
+bool CSharpParserBase::IsImplicitObjectCreation()
+{
+    Scanner s(_input);
+    if (s.kind() != L::OPEN_PARENS) return false;
+    if (scanTupleType(s) == ScanTypeFlags::NotType) return true;
+    size_t kind = s.kind();
+    return kind != L::INTERR && kind != L::OPEN_BRACKET && kind != L::OPEN_PARENS;
+}
+
+bool CSharpParserBase::IsDeconstructionDeclaration()
+{
+    size_t kind = _input->LA(1);
+    if (kind != L::VAR && !isPredefinedType(kind)) return false;
+    Scanner s(_input, 2);
+    if (s.kind() != L::OPEN_PARENS || !scanDesignation(s, true)) return false;
+    return s.kind() == L::ASSIGNMENT || s.kind() == L::IN;
+}
+
+bool CSharpParserBase::IsOutDeclaration()
+{
+    Scanner s(_input);
+    return scanType(s) != ScanTypeFlags::NotType && isIdentifier(s.kind());
+}
+
+bool CSharpParserBase::IsDeclarationInTuple()
+{
+    Scanner s(_input);
+    size_t first = s.kind();
+    if (first == L::AWAIT || scanType(s) == ScanTypeFlags::NotType) return false;
+    bool permitTuple = s.k == 2 && (first == L::VAR || isPredefinedType(first));
+    if (!scanDesignation(s, permitTuple)) return false;
+    return s.kind() == L::COMMA || s.kind() == L::CLOSE_PARENS;
 }
 
 bool CSharpParserBase::IsNotParenthesizedPattern()

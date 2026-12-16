@@ -42,6 +42,10 @@ protected:
     bool IsNotContextualModifier();
     bool IsConstantPattern();
     bool IsTypeInPattern();
+    bool IsImplicitObjectCreation();
+    bool IsDeconstructionDeclaration();
+    bool IsOutDeclaration();
+    bool IsDeclarationInTuple();
     bool IsNotParenthesizedPattern();
 
 private:

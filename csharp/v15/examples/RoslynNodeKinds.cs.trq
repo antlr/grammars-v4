@@ -1,0 +1,35 @@
+(: Each shape of RoslynNodeKinds.cs reads the same tokens as another construct and must be parsed as Roslyn parses it.
+   The checks find the statements by their method and names, not by their position, and the result lists the failed ones. :)
+let $deconstruction := //method_declaration[method_member_name/identifier/IDENTIFIER = "Deconstruction"]
+let $tuples := //method_declaration[method_member_name/identifier/IDENTIFIER = "Tuples"]
+let $patterns := //method_declaration[method_member_name/identifier/IDENTIFIER = "Patterns"]
+let $creation := //method_declaration[method_member_name/identifier/IDENTIFIER = "Creation"]
+let $arguments := //method_declaration[method_member_name/identifier/IDENTIFIER = "Arguments"]
+return string-join((
+    (: var (a, b) = pair; declares a and b, and does not assign to a call of a method named var :)
+    if (exists($deconstruction//method_invocation)
+        or not($deconstruction//parenthesized_variable_designation//IDENTIFIER = "a"))
+    then "var (a, b) = pair must declare a and b with a parenthesized_variable_designation, not call var."
+    else (),
+    (: (F(a, b), 1) holds a call, not a declaration of b with the type F(a, ...) :)
+    if (count($tuples//primary_expression[primary_expression_start/identifier/IDENTIFIER = "F"][method_invocation]) != 3
+        or exists($tuples//simple_designation[identifier/IDENTIFIER = ("a", "b")]))
+    then "F(a, b) in a tuple must be a method_invocation, not a declaration of a or b."
+    else (),
+    (: nameof(Tuples) is a constant pattern, not a recursive pattern of a type named nameof :)
+    if (count($patterns//primary_expression[primary_expression_start/identifier/NAMEOF][method_invocation]) != 4
+        or exists($patterns//recursive_pattern_clauses))
+    then "nameof(x) in a pattern must be a method_invocation in a constant pattern, not a recursive pattern."
+    else (),
+    (: new(p.X, s.Width) is a target-typed new with two arguments, not the tuple type (p.X, s.Width) :)
+    if (count($creation//object_creation_expression[count(argument_list/argument) = 2]) != 2
+        or exists($creation//local_variable_declarator[identifier/IDENTIFIER = ("a", "b")]//tuple_type))
+    then "new(p.X, s.Width) must be an object_creation_expression with two arguments, not a tuple_type."
+    else (),
+    (: out Slot(a, b) passes a call, and out var c and out int d declare c and d :)
+    if (not($arguments//argument[OUT]/expression//primary_expression[primary_expression_start/identifier/IDENTIFIER = "Slot"][method_invocation])
+        or exists($arguments//argument[OUT]/variable_designation//IDENTIFIER[. = ("a", "b")])
+        or count($arguments//argument[OUT][variable_designation]) != 2)
+    then "out Slot(a, b) must pass a method_invocation, and out var c and out int d must declare c and d."
+    else ()
+), " ")
