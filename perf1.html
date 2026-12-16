@@ -9,8 +9,15 @@
   table { border-collapse: collapse; font-size: 0.85em; margin-bottom: 1.5em; }
   th, td { border: 1px solid #ccc; padding: 4px 10px; white-space: nowrap; }
   th { background: #eef; }
-  #perf-table th:not(.row-number) { cursor: pointer; user-select: none; }
-  #perf-table th:not(.row-number):hover { background: #ccf; }
+  .table-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; margin: 1em 0 0.6em; }
+  .table-tools button { padding: 0.3em 0.8em; cursor: pointer; }
+  .table-hint { color: #555; margin-left: 0.5em; }
+  #perf-table th { cursor: grab; user-select: none; }
+  #perf-table th:hover { background: #ccf; }
+  #perf-table th.dragging { opacity: 0.5; }
+  #perf-table th.drop-before { box-shadow: inset 3px 0 #2864c5; }
+  #perf-table th.drop-after { box-shadow: inset -3px 0 #2864c5; }
+  #perf-table th:focus-visible { outline: 2px solid #2864c5; }
   th.asc::after { content: " \25B2"; }
   th.desc::after { content: " \25BC"; }
   tr:nth-child(even) td { background: #f7f7f7; }
@@ -49,22 +56,30 @@
 </tbody>
 </table>
 <h3>Results</h3>
-<table id="perf-table">
+<div class="table-tools" role="group" aria-label="Export results">
+<span>Export table:</span>
+<button type="button" data-export="csv">CSV</button>
+<button type="button" data-export="xlsx">Excel</button>
+<button type="button" data-export="tsv">TSV</button>
+<button type="button" data-export="json">JSON</button>
+<span class="table-hint">Drag column headers to reorder.</span>
+</div>
+<table id="perf-table" data-sortable="true" data-export-name="perf1">
 <thead><tr>
-  <th class="row-number">Number</th>
-  <th onclick="sortTable('perf-table',1)">Grammar Name</th>
-  <th onclick="sortTable('perf-table',2)">Combined</th>
-  <th onclick="sortTable('perf-table',3)">Test files</th>
-  <th onclick="sortTable('perf-table',4)">Coverage</th>
-  <th onclick="sortTable('perf-table',5)">Actions</th>
-  <th onclick="sortTable('perf-table',6)">Ambiguities</th>
-  <th onclick="sortTable('perf-table',7)">TTC (s)</th>
-  <th onclick="sortTable('perf-table',8)">TT* (s)</th>
-  <th onclick="sortTable('perf-table',9)">TTR (s)</th>
-  <th onclick="sortTable('perf-table',10)">TTJ (s)</th>
-  <th onclick="sortTable('perf-table',11)">TTD (s)</th>
-  <th onclick="sortTable('perf-table',12)">TTG (s)</th>
-  <th onclick="sortTable('perf-table',13)">TTGalop (s)</th>
+  <th class="row-number" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Number</th>
+  <th data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Grammar Name</th>
+  <th data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Combined</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Test files</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Coverage</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Actions</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Ambiguities</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTC (s)</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TT* (s)</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTR (s)</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTJ (s)</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTD (s)</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTG (s)</th>
+  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTGalop (s)</th>
 </tr></thead>
 <tbody>
 <tr><td>1</td><td><a href="https://github.com/antlr/grammars-v4/tree/master/abb">abb</a></td><td><span class="combined-no">no</span></td><td>1</td><td>100%</td><td>0</td><td>1</td><td>0.1052 ± 0.002462</td><td class="metric-worst">0.1284 ± 0.0009567</td><td>0.001 ± 0</td><td>0.078 ± 0.001528</td><td>0.003333 ± 0.0006667</td><td>0.002 ± 0</td><td class="metric-best">0 ± 0</td></tr>
@@ -520,37 +535,253 @@
 </tbody>
 </table>
 <script>
-(function() {
-  const NUM = [true,false,false,true,true,true,true,true,true,true,true,true,true,true];
-  const NUMBERED = true;
-  let col = -1, dir = 1;
-  function parseVal(s, num) {
-    s = s.trim();
-    if (!num) return s.toLowerCase();
-    if (s.indexOf('n.a.') !== -1) return -Infinity;
-    const m = s.match(/^([\d.]+(?:e[+\-]\d+)?)/);
-    return m ? parseFloat(m[1]) : -Infinity;
+(function () {
+  const table = document.querySelector('table[data-sortable]');
+  const tools = document.querySelector('.table-tools');
+  if (!table || !tools) return;
+
+  const headers = Array.from(table.tHead.rows[0].cells);
+  const numberHeader = headers.find(th => th.textContent.trim() === 'Number');
+  let sortedHeader = null;
+  let direction = 1;
+  let draggedHeader = null;
+  let suppressSortUntil = 0;
+
+  function parseValue(text, numeric) {
+    const value = text.trim();
+    if (!numeric) return value.toLowerCase();
+    if (value.includes('n.a.')) return -Infinity;
+    const match = value.match(/^([\d.]+(?:e[+\-]\d+)?)/);
+    return match ? Number(match[1]) : -Infinity;
   }
-  window.sortTable = function(id, c) {
-    if (NUMBERED && c === 0) return;
-    const tbl = document.getElementById(id);
-    const ths = tbl.querySelectorAll('th');
-    dir = (col === c) ? -dir : 1;
-    col = c;
-    ths.forEach((th, i) => { th.className = (i === c) ? (dir === 1 ? 'asc' : 'desc') : ''; });
-    const tb = tbl.querySelector('tbody');
-    const rs = Array.from(tb.querySelectorAll('tr'));
-    rs.sort((a, b) => {
-      const av = parseVal(a.cells[c].textContent, NUM[c]);
-      const bv = parseVal(b.cells[c].textContent, NUM[c]);
-      return av < bv ? -dir : av > bv ? dir : 0;
+
+  function sortBy(header) {
+    if (header === numberHeader) return;
+    direction = sortedHeader === header ? -direction : 1;
+    sortedHeader = header;
+    headers.forEach(th => {
+      th.classList.remove('asc', 'desc');
+      th.setAttribute('aria-sort', 'none');
     });
-    rs.forEach((r, i) => {
-      tb.appendChild(r);
-      if (NUMBERED) r.cells[0].textContent = String(i + 1);
+    header.classList.add(direction === 1 ? 'asc' : 'desc');
+    header.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+    const column = header.cellIndex;
+    const numeric = header.dataset.numeric === 'true';
+    const body = table.tBodies[0];
+    const rows = Array.from(body.rows);
+    rows.sort((a, b) => {
+      const left = parseValue(a.cells[column].textContent, numeric);
+      const right = parseValue(b.cells[column].textContent, numeric);
+      return left < right ? -direction : left > right ? direction : 0;
     });
-  };
+    rows.forEach((row, index) => {
+      body.appendChild(row);
+      if (numberHeader) row.cells[numberHeader.cellIndex].textContent = String(index + 1);
+    });
+  }
+
+  function clearDropMarks() {
+    headers.forEach(th => th.classList.remove('drop-before', 'drop-after'));
+  }
+
+  for (const header of headers) {
+    header.addEventListener('click', () => {
+      if (Date.now() >= suppressSortUntil) sortBy(header);
+    });
+    header.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        sortBy(header);
+      }
+    });
+    header.addEventListener('dragstart', event => {
+      draggedHeader = header;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', header.textContent);
+      header.classList.add('dragging');
+    });
+    header.addEventListener('dragover', event => {
+      if (!draggedHeader || draggedHeader === header) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      clearDropMarks();
+      const midpoint = header.getBoundingClientRect().left + header.offsetWidth / 2;
+      header.classList.add(event.clientX >= midpoint ? 'drop-after' : 'drop-before');
+    });
+    header.addEventListener('drop', event => {
+      if (!draggedHeader || draggedHeader === header) return;
+      event.preventDefault();
+      const after = header.classList.contains('drop-after');
+      const from = draggedHeader.cellIndex;
+      const to = header.cellIndex;
+      for (const row of table.rows) {
+        const cell = row.cells[from];
+        const target = row.cells[to];
+        row.insertBefore(cell, after ? target.nextSibling : target);
+      }
+      suppressSortUntil = Date.now() + 350;
+      clearDropMarks();
+    });
+    header.addEventListener('dragend', () => {
+      header.classList.remove('dragging');
+      clearDropMarks();
+      draggedHeader = null;
+    });
+  }
+
+  function currentData() {
+    const headerRow = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+    const rows = Array.from(table.tBodies[0].rows, row =>
+      Array.from(row.cells, cell => cell.textContent.trim()));
+    return [headerRow, ...rows];
+  }
+
+  function download(data, name, type) {
+    const blob = data instanceof Blob ? data : new Blob([data], {type});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  function escapeXml(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+
+  function columnName(index) {
+    let name = '';
+    for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+      name = String.fromCharCode(65 + (n - 1) % 26) + name;
+    }
+    return name;
+  }
+
+  // Write an uncompressed ZIP, so Excel export works without a network library.
+  function zipFiles(files) {
+    const encoder = new TextEncoder();
+    const local = [];
+    const central = [];
+    let offset = 0;
+    let centralSize = 0;
+    for (const [name, content] of Object.entries(files)) {
+      const filename = encoder.encode(name);
+      const bytes = encoder.encode(content);
+      let crc = 0xffffffff;
+      for (const byte of bytes) {
+        crc ^= byte;
+        for (let bit = 0; bit < 8; bit++) {
+          crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+      }
+      crc = (crc ^ 0xffffffff) >>> 0;
+      const head = new Uint8Array(30 + filename.length);
+      const view = new DataView(head.buffer);
+      view.setUint32(0, 0x04034b50, true);
+      view.setUint16(4, 20, true);
+      view.setUint16(6, 0x0800, true);
+      view.setUint32(14, crc, true);
+      view.setUint32(18, bytes.length, true);
+      view.setUint32(22, bytes.length, true);
+      view.setUint16(26, filename.length, true);
+      head.set(filename, 30);
+      local.push(head, bytes);
+
+      const directory = new Uint8Array(46 + filename.length);
+      const dir = new DataView(directory.buffer);
+      dir.setUint32(0, 0x02014b50, true);
+      dir.setUint16(4, 20, true);
+      dir.setUint16(6, 20, true);
+      dir.setUint16(8, 0x0800, true);
+      dir.setUint32(16, crc, true);
+      dir.setUint32(20, bytes.length, true);
+      dir.setUint32(24, bytes.length, true);
+      dir.setUint16(28, filename.length, true);
+      dir.setUint32(42, offset, true);
+      directory.set(filename, 46);
+      central.push(directory);
+      centralSize += directory.length;
+      offset += head.length + bytes.length;
+    }
+    const end = new Uint8Array(22);
+    const footer = new DataView(end.buffer);
+    footer.setUint32(0, 0x06054b50, true);
+    footer.setUint16(8, central.length, true);
+    footer.setUint16(10, central.length, true);
+    footer.setUint32(12, centralSize, true);
+    footer.setUint32(16, offset, true);
+    return new Blob([...local, ...central, end], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+  }
+
+  function excelFile(data) {
+    const cells = data.map((row, rowIndex) => {
+      const items = row.map((value, columnIndex) => {
+        const ref = columnName(columnIndex) + (rowIndex + 1);
+        if (rowIndex > 0 && /^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+\-]?\d+)?$/.test(value)) {
+          return `<c r="${ref}"><v>${value}</v></c>`;
+        }
+        return `<c r="${ref}" t="inlineStr"><is><t>${escapeXml(value)}</t></is></c>`;
+      }).join('');
+      return `<row r="${rowIndex + 1}">${items}</row>`;
+    }).join('');
+    const worksheet = '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      `<sheetData>${cells}</sheetData></worksheet>`;
+    return zipFiles({
+      '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        '</Types>',
+      '_rels/.rels': '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '</Relationships>',
+      'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<sheets><sheet name="Results" sheetId="1" r:id="rId1"/></sheets></workbook>',
+      'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+        '</Relationships>',
+      'xl/worksheets/sheet1.xml': worksheet
+    });
+  }
+
+  const baseName = table.dataset.exportName || 'results';
+  tools.querySelectorAll('button[data-export]').forEach(button => {
+    button.addEventListener('click', () => {
+      const data = currentData();
+      const format = button.dataset.export;
+      if (format === 'xlsx') {
+        download(excelFile(data), `${baseName}.xlsx`);
+      } else if (format === 'json') {
+        const records = data.slice(1).map(row =>
+          Object.fromEntries(data[0].map((name, i) => [name, row[i] ?? ''])));
+        download(JSON.stringify(records, null, 2) + '\n', `${baseName}.json`, 'application/json;charset=utf-8');
+      } else {
+        const separator = format === 'csv' ? ',' : '\t';
+        const text = data.map(row => row.map(value => {
+          // Keep CSV values inert when opened in a spreadsheet.
+          const safe = /^[\s]*[=+@]/.test(value) ? "'" + value : value;
+          return format === 'csv' ? '"' + safe.replace(/"/g, '""') + '"'
+            : safe.replace(/[\t\r\n]/g, ' ');
+        }).join(separator)).join('\r\n') + '\r\n';
+        download('\ufeff' + text, `${baseName}.${format}`, 'text/plain;charset=utf-8');
+      }
+    });
+  });
 })();
+
 </script>
 </body>
 </html>

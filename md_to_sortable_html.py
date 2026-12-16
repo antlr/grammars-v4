@@ -145,22 +145,24 @@ def comparison_classes(headers, row):
                 classes[i] = 'metric-worst'
     return classes
 
-def render_sortable_table(tbl, table_id):
+def render_sortable_table(tbl, table_id, export_name):
     headers = tbl['headers']
     rows = tbl['rows']
-    numbered = bool(headers and headers[0] == 'Number')
-    numeric_cols_py = [hdr != 'Combined' and is_numeric_col(rows, i)
-                       for i, hdr in enumerate(headers)]
-    numeric_cols_js = '[' + ','.join('true' if v else 'false' for v in numeric_cols_py) + ']'
+    numeric_cols = [hdr != 'Combined' and is_numeric_col(rows, i)
+                    for i, hdr in enumerate(headers)]
 
-    out = ''
-
-    out += f'<table id="{table_id}">\n<thead><tr>\n'
+    out = '<div class="table-tools" role="group" aria-label="Export results">\n'
+    out += '<span>Export table:</span>\n'
+    for fmt, label in [('csv', 'CSV'), ('xlsx', 'Excel'), ('tsv', 'TSV'), ('json', 'JSON')]:
+        out += f'<button type="button" data-export="{fmt}">{label}</button>\n'
+    out += '<span class="table-hint">Drag column headers to reorder.</span>\n</div>\n'
+    out += (f'<table id="{h(table_id)}" data-sortable="true" '
+            f'data-export-name="{h(export_name)}">\n<thead><tr>\n')
     for i, hdr in enumerate(headers):
-        if numbered and i == 0:
-            out += f'  <th class="row-number">{h(hdr)}</th>\n'
-        else:
-            out += f'  <th onclick="sortTable(\'{table_id}\',{i})">{h(hdr)}</th>\n'
+        cls = ' class="row-number"' if hdr == 'Number' else ''
+        num = 'true' if numeric_cols[i] else 'false'
+        out += (f'  <th{cls} data-numeric="{num}" draggable="true" '
+                f'tabindex="0" aria-sort="none">{h(hdr)}</th>\n')
     out += '</tr></thead>\n<tbody>\n'
     for row in rows:
         classes = comparison_classes(headers, row)
@@ -169,42 +171,10 @@ def render_sortable_table(tbl, table_id):
             if i in classes else f'<td>{render_cell(tbl, i, c)}</td>'
             for i, c in enumerate(row)) + '</tr>\n'
     out += '</tbody>\n</table>\n'
-
-    out += f"""<script>
-(function() {{
-  const NUM = {numeric_cols_js};
-  const NUMBERED = {str(numbered).lower()};
-  let col = -1, dir = 1;
-  function parseVal(s, num) {{
-    s = s.trim();
-    if (!num) return s.toLowerCase();
-    if (s.indexOf('n.a.') !== -1) return -Infinity;
-    const m = s.match(/^([\\d.]+(?:e[+\\-]\\d+)?)/);
-    return m ? parseFloat(m[1]) : -Infinity;
-  }}
-  window.sortTable = function(id, c) {{
-    if (NUMBERED && c === 0) return;
-    const tbl = document.getElementById(id);
-    const ths = tbl.querySelectorAll('th');
-    dir = (col === c) ? -dir : 1;
-    col = c;
-    ths.forEach((th, i) => {{ th.className = (i === c) ? (dir === 1 ? 'asc' : 'desc') : ''; }});
-    const tb = tbl.querySelector('tbody');
-    const rs = Array.from(tb.querySelectorAll('tr'));
-    rs.sort((a, b) => {{
-      const av = parseVal(a.cells[c].textContent, NUM[c]);
-      const bv = parseVal(b.cells[c].textContent, NUM[c]);
-      return av < bv ? -dir : av > bv ? dir : 0;
-    }});
-    rs.forEach((r, i) => {{
-      tb.appendChild(r);
-      if (NUMBERED) r.cells[0].textContent = String(i + 1);
-    }});
-  }};
-}})();
-</script>
-"""
+    out += '<script>\n' + SORTABLE_JS + '\n</script>\n'
     return out
+
+SORTABLE_JS = Path(__file__).with_name('sortable_table.js').read_text(encoding='utf-8')
 
 body = ''
 for block in blocks:
@@ -215,7 +185,7 @@ for block in blocks:
         body += f'<p>{md_inline(block[1])}</p>\n'
     else:
         tbl = block[1]
-        body += (render_sortable_table(tbl, 'perf-table')
+        body += (render_sortable_table(tbl, 'perf-table', Path(sys.argv[1]).stem)
                  if tables[sortable_idx] is tbl else render_static_table(tbl))
 
 out = f"""<!DOCTYPE html>
@@ -229,8 +199,15 @@ out = f"""<!DOCTYPE html>
   table {{ border-collapse: collapse; font-size: 0.85em; margin-bottom: 1.5em; }}
   th, td {{ border: 1px solid #ccc; padding: 4px 10px; white-space: nowrap; }}
   th {{ background: #eef; }}
-  #perf-table th:not(.row-number) {{ cursor: pointer; user-select: none; }}
-  #perf-table th:not(.row-number):hover {{ background: #ccf; }}
+  .table-tools {{ display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; margin: 1em 0 0.6em; }}
+  .table-tools button {{ padding: 0.3em 0.8em; cursor: pointer; }}
+  .table-hint {{ color: #555; margin-left: 0.5em; }}
+  #perf-table th {{ cursor: grab; user-select: none; }}
+  #perf-table th:hover {{ background: #ccf; }}
+  #perf-table th.dragging {{ opacity: 0.5; }}
+  #perf-table th.drop-before {{ box-shadow: inset 3px 0 #2864c5; }}
+  #perf-table th.drop-after {{ box-shadow: inset -3px 0 #2864c5; }}
+  #perf-table th:focus-visible {{ outline: 2px solid #2864c5; }}
   th.asc::after {{ content: " \\25B2"; }}
   th.desc::after {{ content: " \\25BC"; }}
   tr:nth-child(even) td {{ background: #f7f7f7; }}
