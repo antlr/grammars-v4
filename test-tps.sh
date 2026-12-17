@@ -144,6 +144,7 @@ if (( $# > 0 )); then
     IFS=$'\t' read -r marker report_commit < "$report_rows"
     current_commit=$(git -C "$prefix" rev-parse HEAD) || exit 1
     if [[ "$report_commit" != "$current_commit" ]]; then
+        echo "Checking report commit $report_commit against $current_commit..."
         corpus_paths=(':(glob)**/*.g4' ':(glob)**/*.g4x' ':(glob)**/desc.xml' ':(glob)**/examples/**' ':(glob)**/.trgen-ignore')
         if git -C "$prefix" cat-file -e "$report_commit^{commit}" 2>/dev/null; then
             if ! git -C "$prefix" diff --quiet "$report_commit" "$current_commit" -- "${corpus_paths[@]}"; then
@@ -182,19 +183,23 @@ if (( $# > 0 )); then
                 printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
                 continue
             fi
-            output_root="$tmpdir/$(echo "$grammar" | tr '/' '_')-$target"
-            mkdir -p "$output_root"
             log="$tmpdir/$(echo "$grammar" | tr '/' '_')-$target.log"
-            echo "=== $grammar $target: generate and build ==="
-            if ! (cd "$grammar_dir" && dotnet trash gen -t "$target" -o "$output_root/") > "$log" 2>&1 ||
-               [[ ! -f "$output_root/Generated-$target/build.sh" ]] ||
-               ! (cd "$output_root/Generated-$target" && bash build.sh) >> "$log" 2>&1; then
+            generated_dir="$grammar_dir/Generated-$target"
+            echo "=== $grammar $target: generating $generated_dir ==="
+            if ! (cd "$grammar_dir" && dotnet trash gen -t "$target") > "$log" 2>&1 ||
+               [[ ! -f "$generated_dir/build.sh" ]]; then
                 echo "$target build failed for $grammar:" >&2
                 tail -30 "$log" >&2
                 printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
                 continue
             fi
-            generated_dir="$output_root/Generated-$target"
+            echo "=== $grammar $target: building $generated_dir ==="
+            if ! (cd "$generated_dir" && bash build.sh) >> "$log" 2>&1; then
+                echo "$target build failed for $grammar:" >&2
+                tail -30 "$log" >&2
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+                continue
+            fi
             trash() { (cd "$grammar_dir" && dotnet trash "$@"); }
             cmd=$(grep '^files2=' "$generated_dir/test.sh" | head -1)
             [[ -n "$cmd" ]] || { echo "No input glob in $generated_dir/test.sh" >&2; exit 1; }
