@@ -225,16 +225,25 @@ if (( $# > 0 )); then
                     echo "=== $grammar $target run $run/$N ==="
                     runlog="$tmpdir/$(echo "$grammar" | tr '/' '_')-$target-$run.log"
                     if ! printf '%s\n' "${inputs[@]}" | (cd "$generated_dir" && bash run.sh -x --perf) > "$runlog" 2>&1; then
+                        tail -30 "$runlog" >&2
                         break
                     fi
                     tt=$(awk '/^TT:/{print $NF}' "$runlog" | tail -1)
                     pr=$(awk '/^PR:/{print $NF}' "$runlog" | tail -1)
-                    [[ -n "$tt" && -n "$pr" ]] || break
+                    if [[ -z "$tt" || -z "$pr" ]]; then
+                        echo "Missing TT or PR in $grammar $target run $run:" >&2
+                        tail -30 "$runlog" >&2
+                        break
+                    fi
+                    grep -E '^(PT|OT|TT|PR):' "$runlog" || true
                     tt_values+=("$tt"); pr_values+=("$pr")
                 done
             fi
             if (( ${#tt_values[@]} == N && ${#pr_values[@]} == N )); then
-                printf '%s\t%s\t%s\t%s\n' "$grammar" "$target" "$(compute_stats "${tt_values[@]}")" "$(compute_stats "${pr_values[@]}")" >> "$values"
+                tt_stat=$(compute_stats "${tt_values[@]}")
+                pr_stat=$(compute_stats "${pr_values[@]}")
+                echo "=== $grammar $target mean ± SEM: TT $tt_stat s; PR $pr_stat t/s ==="
+                printf '%s\t%s\t%s\t%s\n' "$grammar" "$target" "$tt_stat" "$pr_stat" >> "$values"
             else
                 echo "$target parse failed for $grammar; TT and PR are n.a." >&2
                 printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
