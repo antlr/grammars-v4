@@ -125,8 +125,8 @@ def comparison_classes(headers, row):
     """Highlight the best and worst available mean within each metric group."""
     classes = {}
     for names, lower_is_better in (
-        ({'TTC', 'TT*', 'TTR', 'TTJ', 'TTD', 'TTG', 'TTGalop'}, True),
-        ({'PRC', 'PR*', 'PRR', 'PRJ', 'PRD', 'PRG', 'PRGalop'}, False),
+        ({header.split()[0] for header in headers if header.startswith('TT')}, True),
+        ({header.split()[0] for header in headers if header.startswith('PR')}, False),
     ):
         values = {
             i: parse_num(row[i])
