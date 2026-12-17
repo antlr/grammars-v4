@@ -214,8 +214,9 @@ if (( $# > 0 )); then
                 fi
             done
             if [[ "${#inputs[@]}" != "$expected_count" ]]; then
-                echo "$grammar: corpus has ${#inputs[@]} files; report has $expected_count. Run full benchmark." >&2
-                exit 1
+                echo "$grammar $target: target corpus has ${#inputs[@]} files; report uses $expected_count. Recording n.a. so unlike corpora are not compared." >&2
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+                continue
             fi
             tt_values=(); pr_values=()
             if ! printf '%s\n' "${inputs[@]}" | (cd "$generated_dir" && bash run.sh -x) > "$log" 2>&1; then
