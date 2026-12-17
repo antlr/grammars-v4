@@ -10,6 +10,60 @@
   let draggedHeader = null;
   let suppressSortUntil = 0;
 
+  function metricValue(text) {
+    const value = text.trim();
+    if (!value || value.includes('n.a.')) return null;
+    const match = value.match(/^([\d.]+(?:e[+\-]\d+)?)/i);
+    return match ? Number(match[1]) : null;
+  }
+
+  function recolorMetrics() {
+    const metricGroups = [
+      {prefix: 'TT', lowerIsBetter: true},
+      {prefix: 'PR', lowerIsBetter: false}
+    ];
+    for (const row of table.tBodies[0].rows) {
+      for (const cell of row.cells) cell.classList.remove('metric-best', 'metric-worst');
+      for (const group of metricGroups) {
+        const values = headers.flatMap(header => {
+          if (header.classList.contains('column-hidden') ||
+              !header.dataset.columnKey.startsWith(group.prefix)) return [];
+          const cell = row.cells[header.cellIndex];
+          const value = metricValue(cell.textContent);
+          return value === null ? [] : [{cell, value}];
+        });
+        if (values.length < 2) continue;
+        const numbers = values.map(item => item.value);
+        const low = Math.min(...numbers);
+        const high = Math.max(...numbers);
+        if (low === high) continue;
+        for (const item of values) {
+          if (item.value === (group.lowerIsBetter ? low : high)) {
+            item.cell.classList.add('metric-best');
+          } else if (item.value === (group.lowerIsBetter ? high : low)) {
+            item.cell.classList.add('metric-worst');
+          }
+        }
+      }
+    }
+  }
+
+  function setColumnVisible(key, visible) {
+    const header = headers.find(item => item.dataset.columnKey === key);
+    if (!header) return;
+    const index = header.cellIndex;
+    for (const row of table.rows) {
+      row.cells[index].classList.toggle('column-hidden', !visible);
+    }
+    recolorMetrics();
+  }
+
+  document.querySelectorAll('#column-key input[data-column-key]').forEach(input => {
+    input.addEventListener('change', () =>
+      setColumnVisible(input.dataset.columnKey, input.checked));
+  });
+  recolorMetrics();
+
   function parseValue(text, numeric) {
     const value = text.trim();
     if (!numeric) return value.toLowerCase();
@@ -93,9 +147,11 @@
   }
 
   function currentData() {
-    const headerRow = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+    const visibleIndices = Array.from(table.tHead.rows[0].cells)
+      .flatMap((cell, index) => cell.classList.contains('column-hidden') ? [] : [index]);
+    const headerRow = visibleIndices.map(index => table.tHead.rows[0].cells[index].textContent.trim());
     const rows = Array.from(table.tBodies[0].rows, row =>
-      Array.from(row.cells, cell => cell.textContent.trim()));
+      visibleIndices.map(index => row.cells[index].textContent.trim()));
     return [headerRow, ...rows];
   }
 
@@ -113,7 +169,10 @@
         summary.push({type: 'table',
           headers: Array.from(element.tHead.rows[0].cells, cell => cell.textContent.trim()),
           rows: Array.from(element.tBodies[0].rows, row =>
-            Array.from(row.cells, cell => cell.textContent.trim()))});
+            Array.from(row.cells, cell => {
+              const checkbox = cell.querySelector('input[type="checkbox"]');
+              return checkbox ? (checkbox.checked ? 'yes' : 'no') : cell.textContent.trim();
+            }))});
       }
     }
     return summary;

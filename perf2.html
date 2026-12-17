@@ -24,6 +24,8 @@
   td { text-align: right; }
   td:first-child { text-align: left; }
   .key-table td { text-align: left; }
+  .key-table td.display-toggle { text-align: center; }
+  #perf-table .column-hidden { display: none; }
   .combined-yes { color: #176b38; font-weight: 600; }
   .combined-no { color: #8d2932; font-weight: 600; }
   #perf-table td.metric-best { background: #d9f2df; color: #176b38; font-weight: 600; }
@@ -46,44 +48,44 @@
 <p>Incremental target commits: Antlr4ng=f72e386d0fb95a5615e1996f309f36161710690f</p>
 <p>OS: Ubuntu 24.04.5 LTS OS version: 6.8.0-155-generic Architecture: X64 .NET runtime: .NET 11.0.0 CPU: Intel(R) N100 CPU vendor: GenuineIntel CPU logical processors: 2 CPU physical cores: 2 CPU clock: 806 MHz (current at sampling) RAM total: 3.82 GiB (4,106,059,776 bytes) RAM available now: 2.93 GiB (3,148,664,832 bytes) Motherboard: unknown unknown Motherboard version: unknown Disk: vda | unknown | HDD | 200.00 GiB (214,748,364,800 bytes) GPU: 00:02.0 &quot;VGA compatible controller&quot; &quot;Vendor 1234&quot; &quot;Device 1111&quot; -r02 -p00 &quot;Red Hat, Inc.&quot; &quot;Device 1100&quot;</p>
 <h3>Column key</h3>
-<table class="key-table">
-<thead><tr><th>Label</th><th>Description</th></tr></thead>
+<table class="key-table" id="column-key">
+<thead><tr><th>Display</th><th>Label</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><code>Number</code></td><td style="text-align:left">Current row position in the Results table</td></tr>
-<tr><td style="text-align:left"><code>Grammar Name</code></td><td style="text-align:left">Grammar directory in grammars-v4</td></tr>
-<tr><td style="text-align:left"><code>Combined</code></td><td style="text-align:left"><code>yes</code> if the top-level grammar is combined and has no <code>tokenVocab</code> option; otherwise <code>no</code></td></tr>
-<tr><td style="text-align:left"><code>Test files</code></td><td style="text-align:left">Number of inputs in the selected <code>files</code> array</td></tr>
-<tr><td style="text-align:left"><code>Coverage</code></td><td style="text-align:left">Percentage of parser rules covered by the C# test corpus according to <code>test-cover.sh</code>; <code>n.a.</code> if no report was produced</td></tr>
-<tr><td style="text-align:left"><code>Actions</code></td><td style="text-align:left">Number of grammar action and argument-action blocks</td></tr>
-<tr><td style="text-align:left"><code>Ambiguities</code></td><td style="text-align:left">Ambiguities found by the separate C# profiling run</td></tr>
-<tr><td style="text-align:left"><code>PRCSharp</code></td><td style="text-align:left"><strong>Parse rate, native C#</strong> — <code>total tokens / PT</code> for the generated C# parser</td></tr>
-<tr><td style="text-align:left"><code>PRAllStar</code></td><td style="text-align:left"><strong>Parse rate, table-driven interpreter</strong> — <code>total tokens / PT</code> for <code>dotnet trash parse --allstar</code>; <code>n.a.</code> when <code>TTAllStar</code> is unavailable</td></tr>
-<tr><td style="text-align:left"><code>PROphiRust</code></td><td style="text-align:left"><strong>Parse rate, OphiRust</strong> — <code>n.a.</code> when <code>TTOphiRust</code> is unavailable</td></tr>
-<tr><td style="text-align:left"><code>PRJava</code></td><td style="text-align:left"><strong>Parse rate, Java</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>PRDart</code></td><td style="text-align:left"><strong>Parse rate, Dart</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>PRGo</code></td><td style="text-align:left"><strong>Parse rate, Go</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>PRGalop</code></td><td style="text-align:left"><strong>Parse rate, Galop</strong> — <code>n.a.</code> when <code>TTGalop</code> is unavailable</td></tr>
-<tr><td style="text-align:left"><code>PRAntlr4ng</code></td><td style="text-align:left"><strong>Parse rate, Antlr4ng</strong> — <code>n.a.</code> when the target is unavailable or generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Number" aria-label="Display Number column"></td><td style="text-align:left"><code>Number</code></td><td style="text-align:left">Current row position in the Results table</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Grammar" aria-label="Display Grammar column"></td><td style="text-align:left"><code>Grammar Name</code></td><td style="text-align:left">Grammar directory in grammars-v4</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Combined" aria-label="Display Combined column"></td><td style="text-align:left"><code>Combined</code></td><td style="text-align:left"><code>yes</code> if the top-level grammar is combined and has no <code>tokenVocab</code> option; otherwise <code>no</code></td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Test" aria-label="Display Test column"></td><td style="text-align:left"><code>Test files</code></td><td style="text-align:left">Number of inputs in the selected <code>files</code> array</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Coverage" aria-label="Display Coverage column"></td><td style="text-align:left"><code>Coverage</code></td><td style="text-align:left">Percentage of parser rules covered by the C# test corpus according to <code>test-cover.sh</code>; <code>n.a.</code> if no report was produced</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Actions" aria-label="Display Actions column"></td><td style="text-align:left"><code>Actions</code></td><td style="text-align:left">Number of grammar action and argument-action blocks</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Ambiguities" aria-label="Display Ambiguities column"></td><td style="text-align:left"><code>Ambiguities</code></td><td style="text-align:left">Ambiguities found by the separate C# profiling run</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRCSharp" aria-label="Display PRCSharp column"></td><td style="text-align:left"><code>PRCSharp</code></td><td style="text-align:left"><strong>Parse rate, native C#</strong> — <code>total tokens / PT</code> for the generated C# parser</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRAllStar" aria-label="Display PRAllStar column"></td><td style="text-align:left"><code>PRAllStar</code></td><td style="text-align:left"><strong>Parse rate, table-driven interpreter</strong> — <code>total tokens / PT</code> for <code>dotnet trash parse --allstar</code>; <code>n.a.</code> when <code>TTAllStar</code> is unavailable</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PROphiRust" aria-label="Display PROphiRust column"></td><td style="text-align:left"><code>PROphiRust</code></td><td style="text-align:left"><strong>Parse rate, OphiRust</strong> — <code>n.a.</code> when <code>TTOphiRust</code> is unavailable</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRJava" aria-label="Display PRJava column"></td><td style="text-align:left"><code>PRJava</code></td><td style="text-align:left"><strong>Parse rate, Java</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRDart" aria-label="Display PRDart column"></td><td style="text-align:left"><code>PRDart</code></td><td style="text-align:left"><strong>Parse rate, Dart</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRGo" aria-label="Display PRGo column"></td><td style="text-align:left"><code>PRGo</code></td><td style="text-align:left"><strong>Parse rate, Go</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRGalop" aria-label="Display PRGalop column"></td><td style="text-align:left"><code>PRGalop</code></td><td style="text-align:left"><strong>Parse rate, Galop</strong> — <code>n.a.</code> when <code>TTGalop</code> is unavailable</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="PRAntlr4ng" aria-label="Display PRAntlr4ng column"></td><td style="text-align:left"><code>PRAntlr4ng</code></td><td style="text-align:left"><strong>Parse rate, Antlr4ng</strong> — <code>n.a.</code> when the target is unavailable or generation, build, or parse fails</td></tr>
 </tbody>
 </table>
 <h3>Results</h3>
 <table id="perf-table" data-sortable="true" data-export-name="perf2">
 <thead><tr>
-  <th class="row-number" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Number</th>
-  <th data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Grammar Name</th>
-  <th data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Combined</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Test files</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Coverage</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Actions</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Ambiguities</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRCSharp (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRAllStar (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PROphiRust (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRJava (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRDart (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRGo (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRGalop (t/s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRAntlr4ng (t/s)</th>
+  <th class="row-number" data-column-key="Number" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Number</th>
+  <th data-column-key="Grammar" data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Grammar Name</th>
+  <th data-column-key="Combined" data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Combined</th>
+  <th data-column-key="Test" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Test files</th>
+  <th data-column-key="Coverage" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Coverage</th>
+  <th data-column-key="Actions" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Actions</th>
+  <th data-column-key="Ambiguities" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Ambiguities</th>
+  <th data-column-key="PRCSharp" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRCSharp (t/s)</th>
+  <th data-column-key="PRAllStar" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRAllStar (t/s)</th>
+  <th data-column-key="PROphiRust" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PROphiRust (t/s)</th>
+  <th data-column-key="PRJava" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRJava (t/s)</th>
+  <th data-column-key="PRDart" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRDart (t/s)</th>
+  <th data-column-key="PRGo" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRGo (t/s)</th>
+  <th data-column-key="PRGalop" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRGalop (t/s)</th>
+  <th data-column-key="PRAntlr4ng" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">PRAntlr4ng (t/s)</th>
 </tr></thead>
 <tbody>
 <tr><td>1</td><td><a href="https://github.com/antlr/grammars-v4/tree/master/abb">abb</a></td><td><span class="combined-no">no</span></td><td>1</td><td>100%</td><td>0</td><td>1</td><td>3220 ± 131.3</td><td class="metric-worst">1712 ± 14.5</td><td>2.607e+05 ± 1.017e+04</td><td>5974 ± 204.4</td><td>9.228e+04 ± 3.025e+04</td><td>8.093e+04 ± 1707</td><td class="metric-best">1.125e+06 ± 2.623e+05</td><td>4932 ± 144.2</td></tr>
@@ -551,6 +553,60 @@
   let draggedHeader = null;
   let suppressSortUntil = 0;
 
+  function metricValue(text) {
+    const value = text.trim();
+    if (!value || value.includes('n.a.')) return null;
+    const match = value.match(/^([\d.]+(?:e[+\-]\d+)?)/i);
+    return match ? Number(match[1]) : null;
+  }
+
+  function recolorMetrics() {
+    const metricGroups = [
+      {prefix: 'TT', lowerIsBetter: true},
+      {prefix: 'PR', lowerIsBetter: false}
+    ];
+    for (const row of table.tBodies[0].rows) {
+      for (const cell of row.cells) cell.classList.remove('metric-best', 'metric-worst');
+      for (const group of metricGroups) {
+        const values = headers.flatMap(header => {
+          if (header.classList.contains('column-hidden') ||
+              !header.dataset.columnKey.startsWith(group.prefix)) return [];
+          const cell = row.cells[header.cellIndex];
+          const value = metricValue(cell.textContent);
+          return value === null ? [] : [{cell, value}];
+        });
+        if (values.length < 2) continue;
+        const numbers = values.map(item => item.value);
+        const low = Math.min(...numbers);
+        const high = Math.max(...numbers);
+        if (low === high) continue;
+        for (const item of values) {
+          if (item.value === (group.lowerIsBetter ? low : high)) {
+            item.cell.classList.add('metric-best');
+          } else if (item.value === (group.lowerIsBetter ? high : low)) {
+            item.cell.classList.add('metric-worst');
+          }
+        }
+      }
+    }
+  }
+
+  function setColumnVisible(key, visible) {
+    const header = headers.find(item => item.dataset.columnKey === key);
+    if (!header) return;
+    const index = header.cellIndex;
+    for (const row of table.rows) {
+      row.cells[index].classList.toggle('column-hidden', !visible);
+    }
+    recolorMetrics();
+  }
+
+  document.querySelectorAll('#column-key input[data-column-key]').forEach(input => {
+    input.addEventListener('change', () =>
+      setColumnVisible(input.dataset.columnKey, input.checked));
+  });
+  recolorMetrics();
+
   function parseValue(text, numeric) {
     const value = text.trim();
     if (!numeric) return value.toLowerCase();
@@ -634,9 +690,11 @@
   }
 
   function currentData() {
-    const headerRow = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+    const visibleIndices = Array.from(table.tHead.rows[0].cells)
+      .flatMap((cell, index) => cell.classList.contains('column-hidden') ? [] : [index]);
+    const headerRow = visibleIndices.map(index => table.tHead.rows[0].cells[index].textContent.trim());
     const rows = Array.from(table.tBodies[0].rows, row =>
-      Array.from(row.cells, cell => cell.textContent.trim()));
+      visibleIndices.map(index => row.cells[index].textContent.trim()));
     return [headerRow, ...rows];
   }
 
@@ -654,7 +712,10 @@
         summary.push({type: 'table',
           headers: Array.from(element.tHead.rows[0].cells, cell => cell.textContent.trim()),
           rows: Array.from(element.tBodies[0].rows, row =>
-            Array.from(row.cells, cell => cell.textContent.trim()))});
+            Array.from(row.cells, cell => {
+              const checkbox = cell.querySelector('input[type="checkbox"]');
+              return checkbox ? (checkbox.checked ? 'yes' : 'no') : cell.textContent.trim();
+            }))});
       }
     }
     return summary;

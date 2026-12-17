@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convert a Markdown file with tables into an HTML page.
-The Results table is sortable; other tables are static."""
+The Results table is sortable; the column key controls its visible columns."""
 import re, sys, html as html_mod
 from pathlib import Path
 from urllib.parse import quote
@@ -109,15 +109,32 @@ def render_cell(tbl, column, value):
             return f'<span class="combined-{normalized}">{normalized}</span>'
     return md_inline(value)
 
+def column_key(label):
+    return label.strip().strip('`').split()[0]
+
 def render_static_table(tbl):
     out = ''
 
-    out += '<table class="key-table">\n<thead><tr>'
+    is_column_key = tbl['heading'] == 'Column key' and 'Label' in tbl['headers']
+    result_keys = {column_key(header) for header in tables[sortable_idx]['headers']}
+    table_id = ' id="column-key"' if is_column_key else ''
+    out += f'<table class="key-table"{table_id}>\n<thead><tr>'
+    if is_column_key:
+        out += '<th>Display</th>'
     out += ''.join(f'<th>{md_inline(c)}</th>' for c in tbl['headers'])
     out += '</tr></thead>\n<tbody>\n'
     for row in tbl['rows']:
-        out += '<tr>' + ''.join(f'<td style="text-align:left">{render_cell(tbl, i, c)}</td>'
-                                  for i, c in enumerate(row)) + '</tr>\n'
+        out += '<tr>'
+        if is_column_key:
+            key = column_key(row[0]) if row else ''
+            if key in result_keys:
+                escaped_key = html_mod.escape(key, quote=True)
+                out += (f'<td class="display-toggle"><input type="checkbox" checked '
+                        f'data-column-key="{escaped_key}" aria-label="Display {escaped_key} column"></td>')
+            else:
+                out += '<td></td>'
+        out += ''.join(f'<td style="text-align:left">{render_cell(tbl, i, c)}</td>'
+                       for i, c in enumerate(row)) + '</tr>\n'
     out += '</tbody>\n</table>\n'
     return out
 
@@ -156,7 +173,8 @@ def render_sortable_table(tbl, table_id, export_name):
     for i, hdr in enumerate(headers):
         cls = ' class="row-number"' if hdr == 'Number' else ''
         num = 'true' if numeric_cols[i] else 'false'
-        out += (f'  <th{cls} data-numeric="{num}" draggable="true" '
+        key = h(column_key(hdr))
+        out += (f'  <th{cls} data-column-key="{key}" data-numeric="{num}" draggable="true" '
                 f'tabindex="0" aria-sort="none">{h(hdr)}</th>\n')
     out += '</tr></thead>\n<tbody>\n'
     for row in rows:
@@ -214,6 +232,8 @@ out = f"""<!DOCTYPE html>
   td {{ text-align: right; }}
   td:first-child {{ text-align: left; }}
   .key-table td {{ text-align: left; }}
+  .key-table td.display-toggle {{ text-align: center; }}
+  #perf-table .column-hidden {{ display: none; }}
   .combined-yes {{ color: #176b38; font-weight: 600; }}
   .combined-no {{ color: #8d2932; font-weight: 600; }}
   #perf-table td.metric-best {{ background: #d9f2df; color: #176b38; font-weight: 600; }}

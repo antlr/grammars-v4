@@ -24,6 +24,8 @@
   td { text-align: right; }
   td:first-child { text-align: left; }
   .key-table td { text-align: left; }
+  .key-table td.display-toggle { text-align: center; }
+  #perf-table .column-hidden { display: none; }
   .combined-yes { color: #176b38; font-weight: 600; }
   .combined-no { color: #8d2932; font-weight: 600; }
   #perf-table td.metric-best { background: #d9f2df; color: #176b38; font-weight: 600; }
@@ -46,44 +48,44 @@
 <p>Incremental target commits: Antlr4ng=f72e386d0fb95a5615e1996f309f36161710690f</p>
 <p>OS: Ubuntu 24.04.5 LTS OS version: 6.8.0-155-generic Architecture: X64 .NET runtime: .NET 11.0.0 CPU: Intel(R) N100 CPU vendor: GenuineIntel CPU logical processors: 2 CPU physical cores: 2 CPU clock: 806 MHz (current at sampling) RAM total: 3.82 GiB (4,106,059,776 bytes) RAM available now: 2.93 GiB (3,148,664,832 bytes) Motherboard: unknown unknown Motherboard version: unknown Disk: vda | unknown | HDD | 200.00 GiB (214,748,364,800 bytes) GPU: 00:02.0 &quot;VGA compatible controller&quot; &quot;Vendor 1234&quot; &quot;Device 1111&quot; -r02 -p00 &quot;Red Hat, Inc.&quot; &quot;Device 1100&quot;</p>
 <h3>Column key</h3>
-<table class="key-table">
-<thead><tr><th>Label</th><th>Description</th></tr></thead>
+<table class="key-table" id="column-key">
+<thead><tr><th>Display</th><th>Label</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><code>Number</code></td><td style="text-align:left">Current row position in the Results table</td></tr>
-<tr><td style="text-align:left"><code>Grammar Name</code></td><td style="text-align:left">Grammar directory in grammars-v4</td></tr>
-<tr><td style="text-align:left"><code>Combined</code></td><td style="text-align:left"><code>yes</code> if the top-level grammar is combined and has no <code>tokenVocab</code> option; otherwise <code>no</code></td></tr>
-<tr><td style="text-align:left"><code>Test files</code></td><td style="text-align:left">Number of inputs in the selected <code>files</code> array</td></tr>
-<tr><td style="text-align:left"><code>Coverage</code></td><td style="text-align:left">Percentage of parser rules covered by the C# test corpus according to <code>test-cover.sh</code>; <code>n.a.</code> if no report was produced</td></tr>
-<tr><td style="text-align:left"><code>Actions</code></td><td style="text-align:left">Number of grammar action and argument-action blocks</td></tr>
-<tr><td style="text-align:left"><code>Ambiguities</code></td><td style="text-align:left">Ambiguities found by the separate C# profiling run</td></tr>
-<tr><td style="text-align:left"><code>TTCSharp</code></td><td style="text-align:left"><strong>Total time, native C#</strong> — overall wall-clock time for the generated C# parser run</td></tr>
-<tr><td style="text-align:left"><code>TTAllStar</code></td><td style="text-align:left"><strong>Total time, table-driven interpreter</strong> — overall wall-clock time for <code>dotnet trash parse --allstar</code>; <code>n.a.</code> when the grammar requires target-language actions or a custom superclass</td></tr>
-<tr><td style="text-align:left"><code>TTOphiRust</code></td><td style="text-align:left"><strong>Total time, OphiRust</strong> — <code>n.a.</code> when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>TTJava</code></td><td style="text-align:left"><strong>Total time, Java</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>TTDart</code></td><td style="text-align:left"><strong>Total time, Dart</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>TTGo</code></td><td style="text-align:left"><strong>Total time, Go</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>TTGalop</code></td><td style="text-align:left"><strong>Total time, Galop</strong> — <code>n.a.</code> when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails</td></tr>
-<tr><td style="text-align:left"><code>TTAntlr4ng</code></td><td style="text-align:left"><strong>Total time, Antlr4ng</strong> — <code>n.a.</code> when the target is unavailable or generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Number" aria-label="Display Number column"></td><td style="text-align:left"><code>Number</code></td><td style="text-align:left">Current row position in the Results table</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Grammar" aria-label="Display Grammar column"></td><td style="text-align:left"><code>Grammar Name</code></td><td style="text-align:left">Grammar directory in grammars-v4</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Combined" aria-label="Display Combined column"></td><td style="text-align:left"><code>Combined</code></td><td style="text-align:left"><code>yes</code> if the top-level grammar is combined and has no <code>tokenVocab</code> option; otherwise <code>no</code></td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Test" aria-label="Display Test column"></td><td style="text-align:left"><code>Test files</code></td><td style="text-align:left">Number of inputs in the selected <code>files</code> array</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Coverage" aria-label="Display Coverage column"></td><td style="text-align:left"><code>Coverage</code></td><td style="text-align:left">Percentage of parser rules covered by the C# test corpus according to <code>test-cover.sh</code>; <code>n.a.</code> if no report was produced</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Actions" aria-label="Display Actions column"></td><td style="text-align:left"><code>Actions</code></td><td style="text-align:left">Number of grammar action and argument-action blocks</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="Ambiguities" aria-label="Display Ambiguities column"></td><td style="text-align:left"><code>Ambiguities</code></td><td style="text-align:left">Ambiguities found by the separate C# profiling run</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTCSharp" aria-label="Display TTCSharp column"></td><td style="text-align:left"><code>TTCSharp</code></td><td style="text-align:left"><strong>Total time, native C#</strong> — overall wall-clock time for the generated C# parser run</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTAllStar" aria-label="Display TTAllStar column"></td><td style="text-align:left"><code>TTAllStar</code></td><td style="text-align:left"><strong>Total time, table-driven interpreter</strong> — overall wall-clock time for <code>dotnet trash parse --allstar</code>; <code>n.a.</code> when the grammar requires target-language actions or a custom superclass</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTOphiRust" aria-label="Display TTOphiRust column"></td><td style="text-align:left"><code>TTOphiRust</code></td><td style="text-align:left"><strong>Total time, OphiRust</strong> — <code>n.a.</code> when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTJava" aria-label="Display TTJava column"></td><td style="text-align:left"><code>TTJava</code></td><td style="text-align:left"><strong>Total time, Java</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTDart" aria-label="Display TTDart column"></td><td style="text-align:left"><code>TTDart</code></td><td style="text-align:left"><strong>Total time, Dart</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTGo" aria-label="Display TTGo column"></td><td style="text-align:left"><code>TTGo</code></td><td style="text-align:left"><strong>Total time, Go</strong> — <code>n.a.</code> when generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTGalop" aria-label="Display TTGalop column"></td><td style="text-align:left"><code>TTGalop</code></td><td style="text-align:left"><strong>Total time, Galop</strong> — <code>n.a.</code> when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails</td></tr>
+<tr><td class="display-toggle"><input type="checkbox" checked data-column-key="TTAntlr4ng" aria-label="Display TTAntlr4ng column"></td><td style="text-align:left"><code>TTAntlr4ng</code></td><td style="text-align:left"><strong>Total time, Antlr4ng</strong> — <code>n.a.</code> when the target is unavailable or generation, build, or parse fails</td></tr>
 </tbody>
 </table>
 <h3>Results</h3>
 <table id="perf-table" data-sortable="true" data-export-name="perf1">
 <thead><tr>
-  <th class="row-number" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Number</th>
-  <th data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Grammar Name</th>
-  <th data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Combined</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Test files</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Coverage</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Actions</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Ambiguities</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTCSharp (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTAllStar (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTOphiRust (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTJava (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTDart (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTGo (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTGalop (s)</th>
-  <th data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTAntlr4ng (s)</th>
+  <th class="row-number" data-column-key="Number" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Number</th>
+  <th data-column-key="Grammar" data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Grammar Name</th>
+  <th data-column-key="Combined" data-numeric="false" draggable="true" tabindex="0" aria-sort="none">Combined</th>
+  <th data-column-key="Test" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Test files</th>
+  <th data-column-key="Coverage" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Coverage</th>
+  <th data-column-key="Actions" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Actions</th>
+  <th data-column-key="Ambiguities" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Ambiguities</th>
+  <th data-column-key="TTCSharp" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTCSharp (s)</th>
+  <th data-column-key="TTAllStar" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTAllStar (s)</th>
+  <th data-column-key="TTOphiRust" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTOphiRust (s)</th>
+  <th data-column-key="TTJava" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTJava (s)</th>
+  <th data-column-key="TTDart" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTDart (s)</th>
+  <th data-column-key="TTGo" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTGo (s)</th>
+  <th data-column-key="TTGalop" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTGalop (s)</th>
+  <th data-column-key="TTAntlr4ng" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">TTAntlr4ng (s)</th>
 </tr></thead>
 <tbody>
 <tr><td>1</td><td><a href="https://github.com/antlr/grammars-v4/tree/master/abb">abb</a></td><td><span class="combined-no">no</span></td><td>1</td><td>100%</td><td>0</td><td>1</td><td>0.1052 ± 0.002462</td><td class="metric-worst">0.1284 ± 0.0009567</td><td>0.001 ± 0</td><td>0.078 ± 0.001528</td><td>0.003333 ± 0.0006667</td><td>0.002 ± 0</td><td class="metric-best">0 ± 0</td><td>0.03167 ± 0.0008819</td></tr>
@@ -551,6 +553,60 @@
   let draggedHeader = null;
   let suppressSortUntil = 0;
 
+  function metricValue(text) {
+    const value = text.trim();
+    if (!value || value.includes('n.a.')) return null;
+    const match = value.match(/^([\d.]+(?:e[+\-]\d+)?)/i);
+    return match ? Number(match[1]) : null;
+  }
+
+  function recolorMetrics() {
+    const metricGroups = [
+      {prefix: 'TT', lowerIsBetter: true},
+      {prefix: 'PR', lowerIsBetter: false}
+    ];
+    for (const row of table.tBodies[0].rows) {
+      for (const cell of row.cells) cell.classList.remove('metric-best', 'metric-worst');
+      for (const group of metricGroups) {
+        const values = headers.flatMap(header => {
+          if (header.classList.contains('column-hidden') ||
+              !header.dataset.columnKey.startsWith(group.prefix)) return [];
+          const cell = row.cells[header.cellIndex];
+          const value = metricValue(cell.textContent);
+          return value === null ? [] : [{cell, value}];
+        });
+        if (values.length < 2) continue;
+        const numbers = values.map(item => item.value);
+        const low = Math.min(...numbers);
+        const high = Math.max(...numbers);
+        if (low === high) continue;
+        for (const item of values) {
+          if (item.value === (group.lowerIsBetter ? low : high)) {
+            item.cell.classList.add('metric-best');
+          } else if (item.value === (group.lowerIsBetter ? high : low)) {
+            item.cell.classList.add('metric-worst');
+          }
+        }
+      }
+    }
+  }
+
+  function setColumnVisible(key, visible) {
+    const header = headers.find(item => item.dataset.columnKey === key);
+    if (!header) return;
+    const index = header.cellIndex;
+    for (const row of table.rows) {
+      row.cells[index].classList.toggle('column-hidden', !visible);
+    }
+    recolorMetrics();
+  }
+
+  document.querySelectorAll('#column-key input[data-column-key]').forEach(input => {
+    input.addEventListener('change', () =>
+      setColumnVisible(input.dataset.columnKey, input.checked));
+  });
+  recolorMetrics();
+
   function parseValue(text, numeric) {
     const value = text.trim();
     if (!numeric) return value.toLowerCase();
@@ -634,9 +690,11 @@
   }
 
   function currentData() {
-    const headerRow = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+    const visibleIndices = Array.from(table.tHead.rows[0].cells)
+      .flatMap((cell, index) => cell.classList.contains('column-hidden') ? [] : [index]);
+    const headerRow = visibleIndices.map(index => table.tHead.rows[0].cells[index].textContent.trim());
     const rows = Array.from(table.tBodies[0].rows, row =>
-      Array.from(row.cells, cell => cell.textContent.trim()));
+      visibleIndices.map(index => row.cells[index].textContent.trim()));
     return [headerRow, ...rows];
   }
 
@@ -654,7 +712,10 @@
         summary.push({type: 'table',
           headers: Array.from(element.tHead.rows[0].cells, cell => cell.textContent.trim()),
           rows: Array.from(element.tBodies[0].rows, row =>
-            Array.from(row.cells, cell => cell.textContent.trim()))});
+            Array.from(row.cells, cell => {
+              const checkbox = cell.querySelector('input[type="checkbox"]');
+              return checkbox ? (checkbox.checked ? 'yes' : 'no') : cell.textContent.trim();
+            }))});
       }
     }
     return summary;
