@@ -1,4 +1,6 @@
 #!/usr/bin/bash
+# No arguments: measure every configured target and rebuild both reports.
+# Target arguments: measure only those targets and merge their columns.
 #set -x
 
 date
@@ -121,6 +123,140 @@ fi
 prefix=`pwd`
 popd > /dev/null 2>&1
 
+# Named targets update only their own columns in the existing reports.
+if (( $# > 0 )); then
+    declare -A selected=()
+    selected_targets=()
+    for requested in "$@"; do
+        if [[ ! "$requested" =~ ^[A-Za-z][A-Za-z0-9]*$ ]]; then
+            echo "Invalid target name: $requested" >&2
+            exit 2
+        fi
+        if [[ ! -v selected[$requested] ]]; then
+            selected[$requested]=1
+            selected_targets+=("$requested")
+        fi
+    done
+    report_rows="$tmpdir/report-rows.tsv"
+    if ! python3 "$prefix/update_perf_tables.py" list > "$report_rows"; then
+        exit 1
+    fi
+    IFS=$'\t' read -r marker report_commit < "$report_rows"
+    current_commit=$(git -C "$prefix" rev-parse HEAD) || exit 1
+    if [[ "$report_commit" != "$current_commit" ]]; then
+        echo "Checking report commit $report_commit against $current_commit..."
+        corpus_paths=(':(glob)**/*.g4' ':(glob)**/*.g4x' ':(glob)**/desc.xml' ':(glob)**/examples/**' ':(glob)**/.trgen-ignore')
+        if git -C "$prefix" cat-file -e "$report_commit^{commit}" 2>/dev/null; then
+            if ! git -C "$prefix" diff --quiet "$report_commit" "$current_commit" -- "${corpus_paths[@]}"; then
+                echo "Grammar inputs changed since report commit $report_commit; run the full benchmark first." >&2
+                exit 1
+            fi
+        else
+            echo "Report commit $report_commit is unavailable in this clone; verifying the input count for each grammar." >&2
+        fi
+        if ! git -C "$prefix" diff --quiet HEAD -- "${corpus_paths[@]}"; then
+            echo "Grammar inputs have uncommitted changes; run the full benchmark first." >&2
+            exit 1
+        fi
+        if [[ -n "$(git -C "$prefix" ls-files --others --exclude-standard -- "${corpus_paths[@]}")" ]]; then
+            echo "Grammar inputs include untracked files; run the full benchmark first." >&2
+            exit 1
+        fi
+        echo "Reusing corpus from $report_commit; new target measurements use $current_commit." >&2
+    fi
+    values="$tmpdir/target-values.tsv"
+    : > "$values"
+    while IFS=$'\t' read -r grammar expected_count; do
+        [[ "$grammar" == COMMIT ]] && continue
+        grammar_dir="$prefix/$grammar"
+        [[ -f "$grammar_dir/desc.xml" ]] || { echo "Missing grammar: $grammar" >&2; exit 1; }
+        desc_targets=$(sed -n 's:.*<targets>\(.*\)</targets>.*:\1:p' "$grammar_dir/desc.xml" | head -1)
+        desc_targets="${desc_targets//;/ }"
+        desc_targets="${desc_targets//,/ }"
+        for target in "${selected_targets[@]}"; do
+            enabled=false
+            for entry in $desc_targets; do
+                [[ "$entry" == '*' || "$entry" == '+all' || "$entry" == "$target" ]] && enabled=true
+                [[ "$entry" == "-$target" ]] && enabled=false
+            done
+            if [[ "$enabled" != true ]]; then
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+                continue
+            fi
+            log="$tmpdir/$(echo "$grammar" | tr '/' '_')-$target.log"
+            generated_dir="$grammar_dir/Generated-$target"
+            echo "=== $grammar $target: generating $generated_dir ==="
+            if ! (cd "$grammar_dir" && dotnet trash gen -t "$target") > "$log" 2>&1 ||
+               [[ ! -f "$generated_dir/build.sh" ]]; then
+                echo "$target build failed for $grammar:" >&2
+                tail -30 "$log" >&2
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+                continue
+            fi
+            echo "=== $grammar $target: building $generated_dir ==="
+            if ! (cd "$generated_dir" && bash build.sh) >> "$log" 2>&1; then
+                echo "$target build failed for $grammar:" >&2
+                tail -30 "$log" >&2
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+                continue
+            fi
+            trash() { (cd "$grammar_dir" && dotnet trash "$@"); }
+            cmd=$(grep '^files2=' "$generated_dir/test.sh" | head -1)
+            [[ -n "$cmd" ]] || { echo "No input glob in $generated_dir/test.sh" >&2; exit 1; }
+            files2=$(cd "$generated_dir" && eval "$cmd"; printf '%s' "$files2")
+            inputs=()
+            for f in $files2; do
+                [[ -f "$grammar_dir/$f" ]] || continue
+                if command -v cygpath >/dev/null 2>&1; then
+                    inputs+=("$(cygpath -m "$grammar_dir/$f")")
+                else
+                    inputs+=("$grammar_dir/$f")
+                fi
+            done
+            if [[ "${#inputs[@]}" != "$expected_count" ]]; then
+                echo "$grammar $target: target corpus has ${#inputs[@]} files; report uses $expected_count. Recording n.a. so unlike corpora are not compared." >&2
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+                continue
+            fi
+            tt_values=(); pr_values=()
+            if ! printf '%s\n' "${inputs[@]}" | (cd "$generated_dir" && bash run.sh -x) > "$log" 2>&1; then
+                echo "$target warm-up failed for $grammar; see $log" >&2
+            else
+                for ((run=1; run<=N; run++)); do
+                    echo "=== $grammar $target run $run/$N ==="
+                    runlog="$tmpdir/$(echo "$grammar" | tr '/' '_')-$target-$run.log"
+                    if ! printf '%s\n' "${inputs[@]}" | (cd "$generated_dir" && bash run.sh -x --perf) > "$runlog" 2>&1; then
+                        tail -30 "$runlog" >&2
+                        break
+                    fi
+                    tt=$(awk '/^TT:/{print $NF}' "$runlog" | tail -1)
+                    pr=$(awk '/^PR:/{print $NF}' "$runlog" | tail -1)
+                    if [[ -z "$tt" || -z "$pr" ]]; then
+                        echo "Missing TT or PR in $grammar $target run $run:" >&2
+                        tail -30 "$runlog" >&2
+                        break
+                    fi
+                    grep -E '^(PT|OT|TT|PR):' "$runlog" || true
+                    tt_values+=("$tt"); pr_values+=("$pr")
+                done
+            fi
+            if (( ${#tt_values[@]} == N && ${#pr_values[@]} == N )); then
+                tt_stat=$(compute_stats "${tt_values[@]}")
+                pr_stat=$(compute_stats "${pr_values[@]}")
+                echo "=== $grammar $target mean ± SEM: TT $tt_stat s; PR $pr_stat t/s ==="
+                printf '%s\t%s\t%s\t%s\n' "$grammar" "$target" "$tt_stat" "$pr_stat" >> "$values"
+            else
+                echo "$target parse failed for $grammar; TT and PR are n.a." >&2
+                printf '%s\t%s\tn.a.\tn.a.\n' "$grammar" "$target" >> "$values"
+            fi
+        done
+    done < "$report_rows"
+    python3 "$prefix/update_perf_tables.py" merge "${selected_targets[@]}" --values "$values" --head "$current_commit" || exit 1
+    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf1.md" || exit 1
+    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf2.md" || exit 1
+    exit 0
+fi
+
 rm -rf `find . -name 'Generated*' -type d`
 
 # Pre-process long options not handled by getopts.
@@ -196,14 +332,17 @@ do
     desc_targets="${desc_targets##*=}"
     desc_targets=`echo "$desc_targets" | tr ',' ' ' | tr ';' ' '`
 
-    yes=false;
-    for t in $desc_targets
-    do
-        if [ "$t" == "+all" ]; then yes=true; fi
-        if [ "$t" == "-$target" ]; then yes=false; fi
-        if [ "$t" == "$target" ]; then yes=true; fi
-    done
-    if [ "$yes" == "false" ]
+    read -r -a desc_target_list <<< "$desc_targets"
+    target_enabled() {
+        local requested=$1 entry enabled=false
+        for entry in "${desc_target_list[@]}"; do
+            if [[ "$entry" == "+all" || "$entry" == "*" ]]; then enabled=true; fi
+            if [[ "$entry" == "-$requested" ]]; then enabled=false; fi
+            if [[ "$entry" == "$requested" ]]; then enabled=true; fi
+        done
+        [[ "$enabled" == true ]]
+    }
+    if ! target_enabled "$target"
     then
         popd > /dev/null
         continue
@@ -458,9 +597,16 @@ do
         ttj_stat='n.a.'; prj_stat='n.a.'
         ttd_stat='n.a.'; prd_stat='n.a.'
         ttg_stat='n.a.'; prg_stat='n.a.'
-        for extra_target in Java Dart Go; do
+        ttantlr4ng_stat='n.a.'; prantlr4ng_stat='n.a.'
+        for extra_target in Java Dart Go Antlr4ng; do
+            # Antlr4ng is measured only when desc.xml declares support.
+            if [[ "$extra_target" == Antlr4ng ]] && ! target_enabled Antlr4ng; then
+                continue
+            fi
+            extra_gen_opts=(-t "$extra_target")
+            [[ "$extra_target" != Antlr4ng ]] && extra_gen_opts+=(--force)
             extra_log="$tmpdir/$(echo "$testname" | tr '/' '_')_${extra_target}_build.txt"
-            if ! (cd .. && dotnet trash gen -t "$extra_target" --force) > "$extra_log" 2>&1 ||
+            if ! (cd .. && dotnet trash gen "${extra_gen_opts[@]}") > "$extra_log" 2>&1 ||
                ! (cd "../Generated-$extra_target" && bash build.sh) >> "$extra_log" 2>&1; then
                 echo "$extra_target build failed for $testname; TT and PR are n.a. See $extra_log" >&2
                 continue
@@ -497,6 +643,7 @@ do
                     Java) ttj_stat=$extra_tt_stat; prj_stat=$extra_pr_stat ;;
                     Dart) ttd_stat=$extra_tt_stat; prd_stat=$extra_pr_stat ;;
                     Go)   ttg_stat=$extra_tt_stat; prg_stat=$extra_pr_stat ;;
+                    Antlr4ng) ttantlr4ng_stat=$extra_tt_stat; prantlr4ng_stat=$extra_pr_stat ;;
                 esac
             else
                 echo "$extra_target parse failed for $testname; TT and PR are n.a." >&2
@@ -524,8 +671,8 @@ do
         done
 
         row_number=$((${#table_time_rows[@]} + 1))
-        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${ttgalop_stat} |")
-        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${prgalop_stat} |")
+        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${ttgalop_stat} | ${ttantlr4ng_stat} |")
+        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${prgalop_stat} | ${prantlr4ng_stat} |")
         popd > /dev/null
     done
     popd > /dev/null
@@ -566,18 +713,19 @@ EOF
     {
         write_common_header 'Total time'
         cat <<'EOF'
-| `TTC` | **Total time, native C#** — overall wall-clock time for the generated C# parser run |
-| `TT*` | **Total time, table-driven interpreter** — overall wall-clock time for `dotnet trash parse --allstar`; `n.a.` when the grammar requires target-language actions or a custom superclass |
-| `TTR` | **Total time, OphiRust** — `n.a.` when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails |
-| `TTJ` | **Total time, Java** — `n.a.` when generation, build, or parse fails |
-| `TTD` | **Total time, Dart** — `n.a.` when generation, build, or parse fails |
-| `TTG` | **Total time, Go** — `n.a.` when generation, build, or parse fails |
+| `TTCSharp` | **Total time, native C#** — overall wall-clock time for the generated C# parser run |
+| `TTAllStar` | **Total time, table-driven interpreter** — overall wall-clock time for `dotnet trash parse --allstar`; `n.a.` when the grammar requires target-language actions or a custom superclass |
+| `TTOphiRust` | **Total time, OphiRust** — `n.a.` when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails |
+| `TTJava` | **Total time, Java** — `n.a.` when generation, build, or parse fails |
+| `TTDart` | **Total time, Dart** — `n.a.` when generation, build, or parse fails |
+| `TTGo` | **Total time, Go** — `n.a.` when generation, build, or parse fails |
 | `TTGalop` | **Total time, Galop** — `n.a.` when the grammar requires target-language actions or a custom superclass, or generation, build, or parse fails |
+| `TTAntlr4ng` | **Total time, Antlr4ng** — `n.a.` when the target is absent from `desc.xml`, or generation, build, or parse fails |
 
 ### Results
 
-| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | TTC (s) | TT* (s) | TTR (s) | TTJ (s) | TTD (s) | TTG (s) | TTGalop (s) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | TTCSharp (s) | TTAllStar (s) | TTOphiRust (s) | TTJava (s) | TTDart (s) | TTGo (s) | TTGalop (s) | TTAntlr4ng (s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_time_rows[@]}"
     } > "$prefix/perf1.md"
@@ -585,18 +733,19 @@ EOF
     {
         write_common_header 'Parse rate'
         cat <<'EOF'
-| `PRC` | **Parse rate, native C#** — `total tokens / PT` for the generated C# parser |
-| `PR*` | **Parse rate, table-driven interpreter** — `total tokens / PT` for `dotnet trash parse --allstar`; `n.a.` when `TT*` is unavailable |
-| `PRR` | **Parse rate, OphiRust** — `n.a.` when `TTR` is unavailable |
-| `PRJ` | **Parse rate, Java** — `n.a.` when generation, build, or parse fails |
-| `PRD` | **Parse rate, Dart** — `n.a.` when generation, build, or parse fails |
-| `PRG` | **Parse rate, Go** — `n.a.` when generation, build, or parse fails |
+| `PRCSharp` | **Parse rate, native C#** — `total tokens / PT` for the generated C# parser |
+| `PRAllStar` | **Parse rate, table-driven interpreter** — `total tokens / PT` for `dotnet trash parse --allstar`; `n.a.` when `TTAllStar` is unavailable |
+| `PROphiRust` | **Parse rate, OphiRust** — `n.a.` when `TTOphiRust` is unavailable |
+| `PRJava` | **Parse rate, Java** — `n.a.` when generation, build, or parse fails |
+| `PRDart` | **Parse rate, Dart** — `n.a.` when generation, build, or parse fails |
+| `PRGo` | **Parse rate, Go** — `n.a.` when generation, build, or parse fails |
 | `PRGalop` | **Parse rate, Galop** — `n.a.` when `TTGalop` is unavailable |
+| `PRAntlr4ng` | **Parse rate, Antlr4ng** — `n.a.` when `TTAntlr4ng` is unavailable |
 
 ### Results
 
-| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | PRC (t/s) | PR* (t/s) | PRR (t/s) | PRJ (t/s) | PRD (t/s) | PRG (t/s) | PRGalop (t/s) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | PRCSharp (t/s) | PRAllStar (t/s) | PROphiRust (t/s) | PRJava (t/s) | PRDart (t/s) | PRGo (t/s) | PRGalop (t/s) | PRAntlr4ng (t/s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_rate_rows[@]}"
     } > "$prefix/perf2.md"
