@@ -5144,6 +5144,36 @@ drop_table_partition
 
 merge_table_partition
     : MERGE PARTITION partition_name AND partition_name INTO PARTITION partition_name
+    | MERGE PARTITIONS partition_or_key_value (
+        (',' partition_or_key_value)+
+        | TO partition_or_key_value
+    ) (INTO PARTITION partition_name? table_partition_description)? (
+        filter_condition
+        | update_index_clauses
+        | parallel_clause
+        | allow_or_disallow CLUSTERING
+        | ONLINE
+    )*
+    | MERGE SUBPARTITIONS subpartition_or_key_value (
+        (',' subpartition_or_key_value)+
+        | TO subpartition_or_key_value
+    ) (INTO SUBPARTITION subpartition_name? partitioning_storage_clause?)? (
+        filter_condition
+        | update_index_clauses
+        | parallel_clause
+        | allow_or_disallow CLUSTERING
+        | ONLINE
+    )*
+    ;
+
+partition_or_key_value
+    : partition_name
+    | FOR '(' partition_key_value (',' partition_key_value)* ')'
+    ;
+
+subpartition_or_key_value
+    : subpartition_name
+    | FOR '(' subpartition_key_value (',' subpartition_key_value)* ')'
     ;
 
 modify_table_partition
