@@ -270,9 +270,7 @@ arrayInitializer
     ;
 
 classType:
-    (
-      ( packageName '.' annotation* )? typeIdentifier typeArguments?
-    )+ ( '.' annotation* typeIdentifier typeArguments? )*
+    ( packageName '.' annotation* )? typeIdentifier typeArguments? ( '.' annotation* typeIdentifier typeArguments? )*
     ;
 
 packageName:
@@ -645,7 +643,7 @@ expression
     | expression ('<' '<' | '>' '>' '>' | '>' '>') expression #BinaryOperatorExpression
     // Level 9, Relational operators
     | expression bop = ('<=' | '>=' | '>' | '<') expression   #BinaryOperatorExpression
-    | expression bop = INSTANCEOF (typeType | pattern)        #InstanceOfOperatorExpression
+    | expression bop = INSTANCEOF (pattern | typeType)        #InstanceOfOperatorExpression
     // Level 8, Equality Operators
     | expression bop = ('==' | '!=') expression               #BinaryOperatorExpression
     // Level 7, Bitwise AND
@@ -681,7 +679,7 @@ expression
     ;
 
 pattern
-    : variableModifier* typeType annotation* variableDeclarators
+    : variableModifier* typeType annotation* variableDeclaratorId
     | typeType '(' componentPatternList? ')'
     ;
 
@@ -691,6 +689,7 @@ componentPatternList :
 
 componentPattern :
     pattern
+    | IDENTIFIER // the unnamed pattern `_`. It can accept more patterns than Java allows, e.g., `x instanceof R(foo)`
     ;
 
 lambdaExpression
