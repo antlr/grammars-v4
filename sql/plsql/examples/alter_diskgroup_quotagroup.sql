@@ -1,0 +1,5 @@
+ALTER DISKGROUP dgroup_01 ADD QUOTAGROUP quotagroup_01;
+
+ALTER DISKGROUP dgroup_01 MOVE FILEGROUP filegroup_01 TO quotagroup_01;
+
+ALTER DISKGROUP dgroup_01 DROP QUOTAGROUP quotagroup_01;
