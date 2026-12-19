@@ -1,0 +1,7 @@
+fn uses_import() {
+    ghost { from Prim.Native.Nat use ℕ };
+}
+
+asm fn identity(x: u64) -> u64 {
+    x
+}

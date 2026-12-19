@@ -1,0 +1,25 @@
+trait Shape {
+    fn area(&self) -> f64;
+}
+
+enum Figure {
+    Circle(f64),
+    Square(f64),
+}
+
+impl Shape for Figure {
+    fn area(&self) -> f64 {
+        match self {
+            Figure::Circle(r) => r * r,
+            Figure::Square(s) => s * s,
+        }
+    }
+}
+
+fn total_area(shapes: &[Figure]) -> f64 {
+    let mut sum = 0.0;
+    for shape in shapes {
+        sum = sum + shape.area();
+    }
+    sum
+}
