@@ -425,7 +425,7 @@ scrub_clause
 quotagroup_clauses
     : ADD QUOTAGROUP id_expression (SET property_name '=' property_value)?
     | MODIFY QUOTAGROUP id_expression SET property_name '=' property_value
-    | MOVE QUOTAGROUP id_expression TO id_expression
+    | MOVE FILEGROUP id_expression TO id_expression
     | DROP QUOTAGROUP id_expression
     ;
 
