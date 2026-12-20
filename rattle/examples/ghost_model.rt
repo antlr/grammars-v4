@@ -1,0 +1,12 @@
+use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
+
+impl Model for Even {
+    ghost Value = { ℕ };
+    ghost Even = { λ n. n };
+}
