@@ -21,7 +21,7 @@ THE SOFTWARE.
  */
 
  /*
-  * Project      : an ANTLR4 parser grammar by the official Python 2.7.18 grammar
+  * Project      : an ANTLR4 parser grammar for Python 2.7.18 programming language based on the official grammar
   *                https://github.com/RobEin/ANTLR4-parser-for-Python-2.7.18
   * Developed by : Robert Einhorn
   */
@@ -126,7 +126,7 @@ power: atom trailer* ('**' factor)?;
 atom: ('(' (yield_expr|testlist_comp)? ')' |
        '[' listmaker? ']' |
        '{' dictorsetmaker? '}' |
-       '`' testlist1 '`' |
+       '`' testlist1 '`' | // '.' '.' '.' |  // ellipsis is not present in the published Python 2.7 grammar
        NAME | NUMBER | STRING+);
 listmaker: test ( list_for | (',' test)* ','? );
 testlist_comp: test ( comp_for | (',' test)* ','? );

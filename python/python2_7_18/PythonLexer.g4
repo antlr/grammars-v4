@@ -21,7 +21,7 @@ THE SOFTWARE.
  */
 
  /*
-  * Project      : an ANTLR4 lexer grammar for Python 2.7.18
+  * Project      : an ANTLR4 lexer grammar for Python 2.7.18 programming language
   *                https://github.com/RobEin/ANTLR4-parser-for-Python-2.7.18
   * Developed by : Robert Einhorn, robert.einhorn.hu@gmail.com
   *
@@ -29,23 +29,30 @@ THE SOFTWARE.
 
 lexer grammar PythonLexer;
 
+// the helper class for this grammar that assists in tokenizing indentation
 options { superClass=PythonLexerBase; }
 
-tokens { 
-  INDENT, DEDENT // https://docs.python.org/2.7/reference/lexical_analysis.html#indentation
+tokens {
+    ENCODING // https://docs.python.org/3.14/reference/lexical_analysis.html#encoding-declarations
+  , INDENT, DEDENT // https://docs.python.org/2.7/reference/lexical_analysis.html#indentation
 }
 
 /*
  * lexer rules    // https://docs.python.org/2.7/library/tokenize.html
  */
 
+// https://peps.python.org/pep-0263/
+BOM : '\uFEFF';
+// The BOM unicode character indicates that a BOM byte sequence (for Python is only UTF‑8: EF BB BF) was present at the start of the file.
+// It is not part of Python source code and is therefore skipped in PythonLexerBase.
+
 // https://docs.python.org/2.7/library/token.html#token.OP
-LPAR             : '(';  // OPEN_PAREN
-LSQB             : '[';  // OPEN_BRACK
-LBRACE           : '{';  // OPEN_BRACE
-RPAR             : ')';  // CLOSE_PAREN
-RSQB             : ']';  // CLOSE_BRACK
-RBRACE           : '}';  // CLOSE_BRACE
+LPAR             : '(';
+LSQB             : '[';
+LBRACE           : '{';
+RPAR             : ')';
+RSQB             : ']';
+RBRACE           : '}';
 COLON            : ':';
 COMMA            : ',';
 SEMI             : ';';
@@ -111,7 +118,7 @@ LAMBDA   : 'lambda';
 NOT      : 'not';
 OR       : 'or';
 PASS     : 'pass';
-PRINT    : 'print';
+PRINT    : 'print'; // The "from __future__ import print_function" statement prevents this token from being used.
 RAISE    : 'raise';
 RETURN   : 'return';
 TRY      : 'try';
@@ -173,15 +180,14 @@ fragment LONG_STRING
 
 fragment SHORT_STRING_ITEM_FOR_SINGLE_QUOTE : SHORT_STRING_CHAR_NO_SINGLE_QUOTE | ESCAPE_SEQ;
 fragment SHORT_STRING_ITEM_FOR_DOUBLE_QUOTE : SHORT_STRING_CHAR_NO_DOUBLE_QUOTE | ESCAPE_SEQ;
-
-fragment LONG__STRING_ITEM : LONG_STRING_CHAR | ESCAPE_SEQ;
+fragment LONG__STRING_ITEM                  : LONG_STRING_CHAR                  | ESCAPE_SEQ;
 
 fragment SHORT_STRING_CHAR_NO_SINGLE_QUOTE : ~[\\\r\n'];          // <any source character except "\" or newline or single quote>
 fragment SHORT_STRING_CHAR_NO_DOUBLE_QUOTE : ~[\\\r\n"];          // <any source character except "\" or newline or double quote>
 fragment LONG_STRING_CHAR  : ~'\\';                               // <any source character except "\">
 
 // https://docs.python.org/2.7/reference/lexical_analysis.html#string-literals
-fragment ESCAPE_SEQ : ESCAPE_SEQ_NEWLINE | '\\' [\u0000-\u007F];  // "\" <any ASCII character>
+fragment ESCAPE_SEQ : ESCAPE_SEQ_NEWLINE | '\\' .;  // "\" <any source character> (not only ASCII!)
 
 fragment ESCAPE_SEQ_NEWLINE : BACKSLASH_NEWLINE; // it is a kind of line continuation for string literals (backslash and newline will be ignored)
 
