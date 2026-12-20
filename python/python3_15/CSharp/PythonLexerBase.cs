@@ -27,14 +27,12 @@ THE SOFTWARE.
  */
 
 using Antlr4.Runtime;
+using System;
 using System.Collections.Frozen;
+using System.Collections.Generic;
+using System.IO;
 
-#if NET
-[assembly: System.CLSCompliant(true)]
-#else // C# script
 #nullable enable annotations
-#nullable disable warnings
-#endif
 
 public abstract class PythonLexerBase : Lexer
 {
