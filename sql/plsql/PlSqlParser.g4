@@ -2867,6 +2867,8 @@ constraint_state
         | (ENABLE | DISABLE)
         | (VALIDATE | NOVALIDATE)
         | using_index_clause
+        | exceptions_clause
+        | (DISABLE | VALIDATE | NOVALIDATE) (KEEP | DROP) INDEX
     )+
     ;
 
@@ -5722,7 +5724,7 @@ constraint_clauses
         CONSTRAINT constraint_name
         | PRIMARY KEY
         | UNIQUE '(' column_name (',' column_name)* ')'
-    ) constraint_state CASCADE?
+    ) constraint_state (CASCADE ((KEEP | DROP) INDEX)?)?
     | RENAME CONSTRAINT old_constraint_name TO new_constraint_name
     | drop_constraint_clause+
     ;
