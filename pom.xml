@@ -266,6 +266,7 @@
 				<module>guitartab</module>
                 <module>hals</module>
 				<module>harbour</module>
+				<module>hare</module>
 				<module>haskell</module>
 				<module>hexpat</module>
 				<module>hope</module>
