@@ -5740,7 +5740,7 @@ drop_constraint_clause
         PRIMARY KEY
         | UNIQUE '(' column_name (',' column_name)* ')'
         | CONSTRAINT constraint_name
-    ) CASCADE? ((KEY | DROP) INDEX)? ONLINE?
+    ) CASCADE? ((KEEP | DROP) INDEX)? ONLINE?
     ;
 
 check_constraint
