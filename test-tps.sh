@@ -37,7 +37,7 @@ case "${unameOut}" in
     Linux*)     machine=Linux;;
     Darwin*)    machine=Mac;;
     CYGWIN*)    machine=Cygwin;;
-    MINGW*)     machine=MinGw;;
+    MINGW*|MSYS*) machine=MinGw;;
     *)          machine="UNKNOWN:${unameOut}"
 esac
 if [[ "$machine" != "Linux" && "$machine" != "Mac" && "$machine" != "MinGw" ]]
@@ -122,6 +122,17 @@ then
 fi
 prefix=`pwd`
 popd > /dev/null 2>&1
+
+# Recompute grammar metadata in existing reports without rerunning benchmarks.
+if [[ "${1:-}" == --left-factorable-only ]]; then
+    values="$tmpdir/left-factorable.tsv"
+    python3 -B "$prefix/scan_left_factorable.py" --output "$values" || exit 1
+    current_commit=$(git -C "$prefix" rev-parse HEAD) || exit 1
+    python3 "$prefix/update_perf_tables.py" factorable --values "$values" --head "$current_commit" || exit 1
+    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf1.md" || exit 1
+    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf2.md" || exit 1
+    exit 0
+fi
 
 # Named targets update only their own columns in the existing reports.
 if (( $# > 0 )); then
@@ -448,6 +459,15 @@ do
 	cp "$ambiguity_file" ./asdfasdfasdf
         ambiguity_count=$(awk 'NF == 1 && $1 ~ /^[0-9]+$/ { sum += $1 } END { print sum+0 }' "$ambiguity_file")
 
+        left_factorable='n.a.'
+        left_factor_log="$tmpdir/$(echo "$testname" | tr '/' '_')_left_factorable.log"
+        if left_factorable=$(bash "$prefix/check-left-factorable.sh" "$prefix/$testname" "$prefix/factor-common-ends.xq" 2> "$left_factor_log"); then
+            echo "$testname: Left-Factorable $left_factorable"
+        else
+            echo "Left-factorability check failed for $testname; see $left_factor_log" >&2
+            left_factorable='n.a.'
+        fi
+
         # Count target-language blocks in every lexer, parser, and combined grammar.
         action_counts=$(dotnet trash parse -t ANTLRv4 ../*.g4 2> /dev/null |
             dotnet trash xpath '//actionBlock | //argActionBlock' |
@@ -671,8 +691,8 @@ do
         done
 
         row_number=$((${#table_time_rows[@]} + 1))
-        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${ttgalop_stat} | ${ttantlr4ng_stat} |")
-        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${prgalop_stat} | ${prantlr4ng_stat} |")
+        table_time_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${left_factorable} | ${tt_stat} | ${ttt_stat} | ${ttr_stat} | ${ttj_stat} | ${ttd_stat} | ${ttg_stat} | ${ttgalop_stat} | ${ttantlr4ng_stat} |")
+        table_rate_rows+=("| ${row_number} | ${testname} | ${combined} | ${test_file_count} | ${coverage} | ${action_count} | ${ambiguity_count} | ${left_factorable} | ${tps_stat} | ${prt_stat} | ${prr_stat} | ${prj_stat} | ${prd_stat} | ${prg_stat} | ${prgalop_stat} | ${prantlr4ng_stat} |")
         popd > /dev/null
     done
     popd > /dev/null
@@ -707,6 +727,7 @@ if [ ${#table_time_rows[@]} -gt 0 ]; then
 | `Coverage` | Percentage of parser rules covered by the C# test corpus according to `test-cover.sh`; `n.a.` if no report was produced |
 | `Actions` | Number of grammar action and argument-action blocks |
 | `Ambiguities` | Ambiguities found by the separate C# profiling run |
+| `Left-Factorable` | `yes` if `factor-common-ends.xq` changes at least one .g4 file in the grammar directory; `no` if none changes; `n.a.` if the check fails |
 EOF
     }
 
@@ -724,8 +745,8 @@ EOF
 
 ### Results
 
-| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | TTCSharp (s) | TTAllStar (s) | TTOphiRust (s) | TTJava (s) | TTDart (s) | TTGo (s) | TTGalop (s) | TTAntlr4ng (s) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | Left-Factorable | TTCSharp (s) | TTAllStar (s) | TTOphiRust (s) | TTJava (s) | TTDart (s) | TTGo (s) | TTGalop (s) | TTAntlr4ng (s) |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_time_rows[@]}"
     } > "$prefix/perf1.md"
@@ -744,8 +765,8 @@ EOF
 
 ### Results
 
-| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | PRCSharp (t/s) | PRAllStar (t/s) | PROphiRust (t/s) | PRJava (t/s) | PRDart (t/s) | PRGo (t/s) | PRGalop (t/s) | PRAntlr4ng (t/s) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Number | Grammar Name | Combined | Test files | Coverage | Actions | Ambiguities | Left-Factorable | PRCSharp (t/s) | PRAllStar (t/s) | PROphiRust (t/s) | PRJava (t/s) | PRDart (t/s) | PRGo (t/s) | PRGalop (t/s) | PRAntlr4ng (t/s) |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_rate_rows[@]}"
     } > "$prefix/perf2.md"

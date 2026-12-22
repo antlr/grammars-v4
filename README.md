@@ -12,6 +12,11 @@ The root directory name is the all-lowercase name of the language or file format
 
 [Grammar total-time table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf1.html) and [grammar parse-rate table](https://htmlpreview.github.io/?https://github.com/antlr/grammars-v4/blob/master/perf2.html) (both sortable by column header, with drag-to-reorder columns and CSV, Excel, TSV, and JSON report exports). Excel exports put the summary and results on separate sheets; CSV and TSV exports place the summary above the results table.
 
+The `Left-Factorable` column reports whether `factor-common-ends.xq` rewrites
+at least one rule in the grammar's `.g4` files. Run
+`bash test-tps.sh --left-factorable-only` to refresh this column in both reports
+without rerunning the timed benchmarks.
+
 ## FAQ
 
 Please refer to the [grammars-v4 Wiki](https://github.com/antlr/grammars-v4/wiki)

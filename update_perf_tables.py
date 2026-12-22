@@ -95,9 +95,39 @@ def update(path, targets, values, head, write):
     return commit, {item[1]: item[3] for item in data}
 
 
+def add_left_factorable(path, values, head):
+    lines, _, start, data_start, data_end, headers, data = load_report(path)
+    column = "Left-Factorable"
+    if column not in headers:
+        index = headers.index("Ambiguities") + 1
+        headers.insert(index, column)
+        for item in data:
+            item.insert(index, "n.a.")
+    index = headers.index(column)
+    for item in data:
+        item[index] = values[item[1]]
+    lines[start] = row(headers)
+    lines[start + 1] = row(["---"] * len(headers))
+    lines[data_start:data_end] = [row(item) for item in data]
+    if not any(line.startswith("| `Left-Factorable` |") for line in lines):
+        key_at = next(i for i, line in enumerate(lines)
+                      if line.startswith("| `Ambiguities` |"))
+        lines.insert(key_at + 1,
+                     "| `Left-Factorable` | `yes` if factor-common-ends.xq changes a .g4 file; `no` if none changes; `n.a.` if the check fails |\n")
+    provenance = f"Left-Factorable checked at commit: `{head}`\n"
+    if any(line.startswith("Left-Factorable checked at commit:") for line in lines):
+        lines = [provenance if line.startswith("Left-Factorable checked at commit:")
+                 else line for line in lines]
+    else:
+        tag_index = next(i for i, line in enumerate(lines)
+                         if line.startswith("Git tag: "))
+        lines.insert(tag_index + 2, provenance + "\n")
+    path.write_text("".join(lines), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("list", "normalize", "merge"))
+    parser.add_argument("mode", choices=("list", "normalize", "merge", "factorable"))
     parser.add_argument("targets", nargs="*")
     parser.add_argument("--values", type=Path)
     parser.add_argument("--head")
@@ -113,6 +143,20 @@ def main():
         print(f"COMMIT\t{loaded[0][1]}")
         for item in loaded[0][6]:
             print(f"{item[1]}\t{item[3]}")
+        return
+    if args.mode == "factorable":
+        if not args.values or not args.head:
+            parser.error("factorable requires --values and --head")
+        factorable = {}
+        for line in args.values.read_text(encoding="utf-8").splitlines():
+            grammar, answer = line.split("\t")
+            if grammar in factorable or answer not in {"yes", "no", "n.a."}:
+                parser.error(f"invalid left-factorable result: {line}")
+            factorable[grammar] = answer
+        if factorable.keys() != set(grammars):
+            parser.error("left-factorable results must cover every report row")
+        for path in reports:
+            add_left_factorable(path, factorable, args.head)
         return
     values = {}
     if args.mode == "merge":

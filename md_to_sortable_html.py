@@ -103,7 +103,8 @@ def render_cell(tbl, column, value):
             column < len(tbl['headers']) and tbl['headers'][column] in ('Grammar', 'Grammar Name')):
         url = 'https://github.com/antlr/grammars-v4/tree/master/' + quote(value, safe='/')
         return f'<a href="{html_mod.escape(url, quote=True)}">{md_inline(value)}</a>'
-    if (column < len(tbl['headers']) and tbl['headers'][column] == 'Combined'):
+    if (column < len(tbl['headers']) and
+            tbl['headers'][column] in ('Combined', 'Left-Factorable')):
         normalized = value.strip().lower()
         if normalized in ('yes', 'no'):
             return f'<span class="combined-{normalized}">{normalized}</span>'
@@ -165,7 +166,7 @@ def comparison_classes(headers, row):
 def render_sortable_table(tbl, table_id, export_name):
     headers = tbl['headers']
     rows = tbl['rows']
-    numeric_cols = [hdr != 'Combined' and is_numeric_col(rows, i)
+    numeric_cols = [hdr not in ('Combined', 'Left-Factorable') and is_numeric_col(rows, i)
                     for i, hdr in enumerate(headers)]
 
     out = (f'<table id="{h(table_id)}" data-sortable="true" '
