@@ -1,17 +1,12 @@
 # Generated from trgen <version>
-$(& Remove-Item *.interp -Recurse -Force ) 2>&1 | Out-Null
-$files = New-Object System.Collections.Generic.List[string]
+# Clean generated files without invoking an ANTLR tool.
+function Clear-GeneratedGrammar([string]$stem) {
+    $names = @("${stem}.tokens", "${stem}.interp", "${stem}.ts", "${stem}Listener.ts", "${stem}BaseListener.ts", "${stem}Visitor.ts", "${stem}BaseVisitor.ts", "${stem}.js", "${stem}.js.map", "${stem}.d.ts", "${stem}.d.ts.map", "${stem}Listener.js", "${stem}Listener.js.map", "${stem}Listener.d.ts", "${stem}Listener.d.ts.map", "${stem}BaseListener.js", "${stem}BaseListener.js.map", "${stem}BaseListener.d.ts", "${stem}BaseListener.d.ts.map", "${stem}Visitor.js", "${stem}Visitor.js.map", "${stem}Visitor.d.ts", "${stem}Visitor.d.ts.map", "${stem}BaseVisitor.js", "${stem}BaseVisitor.js.map", "${stem}BaseVisitor.d.ts", "${stem}BaseVisitor.d.ts.map")
+    Remove-Item -LiteralPath $names -Force -ErrorAction SilentlyContinue
+}
 <tool_grammar_tuples:{x |
-$f = java -jar "<antlr_tool_path>" -depend -encoding <antlr_encoding> -Dlanguage=TypeScript <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
-foreach ($s in $f) {
-    $j = $s.Split(" ")[0]
-    $files.Add($j)
-\}
-foreach ($f in $files)
-{
-    $(& Remove-Item $f -Force ) 2>&1 | Out-Null
-\}
+Clear-GeneratedGrammar "<x.GrammarName>"
 } >
-$(& Remove-Item node_modules -Recurse -Force ) 2>&1 | Out-Null
-$(& Remove-Item package-lock.json -Recurse -Force ) 2>&1 | Out-Null
+Remove-Item -LiteralPath node_modules, package-lock.json -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath Test.js, Test.js.map, Test.d.ts, Test.d.ts.map -Force -ErrorAction SilentlyContinue
 exit 0

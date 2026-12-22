@@ -1,14 +1,13 @@
 # Generated from trgen <version>
-version=<antlr_version>
-rm -f *.interp
-files=()
-JAR=`python -c "import os; from pathlib import Path; print(os.path.join(Path.home() , '.m2',  'repository', 'org', 'antlr', 'antlr4', '$version', 'antlr4-$version-complete.jar'))"`
+set -e
+# Clean generated files without invoking an ANTLR tool.
+clean_grammar() {
+  local stem="$1"
+  rm -f -- "$stem.tokens" "$stem.interp" "$stem.ts" "${stem}Listener.ts" "${stem}BaseListener.ts" "${stem}Visitor.ts" "${stem}BaseVisitor.ts" "${stem}.js" "${stem}.js.map" "${stem}.d.ts" "${stem}.d.ts.map" "${stem}Listener.js" "${stem}Listener.js.map" "${stem}Listener.d.ts" "${stem}Listener.d.ts.map" "${stem}BaseListener.js" "${stem}BaseListener.js.map" "${stem}BaseListener.d.ts" "${stem}BaseListener.d.ts.map" "${stem}Visitor.js" "${stem}Visitor.js.map" "${stem}Visitor.d.ts" "${stem}Visitor.d.ts.map" "${stem}BaseVisitor.js" "${stem}BaseVisitor.js.map" "${stem}BaseVisitor.d.ts" "${stem}BaseVisitor.d.ts.map"
+}
 <tool_grammar_tuples:{x |
-files+=( `java -jar "$JAR" -depend -encoding <antlr_encoding> -Dlanguage=TypeScript <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget> | awk '{print $1\}' | grep -v ':'` )
+clean_grammar "<x.GrammarName>"
 } >
-for i in ${files[*]}
-do
-    rm -f $i
-done
 rm -rf node_modules package-lock.json
+rm -f -- Test.js Test.js.map Test.d.ts Test.d.ts.map
 exit 0

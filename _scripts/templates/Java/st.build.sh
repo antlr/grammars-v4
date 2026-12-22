@@ -7,6 +7,8 @@ if [ -f transformGrammar.py ]; then python3 transformGrammar.py ; fi
 # to manually look at the version in pubspec.yaml and extract the
 # version number. We can then use this with antlr4 to generate the
 # parser and lexer.
+# antlr_is_dev is true when trgen uses --antlr-version dev; it is false for --antlr-version 4.13.2 (or any other value).
+# antlr_dev_dir is the parent directory set by 'trgen --antlr-dev-dir PATH' (default: ~/.antlr4-dev).
 <if(antlr_is_dev)>
 ANTLR4_DEV_DIR=<antlr_dev_dir>/antlr4
 if [ ! -d "$ANTLR4_DEV_DIR/.git" ]; then

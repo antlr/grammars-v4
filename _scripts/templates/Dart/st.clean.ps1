@@ -1,17 +1,11 @@
 # Generated from trgen <version>
-$(& Remove-Item *.interp -Recurse -Force ) 2>&1 | Out-Null
-$files = New-Object System.Collections.Generic.List[string]
+# Clean generated files without invoking an ANTLR tool.
+function Clear-GeneratedGrammar([string]$stem) {
+    $names = @("${stem}.tokens", "${stem}.interp", "${stem}.dart", "${stem}Listener.dart", "${stem}BaseListener.dart", "${stem}Visitor.dart", "${stem}BaseVisitor.dart")
+    Remove-Item -LiteralPath $names -Force -ErrorAction SilentlyContinue
+}
 <tool_grammar_tuples:{x |
-$f = java -jar "<antlr_tool_path>" -depend -encoding <antlr_encoding> -Dlanguage=Dart <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
-foreach ($s in $f) {
-    $j = $s.Split(" ")[0]
-    $files.Add($j)
-\}
-foreach ($f in $files)
-{
-    $(& Remove-Item $f -Force ) 2>&1 | Out-Null
-\}
+Clear-GeneratedGrammar "<x.GrammarName>"
 } >
-$(& Remove-Item pubspec.lock -Force ) 2>&1 | Out-Null
-$(& Remove-Item Test.exe -Force ) 2>&1 | Out-Null
+Remove-Item -LiteralPath pubspec.lock, Test.exe -Force -ErrorAction SilentlyContinue
 exit 0
