@@ -7142,6 +7142,7 @@ literal
     | numeric
     | numeric_negative
     | MAXVALUE
+    | DATE quoted_string
     ;
 
 numeric_function_wrapper
