@@ -1,0 +1,4 @@
+(: Expect 2 out_of_line_constraint and 2 column_definition :)
+if (count(//out_of_line_constraint) = 2 and count(//column_definition) = 2)
+then ""
+else "CONSTRAINT not being parsed correctly."
