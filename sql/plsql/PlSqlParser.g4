@@ -5200,9 +5200,16 @@ truncate_table_partition
     )? CASCADE? (update_index_clauses parallel_clause?)?
     ;
 
+// The syntax diagram puts CASCADE last, but Oracle rejects CASCADE after the index clause (ORA-14126).
 exchange_table_partition
-    : EXCHANGE PARTITION partition_name WITH TABLE tableview_name ((INCLUDING | EXCLUDING) INDEXES)? (
-        (WITH | WITHOUT) VALIDATION
+    : EXCHANGE (
+        PARTITION (partition_name | FOR '(' partition_key_value (',' partition_key_value)* ')')
+        | SUBPARTITION (
+            subpartition_name
+            | FOR '(' subpartition_key_value (',' subpartition_key_value)* ')'
+        )
+    ) WITH TABLE tableview_name ((INCLUDING | EXCLUDING) INDEXES)? ((WITH | WITHOUT) VALIDATION)? exceptions_clause? CASCADE? (
+        update_index_clauses parallel_clause?
     )?
     ;
 
