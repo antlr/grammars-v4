@@ -5132,10 +5132,10 @@ alter_table_partitioning
 
 add_table_partition
     : ADD (
-        range_partition_desc
-        | list_partition_desc
+        range_partition_desc update_index_clauses? (',' range_partition_desc update_index_clauses?)*
+        | list_partition_desc update_index_clauses? (',' list_partition_desc update_index_clauses?)*
         | PARTITION partition_name? (TABLESPACE tablespace)? key_compression? UNUSABLE?
-    )
+    ) parallel_clause?
     ;
 
 drop_table_partition
