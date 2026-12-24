@@ -5247,11 +5247,13 @@ move_table_partition
         partition_extended_names (MAPPING TABLE)? table_partition_description
         | subpartition_extended_names indexing_clause? partitioning_storage_clause?
     ) (
-        filter_condition
-        | update_index_clauses
-        | parallel_clause
-        | allow_or_disallow CLUSTERING
-        | ONLINE
+        (
+            filter_condition
+            | update_index_clauses
+            | parallel_clause
+            | allow_or_disallow CLUSTERING
+            | ONLINE
+        ) segment_attributes_clause?
     )*
     ;
 
