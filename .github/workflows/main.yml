@@ -113,6 +113,7 @@ jobs:
       run: |
          pip install _scripts/antlr4-tools
          pip show antlr4-tools
+         bash _scripts/preload-antlr4-jars.sh
     - name: Install JavaScript
       uses: actions/setup-node@v7.2.0
       with:
@@ -233,6 +234,7 @@ jobs:
       run: |
         pip install _scripts/antlr4-tools
         pip show antlr4-tools
+        bash _scripts/preload-antlr4-jars.sh
     - name: Install JavaScript
       uses: actions/setup-node@v7.2.0
       with:
@@ -350,6 +352,7 @@ jobs:
       run: |
          pip install _scripts/antlr4-tools
          pip show antlr4-tools
+         bash _scripts/preload-antlr4-jars.sh
     - name: Install Trash
       shell: bash
       run: |
