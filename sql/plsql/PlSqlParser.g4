@@ -5235,7 +5235,10 @@ exchange_table_partition
     ;
 
 coalesce_table_partition
-    : COALESCE PARTITION parallel_clause? (allow_or_disallow CLUSTERING)?
+    : COALESCE PARTITION update_index_clauses? (
+        parallel_clause (allow_or_disallow CLUSTERING)?
+        | allow_or_disallow CLUSTERING parallel_clause?
+    )?
     ;
 
 alter_interval_partition
