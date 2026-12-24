@@ -5185,13 +5185,34 @@ modify_table_partition
     ;
 
 split_table_partition
-    : SPLIT partition_extended_names (
-        AT '(' literal (',' literal)* ')' INTO '(' range_partition_desc (',' range_partition_desc)* ')'
-        | INTO '(' (
-            range_partition_desc (',' range_partition_desc)*
-            | list_partition_desc (',' list_partition_desc)*
-        ) ')'
-    ) (update_global_index_clause | update_index_clauses | ONLINE)?
+    : SPLIT (
+        partition_extended_names (
+            AT '(' literal (',' literal)* ')' (
+                INTO '(' range_partition_desc (',' range_partition_desc)* ')'
+            )?
+            | list_values_clause (INTO '(' list_partition_desc (',' list_partition_desc)* ')')?
+            | INTO '(' (
+                range_partition_desc (',' range_partition_desc)*
+                | list_partition_desc (',' list_partition_desc)*
+            ) ')'
+        )
+        | subpartition_extended_names (
+            (AT '(' literal (',' literal)* ')' | list_values_clause) (
+                INTO '(' individual_hash_subparts (',' individual_hash_subparts)* ')'
+            )?
+            | INTO '(' (
+                range_subpartition_desc (',' range_subpartition_desc)*
+                | list_subpartition_desc (',' list_subpartition_desc)*
+            ) ',' individual_hash_subparts ')'
+        )
+    ) (
+        update_global_index_clause
+        | update_index_clauses
+        | filter_condition
+        | parallel_clause
+        | allow_or_disallow CLUSTERING
+        | ONLINE
+    )*
     ;
 
 truncate_table_partition
