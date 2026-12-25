@@ -747,7 +747,7 @@ fragment Float:
 ;
 
 fragment String_:
-    '"' (Char | '\n' | '\t' | '\\' | '\'' | '\\' HexDigit HexDigit | '\\u{' HexDigit+ '}')* '"'
+    '"' (Char | '\\' Escape | '\\' HexDigit HexDigit | '\\u{' HexNum '}')* '"'
 ;
 
 fragment Name: '$' (Letter | Digit | '_' | Symbol)+;
@@ -762,7 +762,7 @@ fragment MFXX     : 'f' ('32' | '64');
 fragment SIGN     : 's' | 'u';
 fragment MEM_SIZE : '8' | '16' | '32';
 
-fragment Char        : ~["'\\\u0000-\u001f\u007f-\u00ff];
+fragment Char        : ~["\\\u0000-\u001f\u007f];
 fragment Ascii       : [\u0000-\u007f];
 fragment Ascii_no_nl : [\u0000-\u0009\u000b-\u007f];
 fragment Utf8Cont    : [\u0080-\u00bf];
