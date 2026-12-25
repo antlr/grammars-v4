@@ -1,30 +1,20 @@
 # antlr4-tools
 
-Tools to run antlr4 w/o needing to install java or antlr4! The only requirement is Python3, which is typically installed on all developer machines on all operating systems. 
+The repository's ANTLR command-line wrapper. Install it from the repository root with Python 3 and pip; the wrapper can install a Java runtime on first use if needed.
  
 ## Install
 
 ```bash
-$ pip install antlr4-tools
+$ pip install _scripts/antlr4-tools
 ```
 
-That creates `antlr4` and `antlr4-parse` executables. On Windows, of course, this doesn't just work. You need to add the `...\local-packages\python38\scripts` dir to your `PATH`, which itself might require a fun reboot or perhaps reinstall of the OS. haha.
+This creates `antlr4` and `antlr4-parse` executables. Make sure the directory where pip installs scripts is on `PATH`.
 
-### Windows-specific issues
+### Windows
 
-On Windows, the `pip` command doesn't just work---you need to add the `...\local-packages\python38\scripts` dir to your `PATH`, which itself might require a fun reboot.  If you use WSL on Windows, then the pip install will also properly at the scripts directly (if you run from bash shell).
+After installation, run `where.exe antlr4` to find the executable. If it is not found, add your Python installation's `Scripts` directory to `PATH`.
 
-
-1. Go to the Microsoft Store
-2. Search in Microsoft Store for Python
-3. Select the newest version of Python (3.10).
-4. Click the "Get" button. Store installs python and pip at "c:\Users...\AppData\Local\Microsoft\WindowsApps\python.exe" and "c:\Users...\AppData\Local\Microsoft\WindowsApps\pip.exe", respectively. And, it updates the search path immediately with the install.
-5. Open a "cmd" terminal.
-6. You can now type "python" and "pip", and "pip install antlr4-tools". 7. Unfortunately, it does not add that to the search path.
-7. Update the search path to contain `c:\Users...\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p8\LocalCache\local-packages\Python310\Scripts`. You may need to install MSYS2, then do a `find /c/ -name antlr4.exe 2> /dev/null` and enter that path.
-8. Or, you can set up an alias to antlr4.exe on that path.
-
-The good news is that the ANTLR4 Python tool downloads the ANTLR jar in a standard location, and you don't need to do that manually. It's also possible to go in a browser, go to python.org, and download the python package. But, it's likely you will need to update the path for antlr4.exe as before.
+The wrapper first downloads Maven Central's `antlr4-<version>-complete.jar`. If that fails, it tries the ANTLR website's `antlr-<version>-complete.jar` and saves either download as `~/.m2/repository/org/antlr/antlr4/<version>/antlr4-<version>-complete.jar`.
 
 ## First run will install Java and ANTLR
 
@@ -32,7 +22,7 @@ If needed, `antlr4` will download and install Java 11 and the latest ANTLR jar:
 
 ```bash
 $ antlr4 
-Downloading antlr4-4.11.1-complete.jar
+Cached antlr4-4.11.1-complete.jar from Maven Central
 ANTLR tool needs Java to run; install Java JRE 11 yes/no (default yes)? y
 Installed Java in /Users/parrt/.jre/jdk-11.0.15+10-jre; remove that dir to uninstall
 ANTLR Parser Generator  Version 4.11.1

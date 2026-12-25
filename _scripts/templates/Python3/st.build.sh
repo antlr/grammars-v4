@@ -24,8 +24,6 @@ source .venv/bin/activate
 <if(antlrng_tool)>
 npm init -y
 npm i antlr-ng
-<else>
-.venv/bin/pip install antlr4-tools
 <endif>
 
 .venv/bin/pip install -r requirements.txt
@@ -37,6 +35,10 @@ tsx $HOME/antlr-ng/cli/runner.ts --encoding <antlr_encoding> -Dlanguage=Python3 
 <elseif(antlr_is_dev)>
 java -jar "$JAR" -encoding <antlr_encoding> -Dlanguage=Python3 <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
 <else>
+if ! command -v antlr4 >/dev/null 2>&1; then
+  echo "antlr4 not found on PATH; install the repository's _scripts/antlr4-tools package." >&2
+  exit 1
+fi
 antlr4 -v $version -encoding <antlr_encoding> -Dlanguage=Python3 <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
 <endif>
 }>

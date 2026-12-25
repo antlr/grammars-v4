@@ -26,7 +26,7 @@ ANTLR_OUTPUT_DIRECTORY=$PROJECT_SRC_DIR/out
 function antlr_lib_info() {
     cat <<ANTLR_LIB
 Do the following:
-    - Download the ANTLR JAR file (check out https://repo1.maven.org/maven2/org/antlr/antlr4/).
+    - Download the ANTLR JAR file (check out https://repo.maven.apache.org/maven2/org/antlr/antlr4/).
     - Set the file path to ANTLR_JAVA_LIB: "export ANTLR_JAVA_LIB=<path/to/antlr/jar/file>".
 ANTLR_LIB
 }

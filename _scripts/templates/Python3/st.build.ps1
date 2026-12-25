@@ -29,8 +29,6 @@ python3 -m venv --copies .venv
 <if(antlrng_tool)>
 npm init -y
 npm i antlr-ng
-<else>
-<if(test.IsWindows)>.venv\Scripts\pip<else>.venv/bin/pip<endif> install antlr4-tools
 <endif>
 
 <tool_grammar_tuples:{x |
