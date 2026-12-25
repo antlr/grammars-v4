@@ -84,4 +84,4 @@ compiler accepts or rejects, are documented here:
   grammar allows any expression as a statement, which is a harmless
   over-acceptance for the purpose of parsing valid programs.
 
-Entry rule: `file`
+Entry rule: `compilationUnit`

@@ -4,7 +4,7 @@ options {
     tokenVocab = LuasingLexer;
 }
 
-file: NEWLINE* topLevelItem (NEWLINE+ topLevelItem)* NEWLINE* EOF;
+compilationUnit: NEWLINE* topLevelItem (NEWLINE+ topLevelItem)* NEWLINE* EOF;
 
 topLevelItem
     : namespaceDecl
