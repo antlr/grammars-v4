@@ -1,0 +1,56 @@
+syntax = "proto2";
+
+package library;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/descriptor.proto";
+
+enum Level {
+  LOW = 0;
+  HIGH = 1;
+}
+
+message Rule {
+  optional string text = 1;
+  optional double limit = 2;
+  optional Rule nested = 3;
+  repeated Level levels = 4;
+  repeated Rule rules = 5;
+  optional google.protobuf.Any detail = 6;
+  extensions 100 to 199;
+}
+
+extend Rule {
+  optional int32 weight = 100;
+  optional Rule fallback = 101;
+}
+
+extend google.protobuf.MessageOptions {
+  optional Rule rule = 50001;
+  optional string note = 50002;
+}
+
+// Values of options, see
+// https://protobuf.dev/reference/protobuf/textformat-spec/#fields
+message Book {
+  // String literals next to each other are one value.
+  option (note) = "A book "
+                  'of a shelf.';
+  option (rule) = {
+    text: "first " "second";
+    limit: -1.5,
+    // The colon in front of a message is optional.
+    nested { nested: { limit: -inf } }
+    levels: [LOW, HIGH]
+    levels: HIGH
+    rules: [{ text: "a" }, < text: "b" >]
+    rules < text: "c" >
+    rules []
+    // Names of extensions and of the message in an Any value.
+    [library.weight]: 3
+    [library.fallback] { text: "d" }
+    detail { [type.googleapis.com/library.Rule] { text: "e" } }
+  };
+
+  optional string name = 1;
+}

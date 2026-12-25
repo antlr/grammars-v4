@@ -2867,6 +2867,8 @@ constraint_state
         | (ENABLE | DISABLE)
         | (VALIDATE | NOVALIDATE)
         | using_index_clause
+        | exceptions_clause
+        | (DISABLE | VALIDATE | NOVALIDATE) (KEEP | DROP) INDEX
     )+
     ;
 
@@ -4349,8 +4351,24 @@ upgrade_table_clause
     : UPGRADE (NOT? INCLUDING DATA) column_properties
     ;
 
+// Any order, each option at most once: the database refuses a repeated option
 truncate_table
-    : TRUNCATE TABLE tableview_name ((PRESERVE | PURGE) (MATERIALIZED VIEW LOG)?)? ((DROP ALL? | REUSE) STORAGE)? CASCADE?
+    : TRUNCATE TABLE tableview_name (
+        (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)? (
+            (DROP ALL? | REUSE) STORAGE CASCADE?
+            | CASCADE ((DROP ALL? | REUSE) STORAGE)?
+        )?
+        | (DROP ALL? | REUSE) STORAGE (
+            (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)? CASCADE?
+            | CASCADE ((PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)?)?
+        )?
+        | CASCADE (
+            (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)? ((DROP ALL? | REUSE) STORAGE)?
+            | (DROP ALL? | REUSE) STORAGE (
+                (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)?
+            )?
+        )?
+    )?
     ;
 
 drop_table
@@ -5130,10 +5148,10 @@ alter_table_partitioning
 
 add_table_partition
     : ADD (
-        range_partition_desc
-        | list_partition_desc
+        range_partition_desc update_index_clauses? (',' range_partition_desc update_index_clauses?)*
+        | list_partition_desc update_index_clauses? (',' list_partition_desc update_index_clauses?)*
         | PARTITION partition_name? (TABLESPACE tablespace)? key_compression? UNUSABLE?
-    )
+    ) parallel_clause?
     ;
 
 drop_table_partition
@@ -5177,19 +5195,51 @@ subpartition_or_key_value
     ;
 
 modify_table_partition
-    : MODIFY (PARTITION | SUBPARTITION) partition_name ((ADD | DROP) list_values_clause)? (
-        ADD range_subpartition_desc
+    : MODIFY (PARTITION | SUBPARTITION) (
+        partition_name
+        | FOR '(' partition_key_value (',' partition_key_value)* ')'
+    ) ((ADD | DROP) list_values_clause)? (
+        ADD (
+            range_subpartition_desc (',' range_subpartition_desc)*
+            | list_subpartition_desc (',' list_subpartition_desc)*
+            | individual_hash_subparts
+        ) (update_index_clauses | parallel_clause | allow_or_disallow CLUSTERING)*
+        | COALESCE SUBPARTITION update_index_clauses? (
+            parallel_clause (allow_or_disallow CLUSTERING)?
+            | allow_or_disallow CLUSTERING parallel_clause?
+        )?
     )? (REBUILD? UNUSABLE LOCAL INDEXES)? shrink_clause?
     ;
 
 split_table_partition
-    : SPLIT partition_extended_names (
-        AT '(' literal (',' literal)* ')' INTO '(' range_partition_desc (',' range_partition_desc)* ')'
-        | INTO '(' (
-            range_partition_desc (',' range_partition_desc)*
-            | list_partition_desc (',' list_partition_desc)*
-        ) ')'
-    ) (update_global_index_clause | update_index_clauses | ONLINE)?
+    : SPLIT (
+        partition_extended_names (
+            AT '(' literal (',' literal)* ')' (
+                INTO '(' range_partition_desc (',' range_partition_desc)* ')'
+            )?
+            | list_values_clause (INTO '(' list_partition_desc (',' list_partition_desc)* ')')?
+            | INTO '(' (
+                range_partition_desc (',' range_partition_desc)*
+                | list_partition_desc (',' list_partition_desc)*
+            ) ')'
+        )
+        | subpartition_extended_names (
+            (AT '(' literal (',' literal)* ')' | list_values_clause) (
+                INTO '(' individual_hash_subparts (',' individual_hash_subparts)* ')'
+            )?
+            | INTO '(' (
+                range_subpartition_desc (',' range_subpartition_desc)*
+                | list_subpartition_desc (',' list_subpartition_desc)*
+            ) ',' individual_hash_subparts ')'
+        )
+    ) (
+        update_global_index_clause
+        | update_index_clauses
+        | filter_condition
+        | parallel_clause
+        | allow_or_disallow CLUSTERING
+        | ONLINE
+    )*
     ;
 
 truncate_table_partition
@@ -5198,14 +5248,24 @@ truncate_table_partition
     )? CASCADE? (update_index_clauses parallel_clause?)?
     ;
 
+// The syntax diagram puts CASCADE last, but Oracle rejects CASCADE after the index clause (ORA-14126).
 exchange_table_partition
-    : EXCHANGE PARTITION partition_name WITH TABLE tableview_name ((INCLUDING | EXCLUDING) INDEXES)? (
-        (WITH | WITHOUT) VALIDATION
+    : EXCHANGE (
+        PARTITION (partition_name | FOR '(' partition_key_value (',' partition_key_value)* ')')
+        | SUBPARTITION (
+            subpartition_name
+            | FOR '(' subpartition_key_value (',' subpartition_key_value)* ')'
+        )
+    ) WITH TABLE tableview_name ((INCLUDING | EXCLUDING) INDEXES)? ((WITH | WITHOUT) VALIDATION)? exceptions_clause? CASCADE? (
+        update_index_clauses parallel_clause?
     )?
     ;
 
 coalesce_table_partition
-    : COALESCE PARTITION parallel_clause? (allow_or_disallow CLUSTERING)?
+    : COALESCE PARTITION update_index_clauses? (
+        parallel_clause (allow_or_disallow CLUSTERING)?
+        | allow_or_disallow CLUSTERING parallel_clause?
+    )?
     ;
 
 alter_interval_partition
@@ -5217,11 +5277,13 @@ move_table_partition
         partition_extended_names (MAPPING TABLE)? table_partition_description
         | subpartition_extended_names indexing_clause? partitioning_storage_clause?
     ) (
-        filter_condition
-        | update_index_clauses
-        | parallel_clause
-        | allow_or_disallow CLUSTERING
-        | ONLINE
+        (
+            filter_condition
+            | update_index_clauses
+            | parallel_clause
+            | allow_or_disallow CLUSTERING
+            | ONLINE
+        ) segment_attributes_clause?
     )*
     ;
 
@@ -5722,7 +5784,7 @@ constraint_clauses
         CONSTRAINT constraint_name
         | PRIMARY KEY
         | UNIQUE '(' column_name (',' column_name)* ')'
-    ) constraint_state CASCADE?
+    ) constraint_state (CASCADE ((KEEP | DROP) INDEX)?)?
     | RENAME CONSTRAINT old_constraint_name TO new_constraint_name
     | drop_constraint_clause+
     ;
@@ -7142,6 +7204,7 @@ literal
     | numeric
     | numeric_negative
     | MAXVALUE
+    | DATE quoted_string
     ;
 
 numeric_function_wrapper

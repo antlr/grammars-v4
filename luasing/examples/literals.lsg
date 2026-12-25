@@ -1,0 +1,24 @@
+# Integer, real, text, template and array literals, plus sizeof.
+
+task main()
+make hexv: integer = 0xFF
+make binv: integer = 0b1010
+make big: u64 = 1_000_000
+make pi: real = 3.14159
+make tiny: real = 1.0e-3
+make name: text = "world"
+make greeting: text = """hello {1 + 2} world"""
+make values: integer[5] = [1, 2, 3, 4, 5]
+make sz: integer = sizeof(integer)
+make flag: boolean = true
+make other: boolean = false
+say(hexv)
+say(binv)
+say(big)
+say(pi)
+say(tiny)
+say(greeting)
+say(sz)
+say(flag)
+say(other)
+end

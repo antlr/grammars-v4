@@ -1,0 +1,19 @@
+# Pointers, address-of, dereference, and typed pointer parameters.
+
+record Node
+value: integer
+next: pointer[Node]
+end
+
+task bump(p: pointer[Node])
+*p = Node(99, null)
+end
+
+task main()
+make n: Node = Node(1, null)
+make p: pointer[Node] = &n
+bump(p)
+make raw: pointer = &n
+make v: integer = (*p).value
+say(v)
+end

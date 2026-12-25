@@ -1,0 +1,23 @@
+# Fixed-width integer types, const declarations, and casts.
+
+const page_size: u64 = 4096
+const max_retries: i32 = 10
+
+task clamp_byte(v: integer) -> u8
+give (v % 256) as u8
+end
+
+task main()
+make a: u8 = 200
+make b: u16 = 60000
+make c: u32 = 1000000
+make d: u64 = 1_000_000_000
+make e: i8 = -5
+make f: i16 = -1000
+make g: i32 = -100000
+make h: i64 = -1000000000
+make result: u8 = clamp_byte(300)
+say(result)
+say(page_size)
+say(max_retries)
+end

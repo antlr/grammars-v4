@@ -323,6 +323,7 @@
 				<module>lrc</module>
 				<module>ltl</module>
 				<module>lua</module>
+				<module>luasing</module>
 				<module>lucene</module>
 				<module>mad</module>
 				<module>makefile</module>
@@ -491,6 +492,7 @@
 				<module>telephone</module>
 				<module>terraform</module>
 				<module>thrift</module>
+				<module>tidal</module>
 				<module>tiny</module>
 				<module>tinybasic</module>
 				<module>tinyc</module>
@@ -568,7 +570,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-source-plugin</artifactId>
-						<version>3.4.0</version>
+						<version>3.5.0</version>
 						<executions>
 							<execution>
 								<id>attach-sources</id>
