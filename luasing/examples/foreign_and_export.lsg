@@ -1,0 +1,21 @@
+# Foreign (external) tasks, a Windows DLL import, and exported C-ABI entry
+# points.
+
+foreign task c_add(a: integer, b: integer) -> integer
+foreign task asm_popcount(x: integer) -> integer
+foreign "kernel32.dll" task GetTickCount() -> u32
+
+export task luasing_add(a: integer, b: integer) -> integer
+give a + b
+end
+
+export task luasing_scale(x: real, k: real) -> real
+give x * k
+end
+
+task main()
+make sum: integer = c_add(2, 3)
+make bits: integer = asm_popcount(255)
+say(sum)
+say(bits)
+end
