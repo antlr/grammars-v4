@@ -5179,8 +5179,19 @@ subpartition_or_key_value
     ;
 
 modify_table_partition
-    : MODIFY (PARTITION | SUBPARTITION) partition_name ((ADD | DROP) list_values_clause)? (
-        ADD range_subpartition_desc
+    : MODIFY (PARTITION | SUBPARTITION) (
+        partition_name
+        | FOR '(' partition_key_value (',' partition_key_value)* ')'
+    ) ((ADD | DROP) list_values_clause)? (
+        ADD (
+            range_subpartition_desc (',' range_subpartition_desc)*
+            | list_subpartition_desc (',' list_subpartition_desc)*
+            | individual_hash_subparts
+        ) (update_index_clauses | parallel_clause | allow_or_disallow CLUSTERING)*
+        | COALESCE SUBPARTITION update_index_clauses? (
+            parallel_clause (allow_or_disallow CLUSTERING)?
+            | allow_or_disallow CLUSTERING parallel_clause?
+        )?
     )? (REBUILD? UNUSABLE LOCAL INDEXES)? shrink_clause?
     ;
 
