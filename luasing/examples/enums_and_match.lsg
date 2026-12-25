@@ -1,0 +1,26 @@
+# Enum declarations, qualified members, and a match statement.
+
+enum Mode
+off
+on
+blinking = 5
+end
+
+alias State = Mode
+
+task describe(m: integer) -> text
+match m
+case Mode.off
+give "off"
+case Mode.on, State.blinking
+give "active"
+otherwise
+give "unknown"
+end
+end
+
+task main()
+say(describe(Mode.off))
+say(describe(Mode.on))
+say(describe(Mode.blinking))
+end
