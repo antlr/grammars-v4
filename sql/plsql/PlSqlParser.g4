@@ -4351,8 +4351,24 @@ upgrade_table_clause
     : UPGRADE (NOT? INCLUDING DATA) column_properties
     ;
 
+// Any order, each option at most once: the database refuses a repeated option
 truncate_table
-    : TRUNCATE TABLE tableview_name ((PRESERVE | PURGE) (MATERIALIZED VIEW LOG)?)? ((DROP ALL? | REUSE) STORAGE)? CASCADE?
+    : TRUNCATE TABLE tableview_name (
+        (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)? (
+            (DROP ALL? | REUSE) STORAGE CASCADE?
+            | CASCADE ((DROP ALL? | REUSE) STORAGE)?
+        )?
+        | (DROP ALL? | REUSE) STORAGE (
+            (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)? CASCADE?
+            | CASCADE ((PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)?)?
+        )?
+        | CASCADE (
+            (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)? ((DROP ALL? | REUSE) STORAGE)?
+            | (DROP ALL? | REUSE) STORAGE (
+                (PRESERVE | PURGE) ((MATERIALIZED VIEW | SNAPSHOT) LOG)?
+            )?
+        )?
+    )?
     ;
 
 drop_table
