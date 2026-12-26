@@ -1,0 +1,29 @@
+external integer CHOICE=4, WAIT = -5
+external real array MEAN(-6:6)
+
+external integer spec WAIT, CHOICE
+external real array spec MEAN(-6:6)
+
+external routine TRIAL(string(63) S)
+end
+
+integer function SHIFT(integer SYM)
+   result = SYM-32
+end
+
+external predicate LETTER(integer SYM)
+   true if 'A' <= SYM <= 'Z'
+   true if 'A' <= SHIFT(SYM) <= 'Z'
+   false
+end
+
+external predicate DIGIT(integer SYM)
+   true if '0' <= SYM <= '9'
+   false
+end
+
+external predicate ALPHANUM(integer SYM)
+   true if LETTER(SYM) or DIGIT(SYM)
+   false
+end
+end of file

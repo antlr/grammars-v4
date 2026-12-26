@@ -1,0 +1,7 @@
+$EUCLID(M,N):
+[1] R_M-N*IDIV(M,N)
+[2] IF R=0 THEN RETURN N
+[3] M_N; N_R; GOTO %1
+[4] $
+EUCLID(10,26)
+EUCLID(29,37)

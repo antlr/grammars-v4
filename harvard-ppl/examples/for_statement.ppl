@@ -1,0 +1,6 @@
+$FACT2(N;I):
+[1] FACT2_1.0
+[2] FOR I_1:N DOTHRU %3
+[3] FACT2_FACT2*I
+[4] $
+FACT2(12)

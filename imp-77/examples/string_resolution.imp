@@ -1,0 +1,13 @@
+string(20) S, T, U
+string(20) WHO, REST, LETTERS
+S -> T.(",").U
+WHO -> ("SIR ").WHO
+
+if WHO -> ("SIR ").WHO then REST = WHO
+S -> A.(WANTED).B
+S = A.B
+
+S -> T.("H").U
+S -> ("CD").U
+S -> T.("EF")
+S -> ("ABCDEF")

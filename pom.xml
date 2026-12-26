@@ -225,7 +225,6 @@
 				<module>dxf</module>
 				<module>dylan</module>
 				<module>ebnf</module>
-				<module>ecl</module>
 				<module>edif300</module>
 				<module>edifact</module>
 				<module>edn</module>
@@ -267,6 +266,8 @@
 				<module>guitartab</module>
                 <module>hals</module>
 				<module>harbour</module>
+				<module>harvard-ecl</module>
+				<module>harvard-ppl</module>
 				<module>hare</module>
 				<module>haskell</module>
 				<module>hexpat</module>
@@ -278,6 +279,7 @@
 				<module>icalendar</module>
 				<module>icon</module>
 				<module>idl</module>
+				<module>imp-77</module>
 				<module>inf</module>
 				<module>informix</module>
 				<module>infosapient</module>

@@ -1,0 +1,33 @@
+integer X, Y, A, P, Q, FLAG, COUNT, LIMIT
+
+if X = 0 start
+   FLAG = 1
+finish else start
+   FLAG = 2
+finish
+
+if X = 0 then P = 1 else P = 0
+
+if X = 0 start
+   FLAG = 1;  COUNT = 0
+else
+   FLAG = 2;  COUNT = -1
+finish
+
+if A = 0 start
+   P = 1;  Q = 2
+finish else if A < 0 start
+   P = -1;  Q = 2
+finish else start
+   P = 1;  Q = -2
+finish
+
+X = LIMIT if X > LIMIT
+
+if X = 0 then Y = 1 else Y = -1
+unless X = 0 then Y = -1 else Y = 1
+
+if 0 <= X <= 100 then FLAG = 1
+
+P = 1 and Q = 1 if X = 0
+if X = 0 then P = 1 and Q = 1

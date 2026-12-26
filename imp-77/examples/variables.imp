@@ -1,0 +1,16 @@
+integer J,K,COUNT
+real PRESSURE
+string(30) COUNTRY, TOWN
+integer array A(1:10),B,C(-4:10)
+real array Q(1:J+K, 1:J-K)
+integer name P
+integer array name AN
+X = Y
+A(P) = A(P)+1
+Y = BIT<<12
+PERSON = INITIALS.SURNAME
+J = 1
+N == A(J)
+J = 2
+N = 0
+PT(J) == A(4)

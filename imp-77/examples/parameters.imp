@@ -1,0 +1,30 @@
+routine spec SWOP(integer name P, Q)
+integer function spec MAX(integer array name A, integer F, T)
+predicate spec EQUIV(record(FM)name LEFT, RIGHT)
+
+integer L, M, N
+real R
+integer array V(-7:7)
+record (FM) ONE, TWO
+
+SWOP(L, M)
+SWOP(V(L), V(M))
+N = MAX(V, -1, 0)
+M = MAX(V, L, 7)
+N = M if EQUIV(ONE, TWO)
+
+routine TRY(routine R(integer X))
+   integer J
+   R(J) for J = 1, 1, 10
+end
+
+routine CHECK(routine P(routine Q(integer R)))
+end
+
+routine WORK(name REF)
+end
+
+integer X
+real Y
+string (15) Z
+READ(X); READ(Y); READ(Z)
