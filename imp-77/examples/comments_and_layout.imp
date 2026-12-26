@@ -1,0 +1,18 @@
+integer CASES, X, Y, P
+comment main loop starts here
+! return here on error
+
+CASES = CASES+1
+!  if CASES < 0 start
+!     NEWLINE
+!     stop
+!  finish
+CASES = CASES-1
+
+if X = Y then P = 1 c
+else P = 0
+
+include "ECSC17.LISTVARS"
+
+list
+endoflist
