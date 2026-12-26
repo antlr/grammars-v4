@@ -1,0 +1,53 @@
+;Macro definition, calls, nested macro arguments, default arguments, IRP,
+;and STOPI (Chapter 3).
+
+	DEFINE VMAG (A,B)
+	<MOVE 0,A
+	FMP 0
+	MOVE 1,A+1
+	FMP 1,1
+	FAD 1
+	MOVE 1,A+2
+	FMP 1,1
+	FAD 1
+	JSR FSQRT
+	MOVEM B>
+	VMAG VEC, LENGTH
+
+	DEFINE JFQ(A,B,C)
+	<MOVE [A]
+	CAMN B
+	JRST C>
+	JEQ<ADD 2,X>,B,INSTX
+
+	DEFINE PUNCH
+	<DATAO PIP,PUNBUF(4)>
+	PUNCH
+
+	DEFINE L(A,B)<3*<B-A+1>>
+
+	DEFINE TYPE(A,%B)
+	<JSR TYPEOUT
+	JRST %B
+	SIXBIT/A/
+	%B:>
+	TYPE HELLO
+	TYPE HELLO,BX
+
+	DEFINE FOO (A,B,C)
+	<EXP A,B,C>
+	FOO(1)
+
+	DEFINE FOO1 (A,B<222>, <<333>>)
+	<EXP A,B,C>
+	FOO1 (1)
+
+	DEFINE DOEACH(A),
+	<IRP A
+	<A>>
+	DOEACH<ALPHA,BETA,GAMMA>
+
+	DEFINE CONVERT (A)
+	<IRP A<IFE K-A,<STOPI
+	CONV1 A>>>
+	CONVERT 0,1,2,3,4,5,6,7

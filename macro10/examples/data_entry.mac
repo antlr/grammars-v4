@@ -1,0 +1,10 @@
+;DEC/OCT local-radix data, RADIX50/SQUOZE, EXP, and the Z (zero word)
+;pseudo-ops.
+
+	DEC 10,4.5,3.1416,6.03E-26,3
+	OCT 7,10,17
+	RADIX50 0,SYM
+	SQUOZE 0,SYM
+	EXP X,4, 65,HALF,B+362-A
+	Z 3,
+LABEL:	Z

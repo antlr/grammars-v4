@@ -1,0 +1,12 @@
+;RELOC/LOC address-mode switching and PHASE/DEPHASE relocation-before-
+;execution, and the two-segment pseudo-ops.
+
+	RELOC 400000
+	RELOC 0
+	LOC 200
+	HISEG
+	TWOSEG
+LOOPX:	PHASE 11
+LOOP:	MOVN A (X)
+	FMP MPYR
+	DEPHASE

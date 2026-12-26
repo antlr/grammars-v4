@@ -326,6 +326,7 @@
 				<module>lua</module>
 				<module>luasing</module>
 				<module>lucene</module>
+				<module>macro10</module>
 				<module>mad</module>
 				<module>makefile</module>
 				<module>maml</module>

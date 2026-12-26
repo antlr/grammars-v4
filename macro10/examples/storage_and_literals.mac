@@ -1,0 +1,19 @@
+;Storage reservation, program control statements, and literals.
+
+MATRIX:	ARRAY FOO[2*3]
+	VAR
+	LIT
+	PRGEND
+	PASS2
+	PURGE SOLV,SOLV
+	XPUNGE
+	SUPPRESS SYM1,SYM2
+	ASUPPRESS SYM3
+	MLON
+	MLOFF
+LDB1:	LDB 4,BP
+BP:	POINT 10,A+3,14
+	PUSH 17,[0]
+	MOVE L,[3,14]
+MATRIX2:BLOCK N*M
+	END START

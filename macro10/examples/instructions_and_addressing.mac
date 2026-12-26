@@ -1,0 +1,8 @@
+;Primary instruction format, indirection, indexing, and I/O instructions.
+
+LABEL:	ADD AC17,@TEMP(XR)		;STATEMENT EXAMPLE
+TOTAL:	ADD AC1,TAG
+	MOVSI	AC,(1.0)
+	MOVSI	AC,(SIXBIT /DSK/)
+READ:	DATAI PTR,@NUM(4)
+	MOVEI X,L(FIRST,LAST)

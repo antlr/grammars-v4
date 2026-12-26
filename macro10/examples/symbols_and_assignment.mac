@@ -1,0 +1,18 @@
+;Direct assignment, global/external declarations, and the location counter.
+
+	RADIX 10
+ALPHA= 5
+BETA= 17
+GAMMA= BETA
+FLAG=: 200
+FLAG==:200
+	EXTERN FLAG
+	MOVE 0,FLAG##
+	JRST .-2
+B= 65+X11-3
+	MULI AC1+7,RHO/31
+	MOVE A+3,BETA-5
+TAG:	TRO 3,1+A&C
+	A+B/5
+GAB:	ADD 3,TEMP#
+	INTEGER TEMP,FOO,BAR

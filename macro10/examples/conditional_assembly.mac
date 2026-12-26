@@ -1,0 +1,16 @@
+;Conditional-assembly pseudo-ops (section 2.7).
+
+	IFE N, <ADD 1,X>
+	IFG N, <ADD 1,X>
+	IFGE N, <ADD 1,X>
+	IFL N, <ADD 1,X>
+	IFLE N, <ADD 1,X>
+	IFN N, <ADD 1,X>
+	IF1, <ADD 1,X>
+	IF2, <ADD 1,X>
+	IFDEF SYMBOL, <ADD 1,X>
+	IFNDEF SYMBOL, <ADD 1,X>
+	IFIDN <A-Z> <A-Z>,<ADD 1,X>
+	IFDIF <A-Z> <A-Z>,<ADD 1,X>
+	IFB <...>,<ADD 1,X>
+	IFNB <...>,<ADD 1,X>
