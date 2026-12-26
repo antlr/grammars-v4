@@ -15,6 +15,7 @@ fi
 JAR=$(ls "$ANTLR4_DEV_DIR"/tool/target/antlr4-*-complete.jar | tail -1)
 <else>
 version=`grep antlr4-python3-runtime requirements.txt | awk -F= '{print $3}' | tr -d '\r' | tr -d '\n'`
+export ANTLR4_TOOLS_ANTLR_VERSION="$version"
 <endif>
 
 if [ "${ANTLR_GENERATION_ONLY:-0}" != "1" ]; then
@@ -39,7 +40,7 @@ if ! command -v antlr4 >/dev/null 2>&1; then
   echo "antlr4 not found on PATH; install the repository's _scripts/antlr4-tools package." >&2
   exit 1
 fi
-antlr4 -v $version -encoding <antlr_encoding> -Dlanguage=Python3 <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
+antlr4 -encoding <antlr_encoding> -Dlanguage=Python3 <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
 <endif>
 }>
 
