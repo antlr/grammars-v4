@@ -225,6 +225,7 @@
 				<module>dxf</module>
 				<module>dylan</module>
 				<module>ebnf</module>
+				<module>ecl</module>
 				<module>edif300</module>
 				<module>edifact</module>
 				<module>edn</module>
