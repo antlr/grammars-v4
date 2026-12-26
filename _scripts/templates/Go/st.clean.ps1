@@ -1,16 +1,15 @@
 # Generated from trgen <version>
-$(& Remove-Item *.interp -Recurse -Force ) 2>&1 | Out-Null
-$files = New-Object System.Collections.Generic.List[string]
+# Clean generated files without invoking an ANTLR tool.
+function Clear-GeneratedGrammar([string]$stem) {
+    $base = $stem.ToLowerInvariant() -replace "(parser|lexer)$", ""
+    foreach ($dir in @(".", "parser")) {
+        $names = @("${stem}.tokens", "${stem}.interp", "${base}_lexer.go", "${base}_parser.go", "${base}_listener.go", "${base}_base_listener.go", "${base}_visitor.go", "${base}_base_visitor.go") |
+            ForEach-Object { Join-Path $dir $_ }
+        Remove-Item -LiteralPath $names -Force -ErrorAction SilentlyContinue
+    }
+}
 <tool_grammar_tuples:{x |
-$f = java -jar "<antlr_tool_path>" -depend -encoding <antlr_encoding> -Dlanguage=Go <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
-foreach ($s in $f) {
-    $j = $s.Split(" ")[0]
-    $files.Add($j)
-\}
-foreach ($f in $files)
-{
-    $(& Remove-Item $f -Force ) 2>&1 | Out-Null
-\}
+Clear-GeneratedGrammar "<x.GrammarName>"
 } >
-$(& Remove-Item ./<if(os_win)>Test.exe<else>Test<endif> -Force ) 2>&1 | Out-Null
+Remove-Item -LiteralPath ./<if(os_win)>Test.exe<else>Test<endif> -Force -ErrorAction SilentlyContinue
 exit 0

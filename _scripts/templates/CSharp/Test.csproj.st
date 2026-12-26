@@ -11,6 +11,8 @@
 } >  \</ItemGroup>
   \<ItemGroup>
     \<PackageReference Include="UTF.Unknown" Version="2.6.0" />
+    <! antlr_is_dev is true when trgen uses --antlr-version dev; it is false for --antlr-version 4.13.2 (or any other value). !>
+    <! antlr_dev_dir is the parent directory set by 'trgen --antlr-dev-dir PATH' (default: ~/.antlr4-dev). !>
 <if(antlr_is_dev)>
     \<Reference Include="Antlr4.Runtime.Standard">
       \<HintPath>$(ANTLR4_CS_DLL)\</HintPath>

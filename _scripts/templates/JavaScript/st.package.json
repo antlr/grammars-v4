@@ -1,7 +1,7 @@
 {
   "name": "i",
   "version": "1.0.0",
-  "description": "",
+  "description": "Generated JavaScript parser test application",
   "main": "Test.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

@@ -96,7 +96,7 @@ rm -rf `find . -name 'Generated*' -type d`
 # Parse args, and update computation to perform.
 order="grammars"
 additional=()
-antlr4jar=/tmp/antlr4-complete.jar
+antlr4jar=""
 while getopts 'agthf' opt; do
     case "$opt" in
         a)
@@ -376,7 +376,9 @@ do
 
     if [ "$target" == "ambiguity" ]
     then
-        dotnet trash gen -t CSharp --template-sources-directory "$full_path_templates" --antlr-tool-path $antlr4jar
+        trgen_opts=(-t CSharp --template-sources-directory "$full_path_templates")
+        [[ -n "$antlr4jar" ]] && trgen_opts+=(--antlr-tool-path "$antlr4jar")
+        dotnet trash gen "${trgen_opts[@]}"
         if [ $? -ne 0 ]
         then
             echo "::warning file=$testname,line=0,col=0,endColumn=0::Cannot test ambiguity, non-zero return from trgen."

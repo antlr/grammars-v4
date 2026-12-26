@@ -4,6 +4,8 @@ if [ "${ANTLR_GENERATION_ONLY:-0}" = "1" ]; then set -x; fi
 
 if [ -f transformGrammar.py ]; then python3 transformGrammar.py ; fi
 
+# antlr_is_dev is true when trgen uses --antlr-version dev; it is false for --antlr-version 4.13.2 (or any other value).
+# antlr_dev_dir is the parent directory set by 'trgen --antlr-dev-dir PATH' (default: ~/.antlr4-dev).
 <if(antlr_is_dev)>
 ANTLR4_DEV_DIR=<antlr_dev_dir>/antlr4
 if [ ! -d "$ANTLR4_DEV_DIR/.git" ]; then
@@ -16,7 +18,7 @@ JAR=$(ls "$ANTLR4_DEV_DIR"/tool/target/antlr4-*-complete.jar | tail -1)
 # to manually look at the version in package.json and extract the
 # version number. We can then use this with antlr4 to generate the
 # parser and lexer.
-version=`grep antlr4 package.json | awk '{print $2}' | tr -d '"' | tr -d ',' | tr -d '\r' | tr -d '\n'`
+version=`awk -F '"' '/^[[:space:]]*"antlr4"[[:space:]]*:/ { print $4; exit }' package.json | tr -d '\r'`
 <endif>
 
 <tool_grammar_tuples:{x |

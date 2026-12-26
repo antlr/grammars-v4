@@ -126,7 +126,7 @@ set -- "${_args[@]}"
 # Parse args, and update computation to perform.
 order="targets"
 additional=()
-antlr4jar=/tmp/antlr4-complete.jar
+antlr4jar=""
 while getopts 'agthfj:' opt; do
     case "$opt" in
         a)
@@ -413,7 +413,8 @@ run_pair()
 
     if [ $quiet != "true" ]; then echo "Generating driver for $testname."; fi
     build_start=$(date +"%s")
-    trgen_opts=(-t "$target" -o "$pair_dir/" --template-sources-directory "$full_path_templates" --antlr-tool-path "$antlr4jar")
+    trgen_opts=(-t "$target" -o "$pair_dir/" --template-sources-directory "$full_path_templates")
+    [[ -n "$antlr4jar" ]] && trgen_opts+=(--antlr-tool-path "$antlr4jar")
     [[ -n "$antlr_version" ]] && trgen_opts+=(--antlr-version "$antlr_version")
     gen_output=$(dotnet trash gen "${trgen_opts[@]}" 2>&1)
     gen_status=$?

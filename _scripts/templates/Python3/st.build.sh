@@ -4,6 +4,8 @@ if [ "${ANTLR_GENERATION_ONLY:-0}" = "1" ]; then set -x; fi
 
 if [ -f transformGrammar.py ]; then python3 transformGrammar.py ; fi
 
+# antlr_is_dev is true when trgen uses --antlr-version dev; it is false for --antlr-version 4.13.2 (or any other value).
+# antlr_dev_dir is the parent directory set by 'trgen --antlr-dev-dir PATH' (default: ~/.antlr4-dev).
 <if(antlr_is_dev)>
 ANTLR4_DEV_DIR=<antlr_dev_dir>/antlr4
 if [ ! -d "$ANTLR4_DEV_DIR/.git" ]; then
@@ -22,8 +24,6 @@ source .venv/bin/activate
 <if(antlrng_tool)>
 npm init -y
 npm i antlr-ng
-<else>
-.venv/bin/pip install antlr4-tools
 <endif>
 
 .venv/bin/pip install -r requirements.txt
@@ -35,6 +35,10 @@ tsx $HOME/antlr-ng/cli/runner.ts --encoding <antlr_encoding> -Dlanguage=Python3 
 <elseif(antlr_is_dev)>
 java -jar "$JAR" -encoding <antlr_encoding> -Dlanguage=Python3 <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
 <else>
+if ! command -v antlr4 >/dev/null 2>&1; then
+  echo "antlr4 not found on PATH; install the repository's _scripts/antlr4-tools package." >&2
+  exit 1
+fi
 antlr4 -v $version -encoding <antlr_encoding> -Dlanguage=Python3 <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget>
 <endif>
 }>

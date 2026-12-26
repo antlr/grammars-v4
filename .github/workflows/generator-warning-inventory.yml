@@ -10,6 +10,7 @@ on:
       - '_scripts/collect-generator-diagnostics.py'
       - '_scripts/test-collect-generator-diagnostics.py'
       - '_scripts/test.sh'
+      - '_scripts/preload-antlr4-jars.sh'
       - '_scripts/templates/**/st.build.sh'
       - '_scripts/templates/Cpp/cmake/st.FindANTLR.cmake'
 
@@ -57,6 +58,7 @@ jobs:
       run: |
         python -m ensurepip --upgrade
         pip install _scripts/antlr4-tools
+        bash _scripts/preload-antlr4-jars.sh
         dotnet tool restore
         npm install --global tsx typescript
     - name: Install pinned antlr-ng

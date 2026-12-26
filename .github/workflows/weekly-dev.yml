@@ -43,6 +43,7 @@ jobs:
         python -m ensurepip --upgrade
         pip install _scripts/antlr4-tools
         pip show antlr4-tools
+        bash _scripts/preload-antlr4-jars.sh
     - name: Install Trash
       shell: bash
       run: |

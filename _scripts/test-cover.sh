@@ -96,7 +96,7 @@ rm -rf `find . -name 'Generated*' -type d`
 # Parse args, and update computation to perform.
 order="grammars"
 additional=()
-antlr4jar=/tmp/antlr4-complete.jar
+antlr4jar=""
 while getopts 'agthf' opt; do
     case "$opt" in
         a)
@@ -348,7 +348,9 @@ do
     # Generate driver source code.
 
     if [ $quiet != "true" ]; then echo "Generating driver for $testname."; fi
-    bad=`dotnet trash gen -t "$target" --template-sources-directory "$full_path_templates" --antlr-tool-path $antlr4jar 2> /dev/null`
+    trgen_opts=(-t "$target" --template-sources-directory "$full_path_templates")
+    [[ -n "$antlr4jar" ]] && trgen_opts+=(--antlr-tool-path "$antlr4jar")
+    bad=$(dotnet trash gen "${trgen_opts[@]}" 2> /dev/null)
     for i in $bad; do failed+=( "$testname/$target" ); done
 
     for d in `echo Generated-$target-* Generated-$target`
