@@ -1,0 +1,18 @@
+;BYTE/POINT byte-pointer handling, IOWD/XWD half-word pseudo-ops, and
+;ASCII/ASCIZ/SIXBIT text.
+
+AA:	BYTE (6)5
+AB:	POINT 6,AA,5
+AC:	POINT 6,AA
+START:	LDB 3,AB
+	ILDB 3,AC
+	BYTE (12)5,177,N
+	BYTE (6)5(14)NT(3)6,2,5
+	BYTE (18),5
+	BYTE (7)"A"
+	IOWD 6,256
+	XWD A,B
+	XWD SUM+2,DES+5
+	ASCII "AXE"
+	ASCIZ/"AXE"/
+	SIXBIT/TEXT/
