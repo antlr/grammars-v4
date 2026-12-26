@@ -1,0 +1,6 @@
+X_3 ... this is a comment on an assignment
+$FACT(N):
+[1] FACT_1.0 ... set up the accumulator
+[2] FOR I_1:N DO FACT_FACT*I ... multiply in each factor
+[3] $
+FACT(5) ... compute five factorial
