@@ -1,0 +1,7 @@
+BEGIN
+DECL a, c: INT;
+DECL b: REAL LIKE 0.0;
+DECL p: REF SHARED q;
+DECL flag: BOOL BYVAL TRUE;
+a <- c
+END;
