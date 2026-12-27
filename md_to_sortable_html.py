@@ -168,6 +168,21 @@ def render_sortable_table(tbl, table_id, export_name):
     numeric_cols = [hdr not in ('Combined', 'Left-Factorable') and is_numeric_col(rows, i)
                     for i, hdr in enumerate(headers)]
 
+    main_metric = 'TTCSharp' if 'TTCSharp (s)' in headers else 'PRCSharp'
+    interpreter_metric = 'TTAllStar' if main_metric.startswith('TT') else 'PRAllStar'
+    examples = [
+        ('SQL grammars',
+         f'select(`Grammar Name`, {main_metric}, Ambiguities) '
+         'where `Grammar Name` =~ "^sql/"'),
+        ('Ambiguities',
+         'select(`Grammar Name`, Ambiguities, Coverage) where Ambiguities > 0'),
+        ('Low coverage without actions',
+         'select(`Grammar Name`, Coverage, Actions) where Coverage < 50 && Actions = 0'),
+        ('Unavailable interpreter metric',
+         f'select(`Grammar Name`, {interpreter_metric}, Actions) '
+         f'where {interpreter_metric} is missing'),
+    ]
+
     out = ('<form id="table-query" class="table-query">\n'
            '<label for="query-expression">Query Results</label>\n'
            '<textarea id="query-expression" rows="2" spellcheck="false" '
@@ -181,7 +196,12 @@ def render_sortable_table(tbl, table_id, export_name):
            'Metric comparisons use the mean before ±. Hidden columns remain queryable. '
            'Apply updates the URL for sharing.</p>\n'
            '</form>\n'
-           f'<table id="{h(table_id)}" data-sortable="true" '
+           '<nav class="query-examples" aria-label="Example table queries">Example selections: ')
+    out += ' · '.join(
+        f'<a href="#select={quote(expression, safe="")}" title="{h(expression, quote=True)}">'
+        f'{h(label)}</a>' for label, expression in examples)
+    out += ('</nav>\n'
+            f'<table id="{h(table_id)}" data-sortable="true" '
             f'data-export-name="{h(export_name)}">\n<thead><tr>\n')
     for i, hdr in enumerate(headers):
         cls = ' class="row-number"' if hdr == 'Number' else ''
@@ -239,6 +259,7 @@ out = f"""<!DOCTYPE html>
   .table-query textarea {{ flex: 1 1 38em; font: 0.9em monospace; padding: 0.4em; }}
   .table-query button {{ padding: 0.3em 0.8em; cursor: pointer; }}
   .table-query p {{ flex-basis: 100%; margin: 0; color: #555; font-size: 0.85em; }}
+  .query-examples {{ margin: 0.5em 0 0.9em; font-size: 0.9em; }}
   #query-status.query-error {{ color: #9e2525; }}
   #perf-table tr.query-hidden {{ display: none; }}
   #perf-table th {{ cursor: grab; user-select: none; }}

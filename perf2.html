@@ -17,6 +17,7 @@
   .table-query textarea { flex: 1 1 38em; font: 0.9em monospace; padding: 0.4em; }
   .table-query button { padding: 0.3em 0.8em; cursor: pointer; }
   .table-query p { flex-basis: 100%; margin: 0; color: #555; font-size: 0.85em; }
+  .query-examples { margin: 0.5em 0 0.9em; font-size: 0.9em; }
   #query-status.query-error { color: #9e2525; }
   #perf-table tr.query-hidden { display: none; }
   #perf-table th { cursor: grab; user-select: none; }
@@ -84,6 +85,7 @@
 <span id="query-status" role="status" aria-live="polite"></span>
 <p>Use <code>select(...)</code> for columns and <code>where</code> for rows. Comparisons: <code>= != =~ &gt; &gt;= &lt; &lt;= between ... and ... is missing</code>; combine them with <code>not</code>, <code>&amp;&amp;</code>, <code>||</code>, and parentheses. Metric comparisons use the mean before ±. Hidden columns remain queryable. Apply updates the URL for sharing.</p>
 </form>
+<nav class="query-examples" aria-label="Example table queries">Example selections: <a href="#select=select%28%60Grammar%20Name%60%2C%20PRCSharp%2C%20Ambiguities%29%20where%20%60Grammar%20Name%60%20%3D~%20%22%5Esql%2F%22" title="select(`Grammar Name`, PRCSharp, Ambiguities) where `Grammar Name` =~ &quot;^sql/&quot;">SQL grammars</a> · <a href="#select=select%28%60Grammar%20Name%60%2C%20Ambiguities%2C%20Coverage%29%20where%20Ambiguities%20%3E%200" title="select(`Grammar Name`, Ambiguities, Coverage) where Ambiguities &gt; 0">Ambiguities</a> · <a href="#select=select%28%60Grammar%20Name%60%2C%20Coverage%2C%20Actions%29%20where%20Coverage%20%3C%2050%20%26%26%20Actions%20%3D%200" title="select(`Grammar Name`, Coverage, Actions) where Coverage &lt; 50 &amp;&amp; Actions = 0">Low coverage without actions</a> · <a href="#select=select%28%60Grammar%20Name%60%2C%20PRAllStar%2C%20Actions%29%20where%20PRAllStar%20is%20missing" title="select(`Grammar Name`, PRAllStar, Actions) where PRAllStar is missing">Unavailable interpreter metric</a></nav>
 <table id="perf-table" data-sortable="true" data-export-name="perf2">
 <thead><tr>
   <th class="row-number" data-column-key="Number" data-numeric="true" draggable="true" tabindex="0" aria-sort="none">Number</th>
@@ -838,11 +840,12 @@
   const queryInput = document.getElementById('query-expression');
   const queryStatus = document.getElementById('query-status');
   function queryFromUrl() {
-    return new URLSearchParams(window.location.hash.slice(1)).get('query');
+    const parameters = new URLSearchParams(window.location.hash.slice(1));
+    return parameters.get('select') ?? parameters.get('query');
   }
   function updateQueryUrl(expression) {
     const url = new URL(window.location.href);
-    url.hash = expression ? new URLSearchParams({query: expression}).toString() : '';
+    url.hash = expression ? new URLSearchParams({select: expression}).toString() : '';
     window.history.replaceState(null, '', url);
   }
   function resetQuery(updateUrl = true) {

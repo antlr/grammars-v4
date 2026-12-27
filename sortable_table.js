@@ -82,11 +82,12 @@
   const queryInput = document.getElementById('query-expression');
   const queryStatus = document.getElementById('query-status');
   function queryFromUrl() {
-    return new URLSearchParams(window.location.hash.slice(1)).get('query');
+    const parameters = new URLSearchParams(window.location.hash.slice(1));
+    return parameters.get('select') ?? parameters.get('query');
   }
   function updateQueryUrl(expression) {
     const url = new URL(window.location.href);
-    url.hash = expression ? new URLSearchParams({query: expression}).toString() : '';
+    url.hash = expression ? new URLSearchParams({select: expression}).toString() : '';
     window.history.replaceState(null, '', url);
   }
   function resetQuery(updateUrl = true) {
