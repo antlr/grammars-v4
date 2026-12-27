@@ -3,18 +3,25 @@
   const tools = document.querySelector('.table-tools');
   if (!table || !tools) return;
 
+  const query = window.PerfTableQuery;
   const headers = Array.from(table.tHead.rows[0].cells);
   const numberHeader = headers.find(th => th.textContent.trim() === 'Number');
+  const checkboxes = Array.from(document.querySelectorAll('#column-key input[data-column-key]'));
+  // Preserve values under their original column names before sorting or dragging
+  // changes cell positions. Column visibility never changes this source data.
+  const sourceRows = Array.from(table.tBodies[0].rows, row => ({
+    row,
+    values: Object.fromEntries(headers.map((header, index) =>
+      [query.columnKey(header.textContent), row.cells[index].textContent.trim()]))
+  }));
+  let queryColumns = null;
   let sortedHeader = null;
   let direction = 1;
   let draggedHeader = null;
   let suppressSortUntil = 0;
 
   function metricValue(text) {
-    const value = text.trim();
-    if (!value || value.includes('n.a.')) return null;
-    const match = value.match(/^([\d.]+(?:e[+\-]\d+)?)/i);
-    return match ? Number(match[1]) : null;
+    return query.measuredValue(text);
   }
 
   function recolorMetrics() {
@@ -24,6 +31,7 @@
     ];
     for (const row of table.tBodies[0].rows) {
       for (const cell of row.cells) cell.classList.remove('metric-best', 'metric-worst');
+      if (row.classList.contains('query-hidden')) continue;
       for (const group of metricGroups) {
         const values = headers.flatMap(header => {
           if (header.classList.contains('column-hidden') ||
@@ -48,21 +56,61 @@
     }
   }
 
-  function setColumnVisible(key, visible) {
-    const header = headers.find(item => item.dataset.columnKey === key);
-    if (!header) return;
-    const index = header.cellIndex;
-    for (const row of table.rows) {
-      row.cells[index].classList.toggle('column-hidden', !visible);
+  function applyColumnVisibility() {
+    for (const header of headers) {
+      const key = query.columnKey(header.textContent);
+      const checkbox = checkboxes.find(item => item.dataset.columnKey === header.dataset.columnKey);
+      const visible = queryColumns ? queryColumns.has(key) : !checkbox || checkbox.checked;
+      for (const row of table.rows) {
+        row.cells[header.cellIndex].classList.toggle('column-hidden', !visible);
+      }
     }
     recolorMetrics();
   }
 
-  document.querySelectorAll('#column-key input[data-column-key]').forEach(input => {
-    input.addEventListener('change', () =>
-      setColumnVisible(input.dataset.columnKey, input.checked));
+  checkboxes.forEach(input => input.addEventListener('change', applyColumnVisibility));
+
+  function renumberRows() {
+    let number = 0;
+    for (const row of table.tBodies[0].rows) {
+      if (numberHeader) row.cells[numberHeader.cellIndex].textContent =
+        row.classList.contains('query-hidden') ? '' : String(++number);
+    }
+  }
+
+  const queryForm = document.getElementById('table-query');
+  const queryInput = document.getElementById('query-expression');
+  const queryStatus = document.getElementById('query-status');
+  function resetQuery() {
+    queryInput.value = '';
+    queryColumns = null;
+    sourceRows.forEach(item => item.row.classList.remove('query-hidden'));
+    checkboxes.forEach(input => { input.disabled = false; });
+    applyColumnVisibility();
+    renumberRows();
+    queryStatus.classList.remove('query-error');
+    queryStatus.textContent = `${sourceRows.length} rows`;
+  }
+  queryForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!queryInput.value.trim()) { resetQuery(); return; }
+    try {
+      const result = query.parse(queryInput.value, headers.map(header => header.textContent.trim()));
+      const matched = sourceRows.map(item => query.evaluate(result.predicate, item.values));
+      queryColumns = result.columns ? new Set(result.columns) : null;
+      sourceRows.forEach((item, index) => item.row.classList.toggle('query-hidden', !matched[index]));
+      checkboxes.forEach(input => { input.disabled = queryColumns !== null; });
+      applyColumnVisibility();
+      renumberRows();
+      queryStatus.classList.remove('query-error');
+      queryStatus.textContent = `${matched.filter(Boolean).length} of ${sourceRows.length} rows`;
+    } catch (error) {
+      queryStatus.classList.add('query-error');
+      queryStatus.textContent = error.message;
+    }
   });
-  recolorMetrics();
+  document.getElementById('query-reset').addEventListener('click', resetQuery);
+  resetQuery();
 
   function parseValue(text, numeric) {
     const value = text.trim();
@@ -91,10 +139,10 @@
       const right = parseValue(b.cells[column].textContent, numeric);
       return left < right ? -direction : left > right ? direction : 0;
     });
-    rows.forEach((row, index) => {
+    rows.forEach(row => {
       body.appendChild(row);
-      if (numberHeader) row.cells[numberHeader.cellIndex].textContent = String(index + 1);
     });
+    renumberRows();
   }
 
   function clearDropMarks() {
@@ -150,7 +198,8 @@
     const visibleIndices = Array.from(table.tHead.rows[0].cells)
       .flatMap((cell, index) => cell.classList.contains('column-hidden') ? [] : [index]);
     const headerRow = visibleIndices.map(index => table.tHead.rows[0].cells[index].textContent.trim());
-    const rows = Array.from(table.tBodies[0].rows, row =>
+    const rows = Array.from(table.tBodies[0].rows)
+      .filter(row => !row.classList.contains('query-hidden')).map(row =>
       visibleIndices.map(index => row.cells[index].textContent.trim()));
     return [headerRow, ...rows];
   }

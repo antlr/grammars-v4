@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Convert a Markdown file with tables into an HTML page.
-The Results table is sortable; the column key controls its visible columns."""
+"""Convert a Markdown file with tables into a sortable, queryable HTML page."""
 import re, sys, html as html_mod
 from pathlib import Path
 from urllib.parse import quote
@@ -169,7 +168,19 @@ def render_sortable_table(tbl, table_id, export_name):
     numeric_cols = [hdr not in ('Combined', 'Left-Factorable') and is_numeric_col(rows, i)
                     for i, hdr in enumerate(headers)]
 
-    out = (f'<table id="{h(table_id)}" data-sortable="true" '
+    out = ('<form id="table-query" class="table-query">\n'
+           '<label for="query-expression">Query Results</label>\n'
+           '<textarea id="query-expression" rows="2" spellcheck="false" '
+           'placeholder="select(`Grammar Name`, TTCSharp) where TTCSharp >= 1"></textarea>\n'
+           '<button type="submit">Apply</button>\n'
+           '<button type="button" id="query-reset">Reset</button>\n'
+           '<span id="query-status" role="status" aria-live="polite"></span>\n'
+           '<p>Use <code>select(...)</code> for columns and <code>where</code> for rows. '
+           'Comparisons: <code>= != =~ &gt; &gt;= &lt; &lt;= between ... and ... is missing</code>; '
+           'combine them with <code>not</code>, <code>&amp;&amp;</code>, <code>||</code>, and parentheses. '
+           'Metric comparisons use the mean before ±. Hidden columns remain queryable.</p>\n'
+           '</form>\n'
+           f'<table id="{h(table_id)}" data-sortable="true" '
             f'data-export-name="{h(export_name)}">\n<thead><tr>\n')
     for i, hdr in enumerate(headers):
         cls = ' class="row-number"' if hdr == 'Number' else ''
@@ -185,9 +196,10 @@ def render_sortable_table(tbl, table_id, export_name):
             if i in classes else f'<td>{render_cell(tbl, i, c)}</td>'
             for i, c in enumerate(row)) + '</tr>\n'
     out += '</tbody>\n</table>\n'
-    out += '<script>\n' + SORTABLE_JS + '\n</script>\n'
+    out += '<script>\n' + QUERY_JS + '\n' + SORTABLE_JS + '\n</script>\n'
     return out
 
+QUERY_JS = Path(__file__).with_name('perf_table_query.js').read_text(encoding='utf-8')
 SORTABLE_JS = Path(__file__).with_name('sortable_table.js').read_text(encoding='utf-8')
 toolbar = '<div class="table-tools" role="group" aria-label="Export report">\n'
 toolbar += '<span>Export report:</span>\n'
@@ -221,6 +233,13 @@ out = f"""<!DOCTYPE html>
   .table-tools {{ display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; margin: 1em 0 0.6em; }}
   .table-tools button {{ padding: 0.3em 0.8em; cursor: pointer; }}
   .table-hint {{ color: #555; margin-left: 0.5em; }}
+  .table-query {{ display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; margin: 0.8em 0; }}
+  .table-query label {{ font-weight: 600; }}
+  .table-query textarea {{ flex: 1 1 38em; font: 0.9em monospace; padding: 0.4em; }}
+  .table-query button {{ padding: 0.3em 0.8em; cursor: pointer; }}
+  .table-query p {{ flex-basis: 100%; margin: 0; color: #555; font-size: 0.85em; }}
+  #query-status.query-error {{ color: #9e2525; }}
+  #perf-table tr.query-hidden {{ display: none; }}
   #perf-table th {{ cursor: grab; user-select: none; }}
   #perf-table th:hover {{ background: #ccf; }}
   #perf-table th.dragging {{ opacity: 0.5; }}
