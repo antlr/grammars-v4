@@ -178,7 +178,8 @@ def render_sortable_table(tbl, table_id, export_name):
            '<p>Use <code>select(...)</code> for columns and <code>where</code> for rows. '
            'Comparisons: <code>= != =~ &gt; &gt;= &lt; &lt;= between ... and ... is missing</code>; '
            'combine them with <code>not</code>, <code>&amp;&amp;</code>, <code>||</code>, and parentheses. '
-           'Metric comparisons use the mean before ±. Hidden columns remain queryable.</p>\n'
+           'Metric comparisons use the mean before ±. Hidden columns remain queryable. '
+           'Apply updates the URL for sharing.</p>\n'
            '</form>\n'
            f'<table id="{h(table_id)}" data-sortable="true" '
             f'data-export-name="{h(export_name)}">\n<thead><tr>\n')

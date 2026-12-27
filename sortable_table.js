@@ -81,7 +81,15 @@
   const queryForm = document.getElementById('table-query');
   const queryInput = document.getElementById('query-expression');
   const queryStatus = document.getElementById('query-status');
-  function resetQuery() {
+  function queryFromUrl() {
+    return new URLSearchParams(window.location.hash.slice(1)).get('query');
+  }
+  function updateQueryUrl(expression) {
+    const url = new URL(window.location.href);
+    url.hash = expression ? new URLSearchParams({query: expression}).toString() : '';
+    window.history.replaceState(null, '', url);
+  }
+  function resetQuery(updateUrl = true) {
     queryInput.value = '';
     queryColumns = null;
     sourceRows.forEach(item => item.row.classList.remove('query-hidden'));
@@ -90,12 +98,13 @@
     renumberRows();
     queryStatus.classList.remove('query-error');
     queryStatus.textContent = `${sourceRows.length} rows`;
+    if (updateUrl) updateQueryUrl('');
   }
-  queryForm.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!queryInput.value.trim()) { resetQuery(); return; }
+  function applyQuery(updateUrl = true) {
+    const expression = queryInput.value.trim();
+    if (!expression) { resetQuery(updateUrl); return; }
     try {
-      const result = query.parse(queryInput.value, headers.map(header => header.textContent.trim()));
+      const result = query.parse(expression, headers.map(header => header.textContent.trim()));
       const matched = sourceRows.map(item => query.evaluate(result.predicate, item.values));
       queryColumns = result.columns ? new Set(result.columns) : null;
       sourceRows.forEach((item, index) => item.row.classList.toggle('query-hidden', !matched[index]));
@@ -104,13 +113,27 @@
       renumberRows();
       queryStatus.classList.remove('query-error');
       queryStatus.textContent = `${matched.filter(Boolean).length} of ${sourceRows.length} rows`;
+      if (updateUrl) updateQueryUrl(expression);
     } catch (error) {
       queryStatus.classList.add('query-error');
       queryStatus.textContent = error.message;
     }
+  }
+  queryForm.addEventListener('submit', event => {
+    event.preventDefault();
+    applyQuery();
   });
-  document.getElementById('query-reset').addEventListener('click', resetQuery);
-  resetQuery();
+  document.getElementById('query-reset').addEventListener('click', () => resetQuery());
+  function restoreQueryFromUrl() {
+    const expression = queryFromUrl();
+    if (expression === null) resetQuery(false);
+    else {
+      queryInput.value = expression;
+      applyQuery(false);
+    }
+  }
+  window.addEventListener('hashchange', restoreQueryFromUrl);
+  restoreQueryFromUrl();
 
   function parseValue(text, numeric) {
     const value = text.trim();

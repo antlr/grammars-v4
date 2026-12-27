@@ -21,6 +21,8 @@ where (`Grammar Name` =~ "^sql/" && TTCSharp >= 1) || Ambiguities > 0
 
 This filters rows and displays the named columns. Use `not`, `&&`, `||`, parentheses, `=`, `!=`, `=~` (regular expression), numeric comparisons, `between ... and ...`, and `is missing`. Numeric comparisons use the measured value before `±`; `n.a.` is missing. Leave out `select(...)` to retain the current column visibility choices, or press Reset to restore all rows.
 
+Apply also puts the query in a URL fragment, `#query=...`. Copy the page URL to share the selected view. Opening that URL restores the query; Reset removes the fragment.
+
 The `Left-Factorable` column reports whether `factor-common-ends.xq` rewrites
 at least one rule in the grammar's `.g4` files. Run
 `bash test-tps.sh --left-factorable-only` to refresh this column in both reports
