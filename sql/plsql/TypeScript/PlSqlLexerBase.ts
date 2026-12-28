@@ -1,10 +1,47 @@
 import { CommonToken, Lexer, CharStream, Token } from "antlr4";
 import PlSqlParser from './PlSqlParser';
+import PlSqlPreprocessor from './PlSqlPreprocessor.js';
 
 export default abstract class PlSqlLexerBase extends Lexer {
-  IsNewlineAtPos(pos: number): boolean {
-    const la = this._input.LA(pos);
-    return la == -1 || String.fromCharCode(la) == '\n';
+  private readonly preprocessor = new PlSqlPreprocessor();
+  /** The input stream that the preprocessor has seen. */
+  private preprocessed: CharStream | null = null;
+  private reported = false;
+
+  /** Values for conditional compilation, "debug:true, level:2"; to be set before the first token is read. */
+  setPlsqlCcflags(ccflags: string): void {
+    this.preprocessor.setCcflags(ccflags);
+  }
+
+  reset(): void {
+    this.reported = false;
+    super.reset();
+  }
+
+  /** SQL*Plus commands and conditional compilation go before the first token is read. */
+  nextToken(): Token {
+    if (this._input !== this.preprocessed) {
+      const text = this._input.getText(0, this._input.size - 1);
+      const code = this.preprocessor.process(text);
+      if (code !== text) {
+        const { line, column } = this;
+        // any: the typings of the runtime do not declare all members
+        const old: any = this._input;
+        const input: any = new CharStream(code, old.decodeToUnicodeCodePoints);
+        input.name = old.name;
+        (this as any).inputStream = input;
+        this.line = line;
+        this.column = column;
+      }
+      this.preprocessed = this._input;
+    }
+    if (!this.reported) {
+      this.reported = true;
+      for (const problem of this.preprocessor.getProblems()) {
+        this.getErrorListener().syntaxError(this, null as unknown as number, this.line + problem.line - 1, problem.column, problem.message, undefined);
+      }
+    }
+    return super.nextToken();
   }
 
   IsQQuoteDelimiter(): boolean {
