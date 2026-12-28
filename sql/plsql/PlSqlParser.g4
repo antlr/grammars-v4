@@ -5485,12 +5485,12 @@ drop_column_clause
     : SET UNUSED (COLUMN column_name | ('(' column_name (',' column_name)* ')')) (
         CASCADE CONSTRAINTS
         | INVALIDATE
-    )*
+    )* ONLINE?
     | DROP (COLUMN column_name | '(' column_name (',' column_name)* ')') (
         CASCADE CONSTRAINTS
         | INVALIDATE
-    )* (CHECKPOINT UNSIGNED_INTEGER)?
-    | DROP (UNUSED COLUMNS | COLUMNS CONTINUE) (CHECKPOINT UNSIGNED_INTEGER)
+    )* (CHECKPOINT UNSIGNED_INTEGER?)?
+    | DROP (UNUSED COLUMNS | COLUMNS CONTINUE) (CHECKPOINT UNSIGNED_INTEGER?)?
     ;
 
 modify_column_clauses
