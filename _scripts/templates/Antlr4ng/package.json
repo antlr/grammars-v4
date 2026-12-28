@@ -9,7 +9,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "antlr-ng": "2.0.0",
+    "@antlr-ng/antlr-ng": "2.1.0",
+    "@antlr-ng/antlr-ng-default-generators": "2.0.0",
     "antlr4ng": "3.0.14",
     "buffer": "^6.0.3",
     "fs-extra": "^11.1.1",
@@ -18,6 +19,11 @@
   },
   "type": "module",
   "devDependencies": {
-    "@types/node": "^20.2.5"
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
