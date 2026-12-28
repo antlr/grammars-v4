@@ -5142,6 +5142,7 @@ alter_table_partitioning
     | exchange_table_partition
     | coalesce_table_partition
     | alter_interval_partition
+    | modify_table_default_attrs
     | move_table_partition
     | rename_table_partition
     ;
@@ -5270,6 +5271,28 @@ coalesce_table_partition
 
 alter_interval_partition
     : SET INTERVAL '(' (constant | expression)? ')'
+    ;
+
+modify_table_default_attrs
+    : MODIFY DEFAULT ATTRIBUTES (
+        FOR PARTITION (partition_name | FOR '(' partition_key_value (',' partition_key_value)* ')')
+    )? (
+        TABLESPACE tablespace
+        | PCTFREE UNSIGNED_INTEGER
+        | PCTUSED UNSIGNED_INTEGER
+        | INITRANS UNSIGNED_INTEGER
+        | MAXTRANS UNSIGNED_INTEGER
+        | storage_clause
+        | logging_clause
+        | table_compression
+        | deferred_segment_creation
+        | read_only_clause
+        | indexing_clause
+        | inmemory_table_clause
+        | PCTTHRESHOLD UNSIGNED_INTEGER
+        | LOB '(' lob_item ')' '(' lob_storage_parameters+ ')'
+        | DEFAULT DIRECTORY directory_name
+    )+
     ;
 
 move_table_partition
