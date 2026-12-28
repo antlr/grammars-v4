@@ -141,16 +141,6 @@ jobs:
       shell: bash
       run: |
         dotnet trash --help
-    - name: Install Antlr-ng
-      shell: pwsh
-      run: |
-        cd $HOME
-        git clone https://github.com/mike-lischke/antlr-ng.git
-        cd antlr-ng
-        echo HOME $HOME
-        git checkout 4975d4a7b556e34c38c2e53b9815c8c4c802236f
-        npm i
-        npm run build
     - name: Test Rust
       run: rustup --version
     - name: Cache antlr4-rust-gen
@@ -248,14 +238,6 @@ jobs:
       run: dotnet tool restore
     - name: Test Trash install
       run: dotnet trash --help
-    - name: Install Antlr-ng
-      shell: bash
-      run: |
-        git clone https://github.com/mike-lischke/antlr-ng.git "$HOME/antlr-ng"
-        cd "$HOME/antlr-ng"
-        git checkout 4975d4a7b556e34c38c2e53b9815c8c4c802236f
-        npm i
-        npm run build
     - name: Test Rust
       run: rustup --version
     - name: Cache antlr4-rust-gen

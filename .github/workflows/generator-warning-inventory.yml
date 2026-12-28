@@ -19,7 +19,6 @@ permissions:
 
 env:
   ANTLR_VERSION: '4.13.2'
-  ANTLR_NG_COMMIT: '4975d4a7b556e34c38c2e53b9815c8c4c802236f'
   INVENTORY_TARGETS: 'Antlr4ng Cpp CSharp Dart Go Java JavaScript Python3 TypeScript'
 
 jobs:
@@ -61,12 +60,6 @@ jobs:
         bash _scripts/preload-antlr4-jars.sh
         dotnet tool restore
         npm install --global tsx typescript
-    - name: Install pinned antlr-ng
-      run: |
-        git clone https://github.com/mike-lischke/antlr-ng.git "$HOME/antlr-ng"
-        git -C "$HOME/antlr-ng" checkout "$ANTLR_NG_COMMIT"
-        npm --prefix "$HOME/antlr-ng" install
-        npm --prefix "$HOME/antlr-ng" run build
     - name: Generate warning inventory
       id: generate
       shell: bash
@@ -95,7 +88,7 @@ jobs:
           exit 1
         fi
         antlr_jar_sha256=$(sha256sum "$antlr_jar" | awk '{print $1}')
-        antlr_ng_version=$(node -p "require('$HOME/antlr-ng/package.json').version")
+        antlr_ng_version=$(node -p "require('./_scripts/templates/Antlr4ng/package.json').dependencies['@antlr-ng/antlr-ng']")
         python3 _scripts/collect-generator-diagnostics.py \
           --log generator-warning-inventory/raw.log \
           --output generator-warning-inventory \
@@ -103,7 +96,7 @@ jobs:
           --repository-commit "$GITHUB_SHA" \
           --antlr-version "$ANTLR_VERSION" \
           --antlr-jar-sha256 "$antlr_jar_sha256" \
-          --antlr-ng-commit "$ANTLR_NG_COMMIT" \
+          --antlr-ng-commit 'npm-package' \
           --antlr-ng-version "$antlr_ng_version" \
           --test-exit-code '${{ steps.generate.outputs.exit_code }}' \
           --targets "${inventory_targets[@]}"
