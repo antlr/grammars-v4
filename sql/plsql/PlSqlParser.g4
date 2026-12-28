@@ -5444,10 +5444,24 @@ exceptions_clause
     ;
 
 move_table_clause
-    : MOVE ONLINE? segment_attributes_clause? table_compression? index_org_table_clause? (
-        lob_storage_clause
-        | varray_col_properties
-    )* parallel_clause?
+    : MOVE segment_attributes_clause? index_org_table_clause? (
+        (
+            filter_condition
+            | ONLINE
+            | lob_storage_clause
+            | varray_col_properties
+            | parallel_clause
+            | allow_or_disallow CLUSTERING
+            | UPDATE (
+                GLOBAL INDEXES
+                | INDEXES ('(' move_table_index_clause (',' move_table_index_clause)* ')')?
+            )
+        ) segment_attributes_clause? index_org_table_clause?
+    )*
+    ;
+
+move_table_index_clause
+    : index_name (TABLESPACE tablespace)? ('(' update_index_partition ')')?
     ;
 
 modify_to_partitioned
