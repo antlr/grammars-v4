@@ -1,0 +1,15 @@
+// Namespaces, constants, attributes/derive, and a public HTTP service.
+namespace app.sky {
+    const MAX_MOONS: u64 = 16u64
+
+    @derive(Copy, cli.Command)
+    struct Planet {
+        @cli.Command(short: "n")
+        moons: u64 = 1,
+    }
+
+    pub service Sky {
+        @http.get(path: "/charts/{name}")
+        fn chart(name: str) -> str
+    }
+}
