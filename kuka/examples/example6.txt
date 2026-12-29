@@ -1,0 +1,5 @@
+DEFFCT INT addNumbers(a,b)
+DECL INT a
+DECL INT b
+RETURN a+b
+ENDFCT

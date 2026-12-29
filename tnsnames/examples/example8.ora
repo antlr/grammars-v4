@@ -1,0 +1,13 @@
+TUNEDDB =
+  (DESCRIPTION =
+    (SDU = 8192)
+    (RECV_BUF_SIZE = 11784)
+    (SEND_BUF_SIZE = 11784)
+    (SOURCE_ROUTE = YES)
+    (SECURITY = (SSL_SERVER_CERT_DN = "cn=tuneddb,cn=oracle,dc=uk,dc=co"))
+    (CONNECT_TIMEOUT = 10)
+    (RETRY_COUNT = 3)
+    (TRANSPORT_CONNECT_TIMEOUT = 5)
+    (ADDRESS = (PROTOCOL = TCP)(HOST = tunedhost)(PORT = 1521))
+    (CONNECT_DATA = (SERVICE_NAME = tuneddb))
+  )

@@ -1,0 +1,8 @@
+module Types
+{
+  typedef long Meters;
+  typedef string Name;
+  typedef sequence<long> LongList;
+  typedef long IntArray[10];
+  typedef double Matrix[4][4];
+};

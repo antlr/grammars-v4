@@ -1,0 +1,6 @@
+begin
+    var y:int = 0;
+    with z: foo in
+        @:=(y, z)
+    ni
+end

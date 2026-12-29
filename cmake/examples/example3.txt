@@ -1,0 +1,8 @@
+set(x 1)
+if(x EQUAL 1)
+  message("x is one")
+elseif(x EQUAL 2)
+  message("x is two")
+else()
+  message("x is something else")
+endif()

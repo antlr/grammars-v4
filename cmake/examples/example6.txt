@@ -1,0 +1,2 @@
+set(x a (b (c d) e) f)
+message(STATUS "nested compound argument example")

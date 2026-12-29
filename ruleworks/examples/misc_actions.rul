@@ -1,0 +1,28 @@
+;;; ce-disjunction, content predicates, and remaining miscellaneous actions
+
+(object-class alpha
+  ^val)
+
+(object-class beta
+  ^val)
+
+(entry-block |main|)
+
+(rule either-fires
+	(alpha ^$id <id> ^val <v>)
+	<<
+	(alpha ^$id <id2> ^val <v2>)
+	(beta ^$id <id2> ^val <v2>)
+	>>
+      -->
+	(write |matched one of alpha or beta| (crlf)))
+
+(rule contains-check
+	(alpha ^val [+] |ab|)
+      -->
+	(debug)
+	(copy <v2> ^val |copied|)
+	(specialize <v2> beta ^val |special|)
+	(default <v2> |fallback|)
+	(remove-every alpha beta)
+	(quit $success))

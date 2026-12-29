@@ -1,0 +1,16 @@
+viewsettings
+{
+	"bSnapToGrid" "1"
+	"bShowGrid" "1"
+	"bShowLogicalGrid" "0"
+	"nGridSpacing" "4"
+	"bShow3DGrid" "0"
+}
+hidden
+{
+	entity
+	{
+		"id" "900"
+		"classname" "func_detail"
+	}
+}

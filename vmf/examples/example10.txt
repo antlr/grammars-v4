@@ -1,0 +1,14 @@
+world
+{
+	"id" "1"
+	"classname" "worldspawn"
+}
+entity
+{
+	"id" "2"
+	"classname" "light_environment"
+	"origin" "0 0 256"
+	"_light" "255 255 255 200"
+	"angles" "0 0 0"
+	"pitch" "-60"
+}

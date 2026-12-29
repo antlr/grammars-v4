@@ -1,0 +1,4 @@
+DEFDAT dataModule PUBLIC
+DECL INT counter
+DECL REAL ratio
+ENDDAT

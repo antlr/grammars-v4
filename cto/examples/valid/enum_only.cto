@@ -1,0 +1,7 @@
+namespace org.sample.colors
+
+enum Color {
+  o RED
+  o GREEN
+  o BLUE
+}

@@ -1,0 +1,10 @@
+address
+    octet '.' octet '.' octet '.' octet
+
+octet
+    digit
+    digit digit
+    digit digit digit
+
+digit
+    '0' . '9'

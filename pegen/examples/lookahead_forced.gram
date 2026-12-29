@@ -1,0 +1,5 @@
+start: &NAME !STRING item
+
+item: &&NAME
+
+optional_item: ~

@@ -1,0 +1,5 @@
+#'my-var
+^:dynamic x
+^{:doc "hi"} y
+#"[a-z]+"
+gensym#

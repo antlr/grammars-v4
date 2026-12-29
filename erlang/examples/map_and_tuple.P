@@ -1,0 +1,8 @@
+-module(map_and_tuple).
+
+-export([build/0]).
+
+build() ->
+    M = #{name => "erlang", year => 1986},
+    T = {ok, M},
+    T.

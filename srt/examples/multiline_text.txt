@@ -1,0 +1,8 @@
+1
+00:00:00,500 --> 00:00:03,200
+First line of dialogue.
+Second line of the same subtitle.
+
+2
+00:00:03,500 --> 00:00:06,000
+A single line again.

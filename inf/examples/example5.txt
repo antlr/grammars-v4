@@ -1,0 +1,3 @@
+[DestinationDirs]
+DefaultDestDir=12
+MyDevice.Files=10,System32\drivers

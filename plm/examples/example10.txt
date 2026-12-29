@@ -1,0 +1,7 @@
+CALC: PROCEDURE(X,Y) BYTE;
+    DECLARE X BYTE, Y BYTE;
+    DECLARE Z BYTE;
+    IF (Z := X + Y) > 10 AND NOT (X = 0) THEN
+        RETURN 1;
+    RETURN 0;
+    END CALC;

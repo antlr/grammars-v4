@@ -1,0 +1,4 @@
+cc_library_shared {
+    name: "libfoo",
+    defaults: ["foo_defaults"],
+}

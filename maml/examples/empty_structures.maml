@@ -1,0 +1,5 @@
+{
+  empty_obj: {}
+  empty_arr: []
+  one_item: [1]
+}

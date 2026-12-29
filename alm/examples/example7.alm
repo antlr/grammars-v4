@@ -1,0 +1,8 @@
+"   example7 -- literal constants and external references
+    name    example7
+
+start:
+    lda     =o777000            "octal literal
+    ldq     =d255               "decimal literal
+    eax7    other_seg$label+4   "external ref plus offset
+    stx0    buffer$0

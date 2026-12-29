@@ -1,0 +1,4 @@
+namespace Console {
+    void log(DOMString message);
+    readonly attribute boolean enabled;
+};

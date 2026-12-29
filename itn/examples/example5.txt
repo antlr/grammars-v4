@@ -1,0 +1,2 @@
+500000|500000|Rest Area North|3|
+500001|500002|Rest Area South|3|

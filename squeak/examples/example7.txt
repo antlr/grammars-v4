@@ -1,0 +1,11 @@
+proc Chooser(flag) =
+    if flag == 1 then
+        yes! . Chooser(0)
+    else
+        no! . Chooser(1)
+    fi
+
+proc Waiter =
+    wait [timeout] (ready! . Waiter) || (busy! . Waiter)
+
+top = Chooser(0) & Waiter

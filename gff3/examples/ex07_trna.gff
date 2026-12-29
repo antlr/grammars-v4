@@ -1,0 +1,2 @@
+##gff-version 3
+chrX	ann	tRNA	1	80	.	+	.	ID=trna1;product=tRNA-Leu

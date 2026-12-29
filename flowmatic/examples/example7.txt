@@ -1,0 +1,3 @@
+ (0)  JUMP TO OPERATION 2 ; HSP D .
+ (1)  STOP .
+ (2)  STOP . (END)

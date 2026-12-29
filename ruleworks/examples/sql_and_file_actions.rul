@@ -1,0 +1,21 @@
+;;; SQL and file actions, plus compound/instance/opaque constants
+
+(entry-block |main|)
+
+(on-entry
+	(sql-attach filename |mydb|)
+	(sql-start)
+	(openfile <fh> |log.txt| |write|)
+	(write <fh> |started| (crlf))
+	(closefile <fh>)
+	(savestate |state1|)
+	(sql-commit)
+	(sql-detach))
+
+(on-exit
+	(restorestate |state1|)
+	(bind <c> (compound 1 2 3))
+	(bind <oid> #1)
+	(bind <flags> %X1F))
+
+(end-block |main|)

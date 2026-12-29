@@ -1,0 +1,2 @@
+ (0)  CLOSE-OUT FILES A ; B .
+ (1)  STOP . (END)

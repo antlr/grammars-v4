@@ -1,0 +1,24 @@
+begin_problem(Conjectures).
+
+list_of_descriptions.
+name({* Conjectures with logical connectives *}).
+author({* Tom *}).
+status(unknown).
+description({* Exercises implies, implied, equiv, not, or, and. *}).
+end_of_list.
+
+list_of_symbols.
+predicates[p,q,r].
+end_of_list.
+
+list_of_formulae(axioms).
+formula(implies(p,q)).
+formula(or(p,not(q))).
+end_of_list.
+
+list_of_formulae(conjectures).
+formula(equiv(p,implied(q,r))).
+formula(and(p,q)).
+end_of_list.
+
+end_problem.

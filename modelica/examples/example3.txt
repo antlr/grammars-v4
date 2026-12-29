@@ -1,0 +1,13 @@
+connector Pin
+  Real v;
+  flow Real i;
+end Pin;
+
+model Resistor
+  parameter Real R=1 "Resistance";
+  Pin p, n;
+equation
+  p.v - n.v = R*p.i;
+  p.i + n.i = 0;
+end Resistor;
+

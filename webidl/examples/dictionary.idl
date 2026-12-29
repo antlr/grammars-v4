@@ -1,0 +1,5 @@
+dictionary PointOptions {
+    double x = 0.0;
+    double y = 0.0;
+    required DOMString label;
+};

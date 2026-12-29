@@ -1,0 +1,4 @@
+@startuml
+Driver "1" --> "many" Car : owns
+Car.(Driver, Car)
+@enduml

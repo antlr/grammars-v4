@@ -1,0 +1,1 @@
+[ \tempo<"120"> \clef<"treble"> a/4 b/4 c2/2 ]

@@ -1,0 +1,17 @@
+module Outer
+{
+  module Inner
+  {
+    struct Data
+    {
+      long value;
+    };
+
+    interface Processor
+    {
+      void process(in Data d);
+    };
+  };
+
+  const long VERSION = 2;
+};

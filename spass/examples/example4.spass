@@ -1,0 +1,25 @@
+begin_problem(Preds).
+
+list_of_descriptions.
+name({* Predicate declarations *}).
+author({* Tom *}).
+status(unsatisfiable).
+description({* Exercises predicate and function arity declarations. *}).
+end_of_list.
+
+list_of_symbols.
+functions[(f,1),(g,2),zero].
+predicates[(p,1),(q,2),r].
+sorts[nat].
+end_of_list.
+
+list_of_declarations.
+predicate(p,nat).
+predicate(q,nat,nat).
+end_of_list.
+
+list_of_formulae(axioms).
+formula(forall([nat(x)],p(x))).
+end_of_list.
+
+end_problem.

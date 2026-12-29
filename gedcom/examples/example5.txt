@@ -1,0 +1,10 @@
+0 @I8@ INDI
+1 NAME William /Davis/
+1 OCCU Carpenter
+1 RESI
+2 ADDR
+3 CITY Portland
+3 STAE Oregon
+3 CTRY USA
+1 NOTE This is a simple note with no special chars
+0 TRLR

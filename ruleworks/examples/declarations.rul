@@ -1,0 +1,23 @@
+;;; Declaration block and simple rule group example
+
+(declaration-block |main|)
+
+(rule-group |setup-group|)
+
+(object-class widget
+  ^id
+  ^status)
+
+(entry-block |main|)
+
+(on-entry
+	(make widget ^id 1 ^status |new|))
+
+(rule set-ready
+	(widget ^$id <w> ^status |new|)
+      -->
+	(modify <w> ^status |ready|))
+
+(end-group |setup-group|)
+
+(end-block |main|)

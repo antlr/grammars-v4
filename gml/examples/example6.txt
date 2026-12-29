@@ -1,0 +1,16 @@
+graph [
+	directed 0
+	node [
+		id 1
+		label "A"
+	]
+	node [
+		id 2
+		label "B"
+	]
+	edge [
+		source 1
+		target 2
+		weight 3.5
+	]
+]

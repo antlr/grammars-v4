@@ -1,0 +1,6 @@
+[Exposed=Window]
+interface URLSearchParams {
+    constructor(optional USVString init = "");
+    [NewObject] undefined append(USVString name, USVString value);
+    [SameObject] readonly attribute USVString name;
+};

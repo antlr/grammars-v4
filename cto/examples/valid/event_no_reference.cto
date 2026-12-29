@@ -1,0 +1,11 @@
+namespace org.sample.events
+
+event SimpleEvent {
+  o String message
+  o DateTime occurredAt
+}
+
+participant Observer identified by observerId {
+  o String observerId
+  --> Observer sponsor
+}
