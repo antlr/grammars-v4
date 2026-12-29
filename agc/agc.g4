@@ -57,20 +57,28 @@ line
     | instruction_line
     | erase_line
     | assignment_line
+    | include_line
     ;
 
 blank_line
-    : label? eol
+    : ws? label? (ws comment)? eol
     ;
 
 comment_line
     : ws? comment eol
     ;
 
+// a "$filename" line includes another source module, used e.g. in MAIN.agc
+
+include_line
+    : DOLLAR LABEL (ws comment)? eol
+    ;
+
 // an instruction "line" can span many lines in the file, and can have comment lines in the middle of it
+// a single leading space (instead of a tab) before a label is also seen in real listings
 
 instruction_line
-    : label? ws opcodes (eol comment_line)? argument (eol argument)* eol
+    : ws? label? ws opcodes (eol comment_line)? argument (eol argument)* eol
     ;
 
 // erase can be specified with no variable
@@ -103,11 +111,21 @@ comment
     : COMMENT
     ;
 
+// a label can be made up of several adjacent parts with no whitespace between them,
+// e.g. J(RE)SQ is LABEL "J", LPAREN, LABEL "RE", RPAREN, LABEL "SQ"
+
 label
+    : label_part+
+    ;
+
+label_part
     : LABEL
+    | DECIMAL
     | register_
     | standard_opcode
     | pseudo_opcode
+    | axt_opcode
+    | LPAREN expression RPAREN
     ;
 
 variable
@@ -115,8 +133,11 @@ variable
     | register_
     | standard_opcode
     | pseudo_opcode
-    | LPAREN LABEL RPAREN
-    | variable LPAREN LABEL RPAREN
+    | axt_opcode
+    | LPAREN expression RPAREN
+    | variable LPAREN expression RPAREN
+    | variable COMMA DECIMAL
+    | variable LABEL
     ;
 
 expression
@@ -131,16 +152,17 @@ atom
     : inte
     | decimal
     | variable
-    | label
-    | register_
     ;
 
 inte
     : INTE
     ;
 
+// a lone "-" is used in real listings as a placeholder/blank operand value
+
 decimal
-    : (PLUS | MINUS)? DECIMAL
+    : (PLUS | MINUS)? DECIMAL (COMMA DECIMAL)?
+    | MINUS
     ;
 
 register_
@@ -196,10 +218,16 @@ register_
     | ALTM
     ;
 
+// many mnemonics (and bare labels used as indexed-addressing instructions) can take
+// a ",1" or ",2" suffix with no whitespace, meaning "indexed by index register 1/2";
+// real listings also allow a raw numeric order code in place of a mnemonic
+
 opcode
-    : standard_opcode
-    | pseudo_opcode
+    : standard_opcode (COMMA DECIMAL)?
+    | pseudo_opcode (COMMA DECIMAL)?
     | axt_opcode
+    | LABEL COMMA DECIMAL
+    | DECIMAL
     ;
 
 // Address to Index
@@ -248,6 +276,7 @@ pseudo_opcode
     | K2DEC   // embed a double precision constant
     | K2FCADR // embed a double-word constant, to be used later by the DTCF instruction
     | OCT     // embed an octal constant
+    | OCT2    // '2OCT', a double-precision octal constant
     | SETLOC
     | SUBRO
     ;
@@ -255,7 +284,8 @@ pseudo_opcode
 standard_opcode
     : TC     // transfer control   
     | TCR    // transfer control
-    | CCS    // Count, Compare, and Skip      
+    | CCS    // Count, Compare, and Skip
+    | MCCS   // '-CCS', seen once in real listings      
     | TCF    // Transfer Control to Fixed
     | DAS    // Double Add to Storage
     | LXCH   // Exchange L and K
@@ -324,6 +354,9 @@ standard_opcode
     | CAF    // Clear and Add Fixed
     | CAE    // Clear and Add Erasable
     | CADR
+    | MCADR  // '-CADR', seen once in real listings
+    | SWITCH
+    | STZ
     | DMOVE
     | VMOVE
     | SMOVE
@@ -346,6 +379,8 @@ standard_opcode
     | BPL
     | DMP
     | BOV
+    | BMN
+    | RMOVE
     | VXV
     | VAD
     | UNIT
@@ -360,6 +395,41 @@ standard_opcode
     | ZOUT  // look at the docs
     | LODON // this is used in a couple places in a "2-opcodes on a line" format
     | TSLT  // this is used in a couple places in a "2-opcodes on a line" format
+    | ABS   // Absolute Value
+    | BDSU  // Backward Double Subtract
+    | DDV   // Double Divide
+    | DOT   // Dot Product
+    | DSQ   // Double Square
+    | ITA   // Interpretive Transfer Address
+    | ITCI  // Interpretive Transfer Control, Indexed
+    | ITCQ  // Interpretive Transfer Control, via Q
+    | SIGN  // Affix Sign
+    | TMOVE // Triple-precision Move
+    | TSRT  // Triple Shift Right
+    | TSLC  // Triple Shift Left and Count
+    | DMPR  // Double Multiply and Round
+    | XCADR // extract complemented address
+    | VSLT  // Vector Shift Left
+    | VSRT  // Vector Shift Right
+    | ABSS      // ABS*
+    | BDSUS     // BDSU*
+    | DDVS      // DDV*
+    | TSRTS     // TSRT*
+    | VSLTS     // VSLT*
+    | COMPS     // COMP*
+    | DMOVES    // DMOVE*
+    | SMOVES    // SMOVE*
+    | VMOVES    // VMOVE*
+    | DSUS      // DSU*
+    | DADS      // DAD*
+    | TSLTS     // TSLT*
+    | ITCS      // ITC*
+    | UNITS     // UNIT*
+    | VXSCS     // VXSC*
+    | VXVS      // VXV*
+    | COSS      // COS*
+    | DMPS      // DMP*
+    | VADS      // VAD*
     ;
 
 //
@@ -370,6 +440,14 @@ standard_opcode
 
 A
     : 'A'
+    ;
+
+ABS
+    : 'ABS'
+    ;
+
+ABSS
+    : 'ABS*'
     ;
 
 ABVAL
@@ -412,6 +490,14 @@ BANK
     : 'BANK'
     ;
 
+BDSU
+    : 'BDSU'
+    ;
+
+BDSUS
+    : 'BDSU*'
+    ;
+
 BB
     : 'BB'
     ;
@@ -426,6 +512,10 @@ BLOCK
 
 BNKSUM
     : 'BNKSUM'
+    ;
+
+BMN
+    : 'BMN'
     ;
 
 BOV
@@ -458,6 +548,10 @@ CAD
 
 CADR
     : 'CADR'
+    ;
+
+MCADR
+    : '-CADR'
     ;
 
 CAE
@@ -504,8 +598,16 @@ COMP
     : 'COMP'
     ;
 
+COMPS
+    : 'COMP*'
+    ;
+
 COS
     : 'COS'
+    ;
+
+COSS
+    : 'COS*'
     ;
 
 COUNT
@@ -532,6 +634,10 @@ DAD
     : 'DAD'
     ;
 
+DADS
+    : 'DAD*'
+    ;
+
 DAS
     : 'DAS'
     ;
@@ -552,6 +658,14 @@ DDOUBL
     : 'DDOUBL'
     ;
 
+DDV
+    : 'DDV'
+    ;
+
+DDVS
+    : 'DDV*'
+    ;
+
 DEC
     : 'DEC'
     ;
@@ -568,8 +682,20 @@ DMOVE
     : 'DMOVE'
     ;
 
+DMOVES
+    : 'DMOVE*'
+    ;
+
 DMP
     : 'DMP'
+    ;
+
+DMPS
+    : 'DMP*'
+    ;
+
+DMPR
+    : 'DMPR'
     ;
 
 DNCHAN
@@ -580,12 +706,24 @@ DNPTR
     : 'DNPTR'
     ;
 
+DOT
+    : 'DOT'
+    ;
+
 DOUBLE
     : 'DOUBLE'
     ;
 
+DSQ
+    : 'DSQ'
+    ;
+
 DSU
     : 'DSU'
+    ;
+
+DSUS
+    : 'DSU*'
     ;
 
 DTCB
@@ -676,8 +814,24 @@ INOTRD
     : 'INOTRD'
     ;
 
+ITA
+    : 'ITA'
+    ;
+
 ITC
     : 'ITC'
+    ;
+
+ITCS
+    : 'ITC*'
+    ;
+
+ITCI
+    : 'ITCI'
+    ;
+
+ITCQ
+    : 'ITCQ'
     ;
 
 K1DNADR
@@ -764,6 +918,10 @@ MASK
     : 'MASK'
     ;
 
+MCCS
+    : '-CCS'
+    ;
+
 MCDU
     : 'MCDU'
     ;
@@ -810,6 +968,10 @@ NOOP
 
 OCT
     : 'OCT'
+    ;
+
+OCT2
+    : '2OCT'
     ;
 
 OCTAL
@@ -928,6 +1090,10 @@ ROR
     : 'ROR'
     ;
 
+RMOVE
+    : 'RMOVE'
+    ;
+
 RTB
     : 'RTB'
     ;
@@ -948,12 +1114,20 @@ SHINC
     : 'SHINC'
     ;
 
+SIGN
+    : 'SIGN'
+    ;
+
 SIN
     : 'SIN'
     ;
 
 SMOVE
     : 'SMOVE'
+    ;
+
+SMOVES
+    : 'SMOVE*'
     ;
 
 SQUARE
@@ -968,12 +1142,20 @@ STORE
     : 'STORE'
     ;
 
+STZ
+    : 'STZ'
+    ;
+
 SU
     : 'SU'
     ;
 
 SUBRO
     : 'SUBRO'
+    ;
+
+SWITCH
+    : 'SWITCH'
     ;
 
 TC
@@ -1028,32 +1210,84 @@ TIME6
     : 'TIME6'
     ;
 
+TMOVE
+    : 'TMOVE'
+    ;
+
 TS
     : 'TS'
+    ;
+
+TSLC
+    : 'TSLC'
     ;
 
 TSLT
     : 'TSLT'
     ;
 
+TSLTS
+    : 'TSLT*'
+    ;
+
+TSRT
+    : 'TSRT'
+    ;
+
+TSRTS
+    : 'TSRT*'
+    ;
+
 UNIT
     : 'UNIT'
+    ;
+
+UNITS
+    : 'UNIT*'
     ;
 
 VAD
     : 'VAD'
     ;
 
+VADS
+    : 'VAD*'
+    ;
+
 VMOVE
     : 'VMOVE'
+    ;
+
+VMOVES
+    : 'VMOVE*'
+    ;
+
+VSLT
+    : 'VSLT'
+    ;
+
+VSLTS
+    : 'VSLT*'
+    ;
+
+VSRT
+    : 'VSRT'
     ;
 
 VXSC
     : 'VXSC'
     ;
 
+VXSCS
+    : 'VXSC*'
+    ;
+
 VXV
     : 'VXV'
+    ;
+
+VXVS
+    : 'VXV*'
     ;
 
 WAND
@@ -1066,6 +1300,10 @@ WOR
 
 WRITE
     : 'WRITE'
+    ;
+
+XCADR
+    : 'XCADR'
     ;
 
 XCH
@@ -1132,21 +1370,33 @@ RPAREN
     : ')'
     ;
 
+DOLLAR
+    : '$'
+    ;
+
 EOL
     : [\r\n]+
     ;
 
-LABEL
-    : [a-zA-Z0-9_.+\\\-/*=&]+
-    ;
-
-INTE
-    : [0-9]+ ('DEC' | 'D')
-    ;
+// DECIMAL must be declared before LABEL: both can match a pure digit run with equal
+// length (e.g. "1"), and ANTLR breaks same-length ties by earliest declaration, so a
+// pure-digit run is a DECIMAL, not a LABEL (needed for e.g. the ",1"/",2" indexed-
+// addressing suffix and a bare numeric order code used as an opcode). A run mixing
+// digits with letters/symbols is unaffected: LABEL's longer match always wins there.
 
 DECIMAL
     : [0-9]+ ('.' [0-9]+)?
     | '.' [0-9]+
+    ;
+
+// '\'' (apostrophe) represents a math "prime" symbol and is a normal label character
+
+LABEL
+    : [a-zA-Z0-9_.+\\\-/*=&']+
+    ;
+
+INTE
+    : [0-9]+ ('DEC' | 'D')
     ;
 
 WS
