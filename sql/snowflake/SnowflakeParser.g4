@@ -4762,13 +4762,18 @@ table_source_item_joined
     | '(' table_source_item_joined ')' join_clause*
     ;
 
+// Table aliases are non-greedy: a word that could be either the alias or
+// the start of what follows is taken as what follows. Snowflake bars LEFT,
+// RIGHT, JOIN, USING, etc. as FROM-clause table names/aliases to avoid this
+// ambiguity; LEFT and RIGHT are valid column names, so they are in id_, and
+// greedy matching parsed `t LEFT JOIN u` as table t aliased LEFT.
 object_ref
-    : object_name at_before? changes? match_recognize? pivot_unpivot? as_alias? column_list_in_parentheses? sample?
+    : object_name at_before? changes? match_recognize? pivot_unpivot? as_alias?? column_list_in_parentheses? sample?
     | object_name START WITH predicate CONNECT BY prior_list?
-    | TABLE '(' function_call ')' pivot_unpivot? as_alias? sample?
+    | TABLE '(' function_call ')' pivot_unpivot? as_alias?? sample?
     | values_table sample?
-    | LATERAL? '(' subquery ')' pivot_unpivot? as_alias? column_list_in_parentheses?
-    | LATERAL (flatten_table | splited_table) as_alias?
+    | LATERAL? '(' subquery ')' pivot_unpivot? as_alias?? column_list_in_parentheses?
+    | LATERAL (flatten_table | splited_table) as_alias??
     //| AT id_ PATH?
     //    ('(' FILE_FORMAT ASSOC id_ COMMA pattern_assoc ')')?
     //    as_alias?
