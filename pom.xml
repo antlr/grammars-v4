@@ -222,6 +222,7 @@
 				<module>dif</module>
 				<module>doiurl</module>
 				<module>dot</module>
+				<module>dwarf</module>
 				<module>dxf</module>
 				<module>dylan</module>
 				<module>ebnf</module>
@@ -377,6 +378,7 @@
 				<module>pdb</module>
 				<module>pddl</module>
 				<module>pdn</module>
+				<module>pe</module>
 				<module>peoplecode</module>
 				<module>pest</module>
 				<module>pf</module>
