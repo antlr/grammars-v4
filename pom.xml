@@ -248,6 +248,7 @@
 				<module>flatbuffers</module>
 				<module>flowmatic</module>
 				<module>focal</module>
+				<module>forth</module>
 				<module>fol</module>
 				<module>fortran</module>
 				<module>fusion-tables</module>
