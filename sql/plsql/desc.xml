@@ -5,7 +5,12 @@
    <entry-point>sql_script</entry-point>
    <test>
       <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;Python3;TypeScript</targets>
-      <inputs>examples/**/*.sql</inputs>
+      <inputs>examples/**/*.sql;!examples/negative/**/*.sql</inputs>
+   </test>
+   <test>
+      <name>Negative</name>
+      <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;Python3;TypeScript</targets>
+      <inputs>examples/negative/**/*.sql</inputs>
    </test>
    <test>
       <name>more-examples</name>

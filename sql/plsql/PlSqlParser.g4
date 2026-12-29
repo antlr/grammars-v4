@@ -30,29 +30,21 @@ options {
 
 // Insert here @header for C++ parser.
 
+// SQL*Plus commands and conditional compilation ($IF) are not part of this grammar:
+// PlSqlLexerBase removes them, see PlSqlPreprocessor.
 sql_script
-    : (sql_plus_command SEMICOLON?)* (
-        script_unit (terminator script_unit)* terminator?
-    )? EOF
+    : (script_unit (terminator script_unit)* terminator?)? EOF
     ;
 
-// Actions set a flag for the `terminator` predicate: bare '/' is accepted only
-// after a SQL unit; a PL/SQL unit requires a preceding SEMICOLON.
 script_unit
-    : plsql_unit {this.setLastUnitPlsql();}
-    | sql_unit {this.setLastUnitSql();}
-    | sql_plus_command {this.setLastUnitSql();}
+    : plsql_unit
+    | sql_unit
     ;
 
-// Separator between units (and optional terminator after the last one).
-// SEMICOLON is always valid; bare '/' only after a SQL unit — the predicate
-// rejects '/' after a PL/SQL block, yielding useful diagnostic.
-// isSolidusSeparator() checks that '/' is on its own line (SQL*Plus separator
-// vs division operator).
+// PlSqlPreprocessor reports a '/' that is not alone on its line or lacks a ';' before it.
 terminator
-    : SEMICOLON
-    | SEMICOLON {this.isSolidusSeparator()}? SOLIDUS
-    | {this.isLastUnitSql() && this.isSolidusSeparator()}? SOLIDUS
+    : SEMICOLON SOLIDUS?
+    | SOLIDUS
     ;
 
 plsql_unit
@@ -734,7 +726,6 @@ package_obj_body
     | type_declaration
     | procedure_body
     | function_body
-    | selection_directive
     ;
 
 // https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/alter-pmem-filestore.html
@@ -3803,6 +3794,7 @@ list_partition_desc
     )?
     ;
 
+// Only the ALTER TABLE diagram shows the empty list, which removes the template; in CREATE TABLE it means no template.
 subpartition_template
     : SUBPARTITION TEMPLATE (
         (
@@ -3810,7 +3802,7 @@ subpartition_template
                 range_subpartition_desc (',' range_subpartition_desc)*
                 | list_subpartition_desc (',' list_subpartition_desc)*
                 | individual_hash_subparts (',' individual_hash_subparts)*
-            ) ')'
+            )? ')'
             | hash_subpartition_quantity
         )
     )
@@ -5136,6 +5128,7 @@ alter_table_partitioning
     : add_table_partition
     | drop_table_partition
     | merge_table_partition
+    | set_subpartition_template
     | modify_table_partition
     | split_table_partition
     | truncate_table_partition
@@ -5316,6 +5309,10 @@ filter_condition
 
 rename_table_partition
     : RENAME (partition_extended_names | subpartition_extended_names) TO partition_name
+    ;
+
+set_subpartition_template
+    : SET subpartition_template
     ;
 
 partition_extended_names
@@ -5936,7 +5933,6 @@ declare_spec
     | type_declaration
     | procedure_body
     | function_body
-    | selection_directive
     ;
 
 // incorporates constant_declaration
@@ -6012,7 +6008,7 @@ varray_type_def
 // Statements
 
 seq_of_statements
-    : (pragma_declaration* statement (';' | EOF) | label_declaration | selection_directive)+
+    : (pragma_declaration* statement (';' | EOF) | label_declaration)+
     ;
 
 label_declaration
@@ -6121,26 +6117,6 @@ call_statement
 
 pipe_row_statement
     : PIPE ROW '(' expression ')'
-    ;
-
-selection_directive
-    : DOLLAR_IF condition DOLLAR_THEN selection_directive_body? (
-        DOLLAR_ELSIF condition DOLLAR_THEN selection_directive_body?
-    )* (DOLLAR_ELSE selection_directive_body?)? DOLLAR_END
-    ;
-
-error_directive
-    : DOLLAR_ERROR concatenation DOLLAR_END
-    ;
-
-selection_directive_body
-    : (
-        pragma_declaration? statement ';'
-        | variable_declaration
-        | error_directive
-        | function_body
-        | procedure_body
-    )+
     ;
 
 body
@@ -6987,14 +6963,6 @@ unary_expression_core
     | standard_function
     | {this.IsNotNumericFunction()}? atom
     | implicit_cursor_expression
-    | selection_directive_expression
-    ;
-
-// https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/conditional-compilation1.html
-selection_directive_expression
-    : DOLLAR_IF condition DOLLAR_THEN expression (
-        DOLLAR_ELSIF condition DOLLAR_THEN expression
-    )* (DOLLAR_ELSE expression)? DOLLAR_END
     ;
 
 // https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/plsql-optimization-and-tuning.html#GUID-DAF46F06-EF3F-4B1A-A518-5238B80C69FA
@@ -7484,59 +7452,6 @@ annotations_list
 
 annotation
     : identifier CHAR_STRING?
-    ;
-
-// SqlPlus
-
-sql_plus_command
-    : EXIT
-    | PROMPT_MESSAGE
-    | SHOW (ERR | ERRORS)
-    | whenever_command
-    | timing_command
-    | start_command
-    | set_command
-    | clear_command
-    | execute_command
-    ;
-
-// SQL*Plus EXEC[UTE] executes a single PL/SQL statement. The command word must
-// start a line so that `EXEC` used as an identifier and PL/SQL `EXECUTE
-// IMMEDIATE` keep their normal meaning.
-execute_command
-    : {this.isLineStart()}? (EXEC | EXECUTE) statement
-    ;
-
-start_command
-    : (START | AT_SIGN AT_SIGN?) sql_plus_filepath
-    ;
-
-sql_plus_filepath
-    : (id_expression COLON)? (SOLIDUS | RSOLIDUS)? (
-        id_expression (SOLIDUS | RSOLIDUS)
-    )* id_expression PERIOD (SQL | FILE_EXT)
-    ;
-
-whenever_command
-    : WHENEVER (SQLERROR | OSERROR) (
-        EXIT (SUCCESS | FAILURE | WARNING | variable_name | numeric) (COMMIT | ROLLBACK)?
-        | CONTINUE (COMMIT | ROLLBACK | NONE)?
-    )
-    ;
-
-set_command
-    : SET (
-        (regular_id (ON | OFF))+
-        | (regular_id (CHAR_STRING | ON | OFF | /*EXACT_NUM_LIT*/ numeric | regular_id))
-     )
-    ;
-
-timing_command
-    : TIMING (START timing_text = id_expression* | SHOW | STOP)?
-    ;
-
-clear_command
-    : CLEAR (COLUMN? regular_id) | ALL
     ;
 
 // Common
@@ -8116,16 +8031,13 @@ regular_id
     | ENCLOSED
     | ERROR_INDEX
     | ERROR_CODE
-    | ERR
     | EXCEPTION
     | EXCEPTION_INIT
     | EXCEPTIONS
     | EXISTS
-    | EXEC
     | EXIT
     | EXTEND
     | FIELDS
-    | FILE_EXT
     | FILESTORE
     | FLOAT
     | FORALL
@@ -8147,7 +8059,6 @@ regular_id
     | NUMBER
     | ORADATA
     | ORC
-    | OSERROR
     | OUT
     | OVERRIDING
     | P_LETTER
@@ -8177,7 +8088,6 @@ regular_id
     | SMALLINT
     | STRUCT
     | SQLDATA
-    | SQLERROR
     | SUBTYPE
     | T_LETTER
     | TDO
@@ -10214,7 +10124,6 @@ non_reserved_keywords_pre12c
     | THREAD
     | THROUGH
     | TIME
-    | TIMING
     | TIMEOUT
     | TIMES
     | TIMESTAMP
