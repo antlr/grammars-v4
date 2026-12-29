@@ -459,6 +459,7 @@
                 <module>scad</module>
                 <module>scala/scala2</module>
 				<module>scala/scala3</module>
+				<module>scheme</module>
 				<module>scotty</module>
 				<module>scss</module>
 				<module>sdl</module>
