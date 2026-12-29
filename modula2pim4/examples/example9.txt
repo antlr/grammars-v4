@@ -1,0 +1,16 @@
+MODULE WithStatements;
+
+TYPE
+  Point = RECORD
+    x, y: INTEGER
+  END;
+
+VAR
+  p: Point;
+
+BEGIN
+  WITH p DO
+    x := 1;
+    y := 2;
+  END;
+END WithStatements.

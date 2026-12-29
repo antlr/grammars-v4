@@ -1,0 +1,4 @@
+data_simple
+
+    _title      "A simple single data block"
+    _version    1.0

@@ -1,0 +1,8 @@
+procedure main()
+    local x
+    x := 1;
+    if x < 10 then
+        write("small")
+    else
+        write("big")
+end

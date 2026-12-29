@@ -1,0 +1,14 @@
+void dispatch(int code)
+{
+    switch (code)
+    {
+        case 1:
+            write("one");
+            break;
+        case 2..5:
+            write("two to five");
+            break;
+        default:
+            write("other");
+    }
+}

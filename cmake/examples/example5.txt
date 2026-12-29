@@ -1,0 +1,7 @@
+function(my_function arg1 arg2)
+  message("${arg1} ${arg2}")
+endfunction()
+
+macro(my_macro arg1)
+  message("${arg1}")
+endmacro()

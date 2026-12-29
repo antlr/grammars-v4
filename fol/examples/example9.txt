@@ -1,0 +1,1 @@
+Forall(?x) _isNumber(?x) ^ _isEven(?x) \/ _isOdd(?x)

@@ -1,0 +1,6 @@
+safe_div = proc (a, b: int) returns (int) signals (zero_divide)
+   if b = 0 then
+      signal zero_divide
+      end
+   return (a // b)
+   end safe_div

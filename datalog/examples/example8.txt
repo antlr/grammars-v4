@@ -1,0 +1,3 @@
+base(a).
+base(b).
+derived(Y) :- base(Y), X :- compute(Y).

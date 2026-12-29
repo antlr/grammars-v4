@@ -1,0 +1,19 @@
+email
+    local '@' domain
+
+local
+    letter
+    letter local
+
+domain
+    label
+    label '.' domain
+
+label
+    letter
+    letter label
+
+letter
+    'a' . 'z'
+    'A' . 'Z'
+    '0' . '9'

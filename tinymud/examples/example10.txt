@@ -1,0 +1,7 @@
+@desc gem=A sparkling red gem.
+@osucc chest=The lid slams shut.
+@succ gate=The gate swings open.
+@create wand=25
+@link exit=1
+@open east=7
+

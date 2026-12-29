@@ -405,11 +405,12 @@ trim_specification
     ;
 
 numeric_literal
-    :
+    : INT_NUMERAL
+    | FLOAT_NUMERAL
     ;
 
 pattern_value
-    :
+    : STRINGLITERAL
     ;
 
 input_parameter
@@ -418,15 +419,17 @@ input_parameter
     ;
 
 literal
-    :
+    : STRINGLITERAL
+    | numeric_literal
+    | boolean_literal
     ;
 
 constructor_name
-    :
+    : IDENTIFICATION_VARIABLE ('.' IDENTIFICATION_VARIABLE)*
     ;
 
 enum_literal
-    :
+    : IDENTIFICATION_VARIABLE
     ;
 
 boolean_literal
@@ -435,27 +438,35 @@ boolean_literal
     ;
 
 simple_state_field
-    :
+    : IDENTIFICATION_VARIABLE
     ;
 
 embedded_class_state_field
-    :
+    : IDENTIFICATION_VARIABLE
     ;
 
 single_valued_association_field
-    :
+    : IDENTIFICATION_VARIABLE
     ;
 
 collection_valued_association_field
-    :
+    : IDENTIFICATION_VARIABLE
     ;
 
 abstract_schema_name
-    :
+    : IDENTIFICATION_VARIABLE
     ;
 
 IDENTIFICATION_VARIABLE
     : ('a' .. 'z' | 'A' .. 'Z' | '_') ('a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_')*
+    ;
+
+INT_NUMERAL
+    : ('0' .. '9')+
+    ;
+
+FLOAT_NUMERAL
+    : ('0' .. '9')+ '.' ('0' .. '9')+
     ;
 
 CHARACTER

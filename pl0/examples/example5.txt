@@ -1,0 +1,7 @@
+VAR x;
+
+BEGIN
+  x := 0;
+  ;
+  WRITE x
+END.

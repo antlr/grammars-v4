@@ -1,0 +1,14 @@
+package app8 {
+
+  usecase computeTotal(items : Sequence(int)) : int {
+
+    parameter threshold : int;
+
+    precondition threshold > 0;
+
+    activity:
+      result := items->forAll(x | x > 0);
+
+  }
+
+}

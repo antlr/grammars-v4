@@ -1,0 +1,7 @@
+; control opcodes
+DJN -1 , 3
+DJZ -1 , 3
+JMZ 2 , 0
+JMN 2 , 0
+SLT # 1 , 2
+SPL 1

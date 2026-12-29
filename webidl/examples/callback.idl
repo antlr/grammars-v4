@@ -1,0 +1,5 @@
+callback AsyncOperationCallback = undefined (DOMString status);
+
+callback interface EventListener {
+    undefined handleEvent(Event event);
+};

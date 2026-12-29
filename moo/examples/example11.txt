@@ -1,0 +1,8 @@
+@program $rxd:test
+cd = 1; cd = cd + 1;
+return cd;
+.
+@rmproperty widget.oldprop
+@kids widget.children
+@parent widget.base
+@contents widget.inventory

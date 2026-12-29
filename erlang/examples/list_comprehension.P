@@ -1,0 +1,6 @@
+-module(list_comprehension).
+
+-export([squares/1]).
+
+squares(List) ->
+    [X * X || X <- List, X > 0].

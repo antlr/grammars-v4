@@ -44,5 +44,6 @@ lrc
     ;
 
 line
-    : LB TIMESTAMP RB TEXT
+    : (LB TIMESTAMP RB)+ TEXT
+    | LB TAG TAGTEXT? RB
     ;

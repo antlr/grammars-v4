@@ -1,0 +1,7 @@
+from_to = iter (lo, hi: int) yields (int)
+   i: int := lo
+   while i <= hi do
+      yield (i)
+      i := i + 1
+      end
+   end from_to

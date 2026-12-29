@@ -1,0 +1,8 @@
+{
+  true: "key named true"
+  false: "key named false"
+  null: "key named null"
+  under_score-dash: 1
+  "key with spaces": 2
+  007: "numeric key"
+}

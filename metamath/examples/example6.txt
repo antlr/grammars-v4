@@ -1,0 +1,10 @@
+$( Nested blocks $)
+$c term wff $.
+$v t r $.
+${
+    tt $f term t $.
+    ${
+        tr $f term r $.
+        th $a wff t $.
+    $}
+$}

@@ -418,6 +418,7 @@ statement
     | WHILE parExpression statement
     | DO statement WHILE parExpression ';'
     | RUNAS '(' expression ')' statement
+    | switchStatement
     | TRY block (catchClause+ finallyBlock? | finallyBlock)
     | TRY resourceSpecification block catchClause* finallyBlock?
     | RETURN expression? ';'
@@ -428,6 +429,19 @@ statement
     | statementExpression ';'
     | Identifier ':' statement
     | apexDbExpression ';'
+    ;
+
+switchStatement
+    : SWITCH ON expression '{' whenControl+ '}'
+    ;
+
+whenControl
+    : WHEN (whenValue (',' whenValue)* | type_ Identifier | ELSE) block
+    ;
+
+whenValue
+    : literal
+    | qualifiedName
     ;
 
 propertyBlock
@@ -741,6 +755,18 @@ FOR
 
 IF
     : I F
+    ;
+
+SWITCH
+    : S W I T C H
+    ;
+
+WHEN
+    : W H E N
+    ;
+
+ON
+    : O N
     ;
 
 GOTO

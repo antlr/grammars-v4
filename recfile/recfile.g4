@@ -44,11 +44,11 @@ line
     ;
 
 descriptor
-    : '%' key ':' (EOL '+')? value
+    : '%' key ':' value? (EOL '+' value)*
     ;
 
 record
-    : key ':' (EOL '+')? value
+    : key ':' value? (EOL '+' value)*
     ;
 
 key
@@ -60,7 +60,7 @@ value
     ;
 
 STRING
-    : [a-zA-Z0-9'.] [a-zA-Z0-9_ '.]*
+    : [a-zA-Z0-9'.] [a-zA-Z0-9_ '.@,-]*
     ;
 
 EOL

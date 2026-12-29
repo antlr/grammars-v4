@@ -1,0 +1,18 @@
+TESTDB =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (FAILOVER = ON)
+      (LOAD_BALANCE = YES)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = testhost1)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = testhost2)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = TESTSID)
+      (FAILOVER_MODE =
+        (TYPE = SELECT)
+        (METHOD = BASIC)
+        (RETRIES = 20)
+        (DELAY = 5)
+      )
+    )
+  )

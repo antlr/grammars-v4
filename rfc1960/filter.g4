@@ -97,7 +97,7 @@ LESS
     ;
 
 present
-    : attr '=*'
+    : attr '=' '*'
     ;
 
 substring

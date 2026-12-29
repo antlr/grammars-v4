@@ -1,0 +1,13 @@
+package app1 {
+
+  class Person {
+
+    attribute name : String;
+
+    attribute age : int;
+
+    invariant age >= 0;
+
+  }
+
+}

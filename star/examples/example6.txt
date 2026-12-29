@@ -1,0 +1,5 @@
+data_quotes
+
+    _name1  'single quoted value'
+    _name2  "double quoted value"
+    _plain  plainvalue

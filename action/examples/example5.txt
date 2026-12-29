@@ -1,0 +1,9 @@
+PROC Main()
+   CARD x
+
+   x = 0
+   WHILE x < 10
+   DO
+      x ==+ 1
+   OD
+RETURN

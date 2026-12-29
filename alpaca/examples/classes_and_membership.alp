@@ -1,0 +1,5 @@
+class Edge;
+class Zone;
+state Dead " " is Edge to Alive when 3 Alive and not 5 Dead;
+state Alive "*" is Zone to Dead when guess or 2 Dead;
+state Wall "#" to me when 1 Dead.

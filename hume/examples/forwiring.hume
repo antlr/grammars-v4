@@ -1,0 +1,17 @@
+-- for-loop wiring declaration, interrupt/memory declarations, box with handle
+
+interrupt tick from "timer0";
+memory buf from "ram0";
+
+exception Bad :: string;
+
+box checker
+in (x::int 32)
+out (y::string)
+handles Bad
+match
+ x -> if x<0 then raise Bad "negative" else x as string
+handle
+ Bad s -> s;
+
+for i = 1 to 3 wire checker (tick) (buf);

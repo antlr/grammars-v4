@@ -1,0 +1,7 @@
+P1
+# comment before dims
+# second comment line
+5 3
+1 0 1 0 1
+0 1 0 1 0
+1 0 1 0 1

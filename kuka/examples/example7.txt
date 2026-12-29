@@ -1,0 +1,8 @@
+DEF gotoExample()
+DECL INT i
+i=1
+GOTO skip
+i=2
+skip:
+HALT
+END

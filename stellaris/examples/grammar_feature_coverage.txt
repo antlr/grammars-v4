@@ -1,0 +1,21 @@
+namespace = coverage_test
+
+threshold > 5
+floor < -3
+label = "a quoted value"
+
+chained_ref = root.owner@target:flag_name
+
+bare_group = {
+	some_identifier
+}
+
+event = {
+	id = coverage_test.1
+	trigger = {
+		has_country_flag = test_flag
+	}
+	immediate = {
+		count >= 10
+	}
+}

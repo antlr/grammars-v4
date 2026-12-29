@@ -1,0 +1,4 @@
+empty_check([]) :- true.
+empty_dict({}) :- true.
+
+wrapped(X) :- X = {foo,bar,baz}.

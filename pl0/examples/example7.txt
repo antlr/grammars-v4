@@ -1,0 +1,17 @@
+VAR n, f;
+
+PROCEDURE fact;
+BEGIN
+  IF ODD n THEN
+    f := f * n;
+  n := n - 1;
+  IF n > 0 THEN
+    CALL fact
+END;
+
+BEGIN
+  n := 5;
+  f := 1;
+  CALL fact;
+  WRITE f
+END.

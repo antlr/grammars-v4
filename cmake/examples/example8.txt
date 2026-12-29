@@ -1,0 +1,4 @@
+# a simple line comment
+noop()
+# another line comment with no trailing newline marker variance
+noop2()

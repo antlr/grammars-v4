@@ -1,0 +1,11 @@
+-module(receive_timeout).
+
+-export([wait/0]).
+
+wait() ->
+    receive
+        {msg, Text} ->
+            io:format("got ~p~n", [Text])
+    after 1000 ->
+        timeout
+    end.

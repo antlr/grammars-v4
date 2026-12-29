@@ -37,7 +37,16 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar matlab;
 
 file_
-    : statement_list? EOF
+    : file_item* EOF
+    ;
+
+file_item
+    : statement
+    | function_definition
+    ;
+
+function_definition
+    : FUNCTION function_declare eostmt statement_list? (END eostmt)?
     ;
 
 primary_expression
@@ -311,7 +320,7 @@ NE_OP
     ;
 
 TRANSPOSE
-    : 'transpose'
+    : '\''
     ;
 
 NCTRANSPOSE
@@ -319,7 +328,7 @@ NCTRANSPOSE
     ;
 
 STRING_LITERAL
-    : '\'' (~ '\'' | '\'\'')* '\''
+    : '\'' (~['\r\n] | '\'\'')* '\''
     ;
 
 IDENTIFIER

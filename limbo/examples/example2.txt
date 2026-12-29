@@ -1,0 +1,13 @@
+implement Test;
+
+include "sys.m";
+
+Test: module
+{
+    count: int;
+    add: fn(a: int, b: int): int;
+};
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}

@@ -1,0 +1,16 @@
+module example6;
+
+local arr = ["a", "b", "c"];
+
+foreach (k, v; arr)
+{
+	arr[k] = v;
+}
+
+local i = 0;
+
+do
+{
+	i += 1;
+}
+while (i < 5)

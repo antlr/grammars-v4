@@ -1,0 +1,5 @@
+interface NodeFilter {
+    const unsigned short FILTER_ACCEPT = 1;
+    const unsigned short FILTER_REJECT = 2;
+    static NodeFilter create();
+};

@@ -1,0 +1,6 @@
+proc Watcher =
+    < DN?p . {highlight(p)}? . Watcher
+    :: UP?p . {erase(p)}? . Watcher
+    :: quit? . <> >
+
+run = Watcher

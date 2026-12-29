@@ -1,0 +1,18 @@
+(* type predicates and conversions *)
+begin new x; new y;
+x <- 5;
+y <- isn x;
+y <- isb x;
+y <- isr x;
+y <- isl x;
+y <- isli x;
+y <- isy x;
+y <- isp x;
+y <- isu x;
+y <- integer x;
+y <- real x;
+y <- logical x;
+y <- list x;
+y <- abs x;
+out y
+end

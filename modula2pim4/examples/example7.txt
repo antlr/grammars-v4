@@ -1,0 +1,16 @@
+MODULE Procedures;
+
+PROCEDURE Add(a, b: INTEGER): INTEGER;
+VAR
+  result: INTEGER;
+BEGIN
+  result := a + b;
+  RETURN result;
+END Add;
+
+VAR
+  sum: INTEGER;
+
+BEGIN
+  sum := Add(1, 2);
+END Procedures.

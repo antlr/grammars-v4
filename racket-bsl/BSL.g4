@@ -17,14 +17,14 @@ defOrExpr
     ;
 
 definition
-    : '(' 'define' '(' name NAME+ ')' expr ')'
+    : '(' 'define' '(' name NAME* ')' expr ')'
     | '(' 'define' name expr ')'
     | '(' 'define' name '(' 'lambda' '(' NAME+ ')' expr ')' ')'
     | '(' 'define-struct' name '(' name* ')' ')'
     ;
 
 expr
-    : '(' name expr+ ')'
+    : '(' name expr* ')'
     | '(' 'cond' ('[' expr expr ']')+ ')'
     | '(' 'cond' ('[' expr expr ']')* '[' 'else ' expr ']' ')'
     | '(' 'if' expr expr expr ')'
@@ -99,7 +99,7 @@ BOOLEAN
 // Unlike symbols, strings may be split into characters and manipulated by a variety of functions.
 // For example, "abcdef", "This is a string", and "This is a string with \" inside" are all strings.
 STRING
-    : '"' ([ -~])* '"'
+    : '"' ('\\' [ -~] | ~["\\\r\n])* '"'
     ;
 
 // A character begins with #\ and has the name of the character.

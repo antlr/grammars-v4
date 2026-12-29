@@ -1,0 +1,9 @@
+procedure main()
+    local x
+    x := 3;
+    case x of {
+        1 : write("one");
+        2 : write("two");
+        default : write("other")
+    }
+end

@@ -1,0 +1,10 @@
+[Event "Problem Study"]
+[Site "Correspondence"]
+[Date "2023.12.01"]
+[Round "1"]
+[White "Mihail"]
+[Black "Nina"]
+[Result "1/2-1/2"]
+[Mode "ICS"]
+
+{This is a study position} 1. 29-23 18x29 2. 34x23 19x28 3. 32x23 1/2-1/2

@@ -1,0 +1,10 @@
+require ["fileinto", "reject"];
+
+if header :contains "subject" "spam"
+    {
+    reject "This message looks like spam.";
+    }
+elsif header :contains "subject" "offer"
+    {
+    fileinto "junk";
+    }

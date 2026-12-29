@@ -1,0 +1,2 @@
+neighbourhood Grid4 (^v<>);
+state A "a" to v when 1 in Grid4 A.

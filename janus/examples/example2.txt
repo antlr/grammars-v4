@@ -1,0 +1,4 @@
+PROCEDURE main
+  READ x
+  x += 1
+  WRITE x

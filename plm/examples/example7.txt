@@ -1,0 +1,9 @@
+LOOP: PROCEDURE;
+    DECLARE I BYTE;
+    DO I = 0 TO 10 BY 2;
+        CALL FOO;
+    END;
+    GOTO DONE;
+DONE:
+    RETURN;
+    END LOOP;

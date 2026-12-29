@@ -1,0 +1,19 @@
+module Shapes
+{
+  enum ShapeKind
+  {
+    CIRCLE,
+    SQUARE,
+    TRIANGLE
+  };
+
+  union ShapeData switch (ShapeKind)
+  {
+    case CIRCLE:
+      double radius;
+    case SQUARE:
+      double side;
+    default:
+      long unknown;
+  };
+};

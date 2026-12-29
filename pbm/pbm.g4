@@ -52,7 +52,7 @@ height
     ;
 
 table
-    : ('0' | '1')+
+    : DIGITS+
     ;
 
 number

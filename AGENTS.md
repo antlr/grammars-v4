@@ -77,6 +77,46 @@ only after checking whether it is tracked or intentional. Also check
 `<testFileExtension>` in the grammar's POM if Maven tries to parse an
 unexpected file under `examples/`.
 
+## Target-agnostic actions and predicates
+
+Grammars that use semantic predicates or actions referencing a custom base
+class (e.g. `{ isdatatype() }?`, `{ atLineStart }?`, a member method call in
+an `@lexer::members`/`@parser::members` action) must write every such
+reference as `this.<name>` — e.g. `{this.isdatatype()}?`, never
+`{ isdatatype() }?` or `{isdatatype()}?` with no `this.` prefix, and never a
+bare target-specific member-access form (no `this->`, `self.`, `p.`, `l.`,
+etc. in the committed grammar). `this.` is a placeholder the repository's own
+per-target `transformGrammar.py` scripts rewrite into that target's real
+syntax before generation — e.g. (see `c/Cpp/transformGrammar.py`,
+`c/Go/transformGrammar.py`, `c/Python3/transformGrammar.py`,
+`c/Antlr4ng/transformGrammar.py` for the exact regexes):
+
+- Cpp: `this.` → `this->`
+- Go (lexer predicates): `this.` → `p.`; Go (lexer actions): `this.` → `l.`;
+  Go (parser): `this.` → `p.`
+- Python3 / Antlr4ng: `this.` → `self.`
+- Java / CSharp: left as `this.` (already valid syntax)
+
+Writing raw target-specific syntax (plain Java/C# method calls, a bare field
+name with no `this.`, etc.) directly in a grammar's action/predicate blocks
+breaks every target whose `transformGrammar.py` expects the `this.`
+placeholder to rewrite, and breaks non-JVM targets outright since ANTLR
+copies action-block text verbatim into the generated target language with no
+translation of its own. If a fix needs genuinely different per-target logic
+beyond a member-access-syntax substitution (not just `this.` rewriting), use
+a `superClass` option pointing at a separate base-class file per target
+(e.g. `Java/<Name>LexerBase.java`, `CSharp/<Name>LexerBase.cs`) rather than
+inlining target-specific code in the `.g4` file — see `databank` or `trapc`
+for this pattern. Before adding or editing a semantic predicate/action in any
+grammar, check for other grammars' existing `*/transformGrammar.py` scripts
+(there are many across the repo, one per grammar/target combination that
+needs it) to confirm the exact substitution a given target applies, rather
+than guessing the placeholder convention from scratch. Also check whether a
+capitalization change is needed for any particular target's exported-method
+visibility rules (e.g. Go requires exported identifiers to start with an
+uppercase letter) — don't assume `this.<name>` always maps to a
+lowercase-starting name in a target's base class.
+
 ## Check parser-rule coverage
 
 Build the generated C# driver first, then run its coverage script:

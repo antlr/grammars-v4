@@ -1,0 +1,7 @@
+help
+inventory
+inv
+news
+quit
+score
+

@@ -1,0 +1,7 @@
+parse arg a b c
+
+parse value x with first '.' second
+
+parse var y d e
+
+parse upper arg f g

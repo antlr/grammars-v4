@@ -1,0 +1,20 @@
+int
+fib(int n, int dummy)
+{
+	if (n < 2)
+		return n;
+	return fib(n - 1, 0) + fib(n - 2, 0);
+}
+
+void
+withlabel(int n, int m)
+{
+	int sz;
+
+	sz = sizeof(int);
+
+top:
+	n = n + sz;
+	if (n < m)
+		goto top;
+}

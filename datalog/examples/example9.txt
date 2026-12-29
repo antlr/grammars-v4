@@ -1,0 +1,6 @@
+# demonstrates a quoted predicate name and string constants
+"has edge"("Alice", "Bob").
+"has edge"("Bob", "Carol").
+connected(X, Y) :- "has edge"(X, Y).
+connected(X, Y) :- "has edge"(X, Z), connected(Z, Y).
+connected("Alice", "Carol")?

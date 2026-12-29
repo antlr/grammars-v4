@@ -1,0 +1,17 @@
+package app9 {
+
+  usecase findMax : int {
+
+    extends computeTotal;
+    extendedBy computeTotal;
+
+    activity:
+      var m : int ;
+      m := 0 ;
+      while m < 10
+      do
+        m := m + 1;
+
+  }
+
+}

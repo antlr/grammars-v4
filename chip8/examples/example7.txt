@@ -1,0 +1,5 @@
+ADD V1, V2
+SUB V3, V4
+SHR V5 { , V6 }
+SUBN V6, V7
+SHL V8 { , V9 }

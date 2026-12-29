@@ -1,0 +1,12 @@
+document
+  prefix ex <http://example.org/>
+
+  activity(ex:a1)
+  activity(ex:a2)
+  wasInformedBy(ex:a2, ex:a1)
+  entity(ex:e1)
+  entity(ex:e2)
+  wasInfluencedBy(ex:e1, ex:e2)
+  collection(ex:c1)
+  hadMember(ex:c1, ex:e1)
+endDocument

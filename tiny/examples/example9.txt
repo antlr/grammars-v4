@@ -1,0 +1,6 @@
+BEGIN
+  total := 0
+  total := total + 10
+  total := total + 20
+  WRITE total
+END

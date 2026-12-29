@@ -1,0 +1,11 @@
+!Type:Bank
+D03/05/10
+T-45.00
+PSHELL GAS STATION
+LAuto:Fuel
+^
+D03/06/10
+T-120.00
+PACME AUTO REPAIR
+LAuto:Repair
+^

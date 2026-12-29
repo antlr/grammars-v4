@@ -1,0 +1,6 @@
+// a top-level single-line comment
+{
+  /* a block comment
+     spanning multiple lines */
+  key: "value", // trailing comment
+}

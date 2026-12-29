@@ -1,0 +1,4 @@
+<group>
+ampeg_hold=0.1 ampeg_decay=0.2 ampeg_sustain=80 ampeg_release=1.5
+
+<region> sample=organ_c2.wav pitch_keycenter=36

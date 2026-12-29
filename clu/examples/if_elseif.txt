@@ -1,0 +1,9 @@
+classify = proc (n: int) returns (string)
+   if n < 0 then
+      return ("negative")
+      elseif n = 0 then
+      return ("zero")
+      else
+      return ("positive")
+      end
+   end classify

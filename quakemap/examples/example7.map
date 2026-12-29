@@ -1,0 +1,8 @@
+{
+"classname" "trigger_once"
+"target" "door1"
+{
+( -8 -8 -8 ) ( -8 8 -8 ) ( 8 -8 -8 ) clip 0 0 0 1 1
+( -8 -8 8 ) ( 8 -8 8 ) ( -8 8 8 ) clip 0 0 0 1 1
+}
+}

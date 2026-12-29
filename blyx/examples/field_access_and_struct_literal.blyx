@@ -1,0 +1,20 @@
+//! Field access and struct-literal construction, previously unparseable.
+
+struct Point {
+    x: i64,
+    y: i64,
+}
+
+fn magnitude(p: Point) -> i64 {
+    return p.x * p.x + p.y * p.y;
+}
+
+fn main() {
+    let origin = Point { x: 0, y: 0 };
+    let unit = Point {
+        x: 1,
+        y: 1,
+    };
+    let dist = magnitude(unit);
+    println!(dist.to_string());
+}

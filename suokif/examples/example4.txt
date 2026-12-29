@@ -1,0 +1,3 @@
+(or
+ (instance Fido Dog)
+ (instance Fido Cat))

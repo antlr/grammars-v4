@@ -1,0 +1,21 @@
+MODULE Constants;
+  CONST
+    Enabled = TRUE;
+    Disabled = FALSE;
+    Greeting = "hi";
+
+  VAR
+    seed: REAL;
+    label: INTEGER;
+    total: INTEGER;
+    flag: BOOLEAN;
+
+  PROCEDURE Scale(x: REAL): REAL;
+  BEGIN
+    RETURN x * seed
+  END Scale;
+
+BEGIN
+  flag := Enabled;
+  total := label
+END Constants.

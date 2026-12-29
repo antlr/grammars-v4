@@ -1,0 +1,12 @@
+void run()
+{
+    array(int) nums = ({ 1, 2, 3 });
+    mapping(string:int) ages = ([ "alice": 30, "bob": 40 ]);
+    multiset(int) seen = (< 1, 2, 3 >);
+
+    int n;
+    foreach (nums : n)
+    {
+        write(n);
+    }
+}

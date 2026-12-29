@@ -1,0 +1,12 @@
+PROC Main()
+   CARD x
+
+   x = 5
+   IF x < 3 THEN
+      PrintE("small")
+   ELSEIF x > 3 THEN
+      PrintE("big")
+   ELSE
+      PrintE("other")
+   FI
+RETURN

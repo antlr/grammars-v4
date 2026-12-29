@@ -1,0 +1,12 @@
+# leading comment
+{
+  # comment before member
+  a: 1 # trailing comment
+  # comment between members
+  b: [
+    1, # item comment
+    2
+    # comment before closing bracket
+  ]
+}
+# trailing file comment

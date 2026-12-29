@@ -1,0 +1,12 @@
+module Devices
+{
+  interface Sensor
+  {
+    readonly attribute string name;
+    attribute double threshold;
+
+    double read();
+    void calibrate(in double offset, out double result, inout long count);
+    oneway void reset();
+  };
+};

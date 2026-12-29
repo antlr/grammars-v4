@@ -1,0 +1,2 @@
+redirect "mailbox@example.com";
+stop;

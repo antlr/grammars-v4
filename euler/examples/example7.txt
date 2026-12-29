@@ -1,0 +1,10 @@
+(* logical connectives and negation *)
+begin new p; new q; new r;
+p <- true;
+q <- false;
+r <- p and q;
+r <- p or q;
+r <- ~p;
+r <- p and q or ~q;
+out r
+end

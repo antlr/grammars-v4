@@ -68,8 +68,12 @@ clause
     ;
 
 body
-    : literal ',' body
-    | literal
+    : negated_literal ',' body
+    | negated_literal
+    ;
+
+negated_literal
+    : 'not'? literal
     ;
 
 literal

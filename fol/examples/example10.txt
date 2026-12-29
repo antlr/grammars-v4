@@ -1,0 +1,1 @@
+Forall(?x) Forall(?y) Forall(?z) _isAncestor(?x,?y) ^ _isAncestor(?y,?z) -> _isAncestor(?x,?z)

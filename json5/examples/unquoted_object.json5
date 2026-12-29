@@ -1,0 +1,6 @@
+{
+  name: "Widget",
+  price: 9.99,
+  inStock: true,
+  tags: ['a', 'b', 'c',],
+}

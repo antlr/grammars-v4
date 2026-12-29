@@ -1,0 +1,9 @@
+procedure main()
+    local x;
+    x := 1;
+    if x < 10 then
+        write("small");
+    every write(1 to 5);
+    break;
+    return
+end

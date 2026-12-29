@@ -1,0 +1,8 @@
+Inventory(
+    items: {
+        1: Item(name: "sword", weight: 3.5),
+        2: Item(name: "shield", weight: 6.0),
+    },
+    gold: 100,
+    tags: ["rare", "quest"],
+)

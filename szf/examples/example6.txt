@@ -1,0 +1,6 @@
+<group>
+volume=6.0
+pan=50.5
+
+<region> sample=strings_a3.wav lokey=a3 hikey=a3
+<region> sample=strings_b3.wav lokey=b3 hikey=b3

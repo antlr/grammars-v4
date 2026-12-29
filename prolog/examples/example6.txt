@@ -1,0 +1,5 @@
+:- dynamic counter/1.
+
+choice(X) :- X = 1 ; X = 2 ; X = 3.
+
+compare_values(A,B) :- A @< B -> write(less) ; write(notless).

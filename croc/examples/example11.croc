@@ -1,0 +1,11 @@
+module example11;
+
+import console: writeln;
+
+local i = 0;
+
+do
+{
+	console.writeln(i);
+	i = i + 1;
+} while (i < 5);

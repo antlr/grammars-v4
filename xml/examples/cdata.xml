@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<root>
+    <script><![CDATA[if (a < b && b > 0) { return "<ok>"; }]]></script>
+</root>

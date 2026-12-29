@@ -1,0 +1,5 @@
+#+clj (println "clj only")
+
+#^{:doc "metadata form"} thing
+
+#inst "2020-01-01"

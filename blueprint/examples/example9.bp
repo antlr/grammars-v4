@@ -1,0 +1,7 @@
+base_cflags = ["-Wall"]
+base_cflags += ["-Werror"]
+
+cc_library_static {
+    name: "libstatic",
+    cflags: base_cflags,
+}

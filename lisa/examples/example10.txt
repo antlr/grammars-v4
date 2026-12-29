@@ -1,0 +1,12 @@
+declare{
+ dfa a1;
+ dfa a2;
+ bool equal;
+}
+
+program{
+ a1 = readfile(dfa,"~/a1.txt");
+ a2 = readfile(dfa,"~/a2.txt");
+ equal = hasnext;
+ if (equal) continue;
+}

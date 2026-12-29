@@ -1,0 +1,5 @@
+start[void*]: stmt+
+
+stmt(memo): expr
+
+expr: NAME

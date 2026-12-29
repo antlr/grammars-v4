@@ -1,0 +1,10 @@
+-- foreign import, word/hex constant, port declaration
+
+foreign import ccall "square_c" csquare :: int 32 -> int 32;
+
+port sensor from "gpio0";
+
+mask :: word 32 -> word 32;
+mask w = w;
+
+expression mask 0x1F;

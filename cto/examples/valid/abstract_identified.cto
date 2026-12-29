@@ -1,0 +1,11 @@
+namespace org.sample.base
+
+@deprecated
+abstract asset BaseAsset identified by assetId {
+  o String assetId
+  o Boolean active default = true
+}
+
+asset ConcreteAsset extends BaseAsset {
+  o String[] tags
+}

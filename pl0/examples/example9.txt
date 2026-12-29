@@ -1,0 +1,10 @@
+VAR x, y, z;
+
+BEGIN
+  x := -5;
+  y := +3;
+  z := (x + y) * (x - y);
+  ! z;
+  ? x;
+  ! -x
+END.

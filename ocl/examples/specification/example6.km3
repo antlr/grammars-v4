@@ -1,0 +1,11 @@
+package app5 {
+
+  class Employee {
+
+    attribute salary derived : double;
+
+    stereotype persistent;
+
+  }
+
+}

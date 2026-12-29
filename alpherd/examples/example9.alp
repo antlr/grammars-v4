@@ -1,0 +1,2 @@
+form Color is
+    enumerated RED, GREEN, BLUE

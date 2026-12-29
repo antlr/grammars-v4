@@ -1,0 +1,3 @@
+           ARR = array(10, "x")
+           TBL = table(10)
+ END

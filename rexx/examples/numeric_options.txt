@@ -1,0 +1,7 @@
+numeric digits 20
+numeric fuzz 2
+numeric form scientific
+options 'ETMODE'
+drop a b
+push 'queued value'
+queue 'another value'

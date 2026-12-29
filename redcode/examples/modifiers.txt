@@ -1,0 +1,8 @@
+; opcode.modifier forms
+MOV.A 0 , 1
+MOV.B 0 , 1
+MOV.AB 0 , 1
+MOV.BA 0 , 1
+MOV.F 0 , 1
+MOV.X 0 , 1
+MOV.I 0 , 1

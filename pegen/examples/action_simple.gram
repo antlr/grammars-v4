@@ -1,0 +1,3 @@
+start: NAME { 1 }
+
+expr: NAME STRING { foo(bar, baz) }

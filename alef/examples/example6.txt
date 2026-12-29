@@ -1,0 +1,17 @@
+chan(int) c1;
+chan(int) c2;
+
+void
+select_test(chan(int) a, chan(int) b)
+{
+	int x;
+
+	alt {
+	case <-a:
+		x = 1;
+	case <-b:
+		x = 2;
+	default:
+		x = 0;
+	}
+}

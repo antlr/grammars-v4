@@ -1,0 +1,1 @@
+{ [ \staff<1> c d e ], [ \staff<2> c0 d0 e0 ] }

@@ -1,0 +1,11 @@
+//! Module and use declarations, plus a nested-path use.
+
+mod network;
+mod storage;
+
+use std::collections::HashMap;
+use core;
+
+pub fn main() {
+    println!("modules loaded");
+}

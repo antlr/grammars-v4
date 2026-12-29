@@ -1,0 +1,8 @@
+document
+  prefix ex <http://example.org/>
+
+  entity(ex:e1)
+  activity(ex:a1)
+  wasGeneratedBy(gen1; ex:e1, ex:a1, -)
+  ex:myExtension(ex:e1, ex:a1, {ex:x, ex:y}, (ex:z))
+endDocument

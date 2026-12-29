@@ -1,0 +1,34 @@
+mixin class Shared
+{
+    void shared_method()
+    {
+    }
+}
+
+void control_flow_demo()
+{
+    int x;
+    if (x)
+    {
+        x += x;
+    }
+    else
+    {
+        x += x;
+    }
+
+    for (x += x; x; x += x)
+    {
+    }
+
+    while (x)
+    {
+        break;
+    }
+
+    do
+    {
+        continue;
+    }
+    while (x);
+}

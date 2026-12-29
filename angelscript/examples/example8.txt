@@ -1,0 +1,16 @@
+void lambda_demo()
+{
+    auto f = function(int a, int b)
+    {
+        return;
+    };
+
+    bool flag = true;
+    bool other = false;
+    string s = "hello";
+    string t = 'world';
+    int hexval = 0x1;
+    int octval = 0o1;
+    int binval = 0b1;
+    Object@ obj = null;
+}

@@ -1,0 +1,9 @@
+document
+  prefix ex <http://example.org/>
+
+  entity(ex:e1)
+  activity(ex:a1, 2012-01-01T00:00:00, 2012-01-02T00:00:00)
+  wasStartedBy(ex:a1, ex:e1, -, -)
+  wasEndedBy(ex:a1, ex:e1, -, -)
+  wasInvalidatedBy(ex:e1, ex:a1, -)
+endDocument

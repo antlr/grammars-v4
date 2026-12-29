@@ -1,0 +1,7 @@
+##gff-version 3
+chr2	ann	gene	1	100	.	+	.	ID=g3
+chr2	ann	mRNA	1	100	.	+	.	ID=m3;Parent=g3
+chr2	ann	exon	1	40	.	+	.	ID=e3a;Parent=m3
+chr2	ann	exon	60	100	.	+	.	ID=e3b;Parent=m3
+chr2	ann	CDS	1	40	.	+	0	ID=c3a;Parent=m3
+chr2	ann	CDS	60	100	.	+	1	ID=c3b;Parent=m3

@@ -1,0 +1,8 @@
+# nested blocks via function and foreach
+func outer {n} {
+    foreach i {first second} {
+        print outer n is $n and i is $i
+    }
+}
+
+outer five

@@ -1,0 +1,4 @@
+count(5).
+active(true).
+disabled(false).
+score(X) :- count(X), X = 5.

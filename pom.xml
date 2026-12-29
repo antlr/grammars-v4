@@ -311,6 +311,7 @@
 				<module>kquery</module>
 				<module>l</module>
 				<module>lambda</module>
+				<module>langium</module>
 				<module>lark</module>
                 <module>lazyk</module>
 				<module>lcc</module>
@@ -376,6 +377,7 @@
 				<module>pddl</module>
 				<module>pdn</module>
 				<module>peoplecode</module>
+				<module>pest</module>
 				<module>pf</module>
 				<module>pegen</module>
 				<module>pgn</module>
@@ -510,6 +512,7 @@
 				<module>toml</module>
 				<module>trac</module>
 				<module>transactionlogic</module>
+				<module>trapc</module>
 				<module>treecalculus</module>
 				<module>tsv</module>
 				<module>ttm</module>

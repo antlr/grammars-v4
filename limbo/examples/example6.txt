@@ -1,0 +1,16 @@
+implement Test;
+
+Shape: adt
+{
+    kind: cyclicopt int;
+    area: fn(s: self Shape): real;
+};
+
+Util: module
+{
+    square: fn(n: int): int;
+};
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}

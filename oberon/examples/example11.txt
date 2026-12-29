@@ -1,0 +1,12 @@
+MODULE Test11;
+
+VAR x, day: INTEGER;
+
+BEGIN
+  x := 5;
+  day := 2;
+  CASE day OF
+    1, 2, 3: x := 0
+    | 4, 5: x := 1
+  END
+END Test11.

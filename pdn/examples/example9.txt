@@ -1,0 +1,10 @@
+[Event "Club Night"]
+[Site "Antwerp"]
+[Date "2017.04.04"]
+[Round "1"]
+[White "Karel"]
+[Black "Lotte"]
+[Result "1-0"]
+[Board "3"]
+
+1. 34-30 20-25 2. 30x20 15x24 3. 40-34 10-15 4. 45-40 4-10 5. 50-45 15-20 1-0

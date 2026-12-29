@@ -64,7 +64,7 @@ EOL
     ;
 
 TEXT
-    : ~ [,\n\r"]+
+    : ~ [,\t\n\r"]+
     ;
 
 STRING

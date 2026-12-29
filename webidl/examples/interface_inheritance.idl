@@ -1,0 +1,8 @@
+interface Shape {
+    attribute DOMString name;
+    double area();
+};
+
+interface Circle : Shape {
+    attribute double radius;
+};
