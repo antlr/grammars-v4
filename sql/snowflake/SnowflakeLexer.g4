@@ -1288,6 +1288,7 @@ COMMA       : ',';
 SEMI        : ';';
 COLON       : ':';
 COLON_COLON : '::';
+QUESTION    : '?';
 STAR        : '*';
 DIVIDE      : '/';
 MODULE      : '%';
