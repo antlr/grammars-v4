@@ -288,7 +288,7 @@ name
     ;
 
 description
-    : STRING
+    : STRING+
     ;
 
 cost
@@ -304,7 +304,7 @@ password
     ;
 
 message
-    : STRING
+    : STRING+
     ;
 
 dir_
@@ -332,7 +332,7 @@ direction
     ;
 
 STRING
-    : [a-zA-Z] [a-zA-Z0-9_. %,']*
+    : [a-zA-Z] [a-zA-Z0-9_.,']*
     ;
 
 NUMBER

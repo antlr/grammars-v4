@@ -1,0 +1,7 @@
+PREFIX ex: <http://example.org/>
+SELECT ?item
+WHERE {
+  ?item ex:price ?p .
+  ?item ex:quantity ?q .
+  FILTER (REGEX(STR(?item), "^widget") && (?p * ?q) + 1.5 > 10)
+}

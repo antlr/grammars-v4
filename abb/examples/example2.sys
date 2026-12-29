@@ -1,0 +1,9 @@
+module simple(sysmodule)
+
+	VAR bool flag:=TRUE;
+
+	PROC Main()
+		Flag\On;
+	ENDPROC
+
+endmodule

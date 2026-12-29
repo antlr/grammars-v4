@@ -1,0 +1,8 @@
+ply
+format ascii 1.0
+comment a file with no vertex element, just a face element and face data
+element face 2
+property list uint8 int32 vertex_indices
+end_header
+3 0 1 2
+3 2 3 0

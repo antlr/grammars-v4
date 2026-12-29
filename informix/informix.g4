@@ -258,29 +258,26 @@ logicalTerm
     ;
 
 logicalFactor
-    :
     // Added "prior" to a comparison expression to support use of a
-    // condition in a connect_clause. (sqlExpression NOT? IN) sqlExpression NOT? IN expressionSet
-    | (sqlExpression NOT? LIKE) sqlExpression NOT? LIKE sqlExpression (ESC QUOTED_STRING)?
-    | (sqlExpression NOT? BETWEEN) sqlExpression NOT? BETWEEN sqlExpression AND sqlExpression
-    | (sqlExpression IS NOT? NULL_) sqlExpression IS NOT? NULL_
-    | quantifiedFactor quantifiedFactor
-    | (NOT condition) NOT condition
+    // condition in a connect_clause.
+    : sqlExpression NOT? IN expressionSet
+    | sqlExpression NOT? LIKE sqlExpression (ESC QUOTED_STRING)?
+    | sqlExpression NOT? BETWEEN sqlExpression AND sqlExpression
+    | sqlExpression IS NOT? NULL_
+    | quantifiedFactor
+    | NOT condition
     | LPAREN condition RPAREN
     | sqlExpression relationalOperator sqlExpression
     ;
 
 quantifiedFactor
-    : (sqlExpression relationalOperator (ALL | ANY)? subquery) sqlExpression relationalOperator (
-        ALL
-        | ANY
-    )? subquery
-    | (NOT? EXISTS subquery) NOT? EXISTS subquery
+    : sqlExpression relationalOperator (ALL | ANY)? subquery
+    | NOT? EXISTS subquery
     | subquery
     ;
 
 expressionSet
-    : sqlExpression sqlExpression
+    : sqlExpression
     | subquery
     ;
 
@@ -309,16 +306,12 @@ sqlFactor
     ;
 
 sqlFactor2
-    : (sqlVariable (UNITS unitType)?) sqlVariable (UNITS unitType)?
-    | (sqlLiteral (UNITS unitType)?) sqlLiteral (UNITS unitType)?
-    | (
-        groupFunction LPAREN (STAR | ALL | DISTINCT)? (sqlExpression (COMMA sqlExpression)*)? RPAREN
-    ) groupFunction LPAREN (STAR | ALL | DISTINCT)? (sqlExpression (COMMA sqlExpression)*)? RPAREN
-    | (sqlFunction (LPAREN sqlExpression (COMMA sqlExpression)* RPAREN)) sqlFunction (
-        LPAREN sqlExpression (COMMA sqlExpression)* RPAREN
-    )
-    | ((PLUS | MINUS) sqlExpression) (PLUS | MINUS) sqlExpression
-    | (LPAREN sqlExpression RPAREN) LPAREN sqlExpression RPAREN
+    : sqlVariable (UNITS unitType)?
+    | sqlLiteral (UNITS unitType)?
+    | groupFunction LPAREN (STAR | ALL | DISTINCT)? (sqlExpression (COMMA sqlExpression)*)? RPAREN
+    | sqlFunction LPAREN sqlExpression (COMMA sqlExpression)* RPAREN
+    | (PLUS | MINUS) sqlExpression
+    | LPAREN sqlExpression RPAREN
     | sqlExpressionList
     ;
 
@@ -335,7 +328,7 @@ sqlLiteral
     ;
 
 sqlVariable
-    : columnsTableId columnsTableId
+    : columnsTableId
     ;
 
 sqlFunction
@@ -408,12 +401,12 @@ expression
     ;
 
 ifLogicalFactor
-    :
     // Added "prior" to a comparison expression to support use of a
-    // condition in a connect_clause. (simpleExpression IS NOT? NULL_) simpleExpression IS NOT? NULL_
-    | (NOT ifCondition) NOT ifCondition
+    // condition in a connect_clause.
+    : simpleExpression IS NOT? NULL_
+    | NOT ifCondition
     | LPAREN ifCondition RPAREN
-    | simpleExpression simpleExpression
+    | simpleExpression
     ;
 
 simpleExpression
@@ -2430,6 +2423,10 @@ STATISTICS
 
 STATUS
     : S T A T U S
+    ;
+
+STEP
+    : S T E P
     ;
 
 STOP

@@ -1,0 +1,3 @@
+PROCEDURE main
+  IF x = 1
+  FI x = 1

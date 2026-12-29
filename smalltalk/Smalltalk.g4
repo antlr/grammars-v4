@@ -113,7 +113,7 @@ runtimeLiteral
     ;
 
 block
-    : BLOCK_START blockParamList? ws? sequence? BLOCK_END
+    : BLOCK_START (blockParamList ws? PIPE)? ws? sequence? BLOCK_END
     ;
 
 blockParamList

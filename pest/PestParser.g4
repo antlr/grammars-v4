@@ -131,5 +131,10 @@ push
     ;
 
 peek_slice
-    : 'PEEK' OPENING_BRACK INTEGER? RANGE_OPERATOR INTEGER? CLOSING_BRACK
+    : 'PEEK' OPENING_BRACK peek_bound? RANGE_OPERATOR peek_bound? CLOSING_BRACK
+    ;
+
+peek_bound
+    : INTEGER
+    | NUMBER
     ;

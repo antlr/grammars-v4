@@ -1,0 +1,13 @@
+%rec: Recipe
+%mandatory: Name
+
+Name: Pancakes
+Ingredient: Flour
+Ingredient: Milk
+Ingredient: Eggs
+Steps: Mix the ingredients then cook on a hot griddle
+
+Name: Omelette
+Ingredient: Eggs
+Ingredient: Cheese
+Steps: Beat the eggs then cook in a pan with cheese

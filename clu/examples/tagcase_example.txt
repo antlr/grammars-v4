@@ -1,0 +1,7 @@
+describe = proc (x: int) returns (string)
+   tagcase x
+      tag small: return ("small")
+      tag large: return ("large")
+      others: return ("unknown")
+      end
+   end describe

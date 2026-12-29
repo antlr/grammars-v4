@@ -1,0 +1,2 @@
+state Ring "r" to Moore when guess;
+state Moore "m" to Ring.

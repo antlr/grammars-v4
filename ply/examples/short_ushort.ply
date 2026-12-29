@@ -1,0 +1,10 @@
+ply
+format ascii 1.0
+element vertex 3
+property short x
+property ushort y
+property uint z
+end_header
+0 0 0
+1 2 3
+-1 4 5

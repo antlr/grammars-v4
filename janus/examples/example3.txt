@@ -1,0 +1,7 @@
+PROCEDURE main
+  IF x = 1
+  THEN
+    y += 1
+  ELSE
+    y -= 1
+  FI x = 1

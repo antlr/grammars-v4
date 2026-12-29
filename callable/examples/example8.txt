@@ -1,0 +1,1 @@
+IF-EQ("a", "a", PRINT("yes"), PRINT("no"))

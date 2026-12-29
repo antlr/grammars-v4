@@ -134,7 +134,7 @@ opdecl
     ;
 
 opkind
-    : (assoc DIGIT)
+    : (assoc INTEGER)
     | '%prefix'
     | '%prefixcon'
     ;

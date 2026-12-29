@@ -1,0 +1,7 @@
+@stats Bob
+@teleport sword=tavern
+@toad Bob
+@unlink north
+@unlock door
+@wall Server restarting soon
+

@@ -1,0 +1,9 @@
+var x : int
+
+open : 1, "data.txt", get
+
+get : 1, x
+
+close : 1
+
+put x : 10

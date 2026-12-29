@@ -1,0 +1,2 @@
+<group>
+<region> sample=kick.wav

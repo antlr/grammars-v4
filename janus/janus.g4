@@ -91,12 +91,12 @@ swapstmt
 
 expression
     : minexp
-    | minexp BINOP expression
+    | minexp (BINOP | MINUS) expression
     ;
 
 minexp
     : '(' expression ')'
-    | '-' expression
+    | MINUS expression
     | '~' expression
     | lvalue
     | constant
@@ -113,7 +113,6 @@ constant
 
 BINOP
     : '+'
-    | '-'
     | '!'
     | '<'
     | '>'
@@ -126,6 +125,10 @@ BINOP
     | '*'
     | '/'
     | '\\'
+    ;
+
+MINUS
+    : '-'
     ;
 
 IDENT

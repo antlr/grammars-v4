@@ -1,0 +1,5 @@
+PROCEDURE main
+  CALL sub
+  UNCALL sub
+PROCEDURE sub
+  x += 1

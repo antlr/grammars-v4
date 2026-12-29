@@ -1,0 +1,6 @@
+           A = 5
+           B = 3
+           C = A * B
+           X = gt(A)
+           Y = convert(A, "STRING")
+ END

@@ -1,0 +1,13 @@
+MODULE Constants;
+
+CONST
+  Pi = 3.14159;
+  Name = "Modula-2";
+  Max = 100;
+
+VAR
+  x: INTEGER;
+
+BEGIN
+  x := Max;
+END Constants.

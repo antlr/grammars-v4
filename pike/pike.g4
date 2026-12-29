@@ -95,6 +95,7 @@ constant_name
 
 class_def
     : modifiers? 'class' ';'?
+    | modifiers? class_implementation
     ;
 
 class_implementation

@@ -1,0 +1,3 @@
+LD I, 123
+RND V1, 12
+DRW V2, V3, A

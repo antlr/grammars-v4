@@ -1,0 +1,10 @@
+TYPE POINT = CARD x, y
+
+PROC Main()
+   POINT p1
+   CARD POINTER ptr
+
+   p1.x = 10
+   p1.y = 20
+   ptr = @p1
+RETURN

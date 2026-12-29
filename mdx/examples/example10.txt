@@ -1,0 +1,5 @@
+SELECT
+    {[Measures].[Store Sales], [Measures].[Store Cost]} ON COLUMNS,
+    {[Date].[&2002], [Date].[&2003]} ON ROWS
+ FROM [Sales]
+ WHERE ([Store].[USA].[CA])

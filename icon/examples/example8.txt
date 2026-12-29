@@ -1,0 +1,7 @@
+link helper
+
+global counter
+
+procedure main()
+    counter := 0
+end

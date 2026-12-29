@@ -1,0 +1,17 @@
+aggr Point
+{
+	int x;
+	int y;
+};
+
+union Cell
+{
+	int ival;
+	float fval;
+};
+
+int
+dist(Point* p, int unused)
+{
+	return p->x + p->y;
+}

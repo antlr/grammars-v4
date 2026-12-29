@@ -1,0 +1,6 @@
+digit = { ASCII_DIGIT }
+number = @{ digit+ }
+WHITESPACE = _{ " " | "\t" }
+COMMENT = _{ "//" ~ (!"\n" ~ ANY)* }
+expr = ${ number ~ ("+" ~ number)* }
+main = { SOI ~ expr ~ EOI }

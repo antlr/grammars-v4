@@ -60,6 +60,7 @@ argument
     | string
     | NUMBER
     | TAG
+    | comparator
     ;
 
 testlist

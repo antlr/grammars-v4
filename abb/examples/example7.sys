@@ -1,0 +1,7 @@
+module strings(sysmodule)
+
+	PROC Log()
+		Write "hello world", 'c';
+	ENDPROC
+
+endmodule

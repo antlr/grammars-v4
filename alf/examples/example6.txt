@@ -1,0 +1,7 @@
+module choice.
+    export pick.
+    func pick : int, int -> int.
+rules.
+    pick(X, Y) = X onlyrewrite.
+    pick(X, Y) = Y onlynarrow.
+end choice.

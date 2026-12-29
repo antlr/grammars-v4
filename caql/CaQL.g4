@@ -84,7 +84,7 @@ parameterList
     ;
 
 metricsAggregation
-    : LINE_ name parameterList
+    : LINE_ name parameterList (by | without)?
     ;
 
 multMetrics

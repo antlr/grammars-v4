@@ -221,6 +221,7 @@ vref
 var_symbol
     : VAR_SYMBOL
     | SPECIAL_VAR
+    | KWD_NAME
     ;
 
 exit_
@@ -350,6 +351,7 @@ target_
     : VAR_SYMBOL
     | SPECIAL_VAR
     | STOP
+    | KWD_NAME
     ;
 
 trigger_
@@ -513,6 +515,7 @@ function_name
     | KWD_FORM
     | KWD_FUZZ
     | KWD_TRACE
+    | KWD_UPPER
     | KWD_VALUE
     | taken_constant
     ;

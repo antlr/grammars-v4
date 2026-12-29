@@ -1,0 +1,13 @@
+# A simple contacts recfile.
+
+%rec: Contact
+%key: Email
+%mandatory: Name
+
+Name: Alice Example
+Email: alice at example dot com
+Phone: 5551234567
+
+Name: Bob Sample
+Email: bob at example dot com
+Phone: 5559876543

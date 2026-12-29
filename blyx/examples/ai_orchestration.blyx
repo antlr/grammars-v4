@@ -1,0 +1,8 @@
+//! AI-flavored expressions: generate, reason, and orchestrate.
+
+fn main() {
+    let plan = generate("planner", "build a bridge");
+    let critique = reason(plan);
+    let result = orchestrate(plan, critique);
+    println!(result);
+}

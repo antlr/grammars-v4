@@ -1,0 +1,5 @@
+procedure main()
+    local s
+    s := "hello";
+    write(s || " world")
+end

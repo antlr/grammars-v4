@@ -127,7 +127,7 @@ routine_body
     ;
 
 cluster_body
-    : equate* 'rep' '=' type_spec equate* own_var* 'routine' routine*
+    : equate* 'rep' '=' type_spec equate* own_var* 'routine'? routine*
     ;
 
 routine
@@ -228,7 +228,7 @@ primary
     | string_literal
     | idn constant_list?
     | primary ('.' name | expression | '(' expression_list? ')')
-    | type_spec '$' (field_list | '[' (expression ':')? expression_list ']' | name constant_list?)
+    | type_spec '$' ('{' field_list '}' | '[' (expression ':')? expression_list ']' | name constant_list?)
     | 'force' type_spec?
     | ('up' | 'down') '(' expression ')'
     ;

@@ -1,0 +1,7 @@
+call greet 'world'
+exit
+
+greet: procedure expose counter
+arg nm
+say 'hello' nm
+return

@@ -3254,6 +3254,30 @@ specialRegister
 
 commentEntry
     : COMMENTENTRYLINE+
+    | commentEntryElement+
+    ;
+
+commentEntryElement
+    : IDENTIFIER
+    | INTEGERLITERAL
+    | NUMERICLITERAL
+    | NONNUMERICLITERAL
+    | DOT_FS
+    | COMMACHAR
+    | COLONCHAR
+    | AMPCHAR
+    | ASTERISKCHAR
+    | DOUBLEASTERISKCHAR
+    | DOLLARCHAR
+    | EQUALCHAR
+    | LESSTHANCHAR
+    | LPARENCHAR
+    | MINUSCHAR
+    | MORETHANCHAR
+    | NOTEQUALCHAR
+    | PLUSCHAR
+    | RPARENCHAR
+    | SLASHCHAR
     ;
 
 // lexer rules --------------------------------------------------------------------------------

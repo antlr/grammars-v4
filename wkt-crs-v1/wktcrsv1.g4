@@ -214,7 +214,7 @@ TEXT
     ;
 
 PKEY
-    : [A-Z] [0-9A-Z]+
+    : [A-Za-z] [0-9A-Za-z_]+
     ;
 
 COMMENT_LINE

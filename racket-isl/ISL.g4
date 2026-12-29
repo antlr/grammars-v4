@@ -17,7 +17,7 @@ defOrExpr
     ;
 
 definition
-    : '(' 'define' '(' name NAME+ ')' expr ')'
+    : '(' 'define' '(' name NAME* ')' expr ')'
     | '(' 'define' name expr ')'
     | '(' 'define-struct' name '(' name* ')' ')'
     ;
@@ -39,13 +39,13 @@ expr
     | '(' 'cond' ('[' expr expr ']')+ ')'
     | '(' 'cond' ('[' expr expr ']')* '[' 'else ' expr ']' ')'
     | '(' 'if' expr expr expr ')'
-    | '(' 'and' expr expr expr+ ')'
-    | '(' 'or' expr expr expr+ ')'
+    | '(' 'and' expr expr+ ')'
+    | '(' 'or' expr expr+ ')'
     | '(' 'time' expr ')'
     | name
     | '’' quoted
     | '‘' quasiQuoted
-    | '\u0027' '()'
+    | '\u0027' '(' ')'
     | NUMBER
     | BOOLEAN
     | STRING
@@ -136,7 +136,7 @@ BOOLEAN
 // Unlike symbols, strings may be split into characters and manipulated by a variety of functions.
 // For example, "abcdef", "This is a string", and "This is a string with \" inside" are all strings.
 STRING
-    : '"' ([ -~])* '"'
+    : '"' ('\\' [ -~] | ~["\r\n])* '"'
     ;
 
 // A character begins with #\ and has the name of the character.

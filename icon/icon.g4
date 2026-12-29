@@ -114,7 +114,7 @@ parameter_list
     ;
 
 locals_opt
-    : localz
+    : localz endOfExpr?
     ;
 
 localz
@@ -139,6 +139,7 @@ expression_sequence
 
 expression_opt
     : expression
+    |
     ;
 
 expression
@@ -171,10 +172,12 @@ until_do_clause_opt
 
 every_do_clause_opt
     : 'do' expression
+    |
     ;
 
 else_clause_opt
     : 'else' expression
+    |
     ;
 
 case_list

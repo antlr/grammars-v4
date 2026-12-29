@@ -55,7 +55,7 @@ undatedseries
     ;
 
 datatype
-    : FLOATINGPOINT { isdatatype() }? EOL
+    : { isdatatype() }? FLOATINGPOINT EOL
     ;
 
 dateline

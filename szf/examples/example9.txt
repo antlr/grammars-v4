@@ -1,0 +1,5 @@
+<group> seq_length=4
+<region> sample=hat1.wav seq_position=1
+<region> sample=hat2.wav seq_position=2
+<region> sample=hat3.wav seq_position=3
+<region> sample=hat4.wav seq_position=4

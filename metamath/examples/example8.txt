@@ -1,0 +1,7 @@
+$( A provable statement whose proof has an unknown ("?") step $)
+$c term wff |- -> ( ) = $.
+$v t r $.
+tt $f term t $.
+tr $f term r $.
+weq $a wff t = r $.
+thm2 $p |- t = t $= ? $.

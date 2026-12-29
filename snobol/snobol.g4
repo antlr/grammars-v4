@@ -29,6 +29,17 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 grammar snobol;
 
+@lexer::members {
+    private boolean atLineStart = true;
+
+    @Override
+    public org.antlr.v4.runtime.Token nextToken() {
+        org.antlr.v4.runtime.Token t = super.nextToken();
+        atLineStart = (t.getType() == EOL);
+        return t;
+    }
+}
+
 prog
     : lin+ EOF
     ;
@@ -82,6 +93,7 @@ command
     | eq
     | ne
     | ge
+    | gt
     | le
     | lt
     | integer
@@ -101,6 +113,7 @@ command
     | size
     | trim
     | array_
+    | convert
     | sort
     | table
     | break_
@@ -403,7 +416,7 @@ fragment Z
     ;
 
 COMMENT
-    : '*' ~ [\r\n]*
+    : {atLineStart}? '*' ~ [\r\n]*
     ;
 
 EOL

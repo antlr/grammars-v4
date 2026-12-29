@@ -1,0 +1,10 @@
+module strings.
+    export color, label.
+    datatype color.
+    func label : color -> string.
+rules.
+    label('red') = "colorRed".
+    label('blue') = "colorBlue".
+end strings.
+
+?- label('red') = S.

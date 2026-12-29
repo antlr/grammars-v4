@@ -1,0 +1,2 @@
+neighbourhood Grid8 (^^^^);
+state Cell1 "x" to Cell2 when 1 in Grid8 Cell2.

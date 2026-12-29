@@ -53,7 +53,7 @@ identdef
 
 integer
     : (DIGIT+)
-    | (DIGIT HEXDIGIT* 'H')
+    | (DIGIT (DIGIT | HEXDIGIT)* 'H')
     ;
 
 real
@@ -240,7 +240,7 @@ caseStatement
     ;
 
 case_
-    : (caseLabelList ':' statementSequence)?
+    : caseLabelList ':' statementSequence
     ;
 
 caseLabelList
@@ -445,12 +445,11 @@ IMPORT
 
 STRING
     : ('"' .*? '"')
-    | (DIGIT HEXDIGIT* 'X')
+    | (DIGIT (DIGIT | HEXDIGIT)* 'X')
     ;
 
 HEXDIGIT
-    : DIGIT
-    | 'A'
+    : 'A'
     | 'B'
     | 'C'
     | 'D'

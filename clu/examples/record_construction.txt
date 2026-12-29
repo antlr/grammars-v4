@@ -1,0 +1,6 @@
+point = cluster is create
+   rep = record x, y: int
+   create = proc (xv, yv: int) returns (cvt)
+      return (rep${x: xv, y: yv})
+      end create
+   end point

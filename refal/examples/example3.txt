@@ -1,0 +1,5 @@
+$EXTERNAL Prout;
+
+Go {
+    = <Prout 'done'>
+}

@@ -135,6 +135,11 @@ graphPatternNotTriples
     : optionalGraphPattern
     | groupOrUnionGraphPattern
     | graphGraphPattern
+    | bindClause
+    ;
+
+bindClause
+    : BIND '(' expression AS var_ ')'
     ;
 
 optionalGraphPattern

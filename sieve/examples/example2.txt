@@ -1,0 +1,10 @@
+require ["fileinto"];
+
+if size :over 1M
+    {
+    fileinto "big";
+    }
+else
+    {
+    keep;
+    }

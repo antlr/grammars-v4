@@ -1,0 +1,4 @@
+watch a b c { print a b or c changed }
+
+set a 1 b 2
+set c 3

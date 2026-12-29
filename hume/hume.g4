@@ -64,7 +64,7 @@ decl
    ;
 
 constrs
-   : (conid type+)+
+   : (conid type*) ('|' conid type*)*
    ;
 
 iodes

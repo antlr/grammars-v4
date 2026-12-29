@@ -95,7 +95,7 @@ faces
     ;
 
 vertex
-    : number number number EOL
+    : number number number number* EOL
     ;
 
 face

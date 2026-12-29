@@ -109,7 +109,7 @@ uncompressedproof
     ;
 
 compressedproof
-    : '(' LABEL* ')' COMPRESSEDPROOFBLOCK+
+    : '(' LABEL* ')' (LABEL | PRINTABLECHARACTER)+
     ;
 
 typecode
@@ -155,10 +155,6 @@ PRINTABLECHARACTER
 
 fragment LETTERORDIGIT
     : [A-Za-z0-9]
-    ;
-
-COMPRESSEDPROOFBLOCK
-    : ([A-Z] | '?')+
     ;
 
 BLOCK_COMMENT
