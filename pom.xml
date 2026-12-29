@@ -314,6 +314,7 @@
 				<module>lambda</module>
 				<module>langium</module>
 				<module>lark</module>
+				<module>latex</module>
                 <module>lazyk</module>
 				<module>lcc</module>
 				<module>lean</module>
