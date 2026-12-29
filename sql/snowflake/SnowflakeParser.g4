@@ -4007,8 +4007,46 @@ id_
     | builtin_function
     | unary_or_binary_builtin_function
     | binary_builtin_function
+    | join_side_function
+    | join_keyword
     | binary_or_ternary_builtin_function
     | ternary_builtin_function
+    ;
+
+// A table alias is any id_ except the words Snowflake bars as FROM-clause
+// table names/aliases (CROSS, FULL, INNER, JOIN, LATERAL, LEFT, NATURAL,
+// OUTER, RIGHT, USING -- the others aren't in id_). Excluding them keeps
+// `t LEFT JOIN u` a join rather than table t aliased LEFT, while LEFT and
+// RIGHT stay usable as functions and all of them as column names.
+// https://docs.snowflake.com/en/sql-reference/reserved-keywords
+table_alias
+    : ID
+    | ID2
+    | DOUBLE_QUOTE_ID
+    | DOUBLE_QUOTE_BLANK
+    | keyword
+    | non_reserved_words
+    | object_type_plural
+    | data_type
+    | builtin_function
+    | unary_or_binary_builtin_function
+    | binary_builtin_function
+    | binary_or_ternary_builtin_function
+    | ternary_builtin_function
+    ;
+
+join_side_function
+    : LEFT
+    | RIGHT
+    ;
+
+join_keyword
+    : JOIN
+    | OUTER
+    ;
+
+table_as_alias
+    : AS? table_alias
     ;
 
 keyword
@@ -4033,7 +4071,6 @@ keyword
     | IF
     | JOB
     | JOBS
-    | JOIN
     | KEY
     | LAG
     | LANGUAGE
@@ -4042,7 +4079,6 @@ keyword
     | MODE
     | NOORDER
     | ORDER
-    | OUTER
     | POLICY
     | POOL
     | RECURSIVE
@@ -4159,7 +4195,6 @@ non_reserved_words
     | ORGADMIN
     | ORIGIN
     | OUTBOUND
-    | OUTER
     | OWNER
     | PARTITION
     | PASSWORD
@@ -4273,8 +4308,6 @@ binary_builtin_function
     // expr rule use this
     : ifnull = (IFNULL | NVL)
     | GET
-    | LEFT
-    | RIGHT
     | DATE_PART
     | to_date = (TO_DATE | DATE)
     | SPLIT
@@ -4546,7 +4579,7 @@ window_partition_by
 function_call
     : round_expr
     | unary_or_binary_builtin_function LR_BRACKET expr (COMMA expr)* RR_BRACKET
-    | binary_builtin_function LR_BRACKET expr COMMA expr RR_BRACKET
+    | (binary_builtin_function | join_side_function) LR_BRACKET expr COMMA expr RR_BRACKET
     | binary_or_ternary_builtin_function LR_BRACKET expr COMMA expr (COMMA expr)* RR_BRACKET
     | ternary_builtin_function LR_BRACKET expr COMMA expr COMMA expr RR_BRACKET
     | ranking_windowed_function
@@ -4776,18 +4809,13 @@ table_source_item_joined
     | '(' table_source_item_joined ')' join_clause*
     ;
 
-// Table aliases are non-greedy: a word that could be either the alias or
-// the start of what follows is taken as what follows. Snowflake bars LEFT,
-// RIGHT, JOIN, USING, etc. as FROM-clause table names/aliases to avoid this
-// ambiguity; LEFT and RIGHT are valid column names, so they are in id_, and
-// greedy matching parsed `t LEFT JOIN u` as table t aliased LEFT.
 object_ref
-    : object_name at_before? changes? match_recognize? pivot_unpivot? as_alias?? column_list_in_parentheses? sample?
+    : object_name at_before? changes? match_recognize? pivot_unpivot? table_as_alias? column_list_in_parentheses? sample?
     | object_name START WITH predicate CONNECT BY prior_list?
-    | TABLE '(' function_call ')' pivot_unpivot? as_alias?? sample?
+    | TABLE '(' function_call ')' pivot_unpivot? table_as_alias? sample?
     | values_table sample?
-    | LATERAL? '(' subquery ')' pivot_unpivot? as_alias?? column_list_in_parentheses?
-    | LATERAL (flatten_table | splited_table) as_alias??
+    | LATERAL? '(' subquery ')' pivot_unpivot? table_as_alias? column_list_in_parentheses?
+    | LATERAL (flatten_table | splited_table) table_as_alias?
     //| AT id_ PATH?
     //    ('(' FILE_FORMAT ASSOC id_ COMMA pattern_assoc ')')?
     //    as_alias?
