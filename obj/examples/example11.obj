@@ -1,0 +1,10 @@
+# Blank lines, comments interspersed, and line continuation
+v 0.0 0.0 0.0
+
+# a comment on its own line
+v 1.0 0.0 0.0
+
+
+v 0.0 1.0 0.0
+f 1 2 \
+  3

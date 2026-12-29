@@ -1,0 +1,14 @@
+# Multiple objects, vertex colors-less 4-component vertex, and w coordinate
+o Part1
+v 0.0 0.0 0.0 1.0
+v 1.0 0.0 0.0 1.0
+v 0.0 1.0 0.0 1.0
+f 1 2 3
+
+o Part2
+g innerGroup
+v 2.0 0.0 0.0
+v 3.0 0.0 0.0
+v 2.0 1.0 0.0
+vn 0.0 0.0 1.0
+f 4//1 5//1 6//1

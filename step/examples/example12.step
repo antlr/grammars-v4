@@ -1,0 +1,14 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('header_only_extra_records.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+/* some editions/applications add extra header records beyond the three
+   mandatory ones -- the header section is a generic record list */
+FILE_POPULATION(('full population'),'',1);
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('',(0.,0.,0.));
+#2=BINARY_LITERAL_EXAMPLE("1FF");
+ENDSEC;
+END-ISO-10303-21;
