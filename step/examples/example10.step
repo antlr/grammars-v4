@@ -1,0 +1,13 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('numeric_and_string_edge_cases.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('it''s a point',(-1.5E-3,+2.,0.));
+#2=CARTESIAN_POINT('',(1.E+06,-0.,100));
+/* integers and reals can both appear as coordinate values */
+#3=DIRECTION('',(1,0,0));
+ENDSEC;
+END-ISO-10303-21;

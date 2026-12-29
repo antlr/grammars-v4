@@ -1,0 +1,14 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('typed_parameters.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+/* typed parameters -- a keyword wrapping exactly one nested parameter */
+#1=MEASURE_REPRESENTATION_ITEM('',POSITIVE_LENGTH_MEASURE(1.0E-5),#2);
+#2=(NAMED_UNIT(*) SI_UNIT($,.METRE.));
+#3=MEASURE_REPRESENTATION_ITEM('angle',PLANE_ANGLE_MEASURE(0.01745),#4);
+#4=(NAMED_UNIT(*) SI_UNIT($,.RADIAN.));
+ENDSEC;
+END-ISO-10303-21;

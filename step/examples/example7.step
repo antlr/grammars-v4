@@ -1,0 +1,15 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('binary_and_multi_section.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('',(0.,0.,0.));
+#2=BINARY_LITERAL_EXAMPLE("0A3F2B");
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('second section',(5.,5.,5.));
+#2=DIRECTION('',(0.,0.,-1.));
+ENDSEC;
+END-ISO-10303-21;
