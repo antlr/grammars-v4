@@ -4177,6 +4177,7 @@ non_reserved_words
     | PATH_
     | PATTERN
     | PORT
+    | PRECEDING
     | PRIORITY
     | PROCEDURE_NAME
     | PROPERTY
@@ -4185,6 +4186,7 @@ non_reserved_words
     | QUARTER
     | QUERY
     | QUERY_TAG
+    | RANGE
     | RANK
     | RECURSIVE
     | REFERENCES
@@ -4217,6 +4219,7 @@ non_reserved_words
     | TARGET_LAG
     | TIMEZONE
     | TRANSACTIONS
+    | UNBOUNDED
     | URL
     | USERADMIN
     | USERNAME
@@ -4503,19 +4506,34 @@ order_by_expr
 //    : ORDER BY expr_list
 //    ;
 
-//over_clause_window
-//    : OVER '(' partition_by? order_by_expr (cumulative_frame | sliding_frame)? ')'
-//    ;
-
 asc_desc
     : ASC
     | DESC
     ;
 
 over_clause
-    : OVER '(' window_partition_by order_by_expr? ')'
-    | OVER '(' order_by_expr ')'
+    : OVER '(' window_partition_by (order_by_expr window_frame?)? ')'
+    | OVER '(' order_by_expr window_frame? ')'
     | OVER '(' ')'
+    ;
+
+// https://docs.snowflake.com/en/sql-reference/functions-window-syntax
+// A frame requires ORDER BY. BETWEEN accepts any two bounds, a superset of
+// the combinations Snowflake lists.
+window_frame
+    : (ROWS | RANGE) (BETWEEN window_frame_bound AND window_frame_bound | window_frame_bound)
+    ;
+
+window_frame_bound
+    : UNBOUNDED (PRECEDING | FOLLOWING)
+    | CURRENT ROW
+    | window_frame_offset (PRECEDING | FOLLOWING)
+    ;
+
+// RANGE offsets on a TIMESTAMP/DATE ORDER BY are INTERVAL constants.
+window_frame_offset
+    : num
+    | INTERVAL string
     ;
 
 // Kept separate from partition_by, the unrelated file-layout clause of COPY INTO <location>,
@@ -4568,25 +4586,6 @@ aggregate_function
         WITHIN GROUP '(' order_by_clause ')'
     )?
     ;
-
-//rows_range
-//    : ROWS | RANGE
-//    ;
-
-//cumulative_frame
-//    : rows_range BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-//    | rows_range BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING
-//    ;
-
-//preceding_following
-//    : PRECEDING | FOLLOWING
-//    ;
-
-//sliding_frame
-//    : ROWS BETWEEN num preceding_following AND num preceding_following
-//    | ROWS BETWEEN UNBOUNDED PRECEDING AND num preceding_following
-//    | ROWS BETWEEN num preceding_following AND UNBOUNDED FOLLOWING
-//    ;
 
 literal
     : STRING // string, date, time, timestamp
