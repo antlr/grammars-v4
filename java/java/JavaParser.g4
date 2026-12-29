@@ -688,7 +688,8 @@ componentPatternList :
     ;
 
 componentPattern :
-    pattern
+    variableModifier* VAR identifier
+    | pattern
     | IDENTIFIER // the unnamed pattern `_`. It can accept more patterns than Java allows, e.g., `x instanceof R(foo)`
     ;
 
