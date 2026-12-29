@@ -3803,6 +3803,7 @@ list_partition_desc
     )?
     ;
 
+// Only the ALTER TABLE diagram shows the empty list, which removes the template; in CREATE TABLE it means no template.
 subpartition_template
     : SUBPARTITION TEMPLATE (
         (
@@ -3810,7 +3811,7 @@ subpartition_template
                 range_subpartition_desc (',' range_subpartition_desc)*
                 | list_subpartition_desc (',' list_subpartition_desc)*
                 | individual_hash_subparts (',' individual_hash_subparts)*
-            ) ')'
+            )? ')'
             | hash_subpartition_quantity
         )
     )
@@ -5136,6 +5137,7 @@ alter_table_partitioning
     : add_table_partition
     | drop_table_partition
     | merge_table_partition
+    | set_subpartition_template
     | modify_table_partition
     | split_table_partition
     | truncate_table_partition
@@ -5316,6 +5318,10 @@ filter_condition
 
 rename_table_partition
     : RENAME (partition_extended_names | subpartition_extended_names) TO partition_name
+    ;
+
+set_subpartition_template
+    : SET subpartition_template
     ;
 
 partition_extended_names
