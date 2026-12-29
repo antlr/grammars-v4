@@ -4701,9 +4701,12 @@ column_elem
     | object_name_or_alias? DOLLAR column_position
     ;
 
+// Both alternatives end in DOT: without it on object_name, `a col_a` matched
+// as a qualified column (object_name a, column_name col_a) instead of column a
+// with alias col_a.
 object_name_or_alias
-    : object_name
-    | alias DOT
+    : alias DOT
+    | object_name DOT
     ;
 
 exclude_clause
