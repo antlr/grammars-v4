@@ -4347,7 +4347,7 @@ object_name
 
 object_name_or_identifier
     : object_name
-    | IDENTIFIER LR_BRACKET string RR_BRACKET
+    | IDENTIFIER LR_BRACKET (string | bind_variable) RR_BRACKET
     ;
 
 num
@@ -4395,6 +4395,7 @@ expr
     | expr NOT? ( LIKE | ILIKE) expr (ESCAPE expr)?
     | expr NOT? RLIKE expr
     | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET (ESCAPE expr)?
+    | bind_variable
     | primitive_expression //Should be latest rule as it's nearly a catch all
     ;
 
@@ -4744,6 +4745,17 @@ var_list
 
 var
     : COLON id_
+    ;
+
+// A value bound when the statement runs: a Snowflake Scripting variable
+// (:name), or a connector/SQL API bind by number (:1) or position (?).
+// https://docs.snowflake.com/en/developer-guide/snowflake-scripting/variables
+// https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests
+// https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-example
+bind_variable
+    : COLON id_
+    | COLON num
+    | QUESTION
     ;
 
 from_clause
