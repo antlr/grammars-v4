@@ -4,7 +4,7 @@
   "description": "",
   "main": "Test.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "node build.mjs"
   },
   "author": "",
   "license": "ISC",
