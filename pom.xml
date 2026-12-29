@@ -368,6 +368,7 @@
 				<module>nock</module>
 				<module>obj</module>
 				<module>oberon</module>
+				<module>ocaml</module>
 				<module>occam</module>
 				<module>ocl</module>
                 <module>odin</module>
