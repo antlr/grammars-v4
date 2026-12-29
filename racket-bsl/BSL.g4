@@ -24,7 +24,7 @@ definition
     ;
 
 expr
-    : '(' name expr+ ')'
+    : '(' name expr* ')'
     | '(' 'cond' ('[' expr expr ']')+ ')'
     | '(' 'cond' ('[' expr expr ']')* '[' 'else ' expr ']' ')'
     | '(' 'if' expr expr expr ')'

@@ -1,0 +1,9 @@
+@prefix ex: <http://example.org/> .
+
+ex:list1 ex:items ( ex:a ex:b ex:c ) .
+
+ex:emptyList ex:items ( ) .
+
+ex:mixed ex:items ( 1 2 3 "four" ex:five ) .
+
+ex:nested ex:items ( ( 1 2 ) ( 3 4 ) ) .

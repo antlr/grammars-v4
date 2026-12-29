@@ -1,0 +1,4 @@
+BEGIN
+  n := -7
+  WRITE n
+END

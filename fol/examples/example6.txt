@@ -1,0 +1,1 @@
+Forall(?x) Exists(?y) _isParent(?x,?y) -> _isChild(?y,?x)

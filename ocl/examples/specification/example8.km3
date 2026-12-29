@@ -1,0 +1,12 @@
+package app7 {
+
+  class Collection1 {
+
+    operation sumPositive(xs : Sequence(int)) : int
+    pre: true
+    post: true
+    activity:
+      result := xs->select(x | x > 0)->collect(x | x)->size();
+  }
+
+}

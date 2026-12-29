@@ -1,0 +1,8 @@
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:book1 ex:title "War and Peace"@en .
+ex:book1 ex:title "Война и мир"@ru .
+ex:book1 ex:pages "1225"^^xsd:integer .
+ex:book1 ex:published "1869-01-01"^^xsd:date .
+ex:book1 ex:rating "4.5"^^xsd:decimal .

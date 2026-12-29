@@ -1,0 +1,15 @@
+package app2 {
+
+  class Account {
+
+    attribute balance : double;
+
+    operation deposit(amount : double) : double
+    pre: amount > 0
+    post: true
+    activity:
+      balance := balance + amount;
+      return balance;
+  }
+
+}

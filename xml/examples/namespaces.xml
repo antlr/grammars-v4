@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<ns:root xmlns:ns="http://example.com/ns" xmlns="http://example.com/default">
+    <ns:child attr="1">text</ns:child>
+</ns:root>

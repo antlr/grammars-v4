@@ -191,7 +191,7 @@ EXPONENT
     ;
 
 STRING_LITERAL_LONG_SINGLE_QUOTE
-    : '\'\'\'' (('\'' | '\'\'')? ([^'\\] | ECHAR | UCHAR | '"'))* '\'\'\''
+    : '\'\'\'' (('\'' | '\'\'')? (~['\\] | ECHAR | UCHAR | '"'))* '\'\'\''
     ;
 
 STRING_LITERAL_LONG_QUOTE
@@ -203,7 +203,7 @@ STRING_LITERAL_QUOTE
     ;
 
 STRING_LITERAL_SINGLE_QUOTE
-    : '\'' (~ [\u0027\u005C\u000A\u000D] | ECHAR | UCHAR | '"')* '\''
+    : '\'' (~ [\u0027\\\u000A\u000D] | ECHAR | UCHAR | '"')* '\''
     ;
 
 UCHAR

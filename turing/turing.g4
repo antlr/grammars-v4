@@ -120,7 +120,7 @@ parameterDeclaration
     ;
 
 parameterType
-    : ':' typeSpec
+    : typeSpec
     | 'string' '(' '*' ')'
     | 'array' compileTimeExpn '..' '*' (',' compileTimeExpn '..' '*')* 'of' typeSpec
     | 'array' compileTimeExpn '..' '*' (',' compileTimeExpn '..' '*')* 'of' string '(' '*' ')'

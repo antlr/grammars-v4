@@ -1,0 +1,3 @@
+'quoted atom'(X) :- X == 'hello world'.
+
+greeting("hi there").

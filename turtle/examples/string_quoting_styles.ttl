@@ -1,0 +1,8 @@
+@prefix ex: <http://example.org/> .
+
+ex:a ex:doubleQuoted "a plain string" .
+ex:a ex:singleQuoted 'a single-quoted string' .
+ex:a ex:longDouble """a long
+multi-line "quoted" string""" .
+ex:a ex:escaped 'line1\nline2\ttabbed' .
+ex:a ex:escapedQuote "she said \"hello\"" .

@@ -94,7 +94,7 @@ idList
 
 usecaseDefinition
     : 'usecase' identifier (':' type)? '{' usecaseBody? '}'
-    | 'usecase' identifier '(' parameterDeclarations ')' (':' type)? '{' usecaseBody? '}'
+    | 'usecase' identifier '(' parameterDeclarations? ')' (':' type)? '{' usecaseBody? '}'
     ;
 
 usecaseBody

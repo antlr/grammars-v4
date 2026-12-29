@@ -1,0 +1,2 @@
+incr counter 5
+decr counter 2
