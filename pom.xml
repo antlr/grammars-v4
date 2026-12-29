@@ -157,6 +157,7 @@
                 <module>autocode</module>
 				<module>awk</module>
 				<module>b</module>
+				<module>bash</module>
 				<module>basic</module>
 				<module>bcl</module>
 				<module>bcpl</module>
