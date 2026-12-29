@@ -27,220 +27,47 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 // $antlr-format alignTrailingComments true, columnLimit 150, minEmptyLines 1, maxEmptyLinesToKeep 1, reflowComments false, useTab false
 // $antlr-format allowShortRulesOnASingleLine false, allowShortBlocksOnASingleLine true, alignSemicolons hanging, alignColons hanging
 
-grammar snobol;
+lexer grammar SnobolLexer;
 
-@lexer::members {
-    private boolean atLineStart = true;
-
-    @Override
-    public org.antlr.v4.runtime.Token nextToken() {
-        org.antlr.v4.runtime.Token t = super.nextToken();
-        atLineStart = (t.getType() == EOL);
-        return t;
-    }
-}
-
-prog
-    : lin+ EOF
+// At the start of each line (including the very first line of the file), only a small
+// set of tokens can legitimately appear first (see the `line` parser rule): a bare STRING
+// (label or subject), AMP (subject with no label), COLON (goto-only line), END, COMMENT,
+// or EOL (blank line). This mode-based split resolves the COMMENT ('*' at column 1) vs.
+// TIMES ('*' as multiplication) ambiguity purely at the grammar level -- portable across
+// every ANTLR4 target, unlike a custom `@lexer::members` action (which is raw target-specific
+// code and breaks every non-Java/C# target).
+WS
+    : (' ' | '\t')+ -> skip
     ;
 
-lin
-    : line? EOL
+COMMENT
+    : '*' ~[\r\n]* -> mode(Body)
     ;
 
-line
-    : (label? subject pattern? (EQ expression+)? (COLON transfer)?)
-    | (COLON transfer)
-    | (COMMENT | END)
+AMP
+    : '&' -> mode(Body)
     ;
 
-label
-    : STRING
+COLON
+    : ':' -> mode(Body)
     ;
 
-subject
-    : (AMP? STRING ('[' STRING (',' STRING)* ']')?)
+END
+    : 'END' -> mode(Body)
     ;
 
-pattern
-    : STRINGLITERAL1
-    | STRINGLITERAL2
+STRING
+    : ('a' .. 'z' | 'A' .. 'Z') ('0' .. '9' | 'a' .. 'z' | 'A' .. 'Z')* -> mode(Body)
     ;
 
-expression
-    : multiplyingExpression ((PLUS | MINUS) multiplyingExpression)*
+EOL
+    : [\r\n]+
     ;
 
-multiplyingExpression
-    : powExpression ((TIMES | DIV) powExpression)*
-    ;
+mode Body;
 
-powExpression
-    : atom (POW expression)?
-    ;
-
-atom
-    : (STRINGLITERAL1 | STRINGLITERAL2 | INTEGER)
-    | subject
-    | command
-    | '[' expression (',' expression)* ']'
-    | LPAREN expression RPAREN
-    ;
-
-command
-    : ident
-    | differ
-    | eq
-    | ne
-    | ge
-    | gt
-    | le
-    | lt
-    | integer
-    | lgt
-    | atan
-    | chop
-    | cos
-    | exp
-    | ln
-    | remdr
-    | sin
-    | tan
-    | date
-    | dupl
-    | reverse
-    | replace
-    | size
-    | trim
-    | array_
-    | convert
-    | sort
-    | table
-    | break_
-    ;
-
-ident
-    : 'ident' LPAREN expression RPAREN
-    ;
-
-differ
-    : 'differ' LPAREN expression RPAREN
-    ;
-
-eq
-    : 'eq' LPAREN expression RPAREN
-    ;
-
-ne
-    : 'ne' LPAREN expression RPAREN
-    ;
-
-ge
-    : 'ge' LPAREN expression RPAREN
-    ;
-
-gt
-    : 'gt' LPAREN expression RPAREN
-    ;
-
-le
-    : 'le' LPAREN expression RPAREN
-    ;
-
-lt
-    : 'lt' LPAREN expression RPAREN
-    ;
-
-integer
-    : 'integer' LPAREN expression RPAREN
-    ;
-
-lgt
-    : 'lgt' LPAREN expression RPAREN
-    ;
-
-atan
-    : 'atan' LPAREN expression RPAREN
-    ;
-
-chop
-    : 'chop' LPAREN expression RPAREN
-    ;
-
-cos
-    : 'cos' LPAREN expression RPAREN
-    ;
-
-exp
-    : 'exp' LPAREN expression RPAREN
-    ;
-
-ln
-    : 'ln' LPAREN expression RPAREN
-    ;
-
-remdr
-    : 'remdr' LPAREN expression RPAREN
-    ;
-
-sin
-    : 'sin' LPAREN expression RPAREN
-    ;
-
-tan
-    : 'tan' LPAREN expression RPAREN
-    ;
-
-dupl
-    : 'dupl' LPAREN expression COMMA expression RPAREN
-    ;
-
-reverse
-    : 'reverse' LPAREN expression RPAREN
-    ;
-
-date
-    : 'date' LPAREN RPAREN
-    ;
-
-replace
-    : 'replace' LPAREN expression COMMA expression COMMA expression RPAREN
-    ;
-
-size
-    : 'size' LPAREN expression RPAREN
-    ;
-
-trim
-    : 'trim' LPAREN expression RPAREN
-    ;
-
-array_
-    : 'array' LPAREN expression COMMA expression RPAREN
-    ;
-
-convert
-    : 'convert' LPAREN expression COMMA expression RPAREN
-    ;
-
-table
-    : 'table' LPAREN expression RPAREN
-    ;
-
-sort
-    : 'sort' LPAREN expression RPAREN
-    ;
-
-break_
-    : 'break' LPAREN expression RPAREN
-    ;
-
-transfer
-    : (transferpre? LPAREN (label | END) RPAREN)?
-    ;
-
-transferpre
-    : ('f' | 'F' | 's' | 'S')
+B_WS
+    : (' ' | '\t')+ -> skip
     ;
 
 COMMA
@@ -255,8 +82,8 @@ RPAREN
     : ')'
     ;
 
-AMP
-    : '&'
+B_AMP
+    : '&' -> type(AMP)
     ;
 
 PLUS
@@ -283,12 +110,156 @@ EQ
     : '='
     ;
 
-COLON
-    : ':'
+B_COLON
+    : ':' -> type(COLON)
     ;
 
-END
-    : 'END'
+B_END
+    : 'END' -> type(END)
+    ;
+
+LBRACK
+    : '['
+    ;
+
+RBRACK
+    : ']'
+    ;
+
+// Keyword tokens for command/function calls and the transfer-type prefix. Declared before
+// B_STRING so they win the tie-break against the generic identifier rule, matching this
+// grammar's original combined-grammar behavior (where these appeared as bare string literals
+// in the parser, earlier in the file than STRING, and so won ties the same way).
+K_IDENT
+    : 'ident'
+    ;
+
+K_DIFFER
+    : 'differ'
+    ;
+
+K_EQ
+    : 'eq'
+    ;
+
+K_NE
+    : 'ne'
+    ;
+
+K_GE
+    : 'ge'
+    ;
+
+K_GT
+    : 'gt'
+    ;
+
+K_LE
+    : 'le'
+    ;
+
+K_LT
+    : 'lt'
+    ;
+
+K_INTEGER
+    : 'integer'
+    ;
+
+K_LGT
+    : 'lgt'
+    ;
+
+K_ATAN
+    : 'atan'
+    ;
+
+K_CHOP
+    : 'chop'
+    ;
+
+K_COS
+    : 'cos'
+    ;
+
+K_EXP
+    : 'exp'
+    ;
+
+K_LN
+    : 'ln'
+    ;
+
+K_REMDR
+    : 'remdr'
+    ;
+
+K_SIN
+    : 'sin'
+    ;
+
+K_TAN
+    : 'tan'
+    ;
+
+K_DUPL
+    : 'dupl'
+    ;
+
+K_REVERSE
+    : 'reverse'
+    ;
+
+K_DATE
+    : 'date'
+    ;
+
+K_REPLACE
+    : 'replace'
+    ;
+
+K_SIZE
+    : 'size'
+    ;
+
+K_TRIM
+    : 'trim'
+    ;
+
+K_ARRAY
+    : 'array'
+    ;
+
+K_CONVERT
+    : 'convert'
+    ;
+
+K_TABLE
+    : 'table'
+    ;
+
+K_SORT
+    : 'sort'
+    ;
+
+K_BREAK
+    : 'break'
+    ;
+
+K_F
+    : 'f'
+    ;
+
+K_CAPF
+    : 'F'
+    ;
+
+K_S
+    : 's'
+    ;
+
+K_CAPS
+    : 'S'
     ;
 
 STRINGLITERAL1
@@ -299,8 +270,8 @@ STRINGLITERAL2
     : '\'' ~['\r\n]* '\''
     ;
 
-STRING
-    : ('a' .. 'z' | 'A' .. 'Z') ('0' .. '9' | 'a' .. 'z' | 'A' .. 'Z')*
+B_STRING
+    : ('a' .. 'z' | 'A' .. 'Z') ('0' .. '9' | 'a' .. 'z' | 'A' .. 'Z')* -> type(STRING)
     ;
 
 INTEGER
@@ -415,14 +386,6 @@ fragment Z
     : ('z' | 'Z')
     ;
 
-COMMENT
-    : {atLineStart}? '*' ~ [\r\n]*
-    ;
-
-EOL
-    : [\r\n]+
-    ;
-
-WS
-    : (' ' | '\t')+ -> skip
+B_EOL
+    : [\r\n]+ -> type(EOL), mode(DEFAULT_MODE)
     ;
