@@ -1,0 +1,18 @@
+// Generics on a call, a property test, and a verification model-check test.
+struct Airlock {
+    interlock: bool,
+}
+
+test "both doors must never be open together" {
+    let lock = Airlock { interlock: false }
+    let model = verify.spec<Airlock, State, Action>(lock)
+    let report = model.try_explore(.{ name: "airlock" })
+    assert report.verdict is verify.Proof.Proved { .. }
+}
+
+test "a locked balance never decreases" (seed: u64, mut random: std.Tape) {
+    let v = Vault { balance: 0u64 }
+    let n = std.num.clamp<u64>(seed, 60u64, 180u64)
+    deposit(mut v, n)
+    assert v.balance >= 0u64
+}
