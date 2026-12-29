@@ -1,0 +1,18 @@
+implement Test;
+
+Account: adt
+{
+    balance: cyclicopt int;
+    owner: cyclicopt string;
+    deposit: fn(a: self Account, amount: int);
+    withdraw: fn(a: self Account, amount: int): int;
+};
+
+Bank: module
+{
+    open: fn(owner: string): ref Account;
+};
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}

@@ -1,0 +1,22 @@
+implement Arith;
+
+MAXSIZE: con 100 + 4 * 2;
+
+calc(a: int, b: int, c: int): int
+{
+    result: int;
+    result = a + b * c - a / b % c;
+    if (result > 0 && b < MAXSIZE || c == a)
+        return result;
+    return -result;
+}
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+    x, y, z: int;
+    x = 1;
+    y = 2;
+    z = 3;
+    w: int;
+    w = x + y * z;
+}

@@ -1,0 +1,16 @@
+implement Test;
+
+include "sys.m";
+include "draw.m";
+
+ctxt: ref Draw->Context;
+events: chan of int;
+pairs: array of (int, int);
+
+handler()
+{
+}
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}
