@@ -1,0 +1,24 @@
+-- Routines with parameters, return types, and a private helper.
+class ARITH is
+
+   add(a: INT, b: INT): INT is
+      return a + b;
+   end;
+
+   max(a: INT, b: INT): INT is
+      if a > b then
+         return a;
+      else
+         return b;
+      end;
+   end;
+
+   private square(x: INT): INT is
+      return x * x;
+   end;
+
+   sum_of_squares(a: INT, b: INT): INT is
+      return square(a) + square(b);
+   end;
+
+end;

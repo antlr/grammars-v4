@@ -1,0 +1,19 @@
+-- A routine parameter typed as "ITER{...}" -- Sather's bound-iterator
+-- abstraction, letting a routine accept an arbitrary iterator over a
+-- given element type.
+class ITER_CONSUMER is
+
+   consume_all(it: ITER{INT}): INT is
+      total: INT;
+      total := 0;
+      loop
+         total := total + it;
+      end;
+      return total;
+   end;
+
+   apply_pair(a: ITER{INT}, b: ITER{INT}): INT is
+      return a + b;
+   end;
+
+end;

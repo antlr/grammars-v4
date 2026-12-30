@@ -1,0 +1,9 @@
+-- A minimal class with a single routine.
+class HELLO is
+
+   main is
+      s: STR;
+      s := "Hello, Sather world!";
+   end;
+
+end;

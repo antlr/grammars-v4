@@ -1,0 +1,21 @@
+-- Attributes, constants and shared (class-wide) variables.
+class COUNTER is
+
+   attr count: INT;
+   attr name, label: STR;
+   const MAX_COUNT: INT := 1000;
+   shared total_created: INT := 0;
+
+   create: COUNTER is
+      res: COUNTER;
+      res := new;
+      res.count := 0;
+      total_created := total_created + 1;
+      return res;
+   end;
+
+   bump is
+      count := count + 1;
+   end;
+
+end;

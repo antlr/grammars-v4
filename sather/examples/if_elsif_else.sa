@@ -1,0 +1,27 @@
+-- if/elsif/else control flow with nested ifs and boolean operators.
+class GRADER is
+
+   grade(score: INT): CHAR is
+      if score >= 90 then
+         return 'A';
+      elsif score >= 80 then
+         return 'B';
+      elsif score >= 70 then
+         return 'C';
+      else
+         if score >= 0 and score < 70 then
+            return 'F';
+         else
+            return '?';
+         end;
+      end;
+   end;
+
+   is_passing(score: INT): BOOL is
+      if score >= 60 or score = 100 then
+         return true;
+      end;
+      return false;
+   end;
+
+end;

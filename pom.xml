@@ -452,6 +452,7 @@
 				<module>rust</module>
                 <module>sapf</module>
                 <module>sasl</module>
+                <module>sather</module>
                 <module>scad</module>
                 <module>scala/scala2</module>
 				<module>scala/scala3</module>

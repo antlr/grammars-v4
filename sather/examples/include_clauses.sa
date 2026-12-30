@@ -1,0 +1,20 @@
+-- Sather's more common multiple-inheritance idiom: "include" clauses
+-- naming one or more supertypes/mixins inside the class body.
+class STACK{T} is
+
+   include CONTAINER{T};
+   include $COMPARABLE, $HASHABLE;
+
+   attr items: ARRAY{T};
+   attr top: INT;
+
+   push(x: T) is
+      top := top + 1;
+   end;
+
+   pop: T is
+      top := top - 1;
+      return items[top];
+   end;
+
+end;
