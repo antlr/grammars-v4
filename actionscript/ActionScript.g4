@@ -342,7 +342,14 @@ Class: 'class';
 Interface: 'interface';
 Extends: 'extends';
 Implements: 'implements';
-Function: 'function';
+// Named FunctionKw, not Function: a lexer token named `Function` collides
+// with Dart's built-in `Function` type. ANTLR's Dart target renames the
+// generated token *constant* to `TOKEN_Function_` to dodge that, but the
+// rule-accessor method bodies it also generates still reference the
+// un-renamed `TOKEN_Function`, which doesn't exist -- a codegen bug in
+// ANTLR's own Dart templates. Avoid the whole inconsistency by not using
+// the colliding name at all.
+FunctionKw: 'function';
 Var: 'var';
 Const: 'const';
 Public: 'public';
