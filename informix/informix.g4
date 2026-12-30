@@ -55,7 +55,7 @@ globalDeclaration
     ;
 
 typeDeclarations
-    : typeDeclaration+
+    : (typeDeclaration eol?)+
     ;
 
 typeDeclaration
@@ -194,7 +194,7 @@ string
     ;
 
 statement
-    : (label COLON)? unlabelledStatement
+    : (label COLON)? unlabelledStatement eol?
     ;
 
 codeBlock
@@ -540,7 +540,7 @@ repetetiveStatement
     ;
 
 whileStatement
-    : WHILE ifCondition codeBlock? END WHILE
+    : WHILE ifCondition eol? codeBlock? END WHILE
     ;
 
 forStatement

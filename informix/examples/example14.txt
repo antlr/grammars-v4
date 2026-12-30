@@ -1,0 +1,13 @@
+-- This example demonstrates a multi-statement FUNCTION / END FUNCTION block
+MAIN
+DEFINE result INTEGER
+CALL compute_mean(4, 8) RETURNING result
+DISPLAY result
+END MAIN
+
+FUNCTION compute_mean(x, y)
+DEFINE x, y INTEGER
+DEFINE total INTEGER
+LET total = x + y
+RETURN total / 2
+END FUNCTION
