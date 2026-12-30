@@ -1,0 +1,14 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim iCount As Integer
+
+  iCount = 0
+
+  While iCount < 5
+    Print iCount
+    iCount = iCount + 1
+  Wend
+
+End

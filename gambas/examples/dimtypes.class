@@ -1,0 +1,23 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim iCount As Integer
+  Dim fRatio As Float
+  Dim sName As String
+  Dim bFlag As Boolean
+  Dim dToday As Date
+  Dim aValues As New Integer[9]
+  Dim aMatrix As New Float[3, 3]
+  Dim sLanguages As String[] = ["fr", "it", "es", "de"]
+  Static iCallCount As Integer = 0
+
+  iCount = 0
+  fRatio = 1.5
+  sName = "Gambas"
+  bFlag = True
+  iCallCount = iCallCount + 1
+
+  Print iCount, fRatio, sName, bFlag, iCallCount
+
+End

@@ -1,0 +1,21 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim i As Integer
+  Dim aNames As String[] = ["Anne", "Bob", "Carl"]
+  Dim sItem As Variant
+
+  For i = 1 To 10
+    Print i
+  Next
+
+  For i = 10 DownTo 1 Step 2
+    Print i
+  Next
+
+  For Each sItem In aNames
+    Print sItem
+  Next
+
+End

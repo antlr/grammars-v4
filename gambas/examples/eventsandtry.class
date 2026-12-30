@@ -1,0 +1,21 @@
+' Gambas class file
+
+Event DataReady(sValue As String)
+
+Public Sub Main()
+
+  Try Kill("/tmp/does-not-exist")
+
+  If Error Then
+    Print "Could not remove file"
+  Endif
+
+  Try RaiseError()
+
+End
+
+Private Sub RaiseError()
+
+  Raise "Something went wrong"
+
+End
