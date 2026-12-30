@@ -496,6 +496,7 @@
 				<module>sieve</module>
                 <module>simscript</module>
                 <module>simula</module>
+                <module>slang</module>
                 <module>small</module>
 				<module>smalltalk</module>
 				<module>smiles</module>
