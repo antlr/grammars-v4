@@ -66,12 +66,15 @@ providing `this.IsNotIdentifierAssign()`/`this.DoLastRecordComponent()`
 semantic predicates that the imported Java grammar's rules now require).
 Fixing it required updating these references throughout `AspectJLexer.g4`/
 `AspectJParser.g4` to match the current Java grammar, and adding
-`Java/JavaParserBase.java` (this grammar's own copy, since ANTLR's grammar
-`import` does not propagate the `superClass` option from the imported
-grammar — only the importing grammar's own `options` block is honored).
+`Java/AspectJParserBase.java` (this grammar's own copy, since ANTLR's
+grammar `import` does not propagate the `superClass` option from the
+imported grammar — only the importing grammar's own `options` block is
+honored). It's named `AspectJParserBase`, not `JavaParserBase`, so its
+filename doesn't collide with `java/java`'s own `Java/JavaParserBase.java`
+when Trash copies both directories' per-target support files for a build.
 
 Only the **Java** target is currently supported, since the custom
-`JavaParserBase` predicate logic is plain Java (following this repository's
+`AspectJParserBase` predicate logic is plain Java (following this repository's
 `this.<name>` convention for the predicate calls themselves, so a future
 per-target `transformGrammar.py` and base-class file could extend this to
 other targets, but none has been written yet).

@@ -46,7 +46,7 @@ parser grammar AspectJParser;
 
 options {
     tokenVocab = AspectJLexer;
-    superClass = JavaParserBase;
+    superClass = AspectJParserBase;
 }
 
 import JavaParser;

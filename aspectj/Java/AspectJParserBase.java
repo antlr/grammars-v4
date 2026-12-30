@@ -2,9 +2,9 @@ import org.antlr.v4.runtime.*;
 import java.io.Writer;
 import java.util.List;
 
-public abstract class JavaParserBase extends Parser {
+public abstract class AspectJParserBase extends Parser {
 
-    public JavaParserBase(TokenStream input){
+    public AspectJParserBase(TokenStream input){
 	super(input);
     }
 
