@@ -4408,7 +4408,22 @@ expr
     | op = ( PLUS | MINUS) expr
     | expr op = (STAR | DIVIDE | MODULE) expr
     | expr op = (PLUS | MINUS | PIPE_PIPE) expr
+    // Predicates bind tighter than NOT, AND and OR (an earlier alternative
+    // binds tighter), so `a = 1 AND b IS NULL` is `(a = 1) AND (b IS NULL)`.
     | l = expr comparison_operator r = expr
+    // An operand inside a group or optional suffix gets no precedence limit,
+    // so each form whose last element is an operand is its own alternative:
+    // otherwise `b LIKE 'x' AND c = 1` would take `'x' AND c = 1` as the
+    // pattern.
+    | expr IS null_not_null
+    | expr IS not_distinct_from expr
+    | expr NOT? IN LR_BRACKET (subquery | expr_list) RR_BRACKET
+    | expr NOT? ( LIKE | ILIKE) expr ESCAPE expr
+    | expr NOT? ( LIKE | ILIKE) expr
+    | expr NOT? RLIKE expr
+    | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET ESCAPE expr
+    | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET
+    | expr NOT? BETWEEN expr AND expr
     | op = NOT+ expr
     | expr AND expr //bool operation
     | expr OR expr  //bool operation
@@ -4423,11 +4438,6 @@ expr
     | trim_expression
     | function_call
     | subquery
-    | expr IS (null_not_null | not_distinct_from expr)
-    | expr NOT? IN LR_BRACKET (subquery | expr_list) RR_BRACKET
-    | expr NOT? ( LIKE | ILIKE) expr (ESCAPE expr)?
-    | expr NOT? RLIKE expr
-    | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET (ESCAPE expr)?
     | bind_variable
     | primitive_expression //Should be latest rule as it's nearly a catch all
     ;
@@ -5028,7 +5038,6 @@ subquery
 // For the same reason the quantified-subquery comparison is an optional suffix of that alternative rather than an alternative of its own.
 predicate
     : EXISTS LR_BRACKET subquery RR_BRACKET
-    | expr NOT? BETWEEN expr AND expr
     | expr (comparison_operator (ALL | SOME | ANY) LR_BRACKET subquery RR_BRACKET)?
     ;
 
