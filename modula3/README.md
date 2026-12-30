@@ -19,9 +19,10 @@ suitable for formal definition.
   the authoritative language report by Cardelli, Donahue, Glassman, Jordan,
   Kalsow and Nelson, including the full concrete syntax this grammar is
   modeled on.
-* [Modula-3: Language definition (CM3 reference manual, HTML)](https://modula3.elegosoft.com/cm3/doc/reference/complete/html/Modula_3_Language_definitio.html) -
-  a more easily browsable HTML rendering of the same language definition,
-  maintained as part of the CM3 reference manual.
+* "Modula-3: Language definition" (CM3 reference manual, HTML) - a more
+  easily browsable rendering of the same language definition, maintained as
+  part of the CM3 reference manual at modula3.elegosoft.com, which was
+  unreachable at the time this grammar was written.
 
 ## Notes
 
