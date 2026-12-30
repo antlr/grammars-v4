@@ -5069,8 +5069,10 @@ qualify_clause
     : QUALIFY expr
     ;
 
+// expr covers a name or a column position; listing id_ and num beside it
+// made SLL commit to a bare id_ before a qualified column's '.'.
 order_item
-    : (id_ | num | expr) (ASC | DESC)? (NULLS ( FIRST | LAST))?
+    : expr (ASC | DESC)? (NULLS ( FIRST | LAST))?
     ;
 
 order_by_clause
