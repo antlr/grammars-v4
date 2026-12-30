@@ -192,6 +192,7 @@
 				<module>clazz</module>
 				<module>clf</module>
 				<module>clif</module>
+				<module>clipper</module>
 				<module>clojure</module>
 				<module>clu</module>
 				<module>cmake</module>
