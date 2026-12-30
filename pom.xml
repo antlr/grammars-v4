@@ -291,6 +291,7 @@
 				<module>inf</module>
 				<module>informix</module>
 				<module>infosapient</module>
+				<module>intercal</module>
 				<module>ipl</module>
 				<module>iri</module>
 				<module>iso8601</module>
