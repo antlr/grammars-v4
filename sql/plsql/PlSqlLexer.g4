@@ -2292,6 +2292,7 @@ VARRAYS                        : 'VARRAYS';
 VARRAY                         : 'VARRAY';
 VAR_SAMP                       : 'VAR_SAMP';
 VARYING                        : 'VARYING';
+VECTOR                         : 'VECTOR';
 VECTOR_READ_TRACE              : 'VECTOR_READ_TRACE';
 VECTOR_READ                    : 'VECTOR_READ';
 VECTOR_TRANSFORM_DIMS          : 'VECTOR_TRANSFORM_DIMS';
