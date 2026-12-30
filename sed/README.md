@@ -8,8 +8,10 @@ POSIX. It is one of the classic small Unix text-processing tools, alongside
 
 ## Source
 
-[GNU sed](https://savannah.gnu.org/projects/sed), the sed implementation found
-on most Linux systems, maintained as part of the GNU Project.
+[GNU sed](https://ftp.gnu.org/gnu/sed/), the sed implementation found on most
+Linux systems, maintained as part of the GNU Project. (The project's
+`savannah.gnu.org` page returns an HTTP 502 from this environment, so this
+links to the GNU FTP release directory instead.)
 
 ## Specification
 

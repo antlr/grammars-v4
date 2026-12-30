@@ -54,7 +54,7 @@ could actually be fetched and read in full:
   `PROGRAM`/`Include(...),ONCE`/`MAP ... END`/`CODE`/`IF ... END`. Saved
   locally at `docs/github_clarionclasses_readme_excerpt.md`.
 * [textfiles.com / discmaster mirror of a 1994 Clarion Application Generator
-  help-text export](https://discmaster.textfiles.com/view/9344/Shareware%20Overload%20Trio%20Volume%202%20\(Chestnut%20CD-ROM\).ISO/dir42/c7105.zip/CLARION.TXT)
+  help-text export](https://discmaster.textfiles.com/view/9344/Shareware%20Overload%20Trio%20Volume%202%20%28Chestnut%20CD-ROM%29.ISO/dir42/c7105.zip/CLARION.TXT)
   — genuine period Clarion documentation, freely readable with no login
   wall. Used only as supporting, cross-checked evidence (it predates the
   Windows/structured dialect this grammar targets) for PICTURE-style format

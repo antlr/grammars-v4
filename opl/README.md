@@ -39,10 +39,9 @@ by a colon-terminated name and the next procedure or a `RETURN`):
 
 All of the above were fetched and confirmed to resolve while writing this
 grammar. Local copies of the HTML chapters actually used are saved under
-`opl/docs/` per this repository's convention. The
-`https://psion.tornadodesign.co.uk/Psion/Psion%20Documents/OPL%20User%20Guide.pdf`
-link suggested as a possible Series 5 source returns HTTP 404 and was not
-used.
+`opl/docs/` per this repository's convention. A `psion.tornadodesign.co.uk`
+page suggested as a possible Series 5 source returns HTTP 404 and was not
+used (not linked here since it no longer resolves).
 
 ## Notes
 
