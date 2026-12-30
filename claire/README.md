@@ -26,8 +26,16 @@ comprehensions, and declarative rules.
 
 Local copies of all three documents (fetched and verified to resolve while
 writing this grammar) are kept in `docs/` in this directory:
-`docs/claire-grammar-reference.html`, `docs/claire-objects-and-classes.html`,
-and `docs/claire-programming-language-liens-98-12.pdf`.
+`docs/claire-grammar-reference.txt`, `docs/claire-objects-and-classes.txt`,
+and `docs/claire-programming-language-liens-98-12.pdf`. The two `.txt` files
+are plain-text extractions of the two Google Sites reference pages — the
+pages themselves are served as a large Google Sites JS/CSS application
+shell with the actual article text assembled client-side, so a raw saved
+copy of the live page is mostly framework chrome (OAuth/analytics/CDN
+boilerplate) rather than readable content, and it also contains malformed
+URLs (e.g. a trailing stray backslash) that break this repository's
+stale-link checker tooling; the `.txt` files keep just the real article
+text.
 
 ## Notes
 
