@@ -1,0 +1,23 @@
+-- An abstract class with deferred (signature-only) routines, and a
+-- value class as a contrasting class kind.
+abstract class SHAPE is
+
+   area: FLT;
+
+   perimeter: FLT;
+
+end;
+
+value class POINT is
+
+   attr x, y: INT;
+
+   create(ax: INT, ay: INT): SAME is
+      res: SAME;
+      res := new;
+      res.x := ax;
+      res.y := ay;
+      return res;
+   end;
+
+end;

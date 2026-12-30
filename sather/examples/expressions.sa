@@ -1,0 +1,25 @@
+-- A sampler of expression forms: arithmetic, relational and boolean
+-- operators, parenthesization, unary minus, "self", "void", and
+-- feature-call chaining.
+class EXPR_DEMO is
+
+   attr magnitude: INT;
+
+   compute(a: INT, b: INT, c: INT): INT is
+      return (a + b) * c - (-a) / 2;
+   end;
+
+   is_valid(a: INT, b: INT): BOOL is
+      return a < b and not (a = b) or b >= 0;
+   end;
+
+   reset is
+      magnitude := 0;
+      self.magnitude := magnitude;
+   end;
+
+   nothing: INT is
+      return void;
+   end;
+
+end;
