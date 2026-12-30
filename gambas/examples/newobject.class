@@ -1,0 +1,29 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim hButton As Button
+  Dim hTimer As Timer
+  Dim aList As New Collection
+
+  hButton = New Button(Me) As "MyButton"
+  hTimer = New Timer As "MyTimer"
+  hTimer.Delay = 1000
+  hTimer.Enabled = True
+
+  aList.Add("one")
+  aList.Add("two")
+
+End
+
+Public Sub MyButton_Click()
+
+  Print "clicked"
+
+End
+
+Public Sub MyTimer_Timer()
+
+  Print "tick"
+
+End

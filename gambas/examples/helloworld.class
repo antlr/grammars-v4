@@ -1,0 +1,10 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim sMessage As String
+
+  sMessage = "Hello, world!"
+  Print sMessage
+
+End

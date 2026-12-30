@@ -262,6 +262,7 @@
 				<module>fortran</module>
 				<module>fp</module>
 				<module>fusion-tables</module>
+				<module>gambas</module>
 				<module>gamegenie</module>
 				<module>gdscript</module>
 				<module>gedcom</module>

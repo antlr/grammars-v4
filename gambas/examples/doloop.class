@@ -1,0 +1,23 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim iCount As Integer
+
+  iCount = 0
+
+  Do While iCount < 5
+    Print iCount
+    iCount = iCount + 1
+  Loop
+
+  Do
+    iCount = iCount - 1
+    If iCount = 0 Then Break
+  Loop
+
+  Do
+    Print iCount
+  Loop Until iCount >= 3
+
+End
