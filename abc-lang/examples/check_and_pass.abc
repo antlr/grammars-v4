@@ -1,0 +1,7 @@
+\ CHECK, PASS, QUIT and simple arithmetic/text operators.
+HOW TO EXECUTE demo.check:
+    PUT "ok" IN status
+    CHECK status = "ok"
+    PASS
+    WRITE "finished" ^ "!" /
+    WRITE "na" ^^ 3 /

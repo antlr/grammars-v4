@@ -1,0 +1,10 @@
+\ Nested indentation: a WHILE containing a SELECT containing a FOR.
+HOW TO EXECUTE demo.nested:
+    PUT 3 IN n
+    WHILE n > 0:
+        SELECT:
+            n mod 2 = 0:
+                FOR i IN {1..n}: WRITE "even pass", i /
+            ELSE:
+                WRITE "odd", n /
+        PUT n-1 IN n

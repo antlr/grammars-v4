@@ -1,0 +1,3455 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+  <title>The ABC Programmer's Handbook - Chapter 4: Description of ABC</title>
+  <link rel="stylesheet" type="text/css" href="abc.css" />
+</head>
+
+<body>
+<p class="ident"><a href="handbook.html">The ABC Programmer's Handbook</a> by
+Leo Geurts, Lambert Meertens, and Steven Pemberton</p>
+
+<h1 class="Chapter" id="CHAPTER4">CHAPTER 4</h1>
+
+<h1 class="Title" id="DescriptionOfABC">Description of ABC</h1>
+<ul>
+  <li><a href="#GeneralIssues">General Issues</a> 
+    <ul>
+      <li><a href="#ValuesInABC">Values in ABC</a> 
+        <ul>
+          <li><a href="#Numbers">Numbers</a></li>
+          <li><a href="#Texts">Texts</a></li>
+          <li><a href="#Compounds">Compounds</a></li>
+          <li><a href="#Lists">Lists</a></li>
+          <li><a href="#Tables">Tables</a></li>
+        </ul>
+      </li>
+      <li><a href="#Syntax">Syntax description method</a></li>
+      <li><a href="#Representations">Representations</a></li>
+    </ul>
+  </li>
+  <li><a href="#how-tos">How-to's</a> 
+    <ul>
+      <li><a href="#Command-how-tos">Command how-to's</a></li>
+      <li><a href="#Function">Function how-to's</a></li>
+      <li><a href="#Predicate">Predicate how-to's</a></li>
+      <li><a href="#Refinements">Refinements</a></li>
+    </ul>
+  </li>
+  <li><a href="#Commands">Commands</a> 
+    <ul>
+      <li><a href="#SHARE">SHARE</a></li>
+      <li><a href="#CHECK">CHECK</a></li>
+      <li><a href="#PUT">PUT</a></li>
+      <li><a href="#WRITE">WRITE</a></li>
+      <li><a href="#READ">READ</a></li>
+      <li><a href="#SET">SET RANDOM</a></li>
+      <li><a href="#REMOVE">REMOVE</a></li>
+      <li><a href="#INSERT">INSERT</a></li>
+      <li><a href="#DELETE">DELETE</a></li>
+      <li><a href="#PASS">PASS</a></li>
+      <li><a href="#QUIT">QUIT</a></li>
+      <li><a href="#RETURN">RETURN</a></li>
+      <li><a href="#REPORT">REPORT</a></li>
+      <li><a href="#SUCCEED">SUCCEED</a></li>
+      <li><a href="#FAIL">FAIL</a></li>
+      <li><a href="#user-defined-commands">User-defined commands</a></li>
+      <li><a href="#refined-commands">Refined commands</a></li>
+      <li><a href="#IF">IF</a></li>
+      <li><a href="#SELECT">SELECT</a></li>
+      <li><a href="#WHILE">WHILE</a></li>
+      <li><a href="#FOR">FOR</a></li>
+    </ul>
+  </li>
+  <li><a href="#Expressions">Expressions</a> 
+    <ul>
+      <li><a href="#Numerals">Numerals</a></li>
+      <li><a href="#Address">Address inspections</a></li>
+      <li><a href="#Table">Table selections</a></li>
+      <li><a href="#Train">Train displays</a> 
+        <ul>
+          <li><a href="#Text-displays">Text displays</a></li>
+          <li><a href="#ListDisplays">List displays</a></li>
+          <li><a href="#TableDisplays">Table displays</a></li>
+        </ul>
+      </li>
+      <li><a href="#Formulas">Formulas</a> 
+        <ul>
+          <li><a href="#formulas-user-defined">Formulas with user-defined
+            functions</a></li>
+          <li><a href="#formulas-predefined">Formulas with predefined
+            functions</a> 
+            <ul>
+              <li><a href="#Functions-numbers">Functions on numbers</a></li>
+              <li><a href="#TextFunctions">Functions on texts</a></li>
+              <li><a href="#CompoundFunction">Function on compounds</a></li>
+              <li><a href="#TableFunction">Function on tables</a></li>
+              <li><a href="#Functions-trains">Functions on trains</a></li>
+              <li><a href="#Functions-values">Functions on values of all
+                types</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="#refined-expressions">Refined expressions</a></li>
+    </ul>
+  </li>
+  <li><a href="#Addresses">Addresses</a> 
+    <ul>
+      <li><a href="#TextSelectionAddresses">Text-selection addresses</a></li>
+      <li><a href="#TableSelectionAddresses">Table-selection addresses</a></li>
+    </ul>
+  </li>
+  <li><a href="#Tests">Tests</a> 
+    <ul>
+      <li><a href="#ordertests">Order tests</a></li>
+      <li><a href="#Examinations">Examinations</a> 
+        <ul>
+          <li><a href="#examinations-user-defined">Examinations with
+            user-defined predicates</a></li>
+          <li><a href="#ExaminationsWithPredefined">Examinations with
+            predefined predicates</a></li>
+        </ul>
+      </li>
+      <li><a href="#refined-tests">Refined tests</a></li>
+      <li><a href="#Conjunctions">Conjunctions</a></li>
+      <li><a href="#Disjunctions">Disjunctions</a></li>
+      <li><a href="#Negations">Negations</a></li>
+      <li><a href="#Quantifications">Quantifications</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="GeneralIssues">General Issues</h2>
+
+<p>This chapter gives a semi-formal definition of ABC. It describes the syntax
+and semantics of ABC, and lists the predefined commands, functions and
+predicates.</p>
+
+<h3 id="ValuesInABC">Values in ABC</h3>
+
+<p>ABC has two basic types of values: numbers and texts, and three ways of
+making new types of values from existing ones: compounds, lists and tables.
+Texts, lists and tables have in common that they contain an arbitrary length
+progression of <span id="defItem">'items'</span>, all of the same type. They
+are collectively known as <span id="defTrain">'trains'</span>.</p>
+
+<p>All values of a given type have an <span id="defOrdering">ordering</span>,
+which means that all values of the same type can be compared with each other.
+This ordering is informally specified below; for a precise definition see
+section <a href="#ordertests" class="XRef">Order tests</a>. Comparison of
+values of different types is not allowed. All values have a textual
+representation, and can be written and read.</p>
+
+<p>The built-in functions of ABC for operating on values are described in
+section <a href="#formulas-predefined" class="XRef">Formulas with predefined
+functions</a>. Several of these functions are defined for trains in general.</p>
+
+<h4 id="Numbers">Numbers</h4>
+
+<p><span id="defNumber">Numbers</span> come in two kinds: exact and
+approximate. <span id="defExactNumber">Exact numbers</span> are rational
+numbers. For example, <code>1.25 = 5/4</code>, and <code>(1/3)*3 = 1</code> .
+There is no restriction on the size of numerator and denominator. An exact
+number with a denominator of 1 is referred to as an <span
+id="defInteger">integer</span>.</p>
+
+<p><span id="defApproximateNumber">Approximate numbers</span> are implemented
+by whatever the hardware or software has to offer for fast but approximate
+arithmetic (floating point).</p>
+
+<p>The arithmetic operations and many other functions give an exact result when
+their operands are exact, and an approximate result otherwise, but the function
+<code>sin</code>, for example, always returns an approximate number.</p>
+
+<p>An exact number can be made approximate with the <code>~</code> function
+(e.g. <code>~1.25</code>); the functions <code>exactly</code>,
+<code>round</code>, <code>floor</code> and <code>ceiling</code> can be used to
+convert an approximate number to an exact one. Exact and approximate numbers
+may be mixed in arithmetic, as in <code>4 * arctan 1</code>, and in
+comparisons, as in <code>sin x &gt; 0</code> .</p>
+
+<h4 id="Texts">Texts</h4>
+
+<p>A <span id="defText">text</span> (string) is composed of printable ASCII
+characters, its <span id="defItem">items</span>. Texts are variable length, and
+are ordered in the usual lexicographic way: <code>"a" &lt; "aa" &lt; "b"</code>
+ . There is no separate type <span id="defCharacter">'character'</span>: a
+single character is in fact again a text, of length one.</p>
+
+<p>The <span id="defPrintableCharacter">printable characters</span> <span
+id="printable-character"></span> are the 95 characters represented below, where
+the blank space preceding '<code>!</code>' stands for the (otherwise invisible)
+space character:</p>
+<pre class="Sample"> !"#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?
+@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_
+`abcdefghijklmnopqrstuvwxyz{|}~</pre>
+
+<p>The ordering on the characters is the ASCII collating order, which is the
+order in which the characters are displayed above.</p>
+
+<h4 id="Compounds">Compounds</h4>
+
+<p>A compound consists of a sequence of values, its fields. For example, the
+number <code>3</code> and the text <code>"xyz"</code> may be combined to give
+the compound <code>3, "xyz"</code> . Compounds are also ordered
+lexicographically, For example <code>(3, "xyz") &lt; (3, "yz") &lt; (pi,
+"aaa")</code> .</p>
+
+<p>For this to be meaningful, the compounds that are compared must be of the
+same type. This means that they have the same number of fields, and that
+corresponding fields are of the same type.</p>
+
+<p>The only way to obtain the individual fields of a compound is to put it in a
+multiple-location with the right number of components, as in</p>
+<pre class="Sample">PUT name IN last.name, first.name, middle.name</pre>
+
+<h4 id="Lists">Lists</h4>
+
+<p>A list is a sorted sequence of values, its items. All items of a list must
+be of the same type, and this determines the type of the list. The length of a
+list may vary without influencing its type. When a new item is inserted in a
+list (with an <code>INSERT</code> command), it is automatically inserted in the
+list in the proper position in the sorting order. A list may contain duplicates
+of the same item. Items may be removed with the <code>REMOVE</code> command.
+Again, lists themselves are ordered lexicographically.</p>
+
+<h4 id="Tables">Tables</h4>
+
+<p>A table consists of a (sorted) sequence of table entries. Each table entry
+is a pair of two values: a key and an associated value, the corresponding item,
+and the sorting of the entries in the table is on the keys. The ordering of
+tables is again lexicographic. All keys of a table must be of the same type;
+similarly, all table items must also be of the same type (but that type may be
+different from that of the keys). A table may not contain duplicate keys. If
+<code>k</code> is a key of the table <code>t</code>, then <code>t[k]</code>
+selects the corresponding item. New entries in a table can be made, or the item
+of existing entries modified, by putting a new item value in the table after
+selecting with the key value, as in <code>PUT a IN t[k]</code>. Entries can be
+deleted with the <code>DELETE</code> command, as in <code>DELETE t[k]</code>.
+When a table is used as a train, only its items count, and its keys are
+irrelevant, but the order of the items in the train is the same as that of the
+entries, which are in the order of the sorted keys.</p>
+
+<h3 id="Syntax">Syntax description method</h3>
+
+<p>The syntax of ABC is given in the form of a collection of rules. Each rule
+is displayed in a box and starts with the name of the thing being defined
+followed by a colon; following this, one below the other, are one or more
+alternatives, each clearly marked with a &bull; in front. Each alternative is
+composed of symbols that stand for themselves, or the names of other rules.
+These other rules are then defined elsewhere in the grammar, or possibly in the
+same rule.</p>
+
+<p>Occasionally, a syntax rule is explained in English, rather than formally.
+Italic font is used for such an explanation.</p>
+
+<p>As an example, here is a simple grammar for a small part of English:</p>
+
+<div class="grammar">
+<p class="rule">sentence:</p>
+<ul>
+  <li>declarative</li>
+  <li>declarative <code>,</code> connective sentence</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">declarative:</p>
+<ul>
+  <li>collective-noun verb collective-noun</li>
+  <li>collective-noun <code>do not</code> verb collective-noun</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">collective-noun:</p>
+<ul>
+  <li><code>cats</code></li>
+  <li><code>dogs</code></li>
+  <li><code>people</code></li>
+  <li><code>the police</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">verb:</p>
+<ul>
+  <li><code>love</code></li>
+  <li><code>hate</code></li>
+  <li><code>eat</code></li>
+  <li><code>hassle</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">connective:</p>
+<ul>
+  <li><code>and</code></li>
+  <li><code>but</code></li>
+  <li><code>although</code></li>
+  <li><code>because</code></li>
+  <li><code>yet</code></li>
+</ul>
+</div>
+
+<p>The first rule of this modest grammar states that each sentence is either a
+declarative, whatever that may be, or a declarative followed by a comma-sign
+followed by a connective followed by another sentence. What a declarative is,
+follows from the next rule, and so on, until only symbols remain which need no
+further explanation. So, one possible sentence can be obtained as follows:</p>
+
+<p><img src="descr-1.gif"
+alt="A syntax tree of the sentence 'dogs do not love the police'" /></p>
+
+<p>Other sentences that can be produced with the grammar are:</p>
+<pre class="Sample">the police hassle dogs
+cats do not hate cats , but cats hate dogs ,
+ because dogs hate cats
+people eat dogs , yet dogs love people</pre>
+
+<p>You will notice that the names of rules are in another typeface than words
+like <code>eat</code> that stand for themselves. In the grammar of ABC that
+follows, furthermore, rule names are all in lower-case letters, while words
+that stand for themselves, with one exception, are all in upper-case letters,
+so they are easily distinguished. The one exception is the letter
+<code>e</code> in the exponent part of a numeral in section <a href="#Numerals"
+class="XRef">Numerals</a>.</p>
+
+<p>It often happens that a part of an alternative is optional. There is a
+special template rule serving for all these cases:</p>
+
+<div class="grammar">
+<p class="rule">optional-<em>whatever</em>:</p>
+<ul>
+  <li>empty</li>
+  <li><em>whatever</em></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">empty:</p>
+<ul>
+  <li></li>
+</ul>
+</div>
+
+<p>(Empty produces nothing.)</p>
+
+<p>The 'optional' rule is included to save many rules in the definition, and
+stands for rules like:</p>
+
+<div class="grammar">
+<p class="rule">optional-comment:</p>
+<ul>
+  <li>empty</li>
+  <li><a href="#comment" class="XRef">comment</a></li>
+</ul>
+</div>
+
+<p>If a name is used in a rule whose definition is to be found in another
+section, then name is a link to the definition in that other section. For
+instance the rule above indicates that the rule for <em>comment</em> is to be
+found in another section (the section on <a href="#Representations"
+class="XRef">Representations</a>).</p>
+
+<h3 id="Representations">Representations</h3>
+
+<div class="grammar">
+<p class="rule" id="new-line">new-line:</p>
+<ul>
+  <li>optional-comment new-line-proper<br />
+    indent</li>
+</ul>
+</div>
+
+<p>ABC program texts consist of indented lines. A new-line-proper marks a
+transition to a new line. An indent stands for the left margin blank offset.
+Initially, the left margin has zero width. The indentation is increased by an
+increase-indentation and decreased again by a decrease-indentation. These
+always come in pairs and serve for grouping, just as begin-end pairs do in
+other programming languages. An increase-indentation is always preceded by a
+line ending with a colon (possibly followed by comment).</p>
+
+<div class="grammar">
+<p class="rule" id="comment">comment:</p>
+<ul>
+  <li><code>\</code> optional-comment-body</li>
+</ul>
+</div>
+
+<p>Comments may be placed at the end of a line or may stand alone on a line
+where a command may otherwise stand. No comment may precede the first line of a
+how-to (see section <a href="#how-tos" class="XRef">How-to's</a>).</p>
+
+<div class="grammar">
+<p class="rule">comment-body:</p>
+<ul>
+  <li><a href="#printable-character" class="XRef">printable-character</a>
+    optional-comment-body</li>
+</ul>
+</div>
+
+<p>Example comment:</p>
+<pre class="Sample">\ modified 6/4/84 to reject passwords of length &lt; 6</pre>
+
+<p>Lines are constructed from signs organised into symbols, keywords, names,
+numerals, and other symbols.</p>
+
+<div class="grammar">
+<p class="rule">keyword:</p>
+<ul>
+  <li>a sequence capital letters (A to Z), digits, points (.), and quotes ('
+    and "), beginning with a letter.</li>
+</ul>
+</div>
+
+<p>A point in a keyword must not be followed by another point, nor be the last
+sign of the keyword.</p>
+
+<div class="grammar">
+<p class="rule" id="keyword-suite">keyword-suite:</p>
+<ul>
+  <li>keyword optional-keyword-suite</li>
+</ul>
+</div>
+
+<p>Example keywords: keyword-suites:</p>
+<pre class="Sample">PUSH      PUSH
+CAN'T.DO  CAN'T DO
+UPSIDE    UPSIDE DOWN
+A.3'B</pre>
+
+<div class="grammar">
+<p class="rule" id="name">name:</p>
+<ul>
+  <li class="description">the same as keyword, except that lower-case letters
+    (a to z) are used instead of capital letters.</li>
+</ul>
+</div>
+
+<p>Example names:</p>
+<pre class="Sample">push
+can't.do
+a.3'b"</pre>
+
+<p>Most other symbols consist of single signs, but some are composite:
+<code>.., **, */, /*, ^^, &lt;&lt;, &gt;&lt;, &gt;&gt;, &lt;=, &lt;&gt; and
+&gt;=</code>.</p>
+
+<p>Spaces are freely allowed between symbols, but not within keywords, names,
+numerals and composite symbols. Sometimes spaces are required to separate
+keywords and names from following symbols. For example, <code>cos y</code> is
+not the same as <code>cosy</code>: the latter is taken to be one name.</p>
+
+<h2 id="how-tos">How-to's</h2>
+
+<p>How-to's are the building blocks of an ABC 'program'. You can define new
+commands, functions and predicates by writing a how-to. These how-to's reside
+in a workspace.</p>
+
+<div class="grammar">
+<p class="rule">how-to:</p>
+<ul>
+  <li><a href="#command-how-to" class="XRef">command-how-to</a></li>
+  <li><a href="#function-how-to" class="XRef">function-how-to</a></li>
+  <li><a href="#predicate-how-to" class="XRef">predicate-how-to</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="how-to-script">how-to-script:</p>
+<ul>
+  <li><a href="#command-suite" class="XRef">command-suite</a><br />
+    <a href="#refinement-suite" class="XRef">optional-refinement-suite</a></li>
+</ul>
+</div>
+
+<p>A name used as an address of a location (a variable) in a how-to is by
+default private (local) to that how-to. This means that if the same name is
+used as an address outside the how-to, it refers to a different location. So
+the location for a private name is only accessible during the invocation of the
+how-to. It is therefore a <span id="temporaryLocation">temporary
+location</span> that ceases to exist at the end of the invocation. If a
+location should be shared between several how-to's, or should otherwise survive
+the invocation in which it is created, either it should be passed as a
+parameter, or the name should be listed in a share-command (section <a
+href="#SHARE" class="XRef">SHARE</a>) at the start of the how-to-script, in
+which case it then stands for a <span id="shared">shared</span> (<span
+id="global">global</span>) name of the workspace. The location of a shared name
+is created as <span id="permanent">'permanent'</span>, <span
+id="meaning">meaning</span> that it survives, together with its contents, even
+on logging out. The shared names with the contents of their locations are also
+called the 'permanent environment'. There is one <span
+id="permanentEnvironment">permanent environment</span> corresponding to each
+<span id="workspace">workspace</span>.</p>
+
+<p>The invocation of a function- or predicate-how-to cannot alter the contents
+of permanent locations or delete them, or create new permanent locations, in
+any way such that the changes survive after the invocation of the how-to (in
+other words, such how-to's cannot have <span
+id="sideEffects">'side-effects'</span>). If such a how-to appears to modify the
+contents of a shared name, it effectively modifies a private <span
+id="scratchpad">'scratchpad'</span> copy and the change is invisible after the
+invocation of the how-to.</p>
+
+<h3 id="Command-how-tos">Command how-to's</h3>
+
+<p>A command-how-to defines the meaning of a new command (see section <a
+id="z12110" name="12110"></a> <a href="#user-defined-commands"
+class="XRef">User-defined commands</a> for how to invoke them). Once the
+command has been defined, it may be used in the same way as the built-in
+commands of ABC. The execution of the command then invokes the how-to, whose
+script specifies what actions must be taken for executing the command. Other
+user-defined commands may be used in the script of a how-to when writing it,
+even if they have not yet been defined, though they must be defined by the time
+the how-to is invoked.</p>
+
+<div class="grammar">
+<p class="rule" id="command-how-to">command-how-to:</p>
+<ul>
+  <li><code>HOW TO</code> command-template<code>:</code><br />
+    <a href="#how-to-script" class="XRef">how-to-script</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">command-template:</p>
+<ul>
+  <li><a href="#keyword-suite" class="XRef">keyword-suite</a>
+    optional-template-trailer</li>
+</ul>
+</div>
+
+<p>The first keyword-suite of a command-template must be unique, i.e.,
+different from the first keyword-suites of all predefined and other
+user-defined commands. So it is impossible to redefine the built-in commands of
+ABC. Additionally, the very first keyword of the suite may not be
+<code>CHECK</code>, <code>HOW</code>, <code>IF</code>, <code>REPORT</code>,
+<code>RETURN</code> or <code>WHILE</code>.</p>
+
+<p>Otherwise, it may be chosen freely. There are no restrictions on the second
+and further keyword-suites.</p>
+
+<div class="grammar">
+<p class="rule" id="template-trailer">template-trailer:</p>
+<ul>
+  <li>template-parameter</li>
+  <li>template-parameter <a href="#keyword-suite"
+    class="XRef">keyword-suite</a> optional-template-trailer</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">template-parameter:</p>
+<ul>
+  <li><a href="#naming" class="XRef">naming</a></li>
+</ul>
+</div>
+
+<p>Example command-how-to:</p>
+<pre class="Sample">HOW TO PUSH value ON stack:
+    PUT value IN stack[#stack+1]</pre>
+
+<p>See also: <a href="#user-defined-commands" class="XRef">User-defined
+commands</a> .</p>
+
+<h3 id="Function">Function how-to's</h3>
+
+<p>A function-how-to defines the meaning of a new <span
+id="function">function</span> (see section <a id="z428" name="428"></a> <a
+href="#formulas-user-defined" class="XRef">Formulas with user-defined
+functions</a> for how to invoke them).</p>
+
+<p>Functions are used in <span id="formulas">formulas</span> (section <a
+href="#Formulas" class="XRef">Formulas</a>) which are a special case of
+expressions. The first line of a how-to defining a new function contains a
+so-called formula-template, which contains the name of the function being
+defined. Formulas may be <span id="zeroadic">zeroadic</span> (no operands),
+<span id="monadic">monadic</span> (one operand following the function name) or
+<span id="dyadic">dyadic</span> (two operands surrounding the function name). A
+function-how-to is invoked upon the evaluation of a formula and returns a
+value, which is supplied with the return-command (section <a href="#RETURN"
+class="XRef">RETURN</a>).</p>
+
+<div class="grammar">
+<p class="rule" id="function-how-to">function-how-to:</p>
+<ul>
+  <li><code>HOW TO RETURN</code> formula-template<code>:</code><br />
+    <a href="#how-to-script" class="XRef">how-to-script</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">formula-template:</p>
+<ul>
+  <li>zeroadic-formula-template</li>
+  <li>monadic-formula-template</li>
+  <li>dyadic-formula-template</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">zeroadic-formula-template:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">monadic-formula-template:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a> template-operand</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">dyadic-formula-template:</p>
+<ul>
+  <li>template-operand <a href="#name" class="XRef">name</a>
+  template-operand</li>
+</ul>
+</div>
+
+<p>Function names must not be <span id="overloaded">'overloaded'</span>
+(multiply defined). However, a given name may be used at the same time for a
+dyadic function and a monadic function.</p>
+
+<div class="grammar">
+<p class="rule" id="template-operand">template-operand:</p>
+<ul>
+  <li><a id="z2238" name="2238"></a> <a href="#single-naming"
+    class="XRef">single-naming</a></li>
+</ul>
+</div>
+
+<p>Example function-how-to:</p>
+<pre class="Sample">HOW TO RETURN (a, b) over (c, d):
+    PUT c*c+d*d IN rr
+    RETURN (a*c+b*d)/rr, (-a*d+b*c)/rr</pre>
+
+<p>See also: <a href="#RETURN" class="XRef">RETURN</a>; <a href="#Formulas"
+class="XRef">Formulas</a> .</p>
+
+<h3 id="Predicate">Predicate how-to's</h3>
+
+<p>A predicate-how-to defines the meaning of a new <span
+id="predicate">predicate</span> (see section <a id="z444" name="444"></a> <a
+href="#examinations-user-defined" class="XRef">Examinations with user-defined
+predicates</a> for how to invoke them). Predicates are used in <span
+id="examinations">examinations</span>, which are a special case of <span
+id="tests">tests</span>. Like functions, predicates may be <span
+id="zeroadic">zeroadic</span>, <span id="monadic">monadic</span> or <span
+id="dyadic">dyadic</span>.</p>
+
+<p>Tests do not return a value, but succeed or fail via the report, succeed and
+fail commands.</p>
+
+<div class="grammar">
+<p class="rule" id="predicate-how-to">predicate-how-to:</p>
+<ul>
+  <li><code>HOW TO REPORT</code> examination-template<code>:</code><br />
+    <a href="#how-to-script" class="XRef">how-to-script</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">examination-template:</p>
+<ul>
+  <li>zeroadic-examination-template</li>
+  <li>monadic-examination-template</li>
+  <li>dyadic-examination-template</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">zeroadic-examination-template:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">monadic-examination-template:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a> <a href="#template-operand"
+    class="XRef">template-operand</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">dyadic-examination-template:</p>
+<ul>
+  <li><a href="#template-operand" class="XRef">template-operand</a> <a
+    href="#name" class="XRef">name</a> <a href="#template-operand"
+    class="XRef">template-operand</a></li>
+</ul>
+</div>
+
+<p>Like functions, predicate names must not be <span
+id="overloaded">'overloaded'</span>, though a given name may be used at the
+same time for a dyadic predicate and a monadic predicate.</p>
+
+<p>Example predicate-how-to:</p>
+<pre class="Sample">HOW TO REPORT a subset b:
+    REPORT EACH x IN a HAS x in b</pre>
+
+<p>See also: <a href="#REPORT" class="XRef">REPORT</a>; <a href="#SUCCEED"
+class="XRef">SUCCEED</a>; <a href="#FAIL" class="XRef">FAIL</a>; <a
+href="#examinations-user-defined" class="XRef">Examinations with user-defined
+predicates</a> .</p>
+
+<h3 id="Refinements">Refinements</h3>
+
+<p>Refinements support the method of <a id="z121" name="121"></a>'top-down'
+programming, also known as programming by <a id="z120" name="120"></a>'stepwise
+refinement'. When writing a how-to, the specification of commands, expressions
+and tests may be deferred by referring them to <a id="z122" name="122"></a>
+refinements that reflect the appropriate coarse-grained level of the algorithm.
+These refinements are then specified at the end of the how-to, and may
+themselves be refined to the necessary detail, possibly in several steps. As
+with how-to's, there are three kinds of refinements. The differences with
+how-to's are:</p>
+<ul>
+  <li>refinements are private to a how-to and cannot be invoked from other
+    how-to's;</li>
+  <li>the private names in the how-to are also known inside its
+  refinements;</li>
+  <li>no parameters or operands can be passed to a refinement.</li>
+</ul>
+
+<div class="grammar">
+<p class="rule" id="refinement-suite">refinement-suite:</p>
+<ul>
+  <li><a href="#new-line" class="XRef">new-line</a><br />
+    refinement<br />
+    optional-refinement-suite</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">refinement:</p>
+<ul>
+  <li>command-refinement</li>
+  <li>expression-refinement</li>
+  <li>test-refinement</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">command-refinement:</p>
+<ul>
+  <li><a href="#keyword-suite" class="XRef">keyword-suite</a> <a id="z2305"
+    name="2305"></a> <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<p>The keyword-suite of a command-refinement must be different from the first
+keyword-suites of all predefined commands, and of all other command-refinements
+in the how-to. It may, however, be the same as the first keyword-suite of a
+user-defined-command. Additionally, the very first <a id="z123" name="123"></a>
+keyword of the suite may not be <code>CHECK</code>, <code>HOW</code>,
+<code>IF</code>, <code>REPORT</code>, <code>RETURN</code> or
+<code>WHILE</code>.</p>
+
+<p>Example command-refinement:</p>
+<pre class="Sample">SELECT TASK:
+    PUT min tasks IN task
+    REMOVE task FROM tasks</pre>
+
+<div class="grammar">
+<p class="rule">expression-refinement:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a> <a id="z2316" name="2316"></a>
+    <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<p>Example expression-refinement:</p>
+<pre class="Sample">stack.pointer:
+    IF stack = {}: RETURN 0
+    RETURN max keys stack</pre>
+
+<div class="grammar">
+<p class="rule">test-refinement:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a> <a id="z2327" name="2327"></a>
+    <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<p>Example test-refinement:</p>
+<pre class="Sample">special.case: REPORT position+d = line.length</pre>
+
+<p>See also: <a href="#refined-commands" class="XRef">Refined commands</a>; <a
+href="#refined-expressions" class="XRef">Refined expressions</a>; <a
+href="#refined-tests" class="XRef">Refined tests</a>.</p>
+
+<h2 id="Commands">Commands</h2>
+
+<p>Commands may be given as <a id="z127" name="127"></a>'immediate commands',
+interactively from the keyboard, or may be part of a how-to. If commands are
+given as immediate commands, they are obeyed directly: any names used as
+addresses in the command are then interpreted as shared names from the <a
+id="z128" name="128"></a> permanent environment. Within a how-to, address names
+are private, unless they have been listed in a share-command (see section <a
+href="#SHARE" class="XRef">SHARE</a>).</p>
+
+<p>If the <a id="z471" name="471"></a> interrupt key is pressed while a command
+is executing, or a run-time error is reported, execution is aborted, and the
+user is prompted for another <a id="z472" name="472"></a> immediate command.</p>
+
+<div class="grammar">
+<p class="rule">command:</p>
+<ul>
+  <li>simple-command</li>
+  <li>control-command</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">simple-command:</p>
+<ul>
+  <li><a href="#share-command" class="XRef">share-command</a></li>
+  <li><a href="#check-command" class="XRef">check-command</a></li>
+  <li><a href="#put-command" class="XRef">put-command</a></li>
+  <li><a href="#write-command" class="XRef">write-command</a></li>
+  <li><a href="#read-command" class="XRef">read-command</a></li>
+  <li><a href="#set-random-command" class="XRef">set-random-command</a></li>
+  <li><a href="#remove-command" class="XRef">remove-command</a></li>
+  <li><a href="#insert-command" class="XRef">insert-command</a></li>
+  <li><a href="#delete-command" class="XRef">delete-command</a></li>
+  <li><a href="#pass-command" class="XRef">pass-command</a></li>
+  <li>terminating-command</li>
+  <li><a href="#user-defined-command" class="XRef">user-defined-command</a></li>
+  <li><a href="#refined-command" class="XRef">refined-command</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="terminating-command">terminating-command:</p>
+<ul>
+  <li><a href="#quit-command" class="XRef">quit-command</a></li>
+  <li><a href="#return-command" class="XRef">return-command</a></li>
+  <li><a href="#report-command" class="XRef">report-command</a></li>
+  <li><a href="#succeed-command" class="XRef">succeed-command</a></li>
+  <li><a href="#fail-command" class="XRef">fail-command</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">control-command:</p>
+<ul>
+  <li><a href="#if-command" class="XRef">if-command</a></li>
+  <li><a href="#select-command" class="XRef">select-command</a></li>
+  <li><a href="#while-command" class="XRef">while-command</a></li>
+  <li><a href="#for-command" class="XRef">for-command</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="command-suite">command-suite:</p>
+<ul>
+  <li>simple-command</li>
+  <li>increase-indentation<br />
+    command-sequence<br />
+    decrease-indentation</li>
+</ul>
+</div>
+
+<p>Command-suites are used in the bodies of how-to's, refinements, and
+control-commands. A command-suite may only follow the preceding colon on the
+same line if it is a simple-command. Otherwise, it starts on a new line, with
+all lines of the command-suite indented.</p>
+
+<div class="grammar">
+<p class="rule">command-sequence:</p>
+<ul>
+  <li><a href="#new-line" class="XRef">new-line</a><br />
+    command<br />
+    optional-command-sequence</li>
+</ul>
+</div>
+
+<p>Example command-suite:</p>
+<pre class="Sample">IF name in keys abbrev.table:
+    PUT abbrev.table[name] IN name
+IF name not.in name.list:
+    INSERT name IN name.list</pre>
+
+<p>The commands of a command-suite are executed one by one, until the last one
+has been executed or until a terminating command (see section <a
+href="#Commands" class="XRef">Commands</a>) is executed.</p>
+
+<p>The execution of the command-suite of a <a id="z134" name="134"></a>
+function-how-to or <a id="z135" name="135"></a> expression-refinement must end
+in a <a id="z133" name="133"></a> return-command, and return-commands may only
+occur within such command-suites.</p>
+
+<p>The execution of the command-suite of a <a id="z136" name="136"></a>
+predicate-how-to or <a id="z137" name="137"></a> test-refinement must end in a
+<a id="z140" name="140"></a> report-, <a id="z141" name="141"></a> succeed- or
+<a id="z142" name="142"></a> fail-command, and these may only occur within such
+command-suites.</p>
+
+<h3 id="SHARE">SHARE</h3>
+
+<p>Share-commands are used to import <a id="z132" name="132"></a> shared names
+into a how-to.</p>
+
+<div class="grammar">
+<p class="rule" id="share-command">share-command:</p>
+<ul>
+  <li><a id="z2428" name="2428"></a> <code>SHARE</code> <a href="#naming"
+    class="XRef">naming</a></li>
+</ul>
+</div>
+
+<p>A share-command may only occur as the first command of a how-to, or
+immediately after another share-command.</p>
+
+<p>Example share-command</p>
+<pre class="Sample">SHARE name.list, abbrev.table</pre>
+
+<p>The names of the naming are taken as names of non-local <a id="z138"
+name="138"></a> permanent locations. Whenever the names are located during the
+invocation of the how-to, these permanent locations are used instead of
+temporary locations <a id="z139" name="139"></a> private to the how-to.</p>
+
+<h3 id="CHECK">CHECK</h3>
+
+<p>Check-commands are used to check that a condition is satisfied. They may be
+used, for example, to check the requirements of parameters or operands on
+invoking a how-to. The liberal use of check-commands helps to get programs
+correct quickly.</p>
+
+<div class="grammar">
+<p class="rule" id="check-command">check-command:</p>
+<ul>
+  <li><a id="z2437" name="2437"></a> <code>CHECK</code> <a href="#test"
+    class="XRef">test</a></li>
+</ul>
+</div>
+
+<p>Example check-command:</p>
+<pre class="Sample">CHECK i &gt;= 0 AND j &gt;= 0 AND i+j &lt;= n</pre>
+
+<p>When a check-command is executed, its test is performed. If the test fails,
+an error is reported and the currently executing immediate command is aborted.
+Otherwise, no message is given and execution continues.</p>
+
+<h3 id="PUT">PUT</h3>
+
+<p>Put-commands are the assignment commands of ABC.</p>
+
+<div class="grammar">
+<p class="rule" id="put-command">put-command:</p>
+<ul>
+  <li><code>PUT</code> <a id="z2446" name="2446"></a> <a href="#expression"
+    class="XRef">expression</a> <a id="z2450" name="2450"></a> <code>IN</code>
+    <a href="#address" class="XRef">address</a></li>
+</ul>
+</div>
+
+<p>Example put-command:</p>
+<pre class="Sample">PUT a+1, ({}, {1..a}) IN a, b</pre>
+
+<p>The value of the expression is put in the <a id="z146" name="146"></a>
+location of the <a id="z145" name="145"></a> address, which means that a copy
+of the value is stored there. If no such location exists already, one is
+created on the spot. The value will be held in that location until a different
+value is put in the location, or the location is deleted. It can be inspected
+again by just naming the right address. The <a id="z147" name="147"></a> types
+of the value and the location must agree (though this is currently not always
+checked).</p>
+
+<p>If the location is created locally (the name did not occur in an immediate
+command and was not listed in a share-command), the location will cease to
+exist when the current how-to is exited. If a location already existed for the
+name, its old contents are superseded by the new value.</p>
+
+<p>If a value is put in a <a id="z151" name="151"></a> multiple-location, the
+value must be a compound with as many fields as there are single-locations in
+the multiple-location. The successive fields are then put in the successive
+single-locations. It is an error in such a <a id="z150"
+name="150"></a>'multiple put' if it makes a difference in what order the fields
+are put in the single-locations (as in <code>PUT 1, 2 IN x, x</code> where the
+final value of <code>x</code> might be either 1 or 2).</p>
+
+<p>Note that the meaning of <code>PUT a, b IN b, a</code> is well defined
+(provided that <code>a</code> and <code>b</code> are defined and have values of
+the same type): first the value of the expression <code>a, b</code> is
+determined, and then that value is put in <code>b, a</code>. Note also that the
+meaning of <code>PUT t[i], t[j] IN t[j], t[i]</code> is well defined, even if
+<code>i</code> and <code>j</code> have the same value. For although in this
+case a value is put twice in the same location, that value is the same each
+time, so the order does not matter.</p>
+
+<p>This definition of putting a value in a location is also used by
+read-commands, for-commands, user-defined-commands, user-defined-functions and
+-predicates, and quantifications.</p>
+
+<p>See also: <a href="#DELETE" class="XRef">DELETE</a>; <a href="#Addresses"
+class="XRef">Addresses</a> .</p>
+
+<h3 id="WRITE">WRITE</h3>
+
+<p>Write-commands are used to write values on the screen. All values in ABC may
+be written.</p>
+
+<div class="grammar">
+<p class="rule" id="write-command">write-command:</p>
+<ul>
+  <li><a id="z2459" name="2459"></a> <code>WRITE</code> output-format</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">output-format:</p>
+<ul>
+  <li>new-liners</li>
+  <li>optional-new-liners single-expression-sequence optional-new-liners</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">new-liners:</p>
+<ul>
+  <li><a id="z2468" name="2468"></a> <code>/</code> optional-new-liners</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">single-expression-sequence:</p>
+<ul>
+  <li><a href="#single-expression" class="XRef">single-expression</a></li>
+  <li><a href="#single-expression" class="XRef">single-expression</a> <a
+    id="z2479" name="2479"></a> <code>,</code> single-expression-sequence</li>
+</ul>
+</div>
+
+<p>Example write-commands:</p>
+<pre class="Sample">WRITE //
+WRITE count[k], "times", k /</pre>
+
+<p>Each single-expression, if any, is evaluated and <a id="z152"
+name="152"></a> converted to a text and written on the screen. Each / causes a
+transition to a new line on the screen. Note that you write no comma before or
+after the /'s.</p>
+
+<p>The value of each single expression is converted to a text according to the
+syntax of single-expression (section <a href="#Expressions"
+class="XRef">Expressions</a>) unless it is a text, when it is converted without
+surrounding quotes. Adjacent single-expressions are written separated by a
+space, unless they are texts. Thus,</p>
+<pre class="Sample">WRITE 0, 1, "!", 2, "x", "y", 3, ("x", "y") /</pre>
+
+<p>gives</p>
+<pre class="Sample">0 1 ! 2 xy 3 ("x", "y")</pre>
+
+<p>and</p>
+<pre class="Sample">WRITE "Yell"
+WRITE "ow!" /</pre>
+
+<p>gives</p>
+<pre class="Sample">Yellow!</pre>
+
+<p>For formatting purposes, see the operators <code>&gt;&gt;</code>,
+<code>&lt;&lt;</code>, and <code>&gt;&lt;</code> (section <a
+href="#Functions-values" class="XRef">Functions on values of all types</a>),
+the function <code>round</code> (section <a href="#Functions-numbers"
+class="XRef">Functions on numbers</a>) and the conversions in text-displays
+(section <a href="#Text-displays" class="XRef">Text displays</a>).</p>
+
+<h3 id="READ">READ</h3>
+
+<p>Read-commands are used to read input from the user. Values of any type can
+be read.</p>
+
+<div class="grammar">
+<p class="rule" id="read-command">read-command:</p>
+<ul>
+  <li><a id="z2485" name="2485"></a><code>READ</code> input-format</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">input-format:</p>
+<ul>
+  <li><a href="#single-address" class="XRef">single-address</a> <a id="z2493"
+    name="2493"></a> <code>EG</code> <a href="#single-expression"
+    class="XRef">single-expression</a></li>
+  <li><a href="#single-address" class="XRef">single-address</a> <a id="z2500"
+    name="2500"></a> <code>RAW</code></li>
+</ul>
+</div>
+
+<p>Example read-commands:</p>
+<pre class="Sample">READ x EG 0
+READ (n, s) EG (0, "")
+READ message[#message+1] RAW</pre>
+
+<p>The execution of a read-command prompts the user to supply one input
+line.</p>
+
+<p>With an EG format, the input is interpreted as an expression of the same
+type as the example expression following EG. (Usually, the example expression
+will consist of constants, but other expressions are also allowed.) The input
+expression is evaluated in the<a id="z159" name="159"></a> permanent
+environment (so private names of how-to's cannot be used) and put in the
+location of the single-address. To input a text-display (literal), text quotes
+are required.</p>
+
+<p>If a RAW format is specified, the single-address must be a text address. The
+input line is put in the location of the address literally. No text quotes are
+needed.</p>
+
+<h3 id="SET">SET RANDOM</h3>
+
+<p>Set-random-commands are used to start or re-start the random sequence used
+for the functions random (see <a href="#Functions-numbers"
+class="XRef">Functions on numbers</a>) and choice (see <a
+href="#Functions-trains" class="XRef">Functions on trains</a>). They can be
+used, for instance, to make the results from programs using these functions
+reproducible.</p>
+
+<div class="grammar">
+<p class="rule" id="set-random-command">set-random-command:</p>
+<ul>
+  <li><a id="z2506" name="2506"></a> <code>SET RANDOM</code> <a
+    href="#expression" class="XRef">expression</a></li>
+</ul>
+</div>
+
+<p>Example set-random-command:</p>
+<pre class="Sample">SET RANDOM "Monte Carlo", run.nr</pre>
+
+<p>The <a id="z160" name="160"></a> random sequence used for the functions
+random and choice is reset to a point depending on the value of the expression
+(how this is done is not further specified). Each ABC-session starts this
+sequence at some random point.</p>
+
+<h3 id="REMOVE">REMOVE</h3>
+
+<p>Remove-commands are used to remove an item <a id="z162" name="162"></a> from
+a list.</p>
+
+<div class="grammar">
+<p class="rule" id="remove-command">remove-command:</p>
+<ul>
+  <li><a id="z2515" name="2515"></a> <code>REMOVE</code> <a href="#expression"
+    class="XRef">expression</a> <a id="z2519" name="2519"></a>
+    <code>FROM</code> <a href="#address" class="XRef">address</a></li>
+</ul>
+</div>
+
+<p>Example remove-command:</p>
+<pre class="Sample">REMOVE task FROM tasks</pre>
+
+<p>The location of the address must hold a list, and the value of the
+expression must be an item of that list. The item is removed. If it was present
+more than once, only one instance is removed.</p>
+
+<h3 id="INSERT">INSERT</h3>
+
+<p>Insert-commands are used to insert an item <a id="z165" name="165"></a> in a
+list.</p>
+
+<div class="grammar">
+<p class="rule" id="insert-command">insert-command:</p>
+<ul>
+  <li><a id="z2531" name="2531"></a> <code>INSERT</code> <a href="#expression"
+    class="XRef">expression</a> <a id="z2535" name="2535"></a> <code>IN</code>
+    <a href="#address" class="XRef">address</a></li>
+</ul>
+</div>
+
+<p>Example insert-command:</p>
+<pre class="Sample">INSERT new.task IN tasks</pre>
+
+<p>The location of the address must hold a list. The value of the expression is
+inserted as a list item. If that item was already present, one more instance
+will be present.</p>
+
+<h3 id="DELETE">DELETE</h3>
+
+<p>Delete-commands are used to delete <a id="z169" name="169"></a> locations,
+including those of <a id="z168" name="168"></a> table entri <a id="z171"
+name="171"></a> es and other (non- <a id="z170" name="170"></a> text-selection)
+addresses such as unwanted shared names and their locations.</p>
+
+<div class="grammar">
+<p class="rule" id="delete-command">delete-command:</p>
+<ul>
+  <li><a id="z2544" name="2544"></a><code>DELETE</code> <a href="#address"
+    class="XRef">address</a></li>
+</ul>
+</div>
+
+<p>Example delete-command:</p>
+<pre class="Sample">DELETE t[i], u[i, j]</pre>
+
+<p>The location for the address ceases to exist. If a multiple-address is
+given, all its single-addresses are deleted. If a table-selection-address is
+given, the table must contain the key that is used as selector. The table entry
+with that key is then deleted from the table. It is an error to delete a
+text-selection-address (e.g., <code>t@2</code>).</p>
+
+<p>Note that the meaning of <code>DELETE t[i], t[j]</code> is well defined,
+even if <code>i</code> and <code>j</code> have the same value.</p>
+
+<h3 id="PASS">PASS</h3>
+
+<p>A pass-command serves to provide a dummy filling for a command-suite (which
+may not be empty) in case no action is needed. This is mainly useful in
+select-commands, but also for the scripts of how-to's still under
+construction.</p>
+
+<div class="grammar">
+<p class="rule" id="pass-command">pass-command:</p>
+<ul>
+  <li><a id="z2553" name="2553"></a> <code>PASS</code></li>
+</ul>
+</div>
+
+<p>Example pass-command:</p>
+<pre class="Sample">PASS</pre>
+
+<p>The execution of a pass-command entails no action.</p>
+
+<p>Example of the use of a pass-command:</p>
+<pre class="Sample">SELECT:
+    too.small: ENLARGE
+    too.large: REDUCE
+    just.fine: PASS</pre>
+
+<h3 id="QUIT">QUIT</h3>
+
+<p>A quit-command is used for terminating the invocation of <a id="z174"
+name="174"></a> command-how-to's or <a id="z175" name="175"></a>
+command-refinements, or to terminate an ABC session.</p>
+
+<div class="grammar">
+<p class="rule" id="quit-command">quit-command:</p>
+<ul>
+  <li><a id="z2559" name="2559"></a> <code>QUIT</code></li>
+</ul>
+</div>
+
+<p>A quit-command may only occur in the command-suite of a command-how-to or
+command-refinement, or as an <a id="z176" name="176"></a> immediate command.</p>
+
+<p>Example quit-command:</p>
+<pre class="Sample">QUIT</pre>
+
+<p>The execution of a quit-command causes the termination of the invocation of
+the command-how-to or command-refinement in whose command-suite it occurs. The
+execution of the invoking user-defined- or refined-command is thereby
+terminated and further execution continues as if the invoking command had
+terminated normally.</p>
+
+<p>Given as an immediate command, <code>QUIT</code> terminates the current
+session. All how-to's and shared names with their locations in the <a id="z177"
+name="177"></a> permanent environment survive and can be used again at the next
+session.</p>
+
+<h3 id="RETURN">RETURN</h3>
+
+<p>Return-commands are used to terminate the invocation of a <a id="z179"
+name="179"></a> function-how-to <a id="z182" name="182"></a> or <a id="z180"
+name="180"></a> expression-refinement <a id="z181" name="181"></a>, and return
+a value.</p>
+
+<div class="grammar">
+<p class="rule" id="return-command">return-command:</p>
+<ul>
+  <li><a id="z2565" name="2565"></a><code>RETURN</code> <a href="#expression"
+    class="XRef">expression</a></li>
+</ul>
+</div>
+
+<p>Return-commands may only occur within the command-suite of a function-how-to
+or expression-refinement.</p>
+
+<p>Example return-command:</p>
+<pre class="Sample">RETURN (a*c+b*d)/rr, (-a*d+b*c)/rr</pre>
+
+<p>The execution of a return-command causes the termination of the invocation
+of the function-how-to or expression-refinement in whose command-suite it
+occurs. The value of the expression is returned as the value of the invoking
+formula or refined-expression.</p>
+
+<h3 id="REPORT">REPORT</h3>
+
+<p>Report-commands are used to terminate the invocation of a <a id="z184"
+name="184"></a> predicate-how-to or <a id="z185" name="185"></a>
+test-refinement, reporting success or failure.</p>
+
+<div class="grammar">
+<p class="rule" id="report-command">report-command:</p>
+<ul>
+  <li><a id="z2574" name="2574"></a> <code>REPORT</code> <a href="#test"
+    class="XRef">test</a></li>
+</ul>
+</div>
+
+<p>Report-commands may only occur within the command-suite of a
+predicate-how-to or test-refinement.</p>
+
+<p>Example report-command:</p>
+<pre class="Sample">REPORT i in keys t</pre>
+
+<p>The execution of a report-command causes the termination of the invocation
+of the predicate-how-to or test-refinement in whose command-suite it occurs.
+The invoking examination or refined-test succeeds/fails if the test of the
+report-command succeeds/fails. If the invoker is a test-refinement, any <a
+id="z187" name="187"></a> bound names set by a for-command (see section <a
+href="#FOR" class="XRef">FOR</a>), or a quantification (section <a
+href="#Quantifications" class="XRef">Quantifications</a>), will temporarily
+survive, as described under REFINED-TESTS (section <a href="#refined-tests"
+class="XRef">Refined tests</a>). The command '<code>REPORT test</code>' is
+equivalent to</p>
+<pre class="Sample">SELECT:
+    test: SUCCEED
+    ELSE: FAIL</pre>
+
+<h3 id="SUCCEED">SUCCEED</h3>
+
+<p>A succeed-command is used to terminate the invocation of a <a id="z190"
+name="190"></a> predicate-how-to or <a id="z191" name="191"></a>
+test-refinement, reporting success.</p>
+
+<div class="grammar">
+<p class="rule" id="succeed-command">succeed-command:</p>
+<ul>
+  <li><a id="z2583" name="2583"></a> <code>SUCCEED</code></li>
+</ul>
+</div>
+
+<p>Succeed-commands may only occur within the command-suite of a <a id="z188"
+name="188"></a> predicate-how-to or <a id="z189" name="189"></a>
+test-refinement.</p>
+
+<p>Example succeed-command:</p>
+<pre class="Sample">SUCCEED</pre>
+
+<p>The execution of a succeed-command causes the termination of the invocation
+of the predicate-how-to or test-refinement in whose command-suite it occurs.
+The invoking examination or refined-test succeeds. As with report-commands, <a
+id="z192" name="192"></a> bound names temporarily survive.</p>
+
+<p>The command <code>SUCCEED</code> is equivalent to <code>REPORT 1 =
+1</code>.</p>
+
+<h3 id="FAIL">FAIL</h3>
+
+<p>A fail-command is used to terminate the invocation of a <a id="z194"
+name="194"></a> predicate-how-to or <a id="z195" name="195"></a>
+test-refinement, reporting failure.</p>
+
+<div class="grammar">
+<p class="rule" id="fail-command">fail-command:</p>
+<ul>
+  <li><a id="z2589" name="2589"></a> <code>FAIL</code></li>
+</ul>
+</div>
+
+<p>Fail-commands may only occur within the command-suite of a predicate-how-to
+or test-refinement.</p>
+
+<p>Example fail-command:</p>
+<pre class="Sample">FAIL</pre>
+
+<p>The execution of a fail-command causes the termination of the invocation of
+the predicate-how-to or test-refinement in whose command-suite it occurs. The
+invoking examination or refined-test fails. As with report-commands, <a
+id="z196" name="196"></a> bound names temporarily survive.</p>
+
+<p>The command <code>FAIL</code> is equivalent to <code>REPORT 1 = 0</code>.</p>
+
+<h3 id="user-defined-commands">User-defined commands</h3>
+
+<p>These are commands defined by a how-to.</p>
+
+<div class="grammar">
+<p class="rule" id="user-defined-command">user-defined-command:</p>
+<ul>
+  <li><a href="#keyword-suite" class="XRef">keyword-suite</a>
+  optional-trailer</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">trailer:</p>
+<ul>
+  <li>actual-parameter</li>
+  <li>actual-parameter <a href="#keyword-suite" class="XRef">keyword-suite</a>
+    optional-trailer</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">actual-parameter:</p>
+<ul>
+  <li><a href="#address" class="XRef">address</a></li>
+  <li><a href="#expression" class="XRef">expression</a></li>
+</ul>
+</div>
+
+<p>The <a id="z198" name="198"></a> keywords and actual-parameters must
+correspond one to one to the keywords and template-parameters of the
+command-template of one unique <a id="z199" name="199"></a> command-how-to in
+the current workspace.</p>
+
+<p>Example user-defined-commands:</p>
+<pre class="Sample">CLEAN UP
+DRINK me
+TURN a UPSIDE DOWN
+PUSH v ON operand.stack</pre>
+
+<p>A user-defined-command is executed in the following steps:</p>
+<ol>
+  <li>A modified copy of the command-how-to is made in which any <a id="z201"
+    name="201"></a> private names in the how-to that might clash with names
+    currently in use are systematically replaced by other names that do not
+    cause conflict.</li>
+  <li>A location is created for each template-parameter of the modified how-to.
+    If, according to the text of the how-to, the execution of its command-suite
+    may cause a value to be put in that location or a component of it, or cause
+    the deletion of it or a component of it, then that parameter is at an <a
+    id="z203" name="203"></a>'address position'; otherwise, it is at an ' <a
+    id="z202" name="202"></a> expression position'.</li>
+  <li>Each actual-parameter is considered. If it is at an address position, it
+    must have the form of an address and it is located. If its location holds a
+    value, the value is put in the location created for the corresponding
+    template-parameter. If the actual-parameter is at an expression position,
+    it is evaluated and its value is put in the location created for the
+    corresponding template-parameter.</li>
+  <li>The command-suite of the modified how-to is executed.</li>
+  <li>Upon the completion of this execution, each template-parameter at an
+    address position is considered. If it has a value, this value is put back
+    in the location of the corresponding actual-parameter. If it has no value,
+    the location of the corresponding actual-parameter is deleted. The same
+    restrictions apply as for <a id="z204" name="204"></a>'multiple puts' (see
+    <a href="#PUT" class="XRef">PUT</a>) and for delete-commands (see <a
+    href="#DELETE" class="XRef">DELETE</a>).</li>
+  <li>It is an error if upon completion of execution, some template-parameter
+    has a multiple-location some but not all of whose components hold a
+  value.</li>
+</ol>
+
+<p>The execution of the user-defined-command is complete when the execution of
+the command-suite terminates (normally, or because of the execution of a <a
+id="z200" name="200"></a> quit-command) and the address positions as described
+above have been dealt with.</p>
+
+<p>The effect of this parameter passing is as follows: Actual-parameters that
+are expressions, and expressions contained in an actual-parameter that is an
+address, are evaluated once, at the entry of the how-to. During the execution
+of the how-to-script, the template-parameters serve as private names. Only upon
+completion are values that were put in template-parameters in the course of
+execution passed back to the actual-parameters. If the execution is aborted by
+a user-interrupt or because of an error, the actual-parameters will not be
+affected. Changes to shared names from within the how-to-script, however, take
+effect immediately.</p>
+
+<p>An example of a call of a how-to that is not allowed due to restriction 6
+above is</p>
+<pre class="Sample">HOW TO FILL HALF OF a, b:
+    PUT 0 IN b</pre>
+<pre class="Sample">PUT {} IN table
+FILL HALF OF table[1]</pre>
+
+<p>Note that in contrast to function- and predicate-how-to's, changes to the
+template-parameters will be passed back to the actual-parameters of a command,
+so that they cannot be used as working storage for intermediate
+calculations.</p>
+
+<p>See also: <a href="#Command-how-tos" class="XRef">Command how-to's</a>; <a
+href="#QUIT" class="XRef">QUIT</a> .</p>
+
+<h3 id="refined-commands">Refined commands</h3>
+
+<p>These are used to execute commands defined in command-refinements.</p>
+
+<div class="grammar">
+<p class="rule" id="refined-command">refined-command:</p>
+<ul>
+  <li><a href="#keyword-suite" class="XRef">keyword-suite</a></li>
+</ul>
+</div>
+
+<p>The <a id="z205" name="205"></a> keyword-suite of a refined-command must
+occur as the keyword-suite of one <a id="z207" name="207"></a>
+command-refinement in the how-to in which it occurs. That command-refinement
+specifies the meaning of the refined-command.</p>
+
+<p>Example refined-command:</p>
+<pre class="Sample">REMOVE MULTIPLES</pre>
+
+<p>A refined-command is executed by executing the command-suite of the
+corresponding command-refinement. The execution of the refined-command is
+complete when the execution of this command-suite terminates (normally, or
+because of the execution of a <a id="z206" name="206"></a> quit-command).</p>
+
+<p>See also: command-refinement (in <a href="#Refinements"
+class="XRef">Refinements</a>); <a href="#QUIT" class="XRef">QUIT</a> .</p>
+
+<h3 id="IF">IF</h3>
+
+<p>If-commands are used to conditionally execute a command-suite depending on
+the success of a test. If something should be executed on failure too, or there
+are more alternatives, a select-command should be used.</p>
+
+<div class="grammar">
+<p class="rule" id="if-command">if-command:</p>
+<ul>
+  <li><a id="z2628" name="2628"></a> <code>IF</code> <a href="#test"
+    class="XRef">test</a> <a id="z2632" name="2632"></a> <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<p>Example if-command:</p>
+<pre class="Sample">IF i &lt; 0: PUT -i, -j IN i, j</pre>
+
+<p>The test is performed. If it succeeds, the command-suite is executed; if it
+fails, the command-suite is not executed.</p>
+
+<p>The command '<code>IF test: command-suite</code>' is equivalent to:</p>
+<pre class="Sample">SELECT:
+    test: command-suite
+    ELSE: PASS</pre>
+
+<p>See also: <a href="#SELECT" class="XRef">SELECT</a> .</p>
+
+<h3 id="SELECT">SELECT</h3>
+
+<p>Select-commands are used to conditionally execute one out of a number of
+command-suites depending on the success of associated tests.</p>
+
+<div class="grammar">
+<p class="rule" id="select-command">select-command:</p>
+<ul>
+  <li><a id="z5472" name="5472"></a> <code>SELECT</code> <a id="z5473"
+    name="5473"></a> <code>:</code><br />
+    alternative-suite</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">alternative-suite:</p>
+<ul>
+  <li>increase-indentation<br />
+    alternative-sequence<br />
+    decrease-indentation</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">alternative-sequence:</p>
+<ul>
+  <li><a href="#new-line" class="XRef">new-line</a><br />
+    single-alternative<br />
+    optional-alternative-sequence</li>
+  <li><a href="#new-line" class="XRef">new-line</a><br />
+    else-alternative</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">single-alternative:</p>
+<ul>
+  <li><a href="#test" class="XRef">test</a> <a id="z2664" name="2664"></a>
+    <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">else-alternative:</p>
+<ul>
+  <li><a id="z2672" name="2672"></a> <code>ELSE</code> <a id="z2673"
+    name="2673"></a> <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<p>Example select-commands:</p>
+<pre class="Sample">SELECT:                  SELECT:
+    a &lt; 0: RETURN -a      a &lt; 0: RETURN -a
+    a &gt;= 0: RETURN a      ELSE: RETURN a</pre>
+
+<p>The tests of the alternatives are performed one by one, starting with the
+first and proceeding downwards, until one is found that succeeds. The
+corresponding command-suite is then executed. <code>ELSE</code> may be used in
+the final alternative as a test that always succeeds. If all the tests fail, an
+error is reported.</p>
+
+<h3 id="WHILE">WHILE</h3>
+
+<p>While-commands are used to execute a command-suite repeatedly, depending on
+the success of a test.</p>
+
+<div class="grammar">
+<p class="rule" id="while-command">while-command:</p>
+<ul>
+  <li><a id="z2682" name="2682"></a> <code>WHILE</code> <a href="#test"
+    class="XRef">test</a> <a id="z2686" name="2686"></a> <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<p>Example while-command:</p>
+<pre class="Sample">WHILE x &gt; 1: PUT x/10, c+1 IN x, c</pre>
+
+<p>If the test succeeds, the command-suite is executed. If the execution of the
+command-suite terminates normally, the test is performed a second time, and if
+it succeeds, the command-suite is executed again, and next the test is
+performed again, and this alternation continues until the test, when performed,
+fails, or until an escape is forced by a <a id="z215" name="215"></a>
+terminating-command. If the test fails the very first time, the command-suite
+is not executed at all.</p>
+
+<h3 id="FOR">FOR</h3>
+
+<p>For-commands are used to repeat a command-suite once for each <a id="z218"
+name="218"></a> item of a <a id="z219" name="219"></a> train.</p>
+
+<div class="grammar">
+<p class="rule" id="for-command">for-command:</p>
+<ul>
+  <li><a id="z2695" name="2695"></a> <code>FOR</code> ranger <a id="z2696"
+    name="2696"></a> <code>:</code><br />
+    <a href="#command-suite" class="XRef">command-suite</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="ranger">ranger:</p>
+<ul>
+  <li><a href="#naming" class="XRef">naming</a> <a id="z2708" name="2708"></a>
+    <code>IN</code> <a href="#expression" class="XRef">expression</a></li>
+</ul>
+</div>
+
+<p>Example for-commands:</p>
+<pre class="Sample">FOR i IN {1..10}: WRITE i, i**2 /
+FOR k IN keys t: WRITE k, ":", t[k] /
+FOR i, j IN keys t: PUT t[i, j] IN t'[j, i]</pre>
+
+<p>The value of the expression must be a train. One by one, each item of that
+train is put in the location of the <a id="z220" name="220"></a> naming, and
+each time the command-suite is then executed. For example,</p>
+<pre class="Sample">FOR c IN "ABC": WRITE "letter is ", c /</pre>
+
+<p>is equivalent to</p>
+<pre class="Sample">WRITE "letter is ", "A" /
+WRITE "letter is ", "B" /
+WRITE "letter is ", "C" /</pre>
+
+<p>If <code>t</code> is a table, then '<code>FOR a IN t: TREAT a</code>' treats
+the table items of <code>t</code> in the same way as</p>
+<pre class="Sample">FOR k IN keys t:
+    PUT t[k] IN a
+    TREAT a</pre>
+
+<p>Note that the expression of a for-command is evaluated once. Altering the
+value of the expression within the command-suite does not alter how often the
+command-suite is executed. A premature exit can be forced, however, by a <a
+id="z222" name="222"></a> terminating command.</p>
+
+<p>The names of the naming of a for-command are <a id="z221"
+name="221"></a>'bound-names', and may not be used outside of the command-suite
+to which they are bound. There is one exception to this rule: if a for-command
+is used in a test-refinement, and within the for-command a report-, succeed- or
+fail-command is executed, the currently bound names will temporarily survive as
+described under REFINED-TESTS (section <a href="#refined-tests"
+class="XRef">Refined tests</a>).</p>
+
+<p>See also: namings (in <a href="#Addresses" class="XRef">Addresses</a>); <a
+href="#Quantifications" class="XRef">Quantifications</a> .</p>
+
+<h2 id="Expressions">Expressions</h2>
+
+<p>An expression is evaluated to give a value. The evaluation of an expression
+cannot alter the contents of locations that currently exist, nor can it delete
+locations or create new locations that survive the expression. If an expression
+appears to alter a location, it effectively modifies a private <a id="z226"
+name="226"></a>'scratchpad' copy, and the change is invisible outside the
+expression.</p>
+
+<div class="grammar">
+<p class="rule" id="expression">expression:</p>
+<ul>
+  <li>single-expression</li>
+  <li>multiple-expression</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="single-expression">single-expression:</p>
+<ul>
+  <li>basic-expression</li>
+  <li><a id="z2722" name="2722"></a> <code>(</code> expression <a id="z2723"
+    name="2723"></a> <code>)</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">basic-expression:</p>
+<ul>
+  <li>simple-expression</li>
+  <li><a href="#formula" class="XRef">formula</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">simple-expression:</p>
+<ul>
+  <li><a href="#numeral" class="XRef">numeral</a></li>
+  <li><a href="#address-inspection" class="XRef">address-inspection</a></li>
+  <li><a href="#table-selection" class="XRef">table-selection</a></li>
+  <li><a href="#train-display" class="XRef">train-display</a></li>
+  <li><a href="#refined-expression" class="XRef">refined-expression</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="tight-expression">tight-expression:</p>
+<ul>
+  <li>simple-expression</li>
+  <li><a href="#zeroadic-formula" class="XRef">zeroadic-formula</a></li>
+  <li><a id="z2758" name="2758"></a> <code>(</code> expression <a id="z2759"
+    name="2759"></a> <code>)</code></li>
+</ul>
+</div>
+
+<p>Example basic-: simple-: tight-expressions:</p>
+<pre class="Sample">a    a    a
+    -a
+    a+b   (a+b)</pre>
+
+<p>The various kinds of expressions that are distinguished here serve to define
+the syntax in such a way that no parentheses are needed when the meaning is
+sufficiently clear.</p>
+
+<p>If in a given context some name could be interpreted as a simple-expression
+- that is, as the name of a (shared or private) location, or of a refinement -
+and as a zeroadic formula - when it is the name of a zeroadic function - the
+interpretation as a simple-expression takes precedence.</p>
+
+<p>For example, the command PI defined by</p>
+<pre class="Sample">HOW TO PI:
+    PUT 4 IN pi
+    WRITE pi</pre>
+
+<p>outputs 4 and not 3.14159...</p>
+
+<div class="grammar">
+<p class="rule">multiple-expression:</p>
+<ul>
+  <li>single-expression <a id="z2764" name="2764"></a> <code>,</code>
+    single-expression</li>
+  <li>single-expression <a id="z2765" name="2765"></a> <code>,</code>
+    multiple-expression</li>
+</ul>
+</div>
+
+<p>Example multiple-expressions:</p>
+<pre class="Sample">1, "abc"
+(1, 0), (0, 1), (-1, 0), (0, -1)</pre>
+
+<p>The value of a multiple-expression composed of single-expressions separated
+by commas is the <a id="z227" name="227"></a> compound whose fields are the
+values of the successive single-expressions.</p>
+
+<h3 id="Numerals">Numerals</h3>
+
+<div class="grammar">
+<p class="rule" id="numeral">numeral:</p>
+<ul>
+  <li>fixed-notation optional-exponent-part</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">fixed-notation:</p>
+<ul>
+  <li>integral-part optional-fractional-part</li>
+  <li>integral-part <a id="z16155" name="16155"></a> <code>.</code></li>
+  <li>fractional-part</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">integral-part:</p>
+<ul>
+  <li>digit optional-integral-part</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">digit:</p>
+<ul>
+  <li class="description">any of the following signs: 0 1 2 3 4 5 6 7 8 9</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">fractional-part:</p>
+<ul>
+  <li><a id="z16165" name="16165"></a> <code>.</code> digit</li>
+  <li>fractional-part digit</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule"><a id="z12969" name="12969"></a> exponent-part:</p>
+<ul>
+  <li><a id="z16170" name="16170"></a><code>e</code> optional-plus-or-minus
+    integral-part</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">plus-or-minus:</p>
+<ul>
+  <li><a id="z16174" name="16174"></a> <code>+</code></li>
+  <li><a id="z16175" name="16175"></a> <code>-</code></li>
+</ul>
+</div>
+
+<p>Example numerals</p>
+<pre class="Sample">666
+3.14
+2.99793e8
+2.99793e+8
+1e-9</pre>
+
+<p>The value of a numeral is an exact number. For example, <code>1.25</code>
+stands for the exact number <code>5/4</code>. The exponent-part, if present,
+gives the power of ten with which the value of the fixed-notation has to be
+multiplied. For example, <code>1.2345e2</code> has the same value as
+<code>1.2345*10**2</code>, which is the same number as <code>123.45</code>.</p>
+
+<p>There are no notations for negative or approximate constants. However, the
+formula <code>-1.2345e2</code> may take the role of a <a id="z239"
+name="239"></a>'negative constant', and, likewise, the formula
+<code>~1.2345e2</code> serves as an <a id="z240" name="240"></a>'approximate
+constant'.</p>
+
+<h3 id="Address">Address inspections</h3>
+
+<div class="grammar">
+<p class="rule" id="address-inspection">address-inspection:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<p>The value of an address-inspection is the value last put in the location
+created for the name which is the address-inspection. The location must already
+exist and hold a value.</p>
+
+<h3 id="Table">Table selections</h3>
+
+<p>Table-selections are used to obtain an <a id="z242" name="242"></a> item
+from a table.</p>
+
+<div class="grammar">
+<p class="rule" id="table-selection">table-selection:</p>
+<ul>
+  <li><a href="#tight-expression" class="XRef">tight-expression</a> <a
+    id="z2820" name="2820"></a> <code>[</code> <a href="#expression"
+    class="XRef">expression</a> <a id="z2824" name="2824"></a>
+  <code>]</code></li>
+</ul>
+</div>
+
+<p>Example table-selections:</p>
+<pre class="Sample">t[i, j]
+{["yes"]: 1; ["no"]: 0}[answer]</pre>
+
+<p>The value of the tight-expression must be a table T and the value of the
+expression between the square brackets must be a <a id="z243" name="243"></a>
+key K of T. The value of the table-selection is then the item of the <a
+id="z241" name="241"></a> table entry in T whose key is K</p>
+
+<h3 id="Train">Train displays</h3>
+
+<p>Train-displays are used to express values for trains.</p>
+
+<div class="grammar">
+<p class="rule" id="train-display">train-display:</p>
+<ul>
+  <li>text-display</li>
+  <li>list-display</li>
+  <li>table-display</li>
+</ul>
+</div>
+
+<h4 id="Text-displays">Text displays</h4>
+
+<div class="grammar">
+<p class="rule">text-display:</p>
+<ul>
+  <li><a id="z17788" name="17788"></a> <code>'</code> optional-text-body
+    <code>'</code></li>
+  <li><a id="z17789" name="17789"></a> <code>"</code> optional-text-body
+    <code>"</code></li>
+</ul>
+</div>
+
+<p>The text-displays '' and "" stand for the empty text.</p>
+
+<div class="grammar">
+<p class="rule"><a id="z2841" name="2841"></a> text-body:</p>
+<ul>
+  <li><a href="#printable-character" class="XRef">printable-character</a>
+    optional-text-body</li>
+  <li>conversion optional-text-body</li>
+</ul>
+</div>
+
+<p>In a text-display in the ' ... ' style, any single <a id="z248"
+name="248"></a> quote ' in the text must be written twice to give ''.
+Otherwise, it would signal the end of the text-display. Similarly, in a
+text-display in the " ... " style, any double quote " in the text must be
+written twice to give "". Finally, in either style of text-display, the <a
+id="z246" name="246"></a> back-quote ` must also be written twice, giving ``.
+Otherwise, it signals a conversion.</p>
+
+<p>The quotes and conversion-signs that have to be written twice according to
+these rules correspond to one <a id="z247" name="247"></a> character of the
+resulting text. For example, the number of characters in <code>'x''y""z'</code>
+is 6, because it consists of one x, one ' character, one y, two " characters,
+and finally one z. Another way to specify the same text is
+<code>"x'y""""z"</code>.</p>
+
+<div class="grammar">
+<p class="rule">conversion:</p>
+<ul>
+  <li><a id="z2849" name="2849"></a> <code>`</code> <a href="#expression"
+    class="XRef">expression</a> <code>`</code></li>
+</ul>
+</div>
+
+<p>The requirement that some signs be written twice does not hold inside a
+conversion. For example, <code>'`t['a']`' </code> is proper, whereas
+<code>'`t[''a'']`'</code> is not.</p>
+
+<p>Example text-displays:</p>
+<pre class="Sample">''
+'He said: "Don''t!"'
+"He said: ""Don't!"""
+'altitude is `a/1e3` km'</pre>
+
+<p>The value of a text-display is the text composed of the characters given
+between the enclosing text quotes. If the text-display contains conversions,
+the expressions of these conversions are evaluated first and <a id="z249"
+name="249"></a> converted to a text in the same way as for a write-command. For
+example, since</p>
+<pre class="Sample">WRITE 239*4649</pre>
+
+<p>causes the text 1111111 to be written, the text-display</p>
+<pre class="Sample">"239 times 4649 gives `239*4649`"</pre>
+
+<p>is equivalent to</p>
+<pre class="Sample">"239 times 4649 gives 1111111"</pre>
+
+<h4 id="ListDisplays">List displays</h4>
+
+<div class="grammar">
+<p class="rule">list-display:</p>
+<ul>
+  <li><a id="z17954" name="17954"></a> <code>{</code>
+    optional-list-filler-series <a id="z17955" name="17955"></a>
+  <code>}</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">list-filler-series:</p>
+<ul>
+  <li>list-filler</li>
+  <li>list-filler <a id="z17959" name="17959"></a> <code>;</code>
+    list-filler-series</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">list-filler:</p>
+<ul>
+  <li><a href="#single-expression" class="XRef">single-expression</a></li>
+  <li><a href="#single-expression" class="XRef">single-expression</a> <a
+    id="z17969" name="17969"></a> <code>..</code> <a href="#single-expression"
+    class="XRef">single-expression</a></li>
+</ul>
+</div>
+
+<p>The <a id="z252" name="252"></a> ambiguity in, e.g., <code>{1...9}</code>,
+is resolved by interpreting it as <code>{1. .. 9}</code>.</p>
+
+<p>Example list-displays:</p>
+<pre class="Sample">{}
+{x1; x2; x3}
+{1..n-1}
+{"a".."z"; "0".."9"; "."; "'"; '"'}</pre>
+
+<p>The value of <code>{}</code> is an <a id="z253" name="253"></a> empty list.
+(It may also be an empty table; see below.)</p>
+
+<p>The value of a list-display containing list-fillers is the list whose <a
+id="z257" name="257"></a> items are the values of those list-fillers. If values
+occur multiply, they give rise to multiple items in the list.</p>
+
+<p>For a list-filler of the form p..q, p and q must both be <a id="z250"
+name="250"></a> integers, or both be <a id="z251" name="251"></a> characters
+(texts of length one). The values of the list-filler are then all integers or
+characters x such that p <span title="less than or equals">&le;</span> x <span
+title="less than or equals">&le;</span>. For example,</p>
+<pre class="Sample">{1..4} = {1; 2; 3; 4} and
+{"A".."C"; ": OK"} = {"A"; "B"; "C"; ": OK"}</pre>
+
+<p>If p &gt; q, the list-filler has no values. For example, <code>{5;
+7..4}</code> = <code>{5}</code>.</p>
+
+<p>Note that the expressions in a list-display need not be in the order of
+their values. For example, <code>{3; 2; 1}</code> is allowed and has the same
+value as <code>{1..3}</code>.</p>
+
+<p>All items of a list must have the same type.</p>
+
+<h4 id="TableDisplays">Table displays</h4>
+
+<div class="grammar">
+<p class="rule">table-display:</p>
+<ul>
+  <li><a id="z18466" name="18466"></a> <code>{</code>
+    optional-table-filler-series <a id="z18467" name="18467"></a>
+  <code>}</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">table-filler-series:</p>
+<ul>
+  <li>table-filler</li>
+  <li>table-filler <a id="z66282" name="66282"></a> <code>;</code>
+    table-filler-series</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">table-filler:</p>
+<ul>
+  <li><a id="z18475" name="18475"></a> <code>[</code> <a href="#expression"
+    class="XRef">expression</a> <a id="z18479" name="18479"></a> <code>]</code>
+    <a id="z18480" name="18480"></a> <code>:</code> <a
+    href="#single-expression" class="XRef">single-expression</a></li>
+</ul>
+</div>
+
+<p>Example table-displays:</p>
+<pre class="Sample">{}
+{[i, j]: 0}
+{[0]: {}; [1]: {0}}
+{[name]: (month, day, year)}</pre>
+
+<p>The table-display <code>{}</code> stands for an <a id="z254" name="254"></a>
+empty table. Otherwise, each table-filler gives a table entry with <a id="z256"
+name="256"></a> key K and <a id="z258" name="258"></a> item I where K is the
+value of the expression between square brackets, and I is the value of the
+single-expression following the colon. The result is then the table containing
+these table entries.</p>
+
+<p>If there are different table entries with the same key, an error is
+reported. Multiple occurrences of the same table entry, however, are allowed.
+The extra occurrences are then simply discarded.</p>
+
+<p>All keys of a table must have the same type. Similarly, all items must have
+the same type, but not necessarily the same type as the keys.</p>
+
+<h3 id="Formulas">Formulas</h3>
+
+<div class="grammar">
+<p class="rule" id="formula"><a id="z19242" name="19242"></a>formula:</p>
+<ul>
+  <li>zeroadic-formula</li>
+  <li>monadic-formula</li>
+  <li>dyadic-formula</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="zeroadic-formula">zeroadic-formula:</p>
+<ul>
+  <li>zeroadic-function</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">monadic-formula:</p>
+<ul>
+  <li>monadic-function actual-operand</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">dyadic-formula:</p>
+<ul>
+  <li>actual-operand dyadic-function actual-operand</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">zeroadic-function:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">monadic-function:</p>
+<ul>
+  <li class="description">any one of <a id="z19263" name="19263"></a> <code>~
+    <a id="z19264" name="19264"></a> + <a id="z19265" name="19265"></a> - <a
+    id="z19266" name="19266"></a> */ <a id="z19267" name="19267"></a> /* <a
+    id="z19268" name="19268"></a> #</code> <a href="#name"
+  class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">dyadic-function:</p>
+<ul>
+  <li class="description">any one of <a id="z19275" name="19275"></a> <code>+
+    <a id="z19276" name="19276"></a> - <a id="z19277" name="19277"></a> * <a
+    id="z19278" name="19278"></a> / <a id="z19279" name="19279"></a> ** <a
+    id="z19280" name="19280"></a> ^ <a id="z19281" name="19281"></a> ^^ <a
+    id="z19282" name="19282"></a> | <a id="z19283" name="19283"></a> @ <a
+    id="z19284" name="19284"></a> # <a id="z19285" name="19285"></a> &lt;&lt;
+    <a id="z19286" name="19286"></a> &gt;&lt; <a id="z19287" name="19287"></a>
+    &gt;&gt; </code><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="actual-operand">actual-operand:</p>
+<ul>
+  <li><a href="#single-expression" class="XRef">single-expression</a></li>
+</ul>
+</div>
+
+<p>The parsing <a id="z272" name="272"></a> ambiguities in these rules are
+resolved by <a id="z273" name="273"></a> priority rules, as follows:</p>
+<ol>
+  <li>If there is no parsing ambiguity (as in <code>1 + sin x</code>), or the
+    order makes no difference (as in <code>a*b*c</code>, <code>a*b/c</code>, or
+    <code>a^b^c</code>), no <a id="z274" name="274"></a> parentheses are
+  needed.</li>
+  <li>Functions have the following priorities, going from highest to lowest.
+    Functions on the same line have equal priorities: 
+    <pre class="Sample">~ and monadic +
+monadic and dyadic #
+**
+monadic -
+* and /
+dyadic + and -
+@ and |
+^^
+^
+/* and */
+names
+&lt;&lt;, &gt;&lt; and &gt;&gt;</pre>
+  </li>
+  <li>All names (like <code>sin</code> or floor), and the functions
+    <code>/*</code> and <code>*/</code>, may only be used having formulas as
+    operands or in operands of higher-priority formulas if these operands are
+    parenthesised (but not in, e.g., <code>exp abs x</code>, because of point 1
+    above, or in <code>5 round sin x &gt;&gt; 8</code> because of point 1 and
+    <code>&gt;&gt;</code> having a lower priority).</li>
+</ol>
+
+<p>Because of rule 1 both <code>a/b/c</code> and <code>a/b*c</code> are
+ambiguous. Because of rule 3 <code>sin x+y</code> is ambiguous. Each of these
+can be made correct by inserting parentheses, depending on the intention:
+either <code>(a/b)/c</code> or <code>a/(b/c)</code>, either
+<code>(a/b)*c</code> or <code>a/(b*c)</code>, and either <code>(sin x) +
+y</code> or <code>sin(x+y)</code>. Note that because of rule 3,
+<code>sin(x)+1</code> is just as wrong as <code>sin x + 1</code>.</p>
+
+<p>The function <code>#</code> has been given a high priority, since
+expressions like <code>#t+1</code> are so common that it would be a nuisance to
+have to parenthesise these, and more so since <code>#(t+1)</code> is
+meaningless anyway. The reason for the high priority of the function
+<code>~</code> is to make <code>~0</code>, for example, for all practical
+purposes behave as a constant. The <a id="z295" name="295"></a>'formatting'
+functions <code>&lt;&lt;</code>, <code>&gt;&lt;</code>, and
+<code>&gt;&gt;</code> have the lowest priority since they are practically
+always intended to operate on the whole preceding expression.</p>
+
+<p>Example zeroadic-formula: monadic-formula: dyadic-formula:</p>
+<pre class="Sample">pi            round(100*x)         2 round x</pre>
+
+<h4 id="formulas-user-defined">Formulas with user-defined functions</h4>
+
+<p>A formula whose function is defined by a <a id="z377" name="377"></a> how-to
+is evaluated <a id="z378" name="378"></a> in the following steps:</p>
+<ol>
+  <li>A copy is made of the current environment (the value of all locations
+    currently in use), and all computations during the evaluation of the
+    formula take place in this <a id="z296" name="296"></a>'scratchpad copy',
+    which will be discarded once the evaluation is complete.</li>
+  <li>A modified copy of the how-to is made in which any <a id="z379"
+    name="379"></a> private names in the how-to that might clash with names
+    currently in use are systematically replaced by other names that do not
+    cause conflict.</li>
+  <li>A location is created for each template-parameter of the modified
+  how-to.</li>
+  <li>The value of each actual-operand is put in the location of the
+    corresponding template-operand.</li>
+  <li>The command-suite of the modified how-to is executed.</li>
+</ol>
+
+<p>The evaluation of the formula is complete when the execution of this
+command-suite terminates because of the execution of a <a id="z380"
+name="380"></a> return-command; the value of the formula is the value
+returned.</p>
+
+<p>Note that in contrast to command-how-to's where results may be passed back
+to the parameters, one may safely use template-operands, and even shared names,
+in a function-how-to for intermediate computations.</p>
+
+<h4 id="formulas-predefined">Formulas with <a id="z107657" name="107657"></a>
+predefined functions</h4>
+
+<h5 id="Functions-numbers">Functions on <a id="z107660" name="107660"></a>
+numbers</h5>
+
+<table>
+  <tbody>
+    <tr>
+      <td class="funcname"><p class="CellBody"><code>~x</code> <a id="z107663"
+        name="107663"></a></p>
+      </td>
+      <td><p class="CellBody">returns an approximate number, as close as
+        possible in arithmetic magnitude to x.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x+y</code> <a id="z107668"
+        name="107668"></a></p>
+      </td>
+      <td><p class="CellBody">returns the sum of x and y. The result is exact
+        if both operands are exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>+x</code> <a id="z107673"
+        name="107673"></a></p>
+      </td>
+      <td><p class="CellBody">returns the value of x.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x-y</code> <a id="z107678"
+        name="107678"></a></p>
+      </td>
+      <td><p class="CellBody">returns the difference of x and y. The result is
+        exact if both operands are exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>-x</code> <a id="z107683"
+        name="107683"></a></p>
+      </td>
+      <td><p class="CellBody">returns minus the value of x. The result is exact
+        if the operand is exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x*y</code> <a id="z107688"
+        name="107688"></a></p>
+      </td>
+      <td><p class="CellBody">returns the product of x and y. The result is
+        exact if both operands are exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x/y</code> <a id="z107693"
+        name="107693"></a></p>
+      </td>
+      <td><p class="CellBody">returns the quotient of x and y. The value of y
+        must not be zero. The result is exact if both operands are exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x**y</code> <a id="z107698"
+        name="107698"></a></p>
+      </td>
+      <td><p class="CellBody">returns x to the power y. The result is exact if
+        x is exact and y is an <a id="z107702" name="107702"></a> integer. If x
+        is negative, y must be an integer or an exact number with an odd
+        denominator. If x is zero, y must not be negative. If y is zero, the
+        result is one (exact or approximate depending on x).</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>n root x</code> <a id="z107704"
+        name="107704"></a></p>
+      </td>
+      <td><p class="CellBody">returns (approximately) the n-th root of x. For
+        example, <code>3 root x</code> gives the cube root of x. If n is even,
+        x must not be negative; n must not be zero.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>root x</code> <a id="z107709"
+        name="107709"></a></p>
+      </td>
+      <td><p class="CellBody">returns (approximately) the square root of x, the
+        same as <code>2 root x</code>. The value of x must not be negative.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>abs x</code> <a id="z107714"
+        name="107714"></a></p>
+      </td>
+      <td><p class="CellBody">returns the absolute value of x. The result is
+        exact if the operand is exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>sign x</code> <a id="z107719"
+        name="107719"></a></p>
+      </td>
+      <td><p class="CellBody">returns -1 if x is negative, 0 if x is zero, and
+        1 otherwise.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>floor x</code> <a id="z107724"
+        name="107724"></a></p>
+      </td>
+      <td><p class="CellBody">returns the largest integer not exceeding x in
+        arithmetic magnitude.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>ceiling x</code> <a id="z107729"
+        name="107729"></a></p>
+      </td>
+      <td><p class="CellBody">returns the smallest integer equal to or larger
+        than x, the same as <code>- floor -x</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>n round x</code> <a id="z107734"
+        name="107734"></a></p>
+      </td>
+      <td><p class="CellBody">returns x rounded to an exact number with n
+        decimal places after the point, which is the same thing as <code>(sign
+        x) * (10**-n) * floor((abs x)*10**n+.5)</code>. For example, <code>4
+        round pi = 3.1416</code>. The value of n must be an integer. It may be
+        negative, and then the result will end with abs n zeros: <code>(-2)
+        round 666</code> = <code>700</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>round x</code> <a id="z107739"
+        name="107739"></a></p>
+      </td>
+      <td><p class="CellBody">returns x rounded to an integer, the same as
+        <code>0 round x</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>exactly x</code> <a id="z107744"
+        name="107744"></a></p>
+      </td>
+      <td><p class="CellBody">returns the exact number equivalent to x, without
+        any loss of precision. So, if <code>x</code> is an approximate number,
+        <code>~ exactly x</code> is the same as <code>x</code> .</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>a mod n</code> <a id="z107749"
+        name="107749"></a></p>
+      </td>
+      <td><p class="CellBody">returns the remainder after dividing a by n,
+        which is the same as <code>a-n*floor(a/n)</code>. Both operands may be
+        approximate, and n may be negative, but not zero. The result is exact
+        if both operands are exact.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>/*x</code> <a id="z107754"
+        name="107754"></a></p>
+      </td>
+      <td><p class="CellBody">returns a positive integer, the <a id="z107757"
+        name="107757"></a>'denominator' of x, that is, regarding x as the
+        fraction p/q, with p and q reduced to smallest terms, q is returned.
+        For example, <code>/*(22/14)</code> = <code>7</code>. If x is zero, 1
+        is returned. The value of x must be an exact number.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>*/x</code> <a id="z107760"
+        name="107760"></a></p>
+      </td>
+      <td><p class="CellBody">returns the corresponding exact <a id="z107763"
+        name="107763"></a>'numerator' with the same sign as x, the same integer
+        as <code>(/*x)*x</code>. So, if <code>x</code> is exact, <code>x =
+        (*/x)/(/*x)</code>. For example, <code>*/(22/14)</code> =
+        <code>11</code>. The symbols <code>*/</code> and <code>/*</code> have
+        been chosen to be suggestive of their purpose: if the number x is the
+        fraction p/q, then <code>*/x</code> returns p, and <code>/*x</code>
+        returns q.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>pi</code> <a id="z107766"
+        name="107766"></a></p>
+      </td>
+      <td><p class="CellBody">returns approximately the number p,
+        3.14159265358979...</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>sin x</code> <a id="z107771"
+        name="107771"></a></p>
+      </td>
+      <td><p class="CellBody">returns an approximate number by applying the
+        sine function to x, with x in radians.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>cos x</code> <a id="z107776"
+        name="107776"></a></p>
+      </td>
+      <td><p class="CellBody">returns an approximate number by applying the
+        cosine function to x, with x in radians.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>tan x</code> <a id="z107781"
+        name="107781"></a></p>
+      </td>
+      <td><p class="CellBody">returns an approximate number by applying the
+        tangent function to x, the same as (sin x)/(cos x).</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>arctan x</code> <a id="z107786"
+        name="107786"></a></p>
+      </td>
+      <td><p class="CellBody">returns an approximate number phi, in the range
+        from (about) -pi/2 to +pi/2, such that x is approximated by tan phi.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>radius z</code> <a id="z107791"
+        name="107791"></a></p>
+      </td>
+      <td><p class="CellBody">z must be a compound of two numeric fields (x,
+        y); the function returns (approximately) the distance in the Cartesian
+        plane from the origin (0, 0) to the point (x, y), the same as
+        <code>root(x*x+y*y)</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>angle z</code> <a id="z107796"
+        name="107796"></a></p>
+      </td>
+      <td><p class="CellBody">z must be a compound of two numeric fields (x,
+        y); the function returns the angle in radians between the positive
+        x-axis in the Cartesian plane and the line from the origin to (x, y).
+        This is an approximate number in the range from (about) -pi to +pi. If
+        both x and y are zero, an approximate zero is returned. The value of
+        <code>angle(1, y)</code> is the same as that of <code>arctan
+        y</code>.</p>
+
+        <p class="CellBody">This diagram shows the relationship between
+        <code>angle</code> and <code>radius</code>:</p>
+        <img src="descr-2.gif"
+        alt="A diagram of the relationship between the radius and the angle functions"
+        /> </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>c sin x</code> <a id="z107817"
+        name="107817"></a><br />
+        <code>c cos x</code> <a id="z107819" name="107819"></a><br />
+        <code>c tan x</code> <a id="z107821" name="107821"></a><br />
+        <code>c arctan x</code> <a id="z107823" name="107823"></a><br />
+        <code>c angle z</code> <a id="z107825" name="107825"></a></p>
+      </td>
+      <td><p class="CellBody">these are all similar to their monadic
+        counterparts, except that x and the result of <code>angle</code> are
+        given in units where the circle is divided into c parts. For instance,
+        in <code>360 sin x</code>, x is in degrees, and <code>(2*pi) sin
+        x</code> is (approximately) the same as <code>sin x</code>. The value
+        of c must not be zero.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>e</code> <a id="z107830"
+        name="107830"></a></p>
+      </td>
+      <td><p class="CellBody">returns approximately the number e,
+        2.718281828459...</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>exp x</code> <a id="z107835"
+        name="107835"></a></p>
+      </td>
+      <td><p class="CellBody">returns (approximately) the exponential function
+        of x, the same as <code>e**x</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>b log x</code> <a id="z107840"
+        name="107840"></a></p>
+      </td>
+      <td><p class="CellBody">returns (approximately) the logarithm with base b
+        of x. For instance, the so-called 'common' logarithms have base 10, and
+        so <code>10 log 2</code> returns approximately 0.30102999566398... The
+        values of b and x must be positive.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>log x</code> <a id="z107845"
+        name="107845"></a></p>
+      </td>
+      <td><p class="CellBody">returns an approximate number by applying the
+        natural logarithm function (with base e) to x, the same as <code>e log
+        x</code>. The value of x must be positive. Thus, <code>b log x</code>
+        is the same as <code>(log x)/(log b)</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>random</code> <a id="z107850"
+        name="107850"></a></p>
+      </td>
+      <td><p class="CellBody">returns a random approximate number drawn from ~0
+        up to, but not including, ~1. The test <code>random &lt; 0.25</code>
+        will on the average succeed once in every four times it is
+        performed.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="TextFunctions">Functions on <a id="z385" name="385"></a> texts</h5>
+
+<table>
+  <tbody>
+    <tr>
+      <td class="funcname"><p class="CellBody"><code>t^u</code> <a id="z90358"
+        name="90358"></a></p>
+      </td>
+      <td><p class="CellBody">returns the text consisting of t and u joined.
+        For example, <code>"now"^"here"</code> = <code>"nowhere"</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>t^^n</code> <a id="z90610"
+        name="90610"></a></p>
+      </td>
+      <td><p class="CellBody">returns the text consisting of n copies of t
+        joined together. For example, <code>"Fi! "^^3</code> = <code>"Fi! Fi!
+        Fi! "</code>. The value of n must be an integer and not negative; if it
+        is zero, the result is the empty text.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>t|n</code> <a id="z90863"
+        name="90863"></a></p>
+      </td>
+      <td><p class="CellBody">returns the initial part of t consisting of the
+        first n characters. For example, <code>"scarface"|5</code> =
+        <code>"scarf"</code> and <code>"null"|0</code> = <code>""</code>. The
+        value of n must be an integer and not negative; if n exceeds the length
+        of t, then the whole text t is returned. For example,
+        <code>"shorty"|99</code> = <code>"shorty"</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>t@n</code> <a id="z91117"
+        name="91117"></a></p>
+      </td>
+      <td><p class="CellBody">returns the final part of t obtained by deleting
+        the first n-1 characters (and so starting at the n'th character). For
+        example, <code>"lamplight"@4</code> = <code>"plight"</code> and
+        <code>"void"@5</code> = <code>""</code>. The value of n must be an
+        integer and at most one more than the length of t. If n is less than 1,
+        the whole text t is returned. For example,
+        <code>"chunky"|#chunky-99</code> = <code>"chunky"</code>. Note that
+        <code>|</code> and <code>@</code> may be combined to select an
+        arbitrary part of a text. For example, <code>"department"|6@3</code> =
+        <code>"depart"@3</code> = <code>"part"</code>. The same result may be
+        obtained with <code>"department"@3|4</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>lower t</code> <a id="z91372"
+        name="91372"></a></p>
+      </td>
+      <td><p class="CellBody">returns the text t with all upper-case letters
+        replaced by their lower-case equivalents. For example, <code>lower "The
+        End"</code> = <code>"the end"</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>upper t</code> <a id="z91628"
+        name="91628"></a></p>
+      </td>
+      <td><p class="CellBody">returns the text t with all lower-case letters
+        replaced by their upper-case equivalents. For example, <code>upper "The
+        End"</code> = <code>"THE END"</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>stripped t</code> <a id="z91885"
+        name="91885"></a></p>
+      </td>
+      <td><p class="CellBody">returns the text t with spaces stripped off from
+        the beginning and end. For example, <code>stripped " The End "</code> =
+        <code>"The End"</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>split t</code> <a id="z92143"
+        name="92143"></a></p>
+      </td>
+      <td><p class="CellBody">splits the text t into the parts separated by
+        spaces, and returns a table whose keys are integers from 1 upwards, and
+        whose items are the parts. For instance, <code>split " The End "</code>
+        = <code>{[1]: "The"; [2]: "End"}</code>, and <code>split ""</code> =
+        <code>{}</code>.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="CompoundFunction">Function on compounds</h5>
+
+<table>
+  <tbody>
+    <tr>
+      <td class="funcname"><p class="CellBody"><code>now</code> <a id="z92253"
+        name="92253"></a></p>
+      </td>
+      <td><p class="CellBody">returns a compound of 6 numbers representing the
+        current date and time (year, month, day, hours, minutes, seconds), with
+        year &gt; 1900, month &isin; {1..12}, day &isin; {1..31}, hour &isin;
+        {0..23}, minute &isin; {0..59}, and 0 &le; seconds &lt; 60. The
+        accuracy of seconds is dependent on the operating system.</p>
+
+        <p class="CellBody">For example, <code>(1999, 12, 31, 23, 59,
+        59.999)</code>.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="TableFunction">Function on <a id="z386" name="386"></a> tables</h5>
+
+<table>
+  <tbody>
+    <tr>
+      <td class="funcname"><p class="CellBody"><code>keys t</code> <a
+        id="z92364" name="92364"></a></p>
+      </td>
+      <td><p class="CellBody">requires a table as operand, and returns a list
+        of all <a id="z388" name="388"></a> keys in the table. For example,
+        <code>keys {[1]: 1; [4]: 2; [9]: 3}</code> = <code>{1; 4; 9}</code>.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="Functions-trains">Functions on <a id="z387" name="387"></a> trains</h5>
+
+<table>
+  <tbody>
+    <tr>
+      <td class="funcname"><p class="CellBody"><code>#t</code> <a id="z92476"
+        name="92476"></a></p>
+      </td>
+      <td><p class="CellBody">returns the number of <a id="z389"
+        name="389"></a> items in the train t (where duplicates in texts and
+        lists are counted). For example, <code>#"mississippi"</code> =
+        <code>11</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>i#t</code> <a id="z92558"
+        name="92558"></a></p>
+      </td>
+      <td><p class="CellBody">returns the number of items in t that are equal
+        in value to i (which must be of the same type as the items of t). For
+        example, <code>"i"#"mississippi"</code> = <code>4</code>, <code>3#{1;
+        3; 3; 4}</code> = <code>2</code>, and <code>3#{[1]: 3; [2]: 4; [3]:
+        3}</code> = <code>2</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>min t</code> <a id="z92641"
+        name="92641"></a></p>
+      </td>
+      <td><p class="CellBody">returns the smallest item of t (for a text: first
+        in the ASCII order, see section <a href="#valuesinabc"
+        class="XRef">Values in ABC</a> . For example <code>min "uscule"</code>
+        = <code>"c"</code>, <code>min {1; 3; 3; 4}</code> = <code>1</code>, and
+        <code>min {[1]: 3; [2]: 4; [3]: 3}</code> = <code>3</code>.</p>
+
+        <p class="CellBody">The value of t must not be empty. To get the
+        smallest (first) key of a table <code>t</code>, <code>min keys t</code>
+        is used.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>i min t</code> <a id="z92725"
+        name="92725"></a></p>
+      </td>
+      <td><p class="CellBody">returns the smallest item in t exceeding the
+        value of i (which must be of the same type as the items of t). For
+        example <code>"i" min "mississippi"</code> = <code>"m"</code>, <code>3
+        min {1; 3; 3; 4}</code> = <code>4</code>, and <code>3 min {[1]: 3; [2]:
+        4; [3]: 3}</code> = <code>4</code>.</p>
+
+        <p class="CellBody">There must be an item in <code>t</code> exceeding
+        i.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>max t<br />
+        i max t</code> <a id="z92810" name="92810"></a> <a id="z93066"
+        name="93066"></a></p>
+      </td>
+      <td><p class="CellBody">like <code>min</code>, except that they return
+        the largest item, and in the dyadic case the largest item that is less
+        in value than i. For example, <code>"m" max "mississippi"</code> =
+        <code>"i"</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>t item n</code> <a id="z93153"
+        name="93153"></a></p>
+      </td>
+      <td><p class="CellBody">returns the n-th item of t. The value of n must
+        be an integer in the range {1..#t}. In fact, <code>t item n</code>, for
+        a text <code>t</code>, is written as easily <code>t@n|1</code>. For a
+        table, it is the same as <code>t[(keys t) item n]</code>, which is
+        something different from <code>t[n]</code>, unless, of course,
+        <code>keys t</code> = <code>{1..#t}</code>. For a list, <code>t item
+        1</code> is <code>min t</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>choice t</code> <a id="z93241"
+        name="93241"></a></p>
+      </td>
+      <td><p class="CellBody">returns an item chosen at random from t. In
+        evaluating the formula <code>choice {"Yes"; "Yes"; "I see"}</code>, the
+        item "Yes" is twice as likely to be chosen as the item "I see".</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="Functions-values">Functions on values of all types</h5>
+
+<table>
+  <tbody>
+    <tr>
+      <td class="funcname"><p class="CellBody"><code>x&lt;&lt;n</code> <a
+        id="z93330" name="93330"></a></p>
+      </td>
+      <td><p class="CellBody">returns x <a id="z383" name="383"></a> converted
+        to a <a id="z374" name="374"></a>'left-adjusted' text, that is, with
+        space characters added to the right to make the length n. For example,
+        <code>123&lt;&lt;6</code> = <code>"123 "</code>. In no case is the text
+        truncated; if n is too small, the resulting text is as long as
+        necessary. The value of n must be an integer.</p>
+
+        <p>See write-commands, section <a href="#WRITE" class="XRef">WRITE</a>,
+        for details about converting values to texts.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x&gt;&lt;n</code> <a id="z93361"
+        name="93361"></a></p>
+      </td>
+      <td><p class="CellBody">returns x converted to a <a id="z375"
+        name="375"></a>'centred' text, that is, with space characters added to
+        both the left and the right, to make the length n. For example,
+        <code>123&gt;&lt;6</code> = <code>" 123 "</code>. In no case is the
+        text truncated. The value of n must be an integer.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>x&gt;&gt;n</code> <a id="z93393"
+        name="93393"></a></p>
+      </td>
+      <td><p class="CellBody">returns x converted to a <a id="z376"
+        name="376"></a>'right-adjusted' text, that is, with space characters
+        added to the left to make the length n. For example,
+        <code>123&gt;&gt;6</code> = <code>" 123"</code>. In no case is the text
+        truncated. The value of n must be an integer.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="refined-expressions">Refined expressions</h3>
+
+<div class="grammar">
+<p class="rule" id="refined-expression">refined-expression:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<p>The name of a refined-expression must occur as the name of one <a id="z303"
+name="303"></a> expression-refinement in the how-to in which it occurs.</p>
+
+<p>Example refined-expression:</p>
+<pre class="Sample">stack.pointer</pre>
+
+<p>A refined-expression is evaluated in the following steps:</p>
+<ol>
+  <li>A copy is made of the current environment (the value of all locations
+    currently in use), and all computations during the evaluation of the
+    expression take place in this <a id="z302" name="302"></a>'scratchpad
+    copy', which will be discarded once the evaluation is complete.</li>
+  <li>The command-suite of the corresponding expression-refinement is
+  executed.</li>
+</ol>
+
+<p>The evaluation of the refined-expression is complete when the execution of
+this command-suite terminates because of the execution of a <a id="z304"
+name="304"></a> return-command; the value of the refined-expression is the
+value returned.</p>
+
+<p>See also: expression-refinements (in <a href="#Refinements"
+class="XRef">Refinements</a>).</p>
+
+<h2 id="Addresses">Addresses</h2>
+
+<p>An <a id="z382" name="382"></a> address is located to give a <a id="z305"
+name="305"></a> location, which may already exist, or be created to accommodate
+a value that is to be put in the location. A multiple-address refers to a <a
+id="z306" name="306"></a> multiple location <a id="z307" name="307"></a>,
+consisting of a combination of two or more single locations, called its
+components. A single location may hold arbitrarily complex values. Parts of
+text and table locations can be selected as locations of their own, in which
+values can be put without affecting the remainder of the text or table.</p>
+
+<div class="grammar">
+<p class="rule" id="address">address:</p>
+<ul>
+  <li>single-address</li>
+  <li>multiple-address</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="single-address">single-address:</p>
+<ul>
+  <li>basic-address</li>
+  <li><a id="z2987" name="2987"></a> <code>(</code> address <a id="z2988"
+    name="2988"></a> <code>)</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">basic-address:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+  <li><a href="#text-selection-address"
+  class="XRef">text-selection-address</a></li>
+  <li><a href="#table-selection-address"
+    class="XRef">table-selection-address</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">multiple-address:</p>
+<ul>
+  <li>single-address <a id="z3009" name="3009"></a> <code>,</code>
+    single-address</li>
+  <li>single-address <code>,</code> multiple-address</li>
+</ul>
+</div>
+
+<p>Example multiple-addresses:</p>
+<pre class="Sample">nn, t2
+(x0, y0), (x1, y1), (x2, y2), (x3, y3)</pre>
+
+<div class="grammar">
+<p class="rule" id="naming">naming:</p>
+<ul>
+  <li>single-naming</li>
+  <li>multiple-naming</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="single-naming">single-naming:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+  <li><a id="z3023" name="3023"></a> <code>(</code> naming <a id="z3024"
+    name="3024"></a> <code>)</code></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">multiple-naming:</p>
+<ul>
+  <li>single-naming <a id="z3029" name="3029"></a> <code>,</code>
+  single-naming</li>
+  <li>single-naming <code>,</code> multiple-naming</li>
+</ul>
+</div>
+
+<p>Namings are a restricted form of addresses; that is, all namings can be used
+as addresses, but the converse is not true. For example,</p>
+<pre class="Sample">FOR a[1] IN {1..3}: WRITE a</pre>
+
+<p>is wrong, because <code>a[1]</code>, although an <a id="z314"
+name="314"></a> address, is not a <a id="z315" name="315"></a> naming.</p>
+
+<p>Example namings: single-namings:</p>
+<pre class="Sample">a                a
+(a)             (a)
+(a, b, (c, d))  (a, b, (c, d))
+a, b, (c, d)</pre>
+
+<p>A naming is located by <a id="z316" name="316"></a> locating it as if it
+were an address.</p>
+
+<p>See also: <a href="#PUT" class="XRef">PUT</a> .</p>
+
+<h3 id="TextSelectionAddresses">Text-selection addresses</h3>
+
+<div class="grammar">
+<p class="rule" id="text-selection-address">text-selection-address:</p>
+<ul>
+  <li><a href="#address" class="XRef">address</a> <a id="z27324"
+    name="27324"></a> <code>|</code> <a href="#single-expression"
+    class="XRef">single-expression</a></li>
+  <li><a href="#address" class="XRef">address</a> <a id="z27331"
+    name="27331"></a> <code>@</code> <a href="#single-expression"
+    class="XRef">single-expression</a></li>
+</ul>
+</div>
+
+<p>Example text-selection-addresses:</p>
+<pre class="Sample">t|1
+t@p
+t|q@p
+t@p+1
+t@p|q-p+1</pre>
+
+<p>The address must hold a text T, and the value of the single-expression must
+be an integer N. If the sign used is |, then the text-selection-address
+indicates a location consisting of the first N characters of T, or, if N
+exceeds the length of T, consisting of the whole of T. N must be at least 0. A
+new text put in this location replaces these characters. For example, after</p>
+<pre class="Sample">PUT "computer" IN tt
+PUT "ne" IN tt|4</pre>
+
+<p><code>tt</code> will contain the text <code>"neuter"</code>.</p>
+
+<p>If the sign used is @, then the text-selection-address indicates a location
+consisting of the characters of T starting with the N-th character, or, if N is
+less than 1, consisting of the whole of T. N must be at most one more than the
+length of T. A new text put in this location replaces these characters. For
+example, after</p>
+<pre class="Sample">PUT "computer" IN tt
+PUT "ass" IN tt@5</pre>
+
+<p><code>tt</code> will contain the text <code>"compass"</code>.</p>
+
+<p>Note that the address itself may be a text-selection-address again. For
+example, after</p>
+<pre class="Sample">PUT "computer" IN tt
+PUT "m" IN tt@4|1</pre>
+
+<p><code>tt</code> will contain the text <code>"commuter"</code>.</p>
+
+<p>Some special cases: <code>PUT "" IN t|1</code> removes the first character
+of the text in <code>t</code>; the same as <code>PUT t@2 IN t</code>. <code>PUT
+"." IN t@#t+1</code> appends a period to the text in <code>t</code>, the same
+as <code>PUT t^"." IN t</code>.</p>
+
+<h3 id="TableSelectionAddresses">Table-selection addresses</h3>
+
+<div class="grammar">
+<p class="rule" id="table-selection-address">table-selection-address:</p>
+<ul>
+  <li><a href="#address" class="XRef">address</a> <a id="z27758"
+    name="27758"></a> <code>[</code> <a href="#expression"
+    class="XRef">expression</a> <a id="z27762" name="27762"></a>
+  <code>]</code></li>
+</ul>
+</div>
+
+<p>Example table-selection-address:</p>
+<pre class="Sample">t[i, j]</pre>
+
+<p>The <a id="z319" name="319"></a> location of the <a id="z320"
+name="320"></a> address must hold a <a id="z321" name="321"></a> table. The
+value of the expression is a <a id="z322" name="322"></a> key K, to be used as
+selector. For each key in the table, there is a <a id="z323" name="323"></a>
+location for the corresponding <a id="z324" name="324"></a> item. If K is an
+existing key of the table, the location for the table-selection-address is that
+of the item corresponding to K. If a value I is then put in this location, the
+original item held in that location is superseded by I. If K is not an existing
+key and a value I is to be put in the table for this key, a new <a id="z325"
+name="325"></a> table entry consisting of K and I is inserted in the table. K
+must be of the same <a id="z326" name="326"></a> type as the other keys of the
+table, and I of the same type as the other table items.</p>
+
+<h2 id="Tests">Tests</h2>
+
+<p>Tests are performed and do not return a value, but succeed or fail.</p>
+
+<p>Performing a test cannot alter the values of addresses that currently exist,
+nor can it create new addresses that survive the test, with the exception of
+the temporary survival of bound names as described under QUANTIFICATIONS
+(section <a href="#Quantifications" class="XRef">Quantifications</a>) and
+REFINED-TESTS (section <a href="#refined-tests" class="XRef">Refined
+tests</a>). If a test appears to alter a location, it effectively modifies a
+private, <a id="z329" name="329"></a>'scratchpad' copy, and the change is
+invisible outside the test.</p>
+
+<div class="grammar">
+<p class="rule" id="test">test:</p>
+<ul>
+  <li>tight-test</li>
+  <li><a href="#conjunction" class="XRef">conjunction</a></li>
+  <li><a href="#disjunction" class="XRef">disjunction</a></li>
+  <li><a href="#negation" class="XRef">negation</a></li>
+  <li><a href="#quantification" class="XRef">quantification</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="tight-test">tight-test:</p>
+<ul>
+  <li><code>(</code> test <code>)</code></li>
+  <li><a href="#order-test" class="XRef">order-test</a></li>
+  <li><a href="#examination" class="XRef">examination</a></li>
+  <li><a href="#refined-test" class="XRef">refined-test</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule" id="right-test">right-test:</p>
+<ul>
+  <li>tight-test</li>
+  <li><a href="#negation" class="XRef">negation</a></li>
+  <li><a href="#quantification" class="XRef">quantification</a></li>
+</ul>
+</div>
+
+<p>The various kinds of tests that are distinguished here serve to define the
+syntax in such a way that no parentheses are needed when the meaning is
+sufficiently clear.</p>
+
+<h3 id="ordertests">Order tests</h3>
+
+<div class="grammar">
+<p class="rule" id="order-test">order-test:</p>
+<ul>
+  <li><a href="#single-expression" class="XRef">single-expression</a>
+    order-sign <a href="#single-expression"
+  class="XRef">single-expression</a></li>
+  <li>order-test order-sign <a href="#single-expression"
+    class="XRef">single-expression</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">order-sign:</p>
+<ul>
+  <li class="description">any one of <a id="z28013" name="28013"></a>
+    <code>&lt; <a id="z28014" name="28014"></a> &lt;= <a id="z28015"
+    name="28015"></a> = <a id="z28016" name="28016"></a> &lt;&gt; <a
+    id="z28017" name="28017"></a> &gt;= <a id="z28018" name="28018"></a>
+    &gt;</code></li>
+</ul>
+</div>
+
+<p>(The order-sign <code>&lt;&gt;</code> stands for <a id="z332"
+name="332"></a>'not equals'.)</p>
+
+<p>Example order-tests:</p>
+<pre class="Sample">(i', j') &gt; (i, j)
+"0" &lt;= d &lt;= "9"
+fa &lt;= f(x) &gt;= fb</pre>
+
+<p>The single-expressions of an <a id="z335" name="335"></a> order-test must
+all have the same type. They are evaluated one by one, from left to right, and
+each adjacent pair is compared. As soon as a comparison does not comply with
+the given order-sign, the whole order-test fails and no further
+single-expressions are evaluated. The order-test succeeds if all comparisons
+comply with the specified order-signs.</p>
+
+<p>An <a id="z334" name="334"></a> approximate <a id="z337" name="337"></a>
+number x is compared with an exact number e by applying the function
+<code>exactly</code> to x (see section <a href="#Functions-numbers"
+class="XRef">Functions on numbers</a>) and comparing the result with e.</p>
+
+<p>Two <a id="z333" name="333"></a> exact numbers are <a id="z336"
+name="336"></a> equal if their numerical values are identical. Similarly two
+approximate numbers are equal if their numerical values are identical.</p>
+
+<p>Two trains are equal if they have the same length, and their corresponding
+items, if any, are equal. Similarly, two compounds are equal if their
+corresponding fields are equal.</p>
+
+<p>An exact number is smaller than another exact number if the numerical value
+of the first is smaller than that of the second. Similarly for two approximate
+numbers.</p>
+
+<p>A train is smaller than another train if the first differing item in the
+first train is smaller than the corresponding item in the second train or if
+the length of the first train is smaller than that of the second, and all its
+items, if any, are equal to the corresponding items of the second.</p>
+
+<p>Similarly, one compound is smaller than another if the first differing field
+of the first is smaller than its corresponding field in the second.</p>
+
+<p>For instance, the following all succeed:</p>
+<pre class="Sample">"" &lt; "a" &lt; "ab" &lt; "abc" &lt; "abd" &lt; "ac" &lt; "b"</pre>
+
+<h3 id="Examinations">Examinations</h3>
+
+<div class="grammar">
+<p class="rule" id="examination">examination:</p>
+<ul>
+  <li>zeroadic-examination</li>
+  <li>monadic-examination</li>
+  <li>dyadic-examination</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">zeroadic-examination:</p>
+<ul>
+  <li>zeroadic-predicate</li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">monadic-examination:</p>
+<ul>
+  <li>monadic-predicate <a href="#actual-operand"
+    class="XRef">actual-operand</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">dyadic-examination:</p>
+<ul>
+  <li><a href="#actual-operand" class="XRef">actual-operand</a>
+    dyadic-predicate <a href="#actual-operand"
+  class="XRef">actual-operand</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">zeroadic-predicate:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">monadic-predicate:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">dyadic-predicate:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<h4 id="examinations-user-defined">Examinations with user-defined
+predicates</h4>
+
+<p>An <a id="z344" name="344"></a> examination whose predicate is defined by a
+<a id="z391" name="391"></a> how-to is performed as follows:</p>
+<ol>
+  <li>A copy is made of the current environment (the value of all locations
+    currently in use), and all computations during the performing of the
+    examination take place in this <a id="z345" name="345"></a>'scratchpad
+    copy', which will be discarded once the performing of the examination is
+    complete.</li>
+  <li>A modified copy of the how-to is made in which any <a id="z392"
+    name="392"></a> private names in the how-to that might clash with names
+    currently in use are systematically replaced by other names that do not
+    cause conflict.</li>
+  <li>A location is created for each template-parameter of the modified
+  how-to.</li>
+  <li>The value of each actual-operand is put in the location of the
+    corresponding template-operand.</li>
+  <li>The command-suite of the modified how-to is executed.</li>
+</ol>
+
+<p>The performing of the examination is complete when the execution of this
+command-suite terminates because of the execution of a <a id="z346"
+name="346"></a> report-, <a id="z347" name="347"></a> succeed- or <a id="z348"
+name="348"></a> fail-command; the examination succeeds or fails accordingly.
+Note that the operands of predicate- and function-how-to's are treated in
+exactly the same way.</p>
+
+<h4 id="ExaminationsWithPredefined">Examinations with predefined predicates</h4>
+
+<table>
+  <tbody>
+    <tr>
+      <td><p class="CellBody"><code>e in t</code> <a id="z93426"
+        name="93426"></a></p>
+      </td>
+      <td><p class="CellBody">accepts a <a id="z393" name="393"></a> train for
+        the right operand. It succeeds if <code>e#t &gt; 0</code> succeeds,
+        that is, if the value e occurs in t.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>e not.in t</code> <a id="z93460"
+        name="93460"></a></p>
+      </td>
+      <td><p class="CellBody">is the same as <code>(NOT e in t)</code>.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><p class="CellBody"><code>exact n</code> <a id="z93495"
+        name="93495"></a></p>
+      </td>
+      <td><p class="CellBody">accepts a <a id="z394" name="394"></a> number as
+        operand. It succeeds if n is an <a id="z395" name="395"></a> exact
+        number.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="refined-tests">Refined tests</h3>
+
+<div class="grammar">
+<p class="rule" id="refined-test">refined-test:</p>
+<ul>
+  <li><a href="#name" class="XRef">name</a></li>
+</ul>
+</div>
+
+<p>Example refined-test:</p>
+<pre class="Sample">special.case</pre>
+
+<p>A refined-test is performed in the following steps:</p>
+<ol>
+  <li>A copy is made of the current environment (the value of all locations
+    currently in use), and all computations during the performing of the test
+    take place in this <a id="z349" name="349"></a>'scratchpad copy', which
+    will be discarded once the performing of the test is complete.</li>
+  <li>The command-suite of the corresponding test-refinement is executed.</li>
+</ol>
+
+<p>The performing of the refined-test is complete when the execution of this
+command-suite terminates because of the execution of a <a id="z350"
+name="350"></a> report-, <a id="z351" name="351"></a> succeed- or <a id="z352"
+name="352"></a> fail-command, and the refined-test succeeds or fails
+accordingly.</p>
+
+<p>Any <a id="z355" name="355"></a> bound names set by a <a id="z353"
+name="353"></a> for-command or a <a id="z354" name="354"></a> quantification
+(see <a href="#Quantifications" class="XRef">Quantifications</a>) at that time
+will temporarily survive for those parts that are reachable only by virtue of
+the outcome of the test. This is so that you can turn any test into a
+refined-test with the same effect.</p>
+
+<p>For example, in</p>
+<pre class="Sample">IF divisible AND n &gt; d**2: WRITE d
+    ...
+divisible:
+    REPORT SOME d IN {2..n-1} HAS n mod d = 0</pre>
+
+<p>the bound name <code>d</code> is set to a divisor of <code>n</code> if the
+refined-test succeeds, and since the part <code>n &gt; d**2</code> is only
+reached after success, <code>d</code> may be used there. The same is true for
+the write-command using <code>d</code>. However, the line after (indicated with
+three dots) can be reached if the divisibility test fails, so there
+<code>d</code> has ceased to exist and may not be used.</p>
+
+<p>See also: test-refinements (in <a href="#Refinements"
+class="XRef">Refinements</a>).</p>
+
+<h3 id="Conjunctions">Conjunctions</h3>
+
+<div class="grammar">
+<p class="rule" id="conjunction">conjunction:</p>
+<ul>
+  <li><a href="#tight-test" class="XRef">tight-test</a> <a id="z29729"
+    name="29729"></a> <code>AND</code> <a href="#right-test"
+    class="XRef">right-test</a></li>
+  <li><a href="#tight-test" class="XRef">tight-test</a> <code>AND</code>
+    conjunction</li>
+</ul>
+</div>
+
+<p>Example conjunctions:</p>
+<pre class="Sample">a &gt; 0 AND b &gt; 0
+i in keys t AND t[i] in keys u AND u[t[i]] &lt;&gt; "dummy"</pre>
+
+<p>The tests of the conjunction, separated by <code>AND</code>, are performed
+one by one, from left to right. As soon as one of these tests fails, the whole
+conjunction fails and no further parts are performed. The conjunction succeeds
+if all its tests succeed.</p>
+
+<h3 id="Disjunctions">Disjunctions</h3>
+
+<div class="grammar">
+<p class="rule" id="disjunction">disjunction:</p>
+<ul>
+  <li><a href="#tight-test" class="XRef">tight-test</a> <a id="z29923"
+    name="29923"></a> <code>OR</code> <a href="#right-test"
+    class="XRef">right-test</a></li>
+  <li><a href="#tight-test" class="XRef">tight-test</a> <code>OR</code>
+    disjunction</li>
+</ul>
+</div>
+
+<p>Example disjunctions:</p>
+<pre class="Sample">a &lt;= 0 OR b &lt;= 0
+n = 0 OR s[1] = s[n] OR t[1] = t[n]</pre>
+
+<p>The tests of the disjunction, separated by <code>OR</code>, are performed
+one by one, from left to right. As soon as one of these tests succeeds, the
+whole disjunction succeeds and no further parts are performed. The disjunction
+fails if all its tests fail.</p>
+
+<h3 id="Negations">Negations</h3>
+
+<div class="grammar">
+<p class="rule" id="negation">negation:</p>
+<ul>
+  <li><a id="z30016" name="30016"></a><code>NOT</code> <a href="#right-test"
+    class="XRef">right-test</a></li>
+</ul>
+</div>
+
+<p>Example negation:</p>
+<pre class="Sample">NOT a subset b</pre>
+
+<p>A negation succeeds if its right-test fails, and fails if that test
+succeeds.</p>
+
+<h3 id="Quantifications">Quantifications</h3>
+
+<p>Quantifications are easy ways of finding out if a test is true for no items,
+or at least one, or every item of a train.</p>
+
+<div class="grammar">
+<p class="rule" id="quantification">quantification:</p>
+<ul>
+  <li>quantifier <a href="#ranger" class="XRef">ranger</a> <a id="z3235"
+    name="3235"></a> <code>HAS</code> <a href="#right-test"
+    class="XRef">right-test</a></li>
+</ul>
+</div>
+
+<div class="grammar">
+<p class="rule">quantifier:</p>
+<ul>
+  <li><a id="z3243" name="3243"></a> <code>SOME</code></li>
+  <li><a id="z3244" name="3244"></a> <code>EACH</code></li>
+  <li><a id="z3245" name="3245"></a> <code>NO</code></li>
+</ul>
+</div>
+
+<p>Example quantifications:</p>
+<pre class="Sample">SOME i IN samples HAS NOT low &lt;= i &lt;= high
+EACH i, j IN keys t HAS t[i, j] = t[j, i]
+NO d IN {2..n-1} HAS n mod d = 0</pre>
+
+<p>The names of the naming of a quantification are <a id="z359"
+name="359"></a>'bound names', and so may not be used outside the quantification
+except as described below.</p>
+
+<p>The meaning of quantifications will first be described for the case of SOME.
+The value of the expression must be a <a id="z360" name="360"></a> train. One
+by one, each <a id="z361" name="361"></a> item of that train is put in the
+location of the <a id="z362" name="362"></a> naming, and each time the
+right-test is then performed. The quantification succeeds as soon as the
+right-test succeeds once. It fails only if the train is exhausted without the
+right-test ever succeeding (thus also if the train is empty).</p>
+
+<p>If the quantification succeeds, the bound names set at that moment will
+temporarily survive and may be used in those parts that are reachable only by
+virtue of the outcome of the test.</p>
+
+<p>For example, in</p>
+<pre class="Sample">IF (SOME d IN {2..n-1} HAS n mod d = 0) AND n &gt; d**2:
+    WRITE d</pre>
+
+<p>the bound name <code>d</code> is set to a divisor of <code>n</code> if the
+quantification succeeds, and since the part <code>n &gt; d**2</code> is only
+reached after success, <code>d</code> may be used there. The same is true for
+the write-command using <code>d</code>. So, if <code>n</code> has the value 77,
+<code>7</code> will be written, since the test <code>n mod d = 0</code>
+succeeds the first time when <code>d</code> is set to 7 (and 77 &gt; 7**2).
+However, the line after (indicated with three dots) can be reached if the
+divisibility test fails, so there <code>d</code> has ceased to exist and may
+not be used.</p>
+
+<p>The meaning of a quantification <code>SOME id IN train HAS prop</code> can
+also be described as the meaning of the refined-test <code>test.if.some</code>,
+given a test-refinement</p>
+<pre class="Sample">test.if.some:
+    FOR id IN train:
+        IF prop: SUCCEED
+    FAIL</pre>
+
+<p>The meaning of <code>EACH id IN train HAS prop</code> is the same as that of
+<code>NOT SOME id IN train HAS NOT prop</code>. In other words, an EACH
+quantification succeeds only if its right-test succeeds each time, or the train
+is empty.</p>
+
+<p>The meaning of <code>NO id IN train HAS prop</code> is the same as that of
+<code>NOT SOME id IN train HAS prop</code>. In other words, a NO quantification
+succeeds only if its right-test fails each time, or the train is empty.</p>
+
+<p>The rules for temporary survival follow from those for SOME. So an EACH or
+NO quantification will only have set its bound names on failure. Thus, in the
+following, the bound name <code>d</code> survives into the ELSE:</p>
+<pre class="Sample">SELECT:
+    NO d IN {2..n-1} HAS n mod d = 0: WRITE "prime"
+    ELSE: WRITE "divisible by `d`"</pre>
+
+<p>See also: <a href="#FOR" class="XRef">FOR</a> .</p>
+
+<p class="ident"><a href="handbook.html">The ABC Programmer's Handbook</a> by
+Leo Geurts, Lambert Meertens, and Steven Pemberton</p>
+
+<p class="copyright">Copyright © 1990, 2002, Leo Geurts, Lambert Meertens, and
+Steven Pemberton. All rights reserved.</p>
+</body>
+</html>

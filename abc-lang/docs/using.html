@@ -1,0 +1,2905 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="stylesheet" href="abc.css" />
+<title>CHAPTER 3</title>
+</head>
+<body bgcolor="#ffffff">
+
+<p class="ident"><a href="handbook.html">The ABC Programmer's Handbook</a> by Leo Geurts, Lambert Meertens, and Steven Pemberton</p>
+
+<h1 class="Chapter">CHAPTER 3</h1>
+<h1 class="Title">Using ABC</h1>
+
+
+<h2>INTRODUCTION</h2>
+
+<p> This
+chapter is an introduction to using the ABC system: how to type in
+ABC programs, change them, and run them.</p>
+
+<p>
+Throughout the chapter, the notation
+<em class="key">accept</em>
+is used to <a id="marker=34260"
+name="marker=34260"></a> represent the operation <em>accept</em>. This isn't
+an actual key on the keyboard, but represents whatever key is used
+for the accept operation, since different computers have different
+keyboards, and since anyway you can decide for yourself which key
+is used for which operation. Pressing
+<em class="key">help</em>
+gives you a quick summary of all operations and
+the keys you use for them. Typing <a id="marker=34267"
+name="marker=34267"></a>'?' will always give you this summary as
+well, except if you are typing where a question mark is allowed (in
+a text or comment).</p>
+
+<p> How you can
+change which key means what is described in the appendix on the
+implementations.</p>
+
+
+
+<h2>TYPING TO ABC</h2>
+
+<p> The first
+response you get from the ABC system when you start it up is a <a
+id="marker=17424" name="marker=17424"></a> prompt that looks like
+this:</p>
+
+<pre class="Sample">
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> The
+underlined question mark is the indication from the ABC system that
+it is expecting input from you. (In fact, it depends on the sort of
+screen you have whether it is underlined, displayed in reverse
+video, or what. In any case it is displayed in some special way,
+and we shall use underlining here.) When it follows the three
+arrows <a id="marker=17535" name="marker=17535"></a> &gt;&gt;&gt;,
+called the <em>command prompt</em> <a
+id="marker=17468" name="marker=17468"></a> , it is expecting you to
+type in a command. The question mark is called a <em>hole</em> <a id="marker=17522"
+name="marker=17522"></a> and indicates that something should be
+filled in; the underline is called the <em>focus</em> <a id="marker=17549"
+name="marker=17549"></a> and shows where you are currently
+working.</p>
+
+
+
+<h3> 2.1
+Suggestions</h3>
+
+<p> You can fill
+this hole by typing in a <code>WRITE</code> command for instance: you type a W
+(which you don't have to type in <a id="marker=17574"
+name="marker=17574"></a> upper-case: the system knows that it may
+only be upper-case here), and you immediately see:</p>
+
+<pre>
+&gt;&gt;&gt; W<em class="Underline">?</em>RITE ?</pre>
+
+<p> This
+extra stuff to the right of the focus is a <em>suggestion</em> <a id="marker=17600"
+name="marker=17600"></a> . Most times that you type a W as the
+first letter of a command, it is because you want a <code>WRITE</code>.
+Therefore the system suggests this, with an additional hole for the
+expression that you want to write. If you do want a <code>WRITE</code> (as in
+this case) you may press
+<em class="key">accept</em>
+to accept the suggestion - the focus then moves to the first
+unfilled hole in the command, which in this case is the only one,
+and you get:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE <em class="Underline">?</em></pre>
+
+<p> You can now
+type an expression and press
+<em class="key">newline</em>.
+The system evaluates the expression, displays the result, and then
+gives you a new command prompt. Here are a few examples of <code>WRITE</code>
+commands and their output:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE 2+2
+<span class="Output">4</span>
+&gt;&gt;&gt; WRITE root 2
+<span class="Output">1.414213562373095</span>
+&gt;&gt;&gt; WRITE pi
+<span class="Output">3.141592653589793</span>
+&gt;&gt;&gt; WRITE 2**100-1
+<span class="Output">1267650600228229401496703205375</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h3> 2.2
+Undoing mistakes</h3>
+
+<p> If you make a
+mistake while typing and spot it before you type
+<em class="key">newline</em>, an easy way to correct it is
+to use
+<em class="key">undo</em>. Pressing
+<em class="key">undo</em>
+takes you back to the
+situation before you typed the last key (exactly that situation, as
+you will see clearly after a little use). If you type
+<em class="key">undo</em>
+twice, you will be taken back
+to the situation as it was two keys ago, and so forth. Think of
+<em class="key">undo</em>
+as a way of travelling
+back in time.</p>
+
+<p> So if you
+meant to type <code>WRITE pi</code> but instead typed <code>WRITE po</code>, you get:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE po<em class="Underline">?</em></pre>
+
+<p> Now pressing <em class="key">undo</em> will give you</p>
+
+<pre>
+&gt;&gt;&gt; WRITE p<em class="Underline">?</em></pre>
+
+<p> Now you can
+type the i and the
+<em class="key">newline</em>.
+Repeatedly using
+<em class="key">undo</em>
+
+instead will give you the following sequence:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE p<em class="Underline">?</em>
+&gt;&gt;&gt; WRITE <em class="Underline">?</em>
+&gt;&gt;&gt; W<em class="Underline">?</em>RITE ?
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> Because of
+memory constraints, you can only go back a limited number of
+keystrokes, and in any case only as far as the <a id="marker=17887"
+name="marker=17887"></a> command prompt (and thus not back to
+previous commands). You will see other ways to correct mistakes
+shortly.</p>
+
+<p> If you should
+use
+<em class="key">undo</em>
+once (or more times)
+too often, you can use
+<em class="key">redo</em>
+
+to undo the effects of
+<em class="key">undo</em>.
+Almost any operation can be undone with
+<em class="key">undo</em>
+(exceptions are
+<em class="key">exit</em>,
+<em class="key">interrupt</em>,
+and
+<em class="key">newline</em>
+when it results in
+an exit), so don't be afraid to experiment - if something goes
+wrong you can always undo it.</p>
+
+
+
+<h3> 2.3
+Typing brackets and quotes</h3>
+
+<p> If you make a
+mistake so that the result is illegal ABC, but don't notice before
+you press
+<em class="key">newline</em>
+you will get
+an <a id="marker=17984" name="marker=17984"></a> error message:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE root 9+16
+*** There's something I don't understand
+    WRITE root 9+16
+                ^
+*** The problem is: ambiguous; use ( and ) to resolve
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> The problem
+here is that the system doesn't know if you want to apply <code>root</code> to 9
+or 9+16 and you should use <a id="marker=18007"
+name="marker=18007"></a> parentheses to show which.</p>
+
+<p> When you type
+an open bracket, the system automatically supplies the matching
+closing bracket for you:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE root(<em class="Underline">?</em>)</pre>
+
+<p> You now type in the expression</p>
+
+<pre>
+&gt;&gt;&gt; WRITE root(9+16<em class="Underline">?</em>)</pre>
+
+<p> You may now
+type
+<em class="key">newline</em>
+(<em class="key">accept</em>
+will take you over the
+closing bracket, but it is not necessary to do this):</p>
+
+<pre>
+&gt;&gt;&gt; WRITE root(9+16)
+<span class="Output">5</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> You can
+write any legal ABC value:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=18030" name="marker=18030"></a> WRITE {1..10}
+<span class="Output">{1; 2; 3; 4; 5; 6; 7; 8; 9; 10}</span>
+&gt;&gt;&gt; WRITE "Hello! "^^3
+<span class="Output">Hello! Hello! Hello!</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> Just as
+with parentheses, the system automatically supplies the closing <a
+id="marker=18080" name="marker=18080"></a> brace }, and the closing
+<a id="marker=18089" name="marker=18089"></a> quote ". In the
+latter case, where you want to type something after the closing
+quote you may either use
+<em class="key">accept</em>
+or type the quote itself, in order to position after it.</p>
+
+
+
+<h2>IMMEDIATE COMMANDS</h2>
+
+<p> Commands
+typed as a response to the command prompt (like all those seen up
+to now) are called ' <a id="marker=18111" name="marker=18111"></a>
+immediate' commands, since they are executed immediately. Another
+example is the <code>PUT</code> command. Just as with <code>WRITE</code>, when you type the
+first letter of the command, the system provides a <a
+id="marker=18120" name="marker=18120"></a> suggestion:</p>
+
+<pre>
+&gt;&gt;&gt; P<em class="Underline">?</em>UT ? IN ?</pre>
+
+<p> Again, you
+use
+<em class="key">accept</em>
+to go to the first
+hole:</p>
+
+<pre>
+&gt;&gt;&gt; PUT <em class="Underline">?</em> IN ?</pre>
+
+<p> Here you
+type an expression,</p>
+
+<pre>
+&gt;&gt;&gt; PUT root 2<em class="Underline">?</em> IN ?</pre>
+
+<p> followed by
+another
+<em class="key">accept</em>
+to take you to
+the second hole:</p>
+
+<pre>
+&gt;&gt;&gt; PUT root 2 IN <em class="Underline">?</em></pre>
+
+<p> where you
+can type a name, followed by
+<em class="key">newline</em>:</p>
+
+<pre>
+&gt;&gt;&gt; PUT root 2 IN a
+&gt;&gt;&gt; PUT root 3 IN b
+&gt;&gt;&gt; WRITE a
+<span class="Output">1.414213562373095</span>
+&gt;&gt;&gt; WRITE b
+<span class="Output">1.732050807568877</span>
+&gt;&gt;&gt; WRITE a, b
+<span class="Output">1.414213562373095 1.732050807568877</span>
+&gt;&gt;&gt; WRITE a*a, b*b
+<span class="Output">2.000000000000000 3.000000000000000</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h3> 3.1
+Permanent locations</h3>
+
+<p> The <a
+id="marker=18297" name="marker=18297"></a> locations that you
+create in this way, through immediate commands, are called <a
+id="marker=18288" name="marker=18288"></a> permanent locations
+because if you stop using the system and come back later and start
+using the system again you will find that they are still there,
+with the same values as before.</p>
+
+<p> You can
+find out which permanent locations exist by typing two equals signs
+after the prompt:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=18338" name="marker=18338"></a> ==
+<span class="Output">a b</span>
+&gt;&gt;&gt; PUT "hello", {1..10} IN message, list
+&gt;&gt;&gt; ==
+<span class="Output">a b list message</span>
+&gt;&gt;&gt; WRITE list
+<span class="Output">{1; 2; 3; 4; 5; 6; 7; 8; 9; 10}</span>
+&gt;&gt;&gt; WRITE message
+<span class="Output">hello</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h3> 3.2
+Deleting locations</h3>
+
+<p> <a
+id="marker=18395" name="marker=18395"></a> To get rid of <a
+id="marker=18366" name="marker=18366"></a> locations you no longer
+want, use the <a id="marker=18347" name="marker=18347"></a> <code>DELETE</code>
+command:</p>
+
+<pre>
+&gt;&gt;&gt; DELETE a, b
+&gt;&gt;&gt; ==
+<span class="Output">list message</span>
+&gt;&gt;&gt; WRITE a
+*** Can't cope with problem in your command
+    WRITE a
+*** The problem is: a has not yet received a value
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> As you can
+see, after the <code>DELETE</code> command both <code>a</code> and <code>b</code> have ceased to
+exist.</p>
+
+
+
+<h3> 3.3
+Finishing an ABC session</h3>
+
+<p> The one
+command that has a different meaning when you use it as an
+immediate command is <a id="marker=18443" name="marker=18443"></a>
+<code>QUIT</code>, which just <a id="marker=18456" name="marker=18456"></a>
+terminates the ABC <a id="marker=18483" name="marker=18483"></a>
+session. When you type the Q you will get a suggestion as
+usual.</p>
+
+<pre>
+&gt;&gt;&gt; Q<em class="Underline">?</em>UIT</pre>
+
+<p> Here there
+are no <a id="marker=18568" name="marker=18568"></a> holes, but you
+must still <a id="marker=18594" name="marker=18594"></a> accept the
+<a id="marker=18581" name="marker=18581"></a> suggestion, before
+pressing
+<em class="key">newline</em>.</p>
+
+
+
+<h3> 3.4
+Other immediate commands</h3>
+
+<p> In fact,
+almost any ABC command can be used as an <a id="marker=18697"
+name="marker=18697"></a> immediate command; the exceptions are the
+commands that are only used in how-to's: <a id="marker=18836"
+name="marker=18836"></a> <code>SHARE</code>, <a id="marker=18851"
+name="marker=18851"></a> <code>RETURN</code>, <a id="marker=18866"
+name="marker=18866"></a> <code>REPORT</code>, <a id="marker=18881"
+name="marker=18881"></a> <code>SUCCEED</code> and <a id="marker=18896"
+name="marker=18896"></a> <code>FAIL</code>.</p>
+
+<pre>
+&gt;&gt;&gt; WRITE list
+<span class="Output">{1; 2; 3; 4; 5; 6; 7; 8; 9; 10}</span>
+&gt;&gt;&gt; INSERT 5 IN list
+&gt;&gt;&gt; REMOVE 6 FROM list
+&gt;&gt;&gt; WRITE list
+<span class="Output">{1; 2; 3; 4; 5; 5; 7; 8; 9; 10}</span>
+&gt;&gt;&gt; PUT choice list IN number
+&gt;&gt;&gt; WRITE number
+<span class="Output">9</span>
+&gt;&gt;&gt; CHECK 9 in list
+&gt;&gt;&gt; CHECK 6 in list
+*** Your check failed in your command
+    CHECK 6 in list
+&gt;&gt;&gt; FOR i IN list: WRITE 10*i
+<span class="Output">10 20 30 40 50 50 70 80 90 100</span>
+&gt;&gt;&gt; ==
+<span class="Output">list message number</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> Note that a
+<a id="marker=18737" name="marker=18737"></a> <code>CHECK</code> command that
+succeeds doesn't display any message, and that the location <code>i</code> used
+in the <a id="marker=18764" name="marker=18764"></a> <code>FOR</code> command
+doesn't exist afterwards.</p>
+
+
+
+<h3> 3.5
+Interrupting a running command</h3>
+
+<p> If a
+command is executing, and you want to stop it, pressing
+<em class="key">interrupt</em>
+aborts the command, giving
+the message</p>
+
+<pre>
+*** interrupted</pre>
+
+<p> followed by
+the command prompt. Don't worry if you don't get the prompt
+immediately; especially with some very long calculations, the
+system has to clean up some intermediate values before it is ready
+to accept new input.</p>
+
+
+
+<h2> MORE ON TYPING</h2>
+
+<p> When you
+want to type a <code>WHILE</code> command, and you type the initial W, the <a
+id="marker=19059" name="marker=19059"></a> suggestion you get is of
+course</p>
+
+<pre>
+&gt;&gt;&gt; W<em class="Underline">?</em>RITE ?</pre>
+
+<p> The system
+always matches the suggestion to what you have typed, so if you
+type an H here the system then suggests</p>
+
+<pre>
+&gt;&gt;&gt; WH<em class="Underline">?</em>ILE ?:</pre>
+
+<p> Now you
+can press
+<em class="key">accept</em>
+to go to the
+hole, type the test, and press
+<em class="key">newline</em>:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        <em class="Underline">?</em></pre>
+
+<p> Similarly,
+to type a <a id="marker=19146" name="marker=19146"></a> <code>READ RAW</code>
+command, after typing an R, you get</p>
+
+<pre>
+&gt;&gt;&gt; R<em class="Underline">?</em>ETURN ?</pre>
+
+<p> You then
+type an E and get</p>
+
+<pre>
+&gt;&gt;&gt; RE<em class="Underline">?</em>AD ? EG ?</pre>
+
+<p> You can now
+accept this suggestion, and type the address:</p>
+
+<pre>
+&gt;&gt;&gt; READ line<em class="Underline">?</em> EG ?</pre>
+
+<p> Now type a
+( <a id="marker=19205" name="marker=19205"></a> capital) R, and the
+line becomes:</p>
+
+<pre>
+&gt;&gt;&gt; READ line R<em class="Underline">?</em>AW</pre>
+
+<p> (typing a
+space followed by a lower-case r has the same effect). Now you can
+type an
+<em class="key">accept</em>
+or
+<em class="key">newline</em>.</p>
+
+<p> Because ABC
+matches its suggestions to what you have typed, you can always type
+the whole command out, letter for letter. Typing <code>WRITE</code>
+<em class="key">space</em>
+will give you the same result
+as typing W
+<em class="key">accept</em>.</p>
+
+
+
+<h3> 4.1
+Indentation</h3>
+
+<p> Because the
+ABC system knows that the commands of a <code>WHILE</code> must be indented, it
+<a id="marker=19255" name="marker=19255"></a> indents for you
+automatically. So, having typed the first line of a <code>WHILE</code></p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        <em class="Underline">?</em></pre>
+
+<p> you may
+type in the commands that you want to be part of the <code>WHILE</code>, and
+each time the system indents you to the right place:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        PUT choice list IN number
+        REMOVE number FROM list
+        WRITE number
+        <em class="Underline">?</em></pre>
+
+<p> After the
+last command you just need to type an extra
+<em class="key">newline</em>, and the system undoes the indentation one
+level, and executes the <code>WHILE</code>:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        PUT choice list IN number
+        REMOVE number FROM list
+        WRITE number
+<span class="Output">2 8 4 7 9 5 3 1 5 10</span>
+&gt;&gt;&gt; WRITE list
+<span class="Output">{}</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> If there is
+only one simple command to be repeated, it may be on the same line
+as the <code>WHILE</code>, but doesn't have to be:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE number in list: REMOVE number FROM list</pre>
+
+
+
+<h3> 4.2
+Capital letters</h3>
+
+<p> As you will
+have remarked, you hardly ever have to type a <a id="marker=19360"
+name="marker=19360"></a> capital letter: the ABC system usually
+knows where a letter must be a capital, and so supplies it for you,
+even if you don't use the <a id="marker=19435"
+name="marker=19435"></a> shift key.</p>
+
+<p> However,
+there are a small number of places where both lower- and upper-case
+letters are allowed and where you do therefore have to use the
+shift key, for instance in tests for <a id="marker=19470"
+name="marker=19470"></a> <code>SOME</code>, <a id="marker=19481"
+name="marker=19481"></a> <code>EACH</code>, <a id="marker=19492"
+name="marker=19492"></a> <code>NO</code>, <a id="marker=19503"
+name="marker=19503"></a> <code>NOT</code>, <a id="marker=19514"
+name="marker=19514"></a> <code>AND</code>, and <a id="marker=19525"
+name="marker=19525"></a> <code>OR</code>, and for <a id="marker=19536"
+name="marker=19536"></a> <code>ELSE</code>. But in any case, you only have to
+use the shift key for the first letter: ABC then knows that the
+rest of the word must be in upper case.</p>
+
+<p> If you type
+a command out full, not using
+<em class="key">accept</em>, you also have to use the shift key sometimes.
+For instance, to type <code>PUT a IN b</code> letter for letter, you have to
+type the I as a capital, since a lower-case i is also allowable
+after the a.</p>
+
+
+
+<h3> 4.3
+Redisplaying the screen</h3>
+
+<p> Sometimes
+the <a id="marker=19751" name="marker=19751"></a> screen can get
+messed up (for instance, if it gets accidentally unplugged). If
+this happens, or you don't believe what you see on the screen, you
+can always get confirmation by pressing
+<em class="key">look</em>. This causes the screen to be <a
+id="marker=19738" name="marker=19738"></a> redisplayed.</p>
+
+
+
+<h2>THE FOCUS</h2>
+
+<p> Apart from
+<em class="key">undo</em>, another way of
+correcting errors is to correct a whole line. Here you use the
+ability to <a id="marker=19870" name="marker=19870"></a> move the
+focus about. Up to now, the focus has been a single character, just
+the hole. However, the focus may be more than one character: it may
+be several characters, a whole command, or even several
+commands.</p>
+
+
+
+<h3> 5.1
+Moving the focus up and down lines</h3>
+
+<p> One way of
+moving the focus is using
+<em class="key">upline</em>
+and
+<em class="key">downline</em>.
+
+The operation
+<em class="key">upline</em>
+moves the
+focus up to the previous line so that it includes the whole line.
+Similarly,
+<em class="key">downline</em>
+moves to the
+next line. So if you have the following situation:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        PUT choice list IN number
+        REMOVE number FROM list
+        WRITE number<em class="Underline">?</em></pre>
+
+<p> then typing
+<em class="key">upline</em>
+gives you</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        PUT choice list IN number
+        <em class="Underline">REMOVE number FROM list</em>
+        WRITE number</pre>
+
+<p> Here the <a
+id="marker=19924" name="marker=19924"></a> hole in the last line
+has disappeared (because the line is legal ABC) and the focus has
+moved up to the whole of the preceding line. You may press
+<em class="key">upline</em>
+several times to go up
+several lines. So, pressing
+<em class="key">upline</em>
+again gives:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        <em class="Underline">PUT choice list IN number</em>
+        REMOVE number FROM list
+        WRITE number</pre>
+
+
+
+<h3>
+5.2 Correcting whole lines</h3>
+
+<p> If you
+have a line that you want to change, you can move the focus to it
+and press
+<em class="key">delete</em>
+to get rid of
+it. This leaves a hole in its place so that you can type a
+replacement line:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        <em class="Underline">?</em>
+        REMOVE number FROM list
+        WRITE number</pre>
+
+<p> If you
+don't want to replace the line, but completely delete it, then
+pressing
+<em class="key">delete</em>
+again deletes
+the hole too:</p>
+
+<pre>
+&gt;&gt;&gt; WHILE list &lt;&gt; {}:
+        <em class="Underline">REMOVE number FROM list</em>
+        WRITE number</pre>
+
+<p> Remember
+that
+<em class="key">undo</em>
+works with any
+operation, so if you accidentally delete the wrong piece of text,
+<em class="key">undo</em>
+will bring it back
+again.</p>
+
+
+
+<h2>MAKING YOUR OWN COMMANDS</h2>
+
+<p> You can
+create your <a id="marker=20032" name="marker=20032"></a> own
+commands by typing in a how-to that defines what you want your
+command to do. In response to the ABC prompt, type an h:</p>
+
+<pre>
+&gt;&gt;&gt; H<em class="Underline">?</em>OW TO ?:</pre>
+
+<p> type
+<em class="key">accept</em>:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=20155" name="marker=20155"></a>HOW TO <em class="Underline">?</em>:</pre>
+
+<p> and type
+<code>GREET</code> followed by
+<em class="key">newline</em>. This
+creates a new how-to called <code>GREET</code> (if you are using a machine with
+a slow disk like a floppy you'll notice some disk activity here as
+the system writes some information to disk), and the line you just
+typed is redisplayed against the left edge of the screen (this is
+to give you the longest possible line length). Notice that the
+system supplies the <a id="marker=20225" name="marker=20225"></a>
+indentation for you, just as with <code>WHILE</code>:</p>
+
+<pre>
+HOW TO GREET:
+    <em class="Underline">?</em></pre>
+
+<p> You can now
+type commands to define what <code>GREET</code> should do. For instance, type
+<code>WRITE "Hello"</code> in the normal way, followed by
+<em class="key">exit</em>
+or by repeatedly typing
+<em class="key">newline</em>
+until you get the command prompt again. (An
+exit, by the way, can't be <a id="marker=20356"
+name="marker=20356"></a> undone.)</p>
+
+<pre>
+HOW TO GREET:
+    WRITE "Hello"
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> You give
+your own commands just as with built-in commands by typing its name
+after the prompt. You will notice that after typing the G you will
+get a <a id="marker=20190" name="marker=20190"></a> suggestion for
+it:</p>
+
+<pre>
+&gt;&gt;&gt; G<em class="Underline">?</em>REET</pre>
+
+<p> Just as
+with <code>QUIT</code>, there are no <a id="marker=20309"
+name="marker=20309"></a> holes, but you must
+<em class="key">accept</em>
+the suggestion.</p>
+
+<pre>
+&gt;&gt;&gt; GREET<em class="Underline">?</em></pre>
+
+<p> Now press
+<em class="key">newline</em>
+and your command gets
+executed, and you get the prompt again:</p>
+
+<pre>
+&gt;&gt;&gt; GREET
+<span class="Output">Hello</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> You may use
+your own commands just like any built-in command:</p>
+
+<pre>
+&gt;&gt;&gt; FOR i IN {1..10}: GREET
+<span class="Output">HelloHelloHelloHelloHelloHelloHelloHelloHelloHello</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> If the
+command you define has parameters, you get holes in the suggestion,
+just as with normal commands. For instance, suppose you prefer
+<code>LET a BE 10</code> to ABC's <code>PUT 10 IN a</code>. Well, then you can define the
+following how-to:</p>
+
+<pre>
+HOW TO LET a BE b:
+    PUT b IN a</pre>
+
+<p> Now typing
+an L, you get the following:</p>
+
+<pre>
+&gt;&gt;&gt; L<em class="Underline">?</em>ET ? BE ?</pre>
+
+<p> You can then use <em class="key">accept</em> in the usual way.</p>
+
+
+
+<h3>6.1 Functions</h3>
+
+<p> You make a
+<a id="marker=20370" name="marker=20370"></a> function in the same
+way. You type h:</p>
+
+<pre>
+&gt;&gt;&gt; H<em class="Underline">?</em>OW TO ?:</pre>
+
+<p><em class="key">accept</em>:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO <em class="Underline">?</em>:</pre>
+
+<p>then r:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO R<em class="Underline">?</em>ETURN ?:</pre>
+
+<p>and <em class="key">accept</em> again:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=20403" name="marker=20403"></a>
+HOW TO RETURN <em class="Underline">?</em>:</pre>
+
+<p> and then,
+for instance, reversed t, followed by
+<em class="key">newline</em>:</p>
+
+<pre>
+HOW TO RETURN reversed t:
+    <em class="Underline">?</em></pre>
+
+<p>Now type the following commands, followed by <em class="key">exit</em>:</p>
+
+<pre>
+HOW TO RETURN reversed t:
+    IF t = "": RETURN ""
+    RETURN (reversed(t@2)) ^ t|1
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> Now you can
+use this function like the built-in functions of ABC:</p>
+
+<pre>
+&gt;&gt;&gt; WRITE reversed "deliver"
+<span class="Output">reviled</span></pre>
+
+<pre>
+&gt;&gt;&gt; WRITE reversed "emit"
+<span class="Output">time</span></pre>
+
+<pre>
+&gt;&gt;&gt; WRITE reversed reversed "emit"
+<span class="Output">emit</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h3> 6.2
+Predicates</h3>
+
+<p> <a
+id="marker=20431" name="marker=20431"></a> Predicates (how-to's
+that test a condition) are created in just the same way. Type
+h:</p>
+
+<pre>
+&gt;&gt;&gt; H<em class="Underline">?</em>OW TO ?:</pre>
+
+<p>
+<em class="key">accept</em>:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO <em class="Underline">?</em>:</pre>
+
+<p> r:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO R<em class="Underline">?</em>ETURN ?:</pre>
+
+<p> e:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO RE<em class="Underline">?</em>PORT ?:</pre>
+
+<p> and
+<em class="key">accept</em>:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=20478" name="marker=20478"></a>HOW TO REPORT <em class="Underline">?</em>:</pre>
+
+<p> Now you can type, for instance, <code>palindromic t</code> and
+<em class="key">newline</em>:</p>
+
+<pre>
+HOW TO REPORT palindromic t:
+    <em class="Underline">?</em></pre>
+
+<p> and then
+the body of the how-to:</p>
+
+<pre>
+HOW TO REPORT palindromic t:
+    REPORT t = reversed t</pre>
+
+<pre>
+&gt;&gt;&gt; CHECK palindromic "madam"
+&gt;&gt;&gt; CHECK palindromic "rats live on no evil star"
+&gt;&gt;&gt; CHECK palindromic ""
+&gt;&gt;&gt; CHECK palindromic "I"
+&gt;&gt;&gt; CHECK palindromic "madman"
+*** Your check failed in your command
+    CHECK palindromic "madman"</pre>
+
+
+
+<h3> 6.3
+Refinements</h3>
+
+<p> <a
+id="marker=20502" name="marker=20502"></a> Refinements come after
+the commands of the body of a how-to. For example, suppose you have
+typed this:</p>
+
+<pre>
+HOW TO ORACLE:
+    INPUT
+    WHILE more:
+        OUTPUT
+        INPUT
+        <em class="Underline">?</em></pre>
+
+<p> pressing
+<em class="key">newline</em>
+reduces the <a
+id="marker=20708" name="marker=20708"></a> indentation one
+level:</p>
+
+<pre>
+HOW TO ORACLE:
+    INPUT
+    WHILE more:
+        OUTPUT
+        INPUT
+    <em class="Underline">?</em></pre>
+
+<p> and
+pressing
+<em class="key">newline</em>
+again gives a
+<a id="marker=20648" name="marker=20648"></a> suggestion for a
+refinement:</p>
+
+<pre>
+HOW TO ORACLE:
+    INPUT
+    WHILE more:
+        OUTPUT
+        INPUT
+<em class="Underline">?</em>: ?</pre>
+
+<p> Type
+the name (if it is to be in <a id="marker=20538"
+name="marker=20538"></a> upper-case, you must type at least the
+first letter of the name in upper-case), followed by
+<em class="key">accept</em>
+or
+<em class="key">newline</em>:</p>
+
+<pre>
+HOW TO ORACLE:
+     INPUT
+     WHILE more:
+         OUTPUT
+         INPUT
+INPUT: <em class="Underline">?</em></pre>
+
+<p> You can now
+type in the command or commands of the refinement. More refinements
+can follow the first in the same way:</p>
+
+<pre>
+HOW TO ORACLE:
+     INPUT
+    WHILE more:
+        OUTPUT
+        INPUT
+INPUT: READ qn RAW
+<em class="Underline">?</em>: ?</pre>
+
+<pre>
+HOW TO ORACLE:
+    INPUT
+    WHILE more:
+        OUTPUT
+        INPUT
+INPUT: READ qn RAW
+more: REPORT qn &lt;&gt; ""
+OUTPUT: WRITE ans[which]
+which: RETURN ("n" # qn) mod 2
+ans: RETURN {[0]: "Yes"; [1]: "No"}
+<em class="Underline">?</em>: ?</pre>
+
+<p> Now you can type
+<em class="key">newline</em>
+to exit.</p>
+
+<pre>
+&gt;&gt;&gt; ORACLE
+Are you happy?
+<span class="Output">Yes</span>
+Are you unhappy?
+<span class="Output">No</span></pre>
+
+<pre>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h3> 6.4
+Making changes</h3>
+
+<p> Just as you
+can type two equals signs to find out what permanent locations you
+have, you can type two colons to find out what how-to's you have.
+This gives you a <a id="marker=21041" name="marker=21041"></a> list
+of the first line of each <a id="marker=20826"
+name="marker=20826"></a> how-to:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=20821" name="marker=20821"></a> ::
+HOW TO GREET:
+HOW TO LET a BE b:
+HOW TO ORACLE:
+HOW TO RETURN reversed t:
+HOW TO REPORT palindromic t:
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> If you want
+to <a id="marker=20895" name="marker=20895"></a> visit one, to <a
+id="marker=20878" name="marker=20878"></a> change it or just to
+look at its definition, you can type a colon followed by its name,
+for instance:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=20849" name="marker=20849"></a>:GREET</pre>
+
+<p> (you have
+to type the first letter in <a id="marker=20924"
+name="marker=20924"></a> upper-case for command how-to's), or:</p>
+
+<pre>
+&gt;&gt;&gt; :reversed</pre>
+
+<p> If the
+how-to you want to visit is the last one you typed in or changed,
+or the last how-to that you got an error message about, then you
+don't even need to type its name: the system remembers its name, so
+all you need to do is type a single colon. The system also gives
+you <a id="marker=21052" name="marker=21052"></a> suggestions for
+the names of command how-to's.</p>
+
+<p> What
+happens now is that the whole how-to (or as much as will fit on the
+screen if it is big) is displayed with the focus on the line you
+were last at. You can now move the focus to the lines you want to
+change, and change them. When you have finished, you use
+<em class="key">exit</em>.</p>
+
+<p> If a
+how-to gets so <a id="marker=37633" name="marker=37633"></a> large
+that it doesn't all fit on the screen, then the ABC system displays
+as much of it as possible and displays a bar on the bottom line of
+the screen to indicate which part of it is visible. For instance,
+this would show you that you are looking at roughly the middle
+third of the how-to:</p>
+
+<pre>
+------------############------------</pre>
+
+
+
+<h3> 6.5
+Correcting errors</h3>
+
+<p> If you type
+in or <a id="marker=21058" name="marker=21058"></a> change a how-to
+and the result has an error in it, you will get an <a
+id="marker=21093" name="marker=21093"></a> error message from the
+ABC system. This may happen when you press
+<em class="key">exit</em>, or when you run the how-to, depending on what
+sort of error it is. For instance in this function, the operand is
+called x, but n is used instead:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO RETURN square x:
+        RETURN n*n</pre>
+
+<pre>
+&gt;&gt;&gt; WRITE square 4
+*** Can't cope with problem in line 2 of square
+    RETURN n*n
+*** The problem is: n has not yet received a value
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> When you
+get such a message, it is very easy to make the necessary
+correction: since the how-to you want to <a id="marker=21147"
+name="marker=21147"></a> change is the last one that you got an
+error message for, you only need to type a colon after the
+prompt:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=21132" name="marker=21132"></a> :
+HOW TO RETURN square x:
+    <em class="Underline">RETURN n*n</em></pre>
+
+<p> As you see,
+you are positioned at the line that gave the error message. Now you
+can either press
+<em class="key">delete</em>
+and
+retype the whole line, or move the focus to the part that is in
+error, and deal only with that. How you do that is described
+shortly.</p>
+
+<p> When typing
+in or correcting a command or how-to, if you press
+<em class="key">exit</em>
+and there are still <a
+id="marker=21238" name="marker=21238"></a> unfilled <a
+id="marker=21311" name="marker=21311"></a> holes, the system tells
+you so, and you must fill or delete them.</p>
+
+
+
+<h3> 6.6
+Renaming and deleting how-to's</h3>
+
+<p> You can <a
+id="marker=21339" name="marker=21339"></a> change the name of a
+how-to, and the number of parameters, by changing its heading (for
+instance by deleting the first line, and retyping it). So, renaming
+<code>GREET</code> into <code>HELLO</code>, and then giving a :: command would give:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=21320" name="marker=21320"></a> ::
+HOW TO HELLO:
+HOW TO LET a BE b:
+HOW TO ORACLE:
+HOW TO RETURN reversed t:
+HOW TO RETURN square x:
+HOW TO REPORT palindromic t:
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> If you <a
+id="marker=21374" name="marker=21374"></a> delete the whole of a
+how-to (by putting the focus on the last line and repeatedly
+pressing
+<em class="key">delete</em>
+to delete each
+line, or by <a id="marker=21418" name="marker=21418"></a> widening
+the focus until it is on the whole how-to, and then pressing
+<em class="key">delete</em>
+) the how-to disappears.
+(Widening is explained shortly.)</p>
+
+<p> Thus
+deleting <code>HELLO</code> like this will give you:</p>
+
+<pre>
+&gt;&gt;&gt; ::
+HOW TO LET a BE b:
+HOW TO ORACLE:
+HOW TO RETURN reversed t:
+HOW TO RETURN square x:
+HOW TO REPORT palindromic t:
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h2>OTHER FOCUS MOVES</h2>
+
+<p> Apart
+from
+<em class="key">upline</em>
+and
+<em class="key">downline</em>
+there are four other groups
+of <a id="marker=41998" name="marker=41998"></a> focus operations:
+
+<em class="key">first</em>
+and
+<em class="key">last</em>
+to make the focus smaller,
+
+<em class="key">widen</em>
+and
+<em class="key">extend</em>
+to enlarge it,
+<em class="key">previous</em>
+and
+<em class="key">next</em>
+&nbsp;to move it sideways, and
+<em class="key">up</em>,
+<em class="key">down</em>,
+<em class="key">left</em>
+and
+<em class="key">right</em>
+for moving a single hole focus about.</p>
+
+<p>
+Remember that
+<em class="key">undo</em>
+works with
+<em>any</em> operation, so if you accidentally use the wrong focus move,
+<em class="key">undo</em>
+will move it back
+again.</p>
+
+
+
+<h3> 7.1
+Making the focus smaller</h3>
+
+<p> In the case
+of the faulty function square above, we want to make the <a
+id="marker=21596" name="marker=21596"></a> focus smaller by going
+to the last part of the line.</p>
+
+<pre>
+HOW TO RETURN square x:
+    <em class="Underline">RETURN n*n</em></pre>
+
+<p> The
+operation
+<em class="key">last</em>
+works by
+narrowing the focus to the last part of what is enclosed. Thus,
+pressing
+<em class="key">last</em>
+we see:</p>
+
+<pre>
+HOW TO RETURN square x:
+    RETURN <em class="Underline">n*n</em></pre>
+
+<p> Pressing
+
+<em class="key">delete</em>
+deletes the part in the
+focus, leaving only a hole:</p>
+
+<pre>
+HOW TO RETURN square x:
+    RETURN <em class="Underline">?</em></pre>
+
+<p> Now we
+can type the correct expression and then press
+<em class="key">exit</em>:</p>
+
+<pre>
+HOW TO RETURN square x:
+    RETURN x*x
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> To give
+you more of an idea of what
+<em class="key">last</em>
+does, here is a sequence of them:</p>
+
+<pre> <em class="Underline">FOR i IN {1..10}: WRITE i*i</em>
+ FOR i IN {1..10}: <em class="Underline">WRITE i*i</em>
+ FOR i IN {1..10}: WRITE <em class="Underline">i*i</em>
+ FOR i IN {1..10}: WRITE i*<em class="Underline">i</em>
+ FOR i IN {1..10}: WRITE i*i<em class="Underline">?</em></pre>
+
+<p> The
+operation
+<em class="key">first</em>
+narrows the
+focus to the first enclosed part of the focus. Consider the
+following function:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO RETURN all.chars:
+    WRITE {" ".."~"}
+&gt;&gt;&gt; WRITE all.chars
+*** There's something I can't resolve in all.chars
+    WRITE {" ".."~"}
+*** The problem is: function returns no value
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> The problem
+is <code>WRITE</code> has been used, when it should have been <code>RETURN</code>, since this
+is a function how-to, and not a command. So, we type a colon after
+the prompt:</p>
+
+<pre>
+&gt;&gt;&gt; :
+HOW TO RETURN all.chars:
+    <em class="Underline">WRITE {" ".."~"}</em></pre>
+
+<p> Pressing
+
+<em class="key">first</em>
+narrows the focus to
+just the keyword:</p>
+
+<pre>
+HOW TO RETURN all.chars:
+    <em class="Underline">WRITE</em> {" ".."~"}</pre>
+
+<p> Pressing
+
+<em class="key">delete</em>
+deletes the focus:</p>
+
+<pre>
+HOW TO RETURN all.chars:
+    <em class="Underline">?</em> {" ".."~"}</pre>
+
+<p> and now we
+can type <code>RETURN</code> followed by
+<em class="key">exit</em>:</p>
+
+<pre>
+HOW TO RETURN all.chars:
+    RETURN {" ".."~"}
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> To give
+you more of an idea what
+<em class="key">first</em>
+does, here is what happens with a sequence of them:</p>
+
+<pre>
+<em class="Underline">FOR i IN {1..10}: WRITE i*i</em>
+<em class="Underline">FOR i IN {1..10}:</em> WRITE i*i
+<em class="Underline">FOR</em> i IN {1..10}: WRITE i*i
+<em class="Underline">F</em>OR i IN {1..10}: WRITE i*i
+<em class="Underline">?</em>FOR i IN {1..10}: WRITE i*i</pre>
+
+
+
+<h3> 7.2
+Making the focus larger</h3>
+
+<p> The
+operation
+<em class="key">widen</em>
+enlarges the
+<a id="marker=21711" name="marker=21711"></a> focus to the next
+larger object. For example, if you have this:</p>
+
+<pre>
+&gt;&gt;&gt; PUT {"bread"; <em class="Underline">"butter"</em> } IN shopping</pre>
+
+<p> or
+this:</p>
+
+<pre>
+&gt;&gt;&gt; PUT {<em class="Underline">"bread"</em> ; "butter"} IN shopping</pre>
+
+<p>
+<em class="key">widen</em>
+gives you</p>
+
+<pre>
+&gt;&gt;&gt; PUT {<em class="Underline">"bread"; "butter"</em> } IN shopping</pre>
+
+<p> and a
+<em class="key">delete</em>
+removes both entries:</p>
+
+<pre>
+&gt;&gt;&gt; PUT {<em class="Underline">?</em>} IN shopping</pre>
+
+<p> Here is a
+sequence of
+<em class="key">widen</em>:</p>
+
+<pre>
+FOR i IN {<em class="Underline">?</em>1..10}: WRITE i*i
+FOR i IN {<em class="Underline">1</em>..10}: WRITE i*i
+FOR i IN {<em class="Underline">1..10</em>}: WRITE i*i
+FOR i IN <em class="Underline">{1..10}</em>: WRITE i*i
+<em class="Underline">FOR i IN {1..10}:</em> WRITE i*i
+<em class="Underline">FOR i IN {1..10}: WRITE i*i</em></pre>
+
+<p> The
+operation
+<em class="key">extend</em>
+extends the
+focus to the right if possible, and otherwise to the left. For
+instance, in the following situation</p>
+
+<pre>
+&gt;&gt;&gt; PUT {<em class="Underline">"bread"</em> ; "butter"} IN shopping</pre>
+
+<p>
+<em class="key">extend</em> gives you</p>
+
+<pre>
+&gt;&gt;&gt; PUT {<em class="Underline">"bread";</em> "butter"} IN shopping</pre>
+
+<p> and
+pressing
+<em class="key">delete</em>
+deletes the
+first item:</p>
+
+<pre>
+&gt;&gt;&gt; PUT {<em class="Underline">?</em>"butter"} IN shopping</pre>
+
+<p> Similarly,
+if you have this:</p>
+
+<pre>
+&gt;&gt;&gt; PUT {"bread"; <em class="Underline">"butter"</em> } IN shopping</pre>
+
+<p>
+<em class="key">extend</em>
+gives you</p>
+
+<pre>
+&gt;&gt;&gt; PUT {"bread"<em class="Underline">; "butter"</em> } IN shopping</pre>
+
+<p> and
+<em class="key">delete</em>
+then deletes the second
+item:</p>
+
+<pre>
+&gt;&gt;&gt; PUT {"bread"<em class="Underline">?</em>} IN shopping</pre>
+
+<p> Here is a sequence of extends:</p>
+
+<pre>
+FOR i IN {<em class="Underline">?</em>1..10}: WRITE i*i
+FOR i IN {<em class="Underline">1</em>..10}: WRITE i*i
+FOR i IN {<em class="Underline">1.</em>.10}: WRITE i*i
+FOR i IN {<em class="Underline">1..</em>10}: WRITE i*i
+FOR i IN {<em class="Underline">1..10</em>}: WRITE i*i
+FOR i IN {<em class="Underline">1..10}</em>: WRITE i*i
+FOR i IN <em class="Underline">{1..10}</em>: WRITE i*i
+FOR i IN <em class="Underline">{1..10}:</em> WRITE i*i
+FOR i <em class="Underline">IN {1..10}:</em> WRITE i*i
+FOR <em class="Underline">i IN {1..10}:</em> WRITE i*i
+<em class="Underline">FOR i IN {1..10}:</em> WRITE i*i
+<em class="Underline">FOR i IN {1..10}: WRITE i*i</em></pre>
+
+<p> As you can
+see,
+<em class="key">extend</em>
+usually enlarges
+the focus at a slower rate than
+<em class="key">widen</em>.</p>
+
+
+
+<h3> 7.3
+Moving the focus sideways</h3>
+
+<p> The
+operation
+<em class="key">next</em>
+moves the <a
+id="marker=21725" name="marker=21725"></a> focus to the next object
+to the right. For instance, to focus on the expression of a <code>PUT</code>
+command:</p>
+
+<pre>
+<em class="Underline">PUT a*a IN b</em></pre>
+
+<p> press
+
+<em class="key">first</em>:</p>
+
+<pre>
+<em class="Underline">PUT</em> a*a IN b</pre>
+
+<p> and then
+
+<em class="key">next</em>:</p>
+
+<pre>
+PUT <em class="Underline">a*a</em> IN b</pre>
+
+<p> Here
+are some examples of
+<em class="key">first</em>
+and
+<em class="key">next</em>
+in action:</p>
+
+<pre>
+<em class="Underline">WHILE list &lt;&gt; {}:</em>
+    <em class="Underline">PUT choice list IN number</em>
+    <em class="Underline">WRITE number</em>
+    <em class="Underline">REMOVE number FROM list</em></pre>
+
+<p>
+<em class="key">first</em>:</p>
+
+<pre>
+<em class="Underline">WHILE list &lt;&gt; {}:</em>
+    PUT choice list IN number
+    WRITE number
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">next</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    <em class="Underline">PUT choice list IN number</em>
+    <em class="Underline">WRITE number</em>
+    <em class="Underline">REMOVE number FROM list</em></pre>
+
+<p>
+<em class="key">first</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    <em class="Underline">PUT choice list IN number</em>
+    WRITE number
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">next</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    <em class="Underline">WRITE number</em>
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">first</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    <em class="Underline">WRITE</em> number
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">next</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    WRITE <em class="Underline">number</em>
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">first</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    WRITE <em class="Underline">n</em>umber
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">next</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    WRITE n<em class="Underline">u</em>mber
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">first</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    WRITE n<em class="Underline">?</em>umber
+    REMOVE number FROM list</pre>
+
+<p>
+<em class="key">next</em>:</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    WRITE nu<em class="Underline">?</em>mber
+    REMOVE number FROM list</pre>
+
+<p> The
+operations
+<em class="key">last</em>
+and
+<em class="key">previous</em>
+work exactly the same as
+<em class="key">first</em>
+and
+<em class="key">next</em>
+but in the opposite
+direction.</p>
+
+
+
+<h3>
+7.4 Moving a single hole</h3>
+
+<p> The
+operations
+<em class="key">up</em>,
+<em class="key">down</em>,
+<em class="key">left</em>
+and
+<em class="key">right</em>
+
+make a <a id="marker=44354" name="marker=44354"></a> hole before
+the <a id="marker=44356" name="marker=44356"></a> focus, position
+on it, and then <a id="marker=44357" name="marker=44357"></a> move
+it one line up or down, or one character left or right. For
+example, here is a sequence of
+<em class="key">left</em>:</p>
+
+<pre>
+WHILE <em class="Underline">list &lt;&gt; {}</em>:
+WHILE <em class="Underline">?</em>list &lt;&gt; {}:
+WHILE<em class="Underline">?</em> list &lt;&gt; {}:
+WHIL<em class="Underline">?</em>E list &lt;&gt; {}:
+WHI<em class="Underline">?</em>LE list &lt;&gt; {}:
+WH<em class="Underline">?</em>ILE list &lt;&gt; {}:
+W<em class="Underline">?</em>HILE list &lt;&gt; {}:
+<em class="Underline">?</em>WHILE list &lt;&gt; {}:</pre>
+
+<p> Here is a
+sequence of
+<em class="key">down</em>:</p>
+
+<pre>
+<em class="Underline">WHILE list &lt;&gt; {}</em>:
+    PUT choice list IN number
+    REMOVE number FROM list
+    WRITE number</pre>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT<em class="Underline">?</em> choice list IN number
+    REMOVE number FROM list
+    WRITE number</pre>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    REM<em class="Underline">?</em>OVE number FROM list
+    WRITE number</pre>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    REMOVE number FROM list
+    WRI<em class="Underline">?</em>TE number</pre>
+
+<p> The
+operations
+<em class="key">right</em>
+and
+<em class="key">up</em>
+work exactly the same, but
+in the other directions.</p>
+
+
+
+<h3> 7.5
+Using a mouse</h3>
+
+<p> Finally, if
+your system has a <a id="marker=21842" name="marker=21842"></a>
+mouse, you can use it to position the focus. Clicking at any
+position positions the focus on the largest complete thing that
+begins at that point. So for instance, with</p>
+
+<pre>
+WHILE list &lt;&gt; {}:
+    PUT choice list IN number
+    REMOVE number FROM list
+    WRITE number</pre>
+
+<p> clicking on
+the W of <code>WHILE</code> will focus on the whole <code>WHILE</code> command; clicking on
+the l of the first occurrence of list will focus on list &lt;&gt;
+{}; clicking on the { will focus on {}; clicking on the i of list
+will focus just on that letter; and so on.</p>
+
+
+
+<h2>COPYING AND RECORDING</h2>
+
+<p> Quite often
+you will want to duplicate a piece of program. If the focus is on
+something other than a <a id="marker=21850"
+name="marker=21850"></a> hole,
+<em class="key">copy</em>
+copies whatever is in the <a id="marker=21858"
+name="marker=21858"></a> focus to what is called the <em>copy buffer</em> <a id="marker=21885"
+name="marker=21885"></a> and lets you know that there is something
+in the copy buffer by displaying the words <tt>[Copy buffer]</tt> at the
+bottom of the screen.</p>
+
+<p> If,
+however, the focus is on a hole,
+<em class="key">copy</em>
+copies the contents of the buffer into that
+hole. The [Copy buffer] message then disappears, though actually
+the contents of the buffer remain, so you can continue to use
+it.</p>
+
+<p> Of course,
+you can only copy something back into a hole where it would fit -
+for instance, you can't copy a command to where an expression is
+expected. In that case you would just get a beep.</p>
+
+<p> You can use
+
+<em class="key">copy</em>
+for <a
+id="marker=21972" name="marker=21972"></a> moving things too: focus
+on what you want, press
+<em class="key">copy</em>, press
+<em class="key">delete</em>
+twice to delete
+it and the hole that gets left after the first delete, move to
+where you want, make a hole, and press
+<em class="key">copy</em>
+again.</p>
+
+<p> For
+example, suppose you have the following how-to:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    WRITE sum/#tl</pre>
+
+<pre>
+&gt;&gt;&gt; AVERAGE {1..3}
+<span class="Output">2</span>
+&gt;&gt;&gt; AVERAGE {1}
+<span class="Output">1</span>
+&gt;&gt;&gt; AVERAGE {}
+*** Can't cope with problem in your command AVERAGE
+    WRITE sum/#tl
+*** The problem is: in i/j, j is zero
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> The <code>WRITE</code>
+should only be done if tl is not empty, so it must be put in an <code>IF</code>
+command. So we visit the how-to:</p>
+
+<pre>
+&gt;&gt;&gt; :
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    <em class="Underline">WRITE sum/#tl</em></pre>
+
+<p> Press
+<em class="key">copy</em>:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    <em class="Underline">WRITE sum/#tl</em>
+[Copy buffer]</pre>
+
+<p> Press
+<em class="key">delete</em>:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    <em class="Underline">?</em>
+[Copy buffer]</pre>
+
+<p> Type
+<code>IF #tl &gt; 0</code>
+and
+<em class="key">accept</em>:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    IF #tl &gt; 0: <em class="Underline">?</em>
+[Copy buffer]</pre>
+
+<p> and then
+<em class="key">copy</em>
+again:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    IF #tl &gt; 0: WRITE sum/#tl<em class="Underline">?</em></pre>
+
+<p> Making a <a
+id="marker=21994" name="marker=21994"></a> hole to copy to is
+straightforward: for instance, a
+<em class="key">newline</em>
+always makes a hole on a new blank line after
+the line that the focus was positioned on;
+<em class="key">accept</em>
+always takes you to the first hole on a line,
+or if there is no hole on the line, then it makes one at the end of
+the line; and
+<em class="key">left</em>
+or
+<em class="key">right</em>
+makes a hole to the left or
+right of the first character of the focus.</p>
+
+<p> You can
+also use
+<em class="key">copy</em>
+for <a
+id="marker=22047" name="marker=22047"></a> copying between
+different how-to's: you visit the one how-to, do the copy, exit,
+visit the second how-to, and copy the text back.</p>
+
+<p> If the
+[Copy buffer] message isn't being displayed, that is, if the <a
+id="marker=22054" name="marker=22054"></a> copy buffer is empty or
+has at least been copied once, and you
+<em class="key">delete</em>
+something, whatever you <a id="marker=22078"
+name="marker=22078"></a> delete is silently put into the copy
+buffer; similarly if the copy buffer is empty, each immediate
+command is stored in the copy buffer. Thus if you mis-type an
+immediate command, you can use
+<em class="key">copy</em>
+to bring it back, and change it.</p>
+
+<p> You never
+need to empty the copy buffer. Even if it's got something in it
+that you don't actually need, another
+<em class="key">copy</em>
+will always replace it with the new text.</p>
+
+<p> The copy
+buffer is kept between <a id="marker=22094"
+name="marker=22094"></a> sessions: if you end the ABC session, and
+come back later, and start using ABC again, its contents are still
+there.</p>
+
+<p> Remember
+that
+<em class="key">undo</em>
+works with <em>any</em>
+operation, so if you accidentally copy the wrong piece of text,
+<em class="key">undo</em>
+will uncopy it.</p>
+
+
+
+<h3> 8.1
+Dealing with brackets and quotes</h3>
+
+<p> The ABC
+system always ensures that you have matching <a id="marker=22106"
+name="marker=22106"></a> brackets and <a id="marker=22111"
+name="marker=22111"></a> quotes. This means that you can never
+insert or <a id="marker=22164" name="marker=22164"></a> delete just
+one of a pair, but must handle both at once. Inserting is easy: you
+just focus on what you want to have in brackets:</p>
+
+<pre>
+PUT <em class="Underline">root x</em> + 1 IN a</pre>
+
+<p> and type an
+open bracket:</p>
+
+<pre>
+PUT (<em class="Underline">?</em>root x)+ 1 IN a</pre>
+
+<p> Deleting,
+you have to copy the contents, delete the whole, and copy the
+contents back:</p>
+
+<pre>
+PUT 1+(<em class="Underline">root x</em> ) IN a</pre>
+
+<p>
+<em class="key">copy</em>
+and
+<em class="key">widen</em>
+</p>
+
+<pre>
+PUT 1+<em class="Underline">(root x)</em> IN a</pre>
+
+<p>
+<em class="key">delete</em>
+</p>
+
+<pre>
+PUT 1+<em class="Underline">?</em> IN a</pre>
+
+<p>
+<em class="key">copy</em>
+</p>
+
+<pre>
+PUT 1+root x<em class="Underline">?</em> IN a</pre>
+
+
+
+<h3> 8.2
+Recording</h3>
+
+<p> Sometimes
+you need to repeat a sequence of keystrokes several times. For
+instance, if you want to <a id="marker=22236"
+name="marker=22236"></a> rename a location in a how-to, you have to
+do it once for each occurrence of the name. An easy way to do this
+is to record a sequence of keystrokes. If you press
+
+<em class="key">record</em>
+the message [Recording]
+appears at the bottom of the screen, and any keys that you type
+thereafter are processed normally and recorded at the same time,
+until you press
+<em class="key">record</em>
+again.
+Then pressing
+<em class="key">play</em>
+plays
+those recorded keystrokes back.</p>
+
+<p> So, for
+instance, focus on the name you want to change, press
+<em class="key">record</em>, press
+<em class="key">delete</em>, type the new name, and
+press
+<em class="key">record</em>
+again. Then focus
+on the next occurrence of the name, and press
+<em class="key">play</em>.</p>
+
+<p> Keystrokes
+that cause an error during recording are not recorded.</p>
+
+
+
+<h2>WORKSPACES</h2>
+
+<p> A <a
+id="marker=22254" name="marker=22254"></a> workspace is a
+collection of <a id="marker=22269" name="marker=22269"></a>
+how-to's and <a id="marker=22284" name="marker=22284"></a>
+permanent locations. You can have several workspaces. When you
+first use ABC you are in a workspace called <a id="marker=22299"
+name="marker=22299"></a> 'first'. To <a id="marker=22343"
+name="marker=22343"></a> visit another workspace, called programs
+say, you type '&gt;programs' after the prompt:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=22314" name="marker=22314"></a> &gt;programs
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> If the
+workspace doesn't yet exist, the system creates a new empty
+workspace with that name before visiting it.</p>
+
+<p> To <a
+id="marker=22336" name="marker=22336"></a> find out which
+workspaces you have, you type two &gt;'s:</p>
+
+<pre>
+&gt;&gt;&gt; <a id="marker=22321" name="marker=22321"></a>&gt;&gt;
+first &gt;programs
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> As you can
+see, the current workspace is marked.</p>
+
+<p> Any
+how-to's and locations that you create are kept in the workspace
+where you are working, and these are different than how-to's and
+locations with the same name in other workspaces:</p>
+
+<pre>
+&gt;&gt;&gt; PUT "greetings" IN message
+&gt;&gt;&gt; ==
+message
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> Typing a
+single &gt; after the prompt takes you back to the previous
+workspace you were in (first in this case), and the name of the
+workspace is displayed as a reminder:</p>
+
+<pre>
+&gt;&gt;&gt; &gt;
+&gt;first
+&gt;&gt;&gt; ==
+list message number
+&gt;&gt;&gt; WRITE message
+<span class="Output">hello</span>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> When
+you leave a workspace, if it is empty (i.e. it contains no how-to's
+and locations) it is <a id="marker=22416" name="marker=22416"></a>
+deleted:</p>
+
+<pre>
+&gt;&gt;&gt; &gt;&gt;
+&gt;first programs</pre>
+
+<pre>
+&gt;&gt;&gt; &gt;programs</pre>
+
+<pre>
+&gt;&gt;&gt; ==
+message</pre>
+
+<pre>
+&gt;&gt;&gt; WRITE message
+<span class="Output">greetings</span></pre>
+
+<pre>
+&gt;&gt;&gt; DELETE message</pre>
+
+<pre>
+&gt;&gt;&gt; ==</pre>
+
+<pre>
+&gt;&gt;&gt; &gt;first</pre>
+
+<pre>
+&gt;&gt;&gt; &gt;&gt;
+&gt;first</pre>
+
+<pre>
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> You can
+always recreate it of course by visiting it in the normal way:</p>
+
+<pre>
+&gt;&gt;&gt; &gt;programs
+&gt;&gt;&gt; ==</pre>
+
+<pre>
+&gt;&gt;&gt; &gt;&gt;
+first &gt;programs
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+<p> The current
+workspace and the last visited how-to in each workspace are
+remembered between <a id="marker=22449" name="marker=22449"></a>
+sessions. When you restart ABC, you are put in the workspace you
+were last in, and its name is displayed.</p>
+
+
+
+<h3> 9.1
+Changing the contents of locations</h3>
+
+<p> You may
+also <a id="marker=22496" name="marker=22496"></a> change the
+contents of permanent locations in the same manner as changing
+how-to's. Just as you use a single ':' for <a id="marker=22653"
+name="marker=22653"></a> visiting how-to's, a single ' <a
+id="marker=22580" name="marker=22580"></a> =' followed by the name
+of a location will display the contents of the location, and let
+you make changes. In fact, you may replace the contents by any
+expression When you press
+<em class="key">exit</em>, the expression is evaluated, and if all is ok
+the value is put in the location.</p>
+
+
+
+<h3> 9.2
+Moving things between workspaces</h3>
+
+<p> To <a
+id="marker=22693" name="marker=22693"></a> move how-to's and values
+between <a id="marker=22666" name="marker=22666"></a> workspaces,
+just use
+<em class="key">copy</em>: starting in
+the one workspace, save whatever you want to move in the copy
+buffer, visit the destination workspace, and copy the buffer back.
+If you are copying a whole how-to, create and visit a dummy how-to
+in the destination workspace (for instance <code>HOW TO X:</code>), delete its
+contents, and then copy the buffer back.</p>
+
+
+
+<h2> SOME COMMON MISTAKES</h2>
+
+<p> Most <a
+id="marker=22776" name="marker=22776"></a> error messages from ABC
+are self-explanatory. For instance</p>
+
+<pre>
+*** Can't cope with problem in your command
+    PUT i+1 IN i
+*** The problem is: i has not yet received a value</pre>
+
+<p> However,
+there are a couple of cases that need a little elaboration.</p>
+
+
+
+<h3> 10.1
+<a id="marker=22803" name="marker=22803"></a> Uninitialised
+locations</h3>
+
+<pre>
+*** There's something I can't resolve in your command
+    INSERT 0 IN list
+*** The problem is: list hasn't been initialised</pre>
+
+<p> Just as you
+can't add 1 to i until i has been given a value, you can't insert
+an item in a list until that list has got a value. Even if the
+initial value should be the empty list, you must explicitly start
+with it:</p>
+
+<pre>
+PUT {} IN list</pre>
+
+<p> Similarly with tables:</p>
+
+<pre>
+*** There's something I can't resolve in your command
+    PUT 0 IN table[i]
+*** The problem is: table hasn't been initialised</pre>
+
+<p> You can't
+add an element to a table until that table has been initialised.
+Again, if you want to start with an empty table, write</p>
+
+<pre>
+PUT {} IN table</pre>
+
+
+
+<h3> 10.2
+Incompatible types</h3>
+
+<p> The message
+'Cannot reconcile the types in your how-to' means that you are
+trying to use a value in an <a id="marker=22833"
+name="marker=22833"></a> incompatible way. For instance inserting a
+text in a list of numbers:</p>
+
+<pre>
+*** Cannot reconcile the types in your command
+    INSERT "John" IN nlist
+*** The problem is: I thought nlist was of type EG {0}</pre>
+
+<p> The type is
+displayed as an example type, as you might use in a <code>READ EG</code>. So ""
+represents a text, 0 represents a number, {0} represents a list of
+numbers, and so on.</p>
+
+<p>
+Incompatible types can occur in a number of ways, for instance, if
+you use <code>INSERT</code> where you meant <code>PUT</code>, or vice-versa, or if you use
+the wrong type of value as the key to a table.</p>
+
+<p> The ABC
+system is reasonably clever at deducing type errors; if somewhere
+in a how-to you have</p>
+
+<pre>
+PUT keys t IN list</pre>
+
+<p> then it
+deduces that t is some kind of table, so that if later in the same
+how-to you have</p>
+
+<pre>
+WRITE root t</pre>
+
+<p> it will complain:</p>
+
+<pre>
+*** I thought t was of type EG {[?]: ?}</pre>
+
+<p> in other
+words, it can see that it was a table, but doesn't know the type of
+the keys or items. On the other hand, if in the same how-to, you
+have</p>
+
+<pre>
+WRITE 1 + min list</pre>
+
+<p> then it can
+deduce that the keys of <code>t</code> must be numbers, and so will say in the
+error message for <code>root t</code>:</p>
+
+<pre>
+*** I thought t was of type EG {[0]: ?}</pre>
+
+<p> and so on.</p>
+
+<p> In any
+case, you should look at what types the locations have in the
+command at fault, and the other uses of the locations in question,
+and it will usually be clear what the problem is. Note that you
+can't use one location for values of different types: in this case
+you should use different locations.</p>
+
+
+
+<h3> 10.3
+Ambiguous expressions</h3>
+
+<p> If you are
+used to other programming languages, it is initially very easy to
+forget the outer pair of parentheses in</p>
+
+<pre>
+PUT (sin(x+y))**2 IN z</pre>
+
+<p> If you
+leave them out, you get this message:</p>
+
+<pre>
+*** ambiguous expression; please use ( and ) to resolve</pre>
+
+<p> Often you
+can save a pair of parentheses by reversing the operands:</p>
+
+<pre>
+WRITE (max keys t)+1
+WRITE 1 + max keys t</pre>
+
+
+
+<h2> AN EXAMPLE</h2>
+
+<p> Suppose we
+want to change the <code>AVERAGE</code> command given earlier so that it uses a
+separate function that returns the sum of the elements of a list or
+table. So we start off with</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    IF #tl&gt;0: WRITE sum/#tl</pre>
+
+<p> and want to
+finish with</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: WRITE (sum tl)/#tl</pre>
+
+<pre>
+HOW TO RETURN sum tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    RETURN sum</pre>
+
+<p> First
+we have to alter <code>AVERAGE</code> so that it uses the new function:</p>
+
+<pre>
+&gt;&gt;&gt; :AVERAGE
+HOW TO AVERAGE tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    <em class="Underline">IF #tl&gt;0: WRITE sum/#tl</em></pre>
+
+<p> Press
+<em class="key">upline</em>
+twice:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    <em class="Underline">PUT 0 IN sum</em>
+    FOR x IN tl: PUT sum+x IN sum
+    IF #tl&gt;0: WRITE sum/#tl</pre>
+
+<p> press
+<em class="key">extend</em>
+</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    <em class="Underline">PUT 0 IN sum</em>
+    <em class="Underline">FOR x IN tl: PUT sum+x IN sum</em>
+    IF #tl&gt;0: WRITE sum/#tl</pre>
+
+<p> press
+
+<em class="key">copy</em>
+(so that we can re-use
+the two commands for the body of sum) and then
+<em class="key">delete</em>:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    <em class="Underline">?</em>
+    IF #tl&gt;0: WRITE sum/#tl
+[Copy buffer]</pre>
+
+<p> Press
+<em class="key">delete</em>
+again:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    <em class="Underline">IF #tl&gt;0: WRITE sum/#tl</em>
+[Copy buffer]</pre>
+
+<p> Now we have
+to alter the WRITE to use the new function: press
+<em class="key">last</em>
+</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: <em class="Underline">WRITE sum/#tl</em>
+[Copy buffer]</pre>
+
+<p>
+<em class="key">last</em>
+</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: WRITE <em class="Underline">sum/#tl</em>
+[Copy buffer]</pre>
+
+<p>
+<em class="key">first</em>
+</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: WRITE <em class="Underline">sum</em>/#tl
+[Copy buffer]</pre>
+
+<p> Type an
+open bracket:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: WRITE (<em class="Underline">?</em>sum)/#tl
+[Copy buffer]</pre>
+
+<p> Type
+<em class="key">right</em>
+three times (or
+<em class="key">accept</em>
+and
+<em class="key">left</em>
+):</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: WRITE (sum<em class="Underline">?</em>)/#tl
+[Copy buffer]</pre>
+
+<p> and type a
+space and tl:</p>
+
+<pre>
+HOW TO AVERAGE tl:
+    IF #tl&gt;0: WRITE (sum tl<em class="Underline">?</em>)/#tl
+[Copy buffer]</pre>
+
+<p> Now
+<em class="key">exit</em>. Now we want to use the
+copied text to make the new function. Type h:</p>
+
+<pre>
+&gt;&gt;&gt; H<em class="Underline">?</em>OW TO ?:
+[Copy buffer]</pre>
+
+<p>
+<em class="key">accept</em>:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO <em class="Underline">?</em>:
+[Copy buffer]</pre>
+
+<p> Type r:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO R<em class="Underline">?</em>ETURN ?:
+[Copy buffer]</pre>
+
+<p> and
+<em class="key">accept</em>
+again:</p>
+
+<pre>
+&gt;&gt;&gt; HOW TO RETURN <em class="Underline">?</em>:
+[Copy buffer]</pre>
+
+<p> Type sum tl
+followed by
+<em class="key">newline</em>:</p>
+
+<pre>
+HOW TO RETURN sum tl:
+    <em class="Underline">?</em>
+[Copy buffer]</pre>
+
+<p> press
+<em class="key">copy</em>:</p>
+
+<pre>
+HOW TO RETURN sum tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum<em class="Underline">?</em></pre>
+
+<p> and then
+
+<em class="key">newline</em>:</p>
+
+<pre>
+HOW TO RETURN sum tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    <em class="Underline">?</em></pre>
+
+<p> Type r:</p>
+
+<pre>
+HOW TO RETURN sum tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    R<em class="Underline">?</em>ETURN ?</pre>
+
+<p>
+<em class="key">accept</em>:</p>
+
+<pre>
+HOW TO RETURN sum tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    RETURN <em class="Underline">?</em></pre>
+
+<p> Type sum
+and then
+<em class="key">exit</em>.</p>
+
+<pre>
+HOW TO RETURN sum tl:
+    PUT 0 IN sum
+    FOR x IN tl: PUT sum+x IN sum
+    RETURN sum
+&gt;&gt;&gt; <em class="Underline">?</em></pre>
+
+
+
+<h2> <a
+id="marker=22882" name="marker=22882"></a> SUMMARY OF
+OPERATIONS</h2>
+
+<p></p>
+
+<table>
+<tr>
+<th>Operation</th>
+<th>Effect</th>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>?</code></p>
+</td>
+<td>
+<p>
+display help summary</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>:name</code>
+</p>
+</td>
+<td>
+<p>
+visit a how-to</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>:</code></p>
+</td>
+<td>
+<p>
+visit last how-to</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>::</code></p>
+</td>
+<td>
+<p>
+list how-to's</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>=name</code></p>
+</td>
+<td>
+<p>
+visit a permanent location</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>=</code></p>
+</td>
+<td>
+<p>
+visit last permanent location</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>==</code></p>
+</td>
+<td>
+<p>
+list permanent locations</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>&gt;name</code></p>
+</td>
+<td>
+<p>
+visit a workspace</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>&gt;</code></p>
+</td>
+<td>
+<p>
+visit last workspace</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>&gt;&gt;</code></p>
+</td>
+<td>
+<p>
+list workspaces</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+<code>QUIT</code></p>
+</td>
+<td>
+<p> end session</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">up</em>
+<em class="key">down</em>
+<em class="key">left</em>
+<em class="key">right</em>
+</p>
+</td>
+<td>
+<p>
+Make the focus a hole, and go one line up or down, or one character
+left or right.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">upline</em>
+<em class="key">downline</em>
+</p>
+</td>
+<td>
+<p>
+Move the focus to the whole line above or below.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">previous</em>
+
+<em class="key">next</em>
+</p>
+</td>
+<td>
+<p>
+Move the focus to the preceding or following object.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">widen</em>
+</p>
+</td>
+<td>
+<p>
+Enlarge the focus to the next enclosing object.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">extend</em>
+</p>
+</td>
+<td>
+<p>
+Enlarge the focus to the right, or if this is not possible, to the
+left.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">first</em>
+<em class="key">last</em>
+</p>
+</td>
+<td>
+<p>
+Reduce the focus to the first or last enclosed object.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">delete</em>
+</p>
+</td>
+<td>
+<p>
+Delete the focus. If the copy buffer is empty, silently save the
+contents of the focus there.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">copy</em>
+</p>
+</td>
+<td>
+<p> If
+the focus is more than a hole, copy its contents to the copy
+buffer. If the focus is a hole, copy the contents of the copy
+buffer into the hole.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">accept</em>
+</p>
+</td>
+<td>
+<p>
+Move the focus to the first hole on the first line that the focus
+is in, or to after the first enclosing closing parenthesis, brace
+or quote, whichever comes first, or otherwise to the end of the
+line.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">newline</em>
+</p>
+</td>
+<td>
+<p> Go
+to a new line, or if on an empty line, decrease the indentation one
+level, or otherwise do an
+<em class="key">exit</em>.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">undo</em>
+</p>
+</td>
+<td>
+<p>
+Undo the effect of the last key stroke, whatever it was (except
+<em class="key">interrupt</em>
+and
+<em class="key">exit</em>
+or a
+<em class="key">newline</em>
+that causes a visit or an exit, and
+<em class="key">undo</em>
+itself).</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">redo</em>
+</p>
+</td>
+<td>
+<p>
+Undo the effect of the last
+<em class="key">undo</em>.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">record</em>
+</p>
+</td>
+<td>
+<p>
+Start recording all keystrokes typed. If already started, stop
+recording.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">play</em>
+</p>
+</td>
+<td>
+<p>
+Play recorded keystrokes back.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">look</em>
+</p>
+</td>
+<td>
+<p>
+Redisplay screen.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">help</em>
+</p>
+</td>
+<td>
+<p>
+Display which keys are used for which operation.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">exit</em>
+</p>
+</td>
+<td>
+<p>
+Exit current how-to, or command (can't be undone).</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+
+<em class="key">interrupt</em>
+</p>
+</td>
+<td>
+<p>
+Interrupt running command (can't be undone).</p>
+</td>
+</tr>
+</table>
+
+
+
+<h3>
+Running ABC non-interactively</h3>
+
+<p> On some
+systems, you can also <a id="marker=37162" name="marker=37162"></a>
+run ABC non-interactively. In this case ABC commands and data are
+read from the standard input. You may only use normal ABC commands
+in this case: no focus moves, or changing operations, and no <code>::</code>,
+<code>==</code>, and <code>&gt;&gt;</code> commands.</p>
+
+<p class="ident"><a href="handbook.html">The ABC Programmer's Handbook</a> by Leo Geurts, Lambert Meertens, and Steven Pemberton</p>
+
+<p class="copyright">Copyright &copy; 1990, 2002, Leo Geurts, Lambert Meertens, and Steven Pemberton. All rights reserved.</p>
+
+</body>
+</html>
+

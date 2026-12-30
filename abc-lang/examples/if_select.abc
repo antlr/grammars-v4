@@ -1,0 +1,13 @@
+\ IF for a single conditional branch, and SELECT/ELSE for the
+\ multi-branch form ABC uses in place of IF/ELSE.
+HOW TO RETURN sign OF n:
+    SELECT:
+        n < 0: RETURN -1
+        n = 0: RETURN 0
+        ELSE: RETURN 1
+
+HOW TO EXECUTE demo.select:
+    PUT 0-5 IN n
+    IF n < 0:
+        WRITE "negative" /
+    WRITE sign OF n /

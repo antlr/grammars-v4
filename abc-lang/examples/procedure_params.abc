@@ -1,0 +1,10 @@
+\ A command how-to with a parameter and a keyword-template call,
+\ matching the handbook's PUSH example.
+HOW TO PUSH value ON stack:
+    PUT value IN stack[#stack+1]
+
+HOW TO EXECUTE demo.push:
+    PUT {} IN numbers
+    PUSH 10 ON numbers
+    PUSH 20 ON numbers
+    WRITE numbers /
