@@ -13,8 +13,7 @@ grammar targets, as opposed to the older period-terminated DOS/CPT dialect).
 
 ## Source
 
-[SoftVelocity](https://www.softvelocity.com/) is the current owner and
-publisher of Clarion.
+SoftVelocity is the current owner and publisher of Clarion.
 
 ## Specification
 
