@@ -126,6 +126,7 @@
 				<module>abnf</module>
 				<module>acme</module>
                 <module>action</module>
+                <module>actionscript</module>
 				<module>ada</module>
 				<module>agc</module>
 				<module>alef</module>
