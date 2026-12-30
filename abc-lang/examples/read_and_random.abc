@@ -1,0 +1,7 @@
+\ READ and SET RANDOM, two of the remaining built-in commands.
+HOW TO EXECUTE demo.io:
+    SET RANDOM 42
+    READ guess RAW
+    READ score EG 0
+    IF score > 0:
+        WRITE "score so far:", score /

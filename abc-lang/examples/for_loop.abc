@@ -1,0 +1,5 @@
+\ FOR ... IN over a list range, writing a running square table.
+HOW TO EXECUTE demo.for:
+    FOR i IN {1..10}: WRITE i, i**2 /
+    FOR word IN {"spring"; "summer"; "autumn"; "winter"}:
+        WRITE word /

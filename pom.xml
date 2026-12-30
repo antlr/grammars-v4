@@ -123,6 +123,7 @@
 			<modules>
 				<module>abb</module>
                 <module>abc</module>
+				<module>abc-lang</module>
 				<module>abnf</module>
 				<module>acme</module>
                 <module>action</module>

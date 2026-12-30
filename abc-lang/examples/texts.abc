@@ -1,0 +1,9 @@
+\ Texts, quoting, and splitting a WRITE across adjacent calls
+\ with the / line-break mark.
+HOW TO EXECUTE demo.texts:
+    PUT 'He said: "Don''t!"' IN quip
+    PUT "He said: ""Don't!""" IN quip2
+    WRITE "Yell"
+    WRITE "ow!" /
+    WRITE quip /
+    WRITE quip2 /
