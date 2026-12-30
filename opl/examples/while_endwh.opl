@@ -1,0 +1,11 @@
+REM WHILE...ENDWH loop, with the condition checked up front.
+PROC countup:
+  LOCAL a%
+  a%=10
+  WHILE a%>0
+    PRINT "A=";a%
+    a%=a%-1
+  ENDWH
+  PRINT "Finished"
+  GET
+ENDP

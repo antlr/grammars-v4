@@ -1,0 +1,16 @@
+REM GOTO and a double-colon label, plus the BREAK command inside a WHILE 1
+REM "loop forever" idiom (KEY returns 0, which counts as False, until a
+REM key is pressed).
+PROC skiptest:
+  LOCAL n%
+  n%=1
+  GOTO exit
+  PRINT "This line is skipped"
+  n%=99
+exit::
+  PRINT "n%=";n%
+  WHILE 1
+    IF KEY :BREAK :ENDIF
+  ENDWH
+  PRINT "Key was pressed"
+ENDP
