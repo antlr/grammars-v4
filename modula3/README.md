@@ -25,6 +25,14 @@ suitable for formal definition.
 
 ## Notes
 
+The `modula3.elegosoft.com` domain (both the Source and the HTML reference
+manual link above) could not be reached from the environment this grammar
+was written in — every request timed out at the TCP level — so this grammar
+was checked against the SRC-RR-52.pdf language report above instead, which
+is the primary source the elegosoft HTML page itself renders. A future
+contributor with working access to `elegosoft.com` is encouraged to confirm
+the HTML link still resolves for them.
+
 This grammar targets the syntax described in the 1989 language report, not
 any later CM3-specific extensions. Compared to `modula2pim4/` (the Modula-2
 PIM4 grammar also in this repository), this grammar covers a distinct,

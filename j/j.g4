@@ -56,7 +56,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //    (e.g. "(+/ % #)") uniformly, without trying to tell them apart.
 //
 // References:
-//  - https://www.jsoftware.com/help/dictionary/contents.html (J Vocabulary)
+//  - https://www.jsoftware.com/help/dictionary/vocabul.htm (J Vocabulary)
 //  - https://code.jsoftware.com/wiki/NuVoc
 //  - https://www.jsoftware.com/help/jforc/contents.htm (J for C Programmers)
 

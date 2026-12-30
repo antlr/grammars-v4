@@ -17,6 +17,15 @@ shell command language with a large set of its own extensions.
 
 ## Notes
 
+The `gnu.org` domain (both the Source link and the GNU Bash Reference
+Manual link above) could not be reached from the environment this grammar
+was written in — every request timed out at the TCP level, the same
+behavior noted in `sed/README.md` and `modula3/README.md` for the same
+domain — so this grammar was checked against the POSIX Shell Command
+Language reference above instead, which the GNU manual is a superset of.
+A future contributor with working access to `gnu.org` is encouraged to
+confirm the Bash-specific manual link still resolves for them.
+
 Full Bash parsing is notoriously context-sensitive (word splitting, quote
 removal, parameter/command/arithmetic expansion, and here-document bodies
 all interact with each other and with runtime shell state), so this grammar
