@@ -63,6 +63,33 @@ repository templates and tool options, and generates drivers in a temporary
 test directory. Do not assume a manual `gen -t CSharp` invocation uses those
 same templates.
 
+## Test parse-tree structure
+
+Do not add expected `.tree` files for every input merely to test that a
+grammar parses. Whole parse trees are usually too large to review for a
+specific structural property. They also require remastering after unrelated
+grammar edits, such as renaming a rule. Use parse success and `.errors`
+baselines for general input coverage, and add a focused tree assertion when a
+particular shape matters.
+
+Two useful ways to test that shape are:
+
+- Keep a realistic, complete input file and add a sidecar `<input>.trq`
+  XQuery assertion. Select the relevant subtree and check only the nodes and
+  relationships that matter. This is useful for operator precedence,
+  associativity, and cases where the same tokens could form different
+  constructs. See `csharp/v15/examples/RoslynNodeKinds.cs.trq`.
+- Add a small input containing just the construct under test, and configure a
+  dedicated `<test>` in `desc.xml` with an `<entry-point>` for that parser
+  rule. For expression tests, the entry point can be `expression`; there is
+  no need to add an EOF-terminated auxiliary rule solely for the test. Add
+  sidecar `.trq` assertions when the expected grouping matters. See
+  `pl1/pli-2000/desc.xml` and `pl1/pli-2000/examples/expressions/`.
+
+The generated C# `test.sh` runs a sidecar `<input>.trq` through
+`dotnet trash parse` and `dotnet trash xquery`. Return an empty string when
+the assertion passes and a short diagnostic when it fails.
+
 ## Maven tests
 
 Some grammar directories also have a `pom.xml` for the older Java-based
