@@ -469,6 +469,7 @@
 				<module>scotty</module>
 				<module>scss</module>
 				<module>sdl</module>
+				<module>sed</module>
 				<module>self</module>
 				<module>semver</module>
 				<module>setl</module>
