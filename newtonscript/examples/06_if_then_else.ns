@@ -1,0 +1,12 @@
+// if / then / else, including nesting and compound bodies.
+local x := 7;
+
+if x > 10 then
+    print("big")
+else if x > 5 then
+    begin
+        print("medium");
+        print(x);
+    end
+else
+    print("small");

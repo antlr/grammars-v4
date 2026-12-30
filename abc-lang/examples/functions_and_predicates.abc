@@ -1,0 +1,14 @@
+\ Predicate how-tos (HOW TO REPORT), dyadic (two parameter) form,
+\ using a quantifier test over the items of a list.
+HOW TO REPORT a subset b:
+    REPORT EACH x IN a HAS x in b
+
+HOW TO RETURN a plus b:
+    RETURN a+b
+
+HOW TO EXECUTE demo.predicate:
+    PUT {1; 2} IN small
+    PUT {1; 2; 3; 4} IN big
+    IF small subset big:
+        WRITE "small is a subset of big" /
+    WRITE small plus big /

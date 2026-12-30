@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<TITLE>The ZPL Module</TITLE>
+<META NAME="description" CONTENT="The ZPL Module">
+<META NAME="keywords" CONTENT="paper">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="paper.css">
+</HEAD>
+<BODY LANG="EN">
+ <A NAME="tex2html1640" HREF="node96.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="/pub/icons/latex2html/next_motif.gif"></A> <A NAME="tex2html1638" HREF="node94.html"><IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="/pub/icons/latex2html/up_motif.gif"></A> <A NAME="tex2html1632" HREF="node94.html"><IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="/pub/icons/latex2html/previous_motif.gif"></A> <A NAME="tex2html1642" HREF="node1.html"><IMG WIDTH=65 HEIGHT=24 ALIGN=BOTTOM ALT="contents" SRC="/pub/icons/latex2html/contents_motif.gif"></A> <A NAME="tex2html1643" HREF="node102.html"><IMG WIDTH=43 HEIGHT=24 ALIGN=BOTTOM ALT="index" SRC="/pub/icons/latex2html/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME="tex2html1641" HREF="node96.html">External Procedures</A>
+<B>Up:</B> <A NAME="tex2html1639" HREF="node94.html">Program Structure</A>
+<B> Previous:</B> <A NAME="tex2html1633" HREF="node94.html">Program Structure</A>
+<BR> <P>
+<H2><A NAME="SECTION00091000000000000000">The ZPL Module</A></H2>
+<P>
+<A NAME="secZPLmodule">&#160;</A>
+<P>
+The ZPL compiler does not currently support separate compilation, so all
+ZPL code must reside in a single file (files may be included using the
+C pre-processor--see Section&nbsp;<A HREF="node98.html#seccompiler">9.1</A>), but the compiler sees
+a single source file).  The ZPL source file has the following syntax.
+<P>
+<PRE><TT> 
+		 <TT>program</TT> 		 <EM>Identifier</EM> 		<TT>;</TT>
+<P>
+		 <EM>Declarations</EM>
+<P>
+		 <EM>Procedures</EM>
+<P>
+</TT></PRE>
+The program's name, <EM>Identifier</EM>, must be a legal ZPL identifier (see
+Section&nbsp;<A HREF="node8.html#secidentifier">2.4.1</A>).  <EM>Declarations</EM> represents the set of
+globally defined config variables, constants, types and variables, as well
+as the program's directions and regions, which can only be defined at the
+global level.  <EM>Declarations</EM> consist of any number of the following
+items in any order, where curly braces indicate an item that may be repeated
+zero or more times.
+<P>
+<PRE><TT> 1231T<T>config var</TT>12&#175;{E<M>Identifier</EM>T<T>:</TT>E<M>List</EM>T<T>config var</TT> 				 <EM>Identifier</EM>		 <TT>:</TT> 		 <EM>Type</EM> <TT>=</TT> 
+		       <EM>Expression</EM><TT>;</TT>
+<P>
+		                  		 {<EM>Identifier</EM>				<TT>:</TT> 		 <EM>Type</EM> 
+		       <TT>=</TT> <EM>Expression</EM><TT>;</TT>}
+<P>
+		 <TT>constant</TT>   				 <EM>Identifier</EM>		 <TT>:</TT> 		 <EM>SequentialType</EM> <TT>=</TT>
+		       <EM>Expression</EM><TT>;</TT>
+<P>
+		                  		 {<EM>Identifier</EM>				 <TT>:</TT> 		 <EM>Type</EM> 
+		       <TT>=</TT> <EM>Expression</EM><TT>;</TT>}
+<P>
+		 <TT>type</TT>       				 <EM>Identifier</EM>				 <TT>=</TT> <EM>Type</EM><TT>;</TT>
+<P>
+		                  		 {<EM>Identifier</EM>						 <TT>=</TT> 
+		       <EM>Type</EM><TT>;</TT>}
+<P>
+		 <TT>direction</TT>  				 <EM>Identifier</EM>				 <TT>= [</TT><EM>Vector</EM><TT>];</TT>
+<P>
+		                  		 {<EM>Identifier</EM>						<TT>= [</TT><EM>Vector</EM><TT>];</TT>}
+<P>
+		 <TT>region</TT>     				<EM>Identifier</EM>				<TT>= [</TT><EM>DimensionList</EM><TT>];</TT>
+<P>
+		                  		 {<EM>Identifier</EM>						<TT>= [</TT><EM>DimensionList</EM><TT>];</TT>}
+<P>
+		 <TT>var</TT>        				 <EM>IdentifierList</EM><TT>:</TT> 						 <EM>Type</EM><TT>;</TT>
+<P>
+		                  		 {<EM>IdentifierList</EM><TT>:</TT> 								
+		    <EM>Type</EM><TT>;</TT>}
+<P>
+</TT></PRE>
+<EM>Procedures</EM> represent procedure declarations and procedure prototypes.
+The general form of a procedure body is shown below.  A procedure prototype
+consists of just the <EM>ProcedureHeader</EM>.
+<P>
+<PRE><TT> 
+		 <TT>procedure</TT> 				 <EM>Identifier</EM> <TT>(</TT> 
+		    {
+		      {<TT>var</TT>}
+		      <EM>IdentifierList</EM><TT>:</TT> 
+		      <EM>Type</EM>}<TT>)</TT>
+	            {<TT>:</TT> <EM>Type</EM> }<TT>;</TT>
+<P>
+		 <EM>LocalVars</EM>
+<P>
+		 <EM>Statement</EM>
+<P>
+</TT></PRE>
+The local variables (<EM>LocalVars</EM>) of a procedure have the same
+form as the global variable declarations shown above, and the body is
+simply a ZPL statement (typically a compound statement using the <TT>
+begin</TT> and <TT>end</TT> construct).  Note that only variables can be
+defined local to a procedure.  Constants, tyes, directions, or regions
+definitions are not allowed to be defined local to a procedure.
+<P>
+One procedure must have the same name as the program name.  This procedure
+is the program's entry point.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Kay Nettle <BR>
+Fri Feb 21 21:14:29 CST 1997</I>
+</ADDRESS>
+</BODY>
+</HTML>

@@ -123,14 +123,17 @@
 			<modules>
 				<module>abb</module>
                 <module>abc</module>
+				<module>abc-lang</module>
 				<module>abnf</module>
 				<module>acme</module>
                 <module>action</module>
+                <module>actionscript</module>
 				<module>ada</module>
 				<module>agc</module>
 				<module>alef</module>
                 <module>alf</module>
 				<module>algol60</module>
+				<module>algol68</module>
 				<module>alloy</module>
 				<module>alm</module>
 				<module>alpaca</module>
@@ -142,6 +145,8 @@
 				<module>antlr</module>
 				<module>apex</module>
                 <module>apl</module>
+				<module>aplus</module>
+                <module>applescript</module>
 				<module>apt</module>
 				<module>aql</module>
                 <module>arden</module>
@@ -157,6 +162,7 @@
                 <module>autocode</module>
 				<module>awk</module>
 				<module>b</module>
+				<module>bash</module>
 				<module>basic</module>
 				<module>bcl</module>
 				<module>bcpl</module>
@@ -182,10 +188,13 @@
 				<module>cerbac</module>
                 <module>chip8</module>
                 <module>chip8octo</module>
+				<module>claire</module>
+				<module>clarion</module>
 				<module>clean</module>
 				<module>clazz</module>
 				<module>clf</module>
 				<module>clif</module>
+				<!-- <module>clipper</module> -->
 				<module>clojure</module>
 				<module>clu</module>
 				<module>cmake</module>
@@ -193,6 +202,9 @@
 				<module>coc</module>
 				<module>coff</module>
 				<module>codeql</module>
+				<module>coldfusion</module>
+				<module>comal</module>
+				<module>common-lisp</module>
 				<module>cookie</module>
 				<module>coral66</module>
 				<module>corundum</module>
@@ -220,6 +232,7 @@
 				<module>datalog</module>
 				<module>dcm</module>
 				<module>dds</module>
+				<module>delphi</module>
 				<module>dice</module>
 				<module>dif</module>
 				<module>doiurl</module>
@@ -238,6 +251,7 @@
 				<module>esolang</module>
 				<module>euclid</module>
 				<module>euler</module>
+				<module>euphoria</module>
 				<module>evm-bytecode</module>
 				<module>falcon</module>
                 <module>fantom</module>
@@ -247,9 +261,12 @@
 				<module>flatbuffers</module>
 				<module>flowmatic</module>
 				<module>focal</module>
+				<module>forth</module>
 				<module>fol</module>
 				<module>fortran</module>
+				<module>fp</module>
 				<module>fusion-tables</module>
+				<module>gambas</module>
 				<module>gamegenie</module>
 				<module>gdscript</module>
 				<module>gedcom</module>
@@ -287,6 +304,7 @@
 				<module>inf</module>
 				<module>informix</module>
 				<module>infosapient</module>
+				<module>intercal</module>
 				<module>ipl</module>
 				<module>iri</module>
 				<module>iso8601</module>
@@ -294,6 +312,7 @@
 				<module>itn</module>
 				<module>iupac-inorganic</module>
                 <module>ixml</module>
+				<module>j</module>
 				<module>jam</module>
 				<module>janus</module>
 				<module>java</module>
@@ -305,6 +324,7 @@
 				<module>jpa</module>
 				<module>json</module>
 				<module>json5</module>
+				<module>k</module>
 				<module>karel</module>
 				<module>kirikiri-tjs</module>
 				<module>koka</module>
@@ -312,6 +332,7 @@
 				<module>kql</module>
 				<module>kuka</module>
 				<module>kquery</module>
+				<module>ksh</module>
 				<module>l</module>
 				<module>lambda</module>
 				<module>langium</module>
@@ -342,6 +363,7 @@
 				<module>mckeeman-form</module>
 				<module>mdx</module>
 				<module>memcached_protocol</module>
+				<module>mercury</module>
 				<module>mesa</module>
 				<module>mermaid</module>
 				<module>metamath</module>
@@ -352,6 +374,7 @@
                 <module>mizar</module>
 				<module>modelica</module>
 				<module>modula2pim4</module>
+				<module>modula3</module>
 				<module>molecule</module>
 				<module>moo</module>
 				<module>morsecode</module>
@@ -361,18 +384,22 @@
 				<module>mumps</module>
 				<module>muparser</module>
 				<module>natural</module>
+				<module>newtonscript</module>
 				<module>newick</module>
 				<module>nock</module>
 				<module>obj</module>
 				<module>oberon</module>
+				<module>ocaml</module>
 				<module>occam</module>
 				<module>ocl</module>
                 <module>odin</module>
+                <module>opl</module>
                 <module>orc</module>
 				<!-- <module>objc</module> -->
 				<module>oncrpc</module>
                 <module>otc</module>
 				<module>orwell</module>
+				<module>oz</module>
 				<module>p</module>
 				<module>parkingsign</module>
 				<module>pascal</module>
@@ -383,6 +410,7 @@
 				<module>pdn</module>
 				<module>pe</module>
 				<module>peoplecode</module>
+				<module>perl</module>
 				<module>pest</module>
 				<module>pf</module>
 				<module>pegen</module>
@@ -391,7 +419,7 @@
 				<module>php</module>
 				<module>pii</module>
 				<module>pilot</module>
-				<!-- <module>pike</module> -->
+				<module>pike</module>
 				<module>plantUML</module>
                 <module>plexil</module>
                 <module>plm</module>
@@ -405,6 +433,7 @@
                 <module>pluscal</module>
 				<module>ply</module>
 				<module>pmmn</module>
+				<module>pop1</module>
 				<module>pop2</module>
 				<module>pop11</module>
 				<module>postalcode</module>
@@ -430,6 +459,7 @@
 				<module>rattle</module>
 				<module>rcs</module>
                 <module>reaper</module>
+				<module>rebol</module>
 				<module>recfile</module>
 				<module>redcode</module>
 				<module>refal</module>
@@ -446,18 +476,23 @@
 				<module>romannumerals</module>
 				<module>ron</module>
 				<module>rpg3</module>
+				<module>rpl</module>
 				<module>rpn</module>
 				<module>ruby</module>
 				<module>ruleworks</module>
 				<module>rust</module>
+                <module>s-lang-bell-labs</module>
                 <module>sapf</module>
                 <module>sasl</module>
+                <module>sather</module>
                 <module>scad</module>
                 <module>scala/scala2</module>
 				<module>scala/scala3</module>
+				<module>scheme</module>
 				<module>scotty</module>
 				<module>scss</module>
 				<module>sdl</module>
+				<module>sed</module>
 				<module>self</module>
 				<module>semver</module>
 				<module>setl</module>
@@ -469,6 +504,7 @@
 				<module>sieve</module>
                 <module>simscript</module>
                 <module>simula</module>
+                <module>slang</module>
                 <module>small</module>
 				<module>smalltalk</module>
 				<module>smiles</module>
@@ -540,6 +576,7 @@
 				<module>vaxscan</module>
 				<module>vb6</module>
 				<module>vba</module>
+				<module>vbscript</module>
 				<module>velocity</module>
 				<module>verilog</module>
 				<module>vhdl/vhdl</module>
@@ -551,6 +588,7 @@
 				<module>wkt</module>
 				<module>wkt-crs-v1</module>
 				<module>wln</module>
+				<module>wolfram</module>
 				<module>wren</module>
 				<module>xml</module>
 				<module>xpath/xpath1</module>
@@ -565,6 +603,7 @@
 				<module>zig</module>
 				<module>zil</module>
 				<module>zone</module>
+				<module>zpl</module>
 				<module>xquery/xquery4</module>
 			</modules>
 		</profile>

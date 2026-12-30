@@ -1,0 +1,12 @@
+REM INPUT, PRINT with comma/semicolon separators, GLOBAL declarations are
+REM not needed here, but LOCAL with a floating-point and a string variable are.
+PROC exch:
+  LOCAL pounds,rate
+  AT 1,4
+  PRINT "How many Pounds Sterling?",
+  INPUT pounds
+  PRINT "Exchange rate (DM to 1 pound)?",
+  INPUT rate
+  PRINT "=",pounds*rate,"Deutschmarks"
+  GET
+ENDP

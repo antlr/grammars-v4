@@ -1,0 +1,19 @@
+// Prototype-based inheritance via the _proto slot.
+animalProto := {
+    sound: "...",
+    speak: func() begin
+        print(sound);
+    end
+};
+
+dogProto := {
+    _proto: animalProto,
+    sound: "Woof"
+};
+
+fido := {
+    _proto: dogProto,
+    name: "Fido"
+};
+
+fido:speak();

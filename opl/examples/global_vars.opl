@@ -1,0 +1,14 @@
+REM GLOBAL variables, shared between a procedure and the one it calls.
+PROC start:
+  GLOBAL varone,vartwo
+  varone=2.5
+  vartwo=2
+  op:
+  PRINT varone,vartwo
+  GET
+ENDP
+
+PROC op:
+  varone=varone*2
+  vartwo=vartwo*4
+ENDP

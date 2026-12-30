@@ -1,0 +1,6 @@
+" Qualified names, symbol constants, the Null, and a system name.
+q1_.xw1
+q2_w2.r2a
+sym_`label
+nothing_()
+sysinfo_argv

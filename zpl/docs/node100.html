@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<TITLE>ZPL Syntax</TITLE>
+<META NAME="description" CONTENT="ZPL Syntax">
+<META NAME="keywords" CONTENT="paper">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="paper.css">
+</HEAD>
+<BODY LANG="EN">
+ <A NAME="tex2html1698" HREF="node101.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="/pub/icons/latex2html/next_motif.gif"></A> <A NAME="tex2html1696" HREF="paper.html"><IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="/pub/icons/latex2html/up_motif.gif"></A> <A NAME="tex2html1690" HREF="node99.html"><IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="/pub/icons/latex2html/previous_motif.gif"></A> <A NAME="tex2html1700" HREF="node1.html"><IMG WIDTH=65 HEIGHT=24 ALIGN=BOTTOM ALT="contents" SRC="/pub/icons/latex2html/contents_motif.gif"></A> <A NAME="tex2html1701" HREF="node102.html"><IMG WIDTH=43 HEIGHT=24 ALIGN=BOTTOM ALT="index" SRC="/pub/icons/latex2html/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME="tex2html1699" HREF="node101.html">Standard Context</A>
+<B>Up:</B> <A NAME="tex2html1697" HREF="paper.html">ZPL Language Reference Manual </A>
+<B> Previous:</B> <A NAME="tex2html1691" HREF="node99.html">Runtime Flags</A>
+<BR> <P>
+<H1><A NAME="SECTION000110000000000000000">ZPL Syntax</A></H1>
+<P>
+<PRE>Key:    {  foo  }   foo may be repeated one (1) or more times
+        {{ foo }}   foo may be omitted
+        foo-LIST    stands for a comma-separated list of one or more foo's.
+        foo-ID      is an identifier (ID) that is semantically a foo.
+        Note that &quot;[&quot; and &quot;]&quot; are literals.
+
+
+PROGRAM:        program ID;    { DEFINITION }
+
+DEFINITION:     direction      { ID = [ INTEGER-LIST ]; }
+        |       type           { ID = TYPE; }
+        |       region         { ID = REGION; }
+        |       var            { ID-LIST : TYPE; }
+        |       config var     { ID-LIST : TYPE = INIT; }
+        |       constant       { ID-LIST : TYPE = INIT; }
+        |       prototype ID ( {{ FORMALS }} ) {{ : TYPE }} ;   -- procedure prototype
+        |       procedure ID ( {{ FORMALS }} ) {{ : TYPE }} ;
+                        {{ var { ID-LIST : TYPE; }  }}          -- local vars
+                        STMT
+
+TYPE:           integer        |       unsigned integer
+        |       char           |       unsigned char
+        |       shortint       |       unsigned shortint
+        |       longint        |       unsigned longint
+        |       float
+        |       double
+        |       TYPE-ID
+        |       ( ID-LIST )                                     -- enumerated type
+        |       array [ DIMENSION-LIST ] of TYPE                -- indexed array
+        |       record { ID-LIST : TYPE; } end                  -- record
+        |       [ REGION ]  TYPE                                -- parallel array
+        |       [ integer ] TYPE                                -- rank-defined array 
+
+
+DIMENSION:      EXPR .. EXPR
+        |       EXPR                                            -- allows [1, 1..M]
+
+INIT:           EXPR
+        |       [ INIT-LIST ]
+
+REGION-SPEC:    [ REGION ]
+        |       [ {{ REGION }} with    VARIABLE-ID ]
+        |       [ {{ REGION }} without VARIABLE-ID ]
+
+REGION:         REGION-ID
+        |       [ DIMENSION-LIST ]
+        |       REGION at DIRECTION-ID
+        |       DIRECTION-ID of REGION
+        |       DIRECTION-ID in REGION
+
+FORMALS:        -- a semicolon-separated list of one (1) or more FORMAL's
+FORMAL:         {{ var }}  ID-LIST : TYPE
+
+UN_OP:          one of: + - ~ !
+BIN_OP:         one of: + - * / % &lt; &lt;= &gt; &gt;= = != &amp; | ^ 
+ASSIGN_OP:      one of: := += -= *= /= %= 
+SCAN_OP:        one of: +&gt;&gt; *&gt;&gt; min&gt;&gt; max&gt;&gt; &amp;&gt;&gt; |&gt;&gt;
+REDUCE_OP:      one of: +&lt;&lt; *&lt;&lt; min&lt;&lt; max&lt;&lt; &amp;&lt;&lt; |&lt;&lt;
+
+PRIMARY:        VARIABLE-ID
+        |       INTEGER-CONSTANT
+        |       REAL-CONSTANT
+        |       CHARACTER-CONSTANT                              -- e.g. 'c'
+        |       { STRING-CONSTANT }                             -- strings concatenated
+        |       ( EXPR )
+        |       PROCEDURE-ID ( {{ EXPR-LIST }} )                -- procedure call
+        |       PRIMARY [ EXPR-LIST ]                           -- indexed array
+        |       PRIMARY @ DIRECTION-ID                          -- At operator
+
+EXPR:           PRIMARY
+        |       UN_OP     EXPR
+        |       EXPR      BIN_OP    EXPR
+        |       SCAN_OP   {{ [ INTEGER-LIST ] }} EXPR           -- []'s are for partial scans
+
+        |       REDUCE_OP {{ [ INTEGER-LIST ] }} EXPR           -- scans and reduces
+
+STMT:           REGION-SPEC  STMT                               -- region specification
+        |       begin {STMT} end;
+        |       PRIMARY ASSIGN_OP EXPR;
+        |       PROCEDURE-ID ( {{ EXPR-LIST }} );               -- procedure call
+        |       if    EXPR then {STMT} {{ { elsif EXPR then {STMT} } }}
+                                       {{ else              {STMT} }}  end;
+        |       while EXPR do {STMT} end;
+        |       repeat {STMT} until EXPR;
+        |       for ID := EXPR to     EXPR {{ by EXPR }} do {STMT} end;
+        |       for ID := EXPR downto EXPR {{ by EXPR }} do {STMT} end;
+        |       exit;                                           -- exit block
+        |       continue;                                       -- go to next loop iteration
+        |       halt;                                           -- stop program
+        |       return {{ EXPR }} ;
+        |       ;                                               -- null statement
+        |       wrap    ID-LIST;
+        |       reflect ID-LIST;
+        |       read    (   EXPR-LIST   );
+        |       write   (   EXPR-LIST   );
+        |       writeln ( {{EXPR-LIST}} );
+
+There are a few white lies to make this more readable: an extraneous comma is ignored at the end of INIT 
+lists and enumerated type lists; enumerated type ID's may be given a value, e.g. &quot;(R=2,G=4,B=8)&quot;; and &quot;+4&quot; 
+is a legal integer when defining directions or specifying which dimensions to scan/reduce.</PRE>
+<BR> <HR>
+<P><ADDRESS>
+<I>Kay Nettle <BR>
+Fri Feb 21 21:14:29 CST 1997</I>
+</ADDRESS>
+</BODY>
+</HTML>

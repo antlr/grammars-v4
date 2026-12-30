@@ -1,0 +1,18 @@
+-- A basic bounded loop using the "while!" iterator-call idiom to end
+-- the loop, and "break!" for an early exit.
+class LOOPER is
+
+   count_to(n: INT): INT is
+      i: INT;
+      i := 0;
+      loop
+         i := i + 1;
+         if i > n then
+            break!;
+         end;
+         while!(i < n);
+      end;
+      return i;
+   end;
+
+end;

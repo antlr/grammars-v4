@@ -1,0 +1,16 @@
+comment A more involved program combining a function definition, the
+member-search idiom, conditionals, iteration, built-in list functions,
+assignment, comments and a list-literal result;
+
+function member lambda x y
+comment Is x a member of list y;
+define
+     y atom then *0 end
+     y hd x equal then *1 end
+     y tl -> y repeat
+up
+
+a b cons -> mylist
+mylist hd x equal then
+     << a, b >> -> result
+end

@@ -1,0 +1,4 @@
+" Simple variable assignment, including a strand (vector) literal.
+x_5
+name_10 20 30
+pi_3.14159

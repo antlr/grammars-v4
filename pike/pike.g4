@@ -116,7 +116,8 @@ block
     ;
 
 statement
-    : expression2 ';'
+    : variables
+    | expression2 ';'
     | cond
     | while_stmt
     | do_while_stmt
@@ -133,7 +134,7 @@ statement
     ;
 
 cond
-    : 'if' statement ('else' statement)?
+    : 'if' '(' expression ')' statement ('else' statement)?
     ;
 
 while_stmt
@@ -145,7 +146,7 @@ return_stmt
     ;
 
 do_while_stmt
-    : 'do' statement while_stmt '(' expression ')' ';'
+    : 'do' statement 'while' '(' expression ')' ';'
     ;
 
 for_stmt
@@ -263,6 +264,7 @@ sscanf
 lvalue
     : 'lambda' expression6
     | type_ identifier
+    | expression6
     ;
 
 lambda
@@ -274,15 +276,15 @@ constant_identifier
     ;
 
 array
-    : '({' expression_list '})'
+    : '(' '{' expression_list '}' ')'
     ;
 
 multiset
-    : '(<' expression_list '>)'
+    : '(' '<' expression_list '>' ')'
     ;
 
 mapping
-    : '([' (expression ':' expression (',' expression ':' expression)*)? ','? '])'
+    : '(' '[' (expression ':' expression (',' expression ':' expression)*)? ','? ']' ')'
     ;
 
 program_specifier
@@ -323,6 +325,7 @@ type__
     | (ARRAYTYPE ('(' type_ ')')?)
     | (MULTISETTYPE ('(' type_ ')')?)
     | (FUNCTIONTYPE function_type?)
+    | VOIDTYPE
     ;
 
 function_type
@@ -367,6 +370,10 @@ MULTISETTYPE
 
 FUNCTIONTYPE
     : 'function'
+    ;
+
+VOIDTYPE
+    : 'void'
     ;
 
 IDENTIFIER

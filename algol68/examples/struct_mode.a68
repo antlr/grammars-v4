@@ -1,0 +1,10 @@
+comment
+    A struct mode groups several fields together; a field is read with
+    the "OF" selector, e.g. "name OF p".
+comment
+begin
+    mode point = struct (int x, int y);
+    int px := 1;
+    int py := 2;
+    print((px, py, newline))
+end

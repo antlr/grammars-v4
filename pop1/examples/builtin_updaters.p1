@@ -1,0 +1,4 @@
+comment tohd and totl are the updaters of hd and tl -- SETCAR/SETCDR;
+x y cons -> z
+a z tohd
+b z totl

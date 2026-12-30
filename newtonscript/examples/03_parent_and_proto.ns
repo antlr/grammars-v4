@@ -1,0 +1,14 @@
+// Both _proto (shared behavior) and _parent (ownership/containment).
+baseView := {
+    viewSetupFormScript: func() begin
+        :Notify(kNotifyAlert, "Base", "setting up");
+    end
+};
+
+childView := {
+    _proto: baseView,
+    _parent: nil,
+    viewBounds: {left: 0, top: 0, right: 100, bottom: 50}
+};
+
+childView:viewSetupFormScript();

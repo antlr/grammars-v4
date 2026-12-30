@@ -1,0 +1,3 @@
+\ The traditional first program: print a greeting.
+HOW TO EXECUTE hello:
+    WRITE "Hello, world!" /

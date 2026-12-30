@@ -1,0 +1,21 @@
+// Arithmetic, relational, boolean, string, shift, and path-expression operators.
+local arr := ["zero", "one", "two"];
+local pathExpr := 1;
+print(arr.(pathExpr));
+
+local myFrame := {name: "Fred", height: 6.0, weight: 150};
+local heightPath := 'height;
+print(myFrame.(heightPath));
+
+local a := 5;
+local b := -2;
+local c := (a + b) * 3 - 1 / 2 div 4 mod 3;
+local flag := (a > b) and (not (a = b)) or (a <> b);
+local s := "foo" & 17;
+local s2 := "happy" && "days";
+local shifted := 1 << 4 >> 1;
+print(c);
+print(flag);
+print(s);
+print(s2);
+print(shifted);

@@ -1,0 +1,15 @@
+REM Parameters passed in brackets after the colon, and RETURN with a
+REM value-returning procedure name ("tax3:") whose suffix fixes its type.
+PROC price3:
+  LOCAL x,r
+  PRINT "ENTER PRICE",
+  INPUT x
+  PRINT "ENTER TAX RATE",
+  INPUT r
+  PRINT "PRICE INCLUDING TAX =",tax3:(x,r)
+  GET
+ENDP
+
+PROC tax3:(p1,p2)
+  RETURN p1+p2
+ENDP

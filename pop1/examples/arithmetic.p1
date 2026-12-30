@@ -1,0 +1,3 @@
+comment + and - are the two built-in arithmetic primitives from COWSEL/POP-1;
+x y + -> sum
+sum y - -> difference

@@ -1,0 +1,1 @@
+<< IF DUP 0 == THEN DROP 1 END >>

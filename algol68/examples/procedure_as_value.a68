@@ -1,0 +1,13 @@
+comment
+    A procedure mode variable: procedures are ordinary first-class values
+    in ALGOL 68, so "proc (int) int" can be used exactly like any other
+    mode when declaring a variable.
+comment
+begin
+    proc (int) int sq = (int n) int: n * n;
+    proc (int) int cube = (int n) int: n * n * n;
+    proc (int) int chosen;
+    bool wantCube := true;
+    chosen := if wantCube then cube else sq fi;
+    print((chosen(4), newline))
+end

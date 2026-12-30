@@ -1,0 +1,11 @@
+REM LOCAL declaration with an integer-suffixed name, and a DO...UNTIL loop.
+PROC countdn:
+  LOCAL a%
+  a%=10
+  DO
+    PRINT "A=";a%
+    a%=a%-1
+  UNTIL a%=0
+  PRINT "Finished"
+  GET
+ENDP

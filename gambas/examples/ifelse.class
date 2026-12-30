@@ -1,0 +1,23 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim iScore As Integer
+
+  iScore = 75
+
+  If iScore >= 90 Then
+    Print "A"
+  Else If iScore >= 80 Then
+    Print "B"
+  Else If iScore >= 70 Then
+    Print "C"
+  Else
+    Print "F"
+  End If
+
+  If iScore > 50 Then Print "Pass" Else Print "Fail"
+
+  If iScore = 75 Then Print "Exactly 75"
+
+End

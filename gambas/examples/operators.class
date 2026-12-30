@@ -1,0 +1,32 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim a As Integer
+  Dim b As Integer
+  Dim fValue As Float
+  Dim sText As String
+  Dim bFlag As Boolean
+
+  a = 10
+  b = 3
+
+  fValue = a + b - 1
+  fValue = a * b / 2
+  fValue = a \ b
+  fValue = a Mod b
+  fValue = a ^ 2
+
+  bFlag = (a > b) And (b > 0)
+  bFlag = (a = b) Or Not (a <> b)
+
+  sText = "foo" & "bar"
+
+  a += 1
+  a -= 1
+  a *= 2
+  a /= 2
+
+  Print fValue, bFlag, sText, a
+
+End

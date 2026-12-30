@@ -1,0 +1,11 @@
+-- Routines annotated with pre- and post-condition expressions.
+class SAFE_DIV is
+
+   divide(a: INT, b: INT): INT
+      pre b /= 0
+      post result >= 0 or result < 0
+   is
+      return a / b;
+   end;
+
+end;

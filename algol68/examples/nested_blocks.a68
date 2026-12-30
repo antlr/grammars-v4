@@ -1,0 +1,8 @@
+begin
+    int outer := 1;
+    begin
+        int inner := 2;
+        outer := outer + inner
+    end;
+    print((outer, newline))
+end

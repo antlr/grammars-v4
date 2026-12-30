@@ -1,0 +1,9 @@
+" A "case" control statement selecting among several values. Character
+" constants use single quotes in this grammar (see aplus.g4 header
+" comment: double quote is reserved for comments).
+a_1
+x_case(a){
+	0;'The case is 0';
+	1;'The case is 1';
+	'The default case'
+}

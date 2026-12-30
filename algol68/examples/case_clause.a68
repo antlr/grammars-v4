@@ -1,0 +1,14 @@
+begin
+    int day := 3;
+    string name;
+    case day in
+        name := "Monday",
+        name := "Tuesday",
+        name := "Wednesday",
+        name := "Thursday",
+        name := "Friday"
+    out
+        name := "Weekend"
+    esac;
+    print((name, newline))
+end

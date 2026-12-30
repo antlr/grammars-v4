@@ -1,0 +1,8 @@
+\ Compound data: a table (dictionary), keyed selection, and the
+\ keys operator, which is iterated with FOR ... IN.
+HOW TO EXECUTE demo.tables:
+    PUT {["Jan"]: 1; ["Feb"]: 2; ["Mar"]: 3} IN month.number
+    FOR k IN keys month.number: WRITE k, ":", month.number[k] /
+    IF "Feb" in keys month.number:
+        PUT month.number["Feb"] IN feb.index
+    DELETE month.number["Mar"]

@@ -1,0 +1,13 @@
+REM Multiple procedures in one module, and calling one procedure from another.
+PROC one:
+  PRINT "Start"
+  PAUSE 40
+  two:
+  PRINT "Finished"
+  PAUSE 40
+ENDP
+
+PROC two:
+  PRINT "Doing..."
+  PAUSE 40
+ENDP

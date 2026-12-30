@@ -1,0 +1,30 @@
+' Gambas class file
+
+Inherits Object
+
+Private _iValue As Integer
+Public Const MaxValue As Integer = 100
+
+Public Sub _new(iInitial As Integer)
+
+  _iValue = iInitial
+
+End
+
+Public Function GetValue() As Integer
+
+  Return _iValue
+
+End
+
+Public Sub SetValue(iNew As Integer)
+
+  If iNew > MaxValue Then
+    _iValue = MaxValue
+  Else
+    _iValue = iNew
+  End If
+
+End
+
+Property Read Value As Integer

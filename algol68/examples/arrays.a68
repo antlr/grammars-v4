@@ -1,0 +1,9 @@
+begin
+    [1:5] int a;
+    int i;
+    for i from 1 to 5 do
+        a[i] := i * i
+    od;
+    flex [1:0] int growable;
+    print((a[3], newline))
+end

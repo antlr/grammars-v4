@@ -1,0 +1,5 @@
+" Monadic and dyadic use of scalar primitives; right-to-left execution.
+a_2+3*4
+b_-a
+c_~5
+d_a%b

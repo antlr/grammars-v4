@@ -1,0 +1,7 @@
+MAIN
+DEFINE custname CHAR(20)
+DEFINE custid INTEGER
+LET custid = 1
+SELECT cname INTO custname FROM customer WHERE custid = custid
+DISPLAY custname
+END MAIN
