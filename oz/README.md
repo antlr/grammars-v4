@@ -19,9 +19,8 @@ at [mozart2.org/documentation/](http://mozart2.org/documentation/))
 [Tutorial of Oz](http://mozart2.org/mozart-v1/doc-1.4.0/tutorial/index.html),
 part of the Mozart 1.4.0 documentation set, is the primary reference used
 for this grammar. The broader conceptual reference for the language is
-["Concepts, Techniques, and Models of Computer Programming"](http://www.info.ucl.ac.be/~pvr/book.html)
-by Peter Van Roy and Seif Haridi, the textbook written around Oz and the
-Mozart system.
+"Concepts, Techniques, and Models of Computer Programming" by Peter Van Roy
+and Seif Haridi, the textbook written around Oz and the Mozart system.
 
 ## Notes
 
