@@ -1,0 +1,3 @@
+comment Rod Burstall's REVPOL item-macro surface syntax for list literals,
+quoted directly from the essay: << (1+2), a*b, f(g(1,2)), << a,(b+c)>>,"ab">>;
+<< (1+2), a*b, f(g(1,2)), << a,(b+c)>>,"ab">> -> stack

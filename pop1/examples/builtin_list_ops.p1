@@ -1,0 +1,4 @@
+comment Exercise the built-in list functions hd, tl and cons;
+x y cons -> z
+z hd -> a
+z tl -> b
