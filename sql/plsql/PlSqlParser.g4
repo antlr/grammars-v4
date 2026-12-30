@@ -5085,7 +5085,7 @@ role_identified_clause
     ;
 
 alter_table
-    : ALTER TABLE tableview_name (
+    : ALTER TABLE (IF EXISTS)? tableview_name (
         memoptimize_read_write_clause+ alter_table_body?
         | alter_table_body
     )
