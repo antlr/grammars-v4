@@ -1,0 +1,10 @@
+<< -> N
+  <<
+    CASE
+      N 1 == THEN "one" END
+      N 2 == THEN "two" END
+      N 3 == THEN "three" END
+      "many"
+    END
+  >>
+>>

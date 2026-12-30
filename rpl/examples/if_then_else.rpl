@@ -1,0 +1,5 @@
+<< -> N
+  << IF N 0 >
+     THEN "positive" ELSE "non-positive" END
+  >>
+>>
