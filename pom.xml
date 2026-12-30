@@ -540,6 +540,7 @@
 				<module>vaxscan</module>
 				<module>vb6</module>
 				<module>vba</module>
+				<module>vbscript</module>
 				<module>velocity</module>
 				<module>verilog</module>
 				<module>vhdl/vhdl</module>
