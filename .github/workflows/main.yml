@@ -149,18 +149,6 @@ jobs:
         cd antlr-ng
         echo HOME $HOME
         git checkout 4975d4a7b556e34c38c2e53b9815c8c4c802236f
-        # Workaround for an antlr-ng Dart-target codegen bug: the context token
-        # getter templates reference the *unescaped* token name in TOKEN_<name>
-        # even when the escaped name (with a trailing "_") is what actually gets
-        # declared for tokens colliding with a Dart reserved word (e.g. "Function"),
-        # producing generated Dart that references a non-existent member.
-        # Remove this once upstream fixes it and the pinned commit is bumped.
-        $stgPath = "templates/codegen/Dart/Dart.stg"
-        $stgContent = Get-Content $stgPath -Raw
-        $stgContent = $stgContent.Replace('getToken(<parser.name>.TOKEN_<t.name>, 0);', 'getToken(<parser.name>.TOKEN_<t.escapedName>, 0);')
-        $stgContent = $stgContent.Replace('getTokens(<parser.name>.TOKEN_<t.name>);', 'getTokens(<parser.name>.TOKEN_<t.escapedName>);')
-        $stgContent = $stgContent.Replace('getToken(<parser.name>.TOKEN_<t.name>, i);', 'getToken(<parser.name>.TOKEN_<t.escapedName>, i);')
-        Set-Content -Path $stgPath -Value $stgContent -NoNewline
         npm i
         npm run build
     - name: Test Rust
@@ -266,13 +254,6 @@ jobs:
         git clone https://github.com/mike-lischke/antlr-ng.git "$HOME/antlr-ng"
         cd "$HOME/antlr-ng"
         git checkout 4975d4a7b556e34c38c2e53b9815c8c4c802236f
-        # Workaround for an antlr-ng Dart-target codegen bug: the context token
-        # getter templates reference the *unescaped* token name in TOKEN_<name>
-        # even when the escaped name (with a trailing "_") is what actually gets
-        # declared for tokens colliding with a Dart reserved word (e.g. "Function"),
-        # producing generated Dart that references a non-existent member.
-        # Remove this once upstream fixes it and the pinned commit is bumped.
-        python3 -c "import pathlib; p = pathlib.Path('templates/codegen/Dart/Dart.stg'); text = p.read_text(); text = text.replace('getToken(<parser.name>.TOKEN_<t.name>, 0);', 'getToken(<parser.name>.TOKEN_<t.escapedName>, 0);').replace('getTokens(<parser.name>.TOKEN_<t.name>);', 'getTokens(<parser.name>.TOKEN_<t.escapedName>);').replace('getToken(<parser.name>.TOKEN_<t.name>, i);', 'getToken(<parser.name>.TOKEN_<t.escapedName>, i);'); p.write_text(text)"
         npm i
         npm run build
     - name: Test Rust
