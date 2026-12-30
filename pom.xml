@@ -317,6 +317,7 @@
 				<module>jpa</module>
 				<module>json</module>
 				<module>json5</module>
+				<module>k</module>
 				<module>karel</module>
 				<module>kirikiri-tjs</module>
 				<module>koka</module>
