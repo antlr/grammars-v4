@@ -551,6 +551,7 @@
 				<module>wkt</module>
 				<module>wkt-crs-v1</module>
 				<module>wln</module>
+				<module>wolfram</module>
 				<module>wren</module>
 				<module>xml</module>
 				<module>xpath/xpath1</module>
