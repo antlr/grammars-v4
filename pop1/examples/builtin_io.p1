@@ -1,0 +1,4 @@
+comment sp prints n spaces, nl prints n new lines, rep is a library primitive;
+*3 sp
+*1 nl
+x rep
