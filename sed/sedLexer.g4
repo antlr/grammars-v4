@@ -41,7 +41,12 @@ lexer grammar sedLexer;
 
 tokens { SLASH, TEXT, WFILE, FLAGCHAR, LABEL_TEXT, FILENAME_TEXT, INS_TEXT }
 
-fragment ESC: '\\' . ;
+// A backslash escaping a line terminator must consume the whole terminator
+// (`\r\n` or `\n`), not just one character of it -- otherwise an escaped
+// CRLF (as produced by a Windows/CRLF checkout of `a\`/`i\`/`c\` text) only
+// swallows the `\r`, leaving a bare `\n` that ends TM_TEXT early and drops
+// the following text line into the wrong lexer mode.
+fragment ESC: '\\' ('\r'? '\n' | .) ;
 fragment NL: '\r'? '\n' ;
 
 // ---- default mode -------------------------------------------------------

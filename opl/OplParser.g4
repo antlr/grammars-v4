@@ -12,7 +12,12 @@ options {
     tokenVocab = OplLexer;
 }
 
-module: sep? procedure (sep procedure)* sep? EOF;
+// Named oplModule, not module: a parser rule named `module` is a reserved
+// JS/TS identifier, and ANTLR's Antlr4ng (TypeScript) target silently
+// renames the generated method to `module_()` to avoid the collision --
+// which then no longer matches the entry-point name used elsewhere (e.g.
+// the generic Test.ts driver, which calls the rule by its original name).
+oplModule: sep? procedure (sep procedure)* sep? EOF;
 
 procedure: PROC NAME COLON paramList? stmtList ENDP;
 

@@ -272,8 +272,13 @@ AMP_COMMENT
 // multiplication operator mid-line; it also does not recognize a `*`
 // comment on the very first line of a file (no preceding newline exists
 // there) -- start such a file with a `//` comment instead.
+// The preceding line terminator is matched as `\r\n`, `\r`, or `\n` (not
+// just a single [\r\n] char) so this rule still wins over WS by maximal
+// munch on CRLF-terminated (Windows-checked-out) files -- with only a
+// single [\r\n], WS's `[ \t\r\n]+` consumes the whole CRLF pair first,
+// leaving a bare `*` to lex as the multiplication operator instead.
 STAR_COMMENT
-    : [\r\n] [ \t]* '*' ~[\r\n]* -> skip
+    : ('\r' '\n'? | '\n') [ \t]* '*' ~[\r\n]* -> skip
     ;
 
 WS

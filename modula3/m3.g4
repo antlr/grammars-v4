@@ -374,12 +374,16 @@ mulOp
 factor
     : NOT factor
     | '(' expr ')'
-    | constructor
+    | aggregateConstructor
     | designator
     | literal
     ;
 
-constructor
+// Named aggregateConstructor, not constructor: a parser rule named
+// `constructor` generates a TypeScript method/class member literally called
+// `constructor`, which collides with the reserved JS/TS class-constructor
+// method name and fails to compile under the Antlr4ng (TypeScript) target.
+aggregateConstructor
     : type_ '{' (constructorElement (',' constructorElement)*)? '}'
     ;
 
