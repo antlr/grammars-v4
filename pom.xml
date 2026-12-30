@@ -182,6 +182,7 @@
 				<module>cerbac</module>
                 <module>chip8</module>
                 <module>chip8octo</module>
+				<module>clarion</module>
 				<module>clean</module>
 				<module>clazz</module>
 				<module>clf</module>
