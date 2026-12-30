@@ -142,6 +142,7 @@
 				<module>antlr</module>
 				<module>apex</module>
                 <module>apl</module>
+                <module>applescript</module>
 				<module>apt</module>
 				<module>aql</module>
                 <module>arden</module>
