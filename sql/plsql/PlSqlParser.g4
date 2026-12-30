@@ -6977,7 +6977,7 @@ unary_expression_core
 implicit_cursor_expression
     : SQL (
         PERCENT_BULK_ROWCOUNT '(' index = expression ')'
-        | PERCENT_BULK_EXCEPTIONS ('.' COUNT | '(' expression ')' '.' (ERROR_INDEX | ERROR_CODE))
+        | PERCENT_BULK_EXCEPTIONS ('.' COUNT ('(' ')')? | '(' expression ')' '.' (ERROR_INDEX | ERROR_CODE))
     )
     ;
 
