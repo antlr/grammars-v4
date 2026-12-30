@@ -1828,6 +1828,7 @@ rebuild_clause
         | ONLINE
         | physical_attributes_clause
         | key_compression
+        | COMPRESS (ADVANCED low_high?)? // not in key_compression, where a bare COMPRESS would also match table_compression
         | logging_clause
     )*
     ;
@@ -5424,6 +5425,7 @@ index_attributes
         | ONLINE
         | TABLESPACE (tablespace | DEFAULT)
         | key_compression
+        | COMPRESS (ADVANCED low_high?)? // not in key_compression, where a bare COMPRESS would also match table_compression
         | sort_or_nosort
         | REVERSE
         | visible_or_invisible
