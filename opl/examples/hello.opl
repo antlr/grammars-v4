@@ -1,0 +1,8 @@
+REM Simplest OPL module: a single procedure, PRINT and GET.
+PROC hello:
+  PRINT "This is my OPL program"
+  PAUSE 80
+  CLS
+  PRINT "Press a key to finish"
+  GET
+ENDP

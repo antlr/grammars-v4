@@ -1,0 +1,14 @@
+REM Several statements combined on one physical line with ':', and a
+REM trailing REM comment with no colon before it (both forms are legal).
+PROC combo:
+  LOCAL a%
+  PAUSE 20 :CLS
+  a%=0
+  DO
+    a%=a%+1
+    IF a%=3 :CONTINUE :ENDIF
+    PRINT a%
+  UNTIL a%=5
+  PRINT "Done" REM finished the loop
+  GET
+ENDP
