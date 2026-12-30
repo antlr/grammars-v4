@@ -133,7 +133,12 @@ FUNCTION    : 'function' ;
 // case patterns. Kept deliberately permissive.
 // ---------------------------------------------------------------------
 
-fragment WORD_ESC : '\\' . ;
+// A backslash escaping a line terminator (shell line continuation, e.g.
+// `cmd \` at end of line) must consume the whole terminator (`\r\n` or
+// `\n`), not just one character of it -- otherwise an escaped CRLF (as
+// produced by a Windows/CRLF checkout) only swallows the `\r`, leaving a
+// bare `\n` that breaks the word/line boundary.
+fragment WORD_ESC : '\\' ('\r'? '\n' | .) ;
 fragment WORD_CHAR
     : WORD_ESC
     | ~[ \t\r\n|&;()<>{}$'"`\\#=]
