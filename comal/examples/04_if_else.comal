@@ -1,0 +1,13 @@
+// IF / ELIF / ELSE / ENDIF, plus the one-line short IF form
+INPUT "Enter a score: ", score
+IF score >= 90 THEN
+  PRINT "Grade: A"
+ELIF score >= 80 THEN
+  PRINT "Grade: B"
+ELIF score >= 70 THEN
+  PRINT "Grade: C"
+ELSE
+  PRINT "Grade: F"
+ENDIF
+
+IF score = 100 THEN PRINT "Perfect score!" ELSE PRINT "Keep trying"

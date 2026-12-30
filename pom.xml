@@ -197,6 +197,7 @@
 				<module>coff</module>
 				<module>codeql</module>
 				<module>coldfusion</module>
+				<module>comal</module>
 				<module>common-lisp</module>
 				<module>cookie</module>
 				<module>coral66</module>

@@ -1,0 +1,23 @@
+// nested loops, EXIT and STOP, mixing WHILE / FOR / IF / CASE
+FOR row := 1 TO 3 DO
+  FOR col := 1 TO 3 DO
+    IF row = col THEN
+      PRINT "*"
+    ELSE
+      PRINT "."
+    ENDIF
+  NEXT col
+NEXT row
+
+tries := 0
+WHILE tries < 100 DO
+  tries := tries + 1
+  CASE tries OF
+  WHEN 5
+    EXIT
+  OTHERWISE
+    tries := tries
+  ENDCASE
+ENDWHILE
+PRINT "tries = ", tries
+STOP

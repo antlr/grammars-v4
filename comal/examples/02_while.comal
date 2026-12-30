@@ -1,0 +1,7 @@
+// WHILE / ENDWHILE loop
+n := 1
+WHILE n <= 5 DO
+  PRINT "n = ", n
+  n := n + 1
+ENDWHILE
+PRINT "Done"

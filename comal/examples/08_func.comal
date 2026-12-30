@@ -1,0 +1,10 @@
+// FUNC definition, call, and RETURN
+FUNC factorial(n) CLOSED
+  IF n <= 1 THEN
+    RETURN 1
+  ENDIF
+  RETURN n * factorial(n - 1)
+ENDFUNC factorial
+
+PRINT factorial(5)
+PRINT factorial(0)
