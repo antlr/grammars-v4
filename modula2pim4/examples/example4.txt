@@ -1,0 +1,14 @@
+MODULE Arrays;
+
+TYPE
+  Vector = ARRAY [0 .. 9] OF INTEGER;
+
+VAR
+  v: Vector;
+  i: INTEGER;
+
+BEGIN
+  FOR i := 0 TO 9 DO
+    v[i] := i;
+  END;
+END Arrays.

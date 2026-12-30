@@ -1,0 +1,6 @@
+<region>
+sample=kick.wav
+lokey=36
+hikey=36
+tune=-100
+offset=-5

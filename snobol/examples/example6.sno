@@ -1,0 +1,3 @@
+           X = dupl("ab", 3)
+           Y = replace("Hello", "l", "L")
+ END

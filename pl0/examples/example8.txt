@@ -1,0 +1,17 @@
+CONST zero = 0, one = 1;
+VAR a, b, c, d, e, g;
+
+BEGIN
+  a := zero;
+  b := one;
+  c := a + b;
+  d := c - a;
+  e := d * b;
+  g := e / b;
+  IF a = zero THEN WRITE a;
+  IF b # zero THEN WRITE b;
+  IF c < d THEN WRITE c;
+  IF d <= c THEN WRITE d;
+  IF e > d THEN WRITE e;
+  IF g >= one THEN WRITE g
+END.

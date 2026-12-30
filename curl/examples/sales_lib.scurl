@@ -1,0 +1,239 @@
+{curl 8.0 package}
+{curl-file-attributes character-encoding = "utf8"}
+{package COM.EXAMPLE.SALES}
+
+{import * from CURL.GUI.STANDARD}
+{import * from CURL.XML.SAX.BASE}
+{import * from CURL.XML.SAX.HELPERS}
+{import * from CURL.XML.SAX.PARSER}
+
+|| Data and logic of the sales dashboard (package COM.EXAMPLE.SALES)
+|| - sales_dashboard.curl loads it with {import * from COM.EXAMPLE.SALES, location = "sales_lib.scurl"}
+|| - Public: the macros (with-status, only-if, if-null, for-each-region), the regions, quarters and view kinds,
+||   the sales RecordSet, XML loading (SalesXmlHandler, load-sales) and totals (sum-of, pivot)
+
+|| ---------------------------------------------------------------------------
+|| Own macros
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose Sets the display (the value of target) to message while the body runs, and restores it afterwards.}
+}
+{define-macro public {with-status
+                         ?target:expression,
+                         ?message:expression
+                      do
+                         ?body:statements
+                     }
+    {return
+        {expand-template
+            {do
+                def saved = ?target.value
+                set ?target.value = ?message
+                {try
+                    ?body
+                 finally
+                    set ?target.value = saved
+                }
+            }
+        }
+    }
+}
+
+{doc-next
+    {purpose Adds the graphic to the children only when the condition is true.}
+}
+{define-macro public {only-if
+                         ?cond:expression
+                         then
+                         ?body:statements
+                     }
+    {return
+        {expand-template
+            {splice
+                {if ?cond then
+                    {Arguments {value ?body}}
+                 else
+                    {Arguments}
+                }
+            }
+        }
+    }
+}
+
+{doc-next
+    {purpose When the value is null, uses the value after then.}
+}
+{define-macro public {if-null
+                         ?val:expression
+                      then
+                         ?body:tokens
+                     }
+    {return
+        {expand-template
+            {value
+                {if-non-null v = ?val then
+                    v
+                 else
+                    ?body
+                }
+            }
+        }
+    }
+}
+
+{doc-next
+    {purpose Runs the body for each region ({ctext for-each-region r do body}).}
+}
+{define-macro public {for-each-region
+                         ?r:identifier
+                      do
+                         ?body:statements
+                     }
+    {return
+        {expand-template
+            {for ?r in regions do
+                ?body
+            }
+        }
+    }
+}
+
+|| ---------------------------------------------------------------------------
+|| Data
+|| ---------------------------------------------------------------------------
+
+{def public regions = {{Array-of String} "Mid West", "North East", "South", "West"}}
+{def public quarters = {{Array-of String} "Q1", "Q2", "Q3", "Q4"}}
+{def public view-kinds = {{Array-of String} "Table", "Bar chart", "Line chart", "Stacked bar chart"}}
+
+{def public sales:RecordSet =
+    {RecordSet
+        {RecordFields
+            {RecordField "region", caption = "Region", domain = String},
+            {RecordField "quarter", caption = "Quarter", domain = String},
+            {RecordField "year", caption = "Year", domain = int},
+            {RecordField "sales", caption = "Sales", domain = int},
+            {RecordField "cost", caption = "Cost", domain = int},
+            {RecordField "profit", caption = "Profit", domain = int}
+        }
+    }
+}
+
+|| ---------------------------------------------------------------------------
+|| Loading the XML
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose
+        Reads the sales XML with SAX and adds the records to a RecordSet. The XML looks like this (in thousands of yen).
+        {pre <sales year="2002">
+  <record region="Mid West" quarter="Q1" sales="2150" cost="1075"/>
+</sales>}
+    }
+}
+{define-class public SalesXmlHandler {inherits DefaultHandler}
+  field public target:RecordSet
+  field public year:int = 0
+  field public count:int = 0
+
+  {constructor public {default target:RecordSet}
+    set self.target = target
+  }
+
+  {doc-next {purpose The value of an attribute (the empty string when there is none).}}
+  {method {attr attributes:Attributes, name:String}:String
+    {return {if-null {attributes.get-value-by-qname name} then ""}}
+  }
+
+  {method public {start-element
+                     namespace-URI:String,
+                     local-name:String,
+                     q-name:String,
+                     attributes:Attributes
+                 }:void
+    {switch q-name
+     case "sales" do
+        set self.year = {{self.attr attributes, "year"}.to-int}
+     case "record" do
+        def amount = {{self.attr attributes, "sales"}.to-int}
+        def cost = {{self.attr attributes, "cost"}.to-int}
+        def rec = {self.target.new-record}
+        {rec.set "region", {self.attr attributes, "region"}}
+        {rec.set "quarter", {self.attr attributes, "quarter"}}
+        {rec.set "year", self.year}
+        {rec.set "sales", amount}
+        {rec.set "cost", cost}
+        {rec.set "profit", amount - cost}
+        {self.target.append rec}
+        {inc self.count}
+    }
+  }
+}
+
+{doc-next
+    {purpose Fetches the sales XML over HTTP, replaces sales, and returns the number of records read.}
+}
+{define-proc public {load-sales location:String}:int
+    def stream =
+        {({{url location}.instantiate-File} asa HttpFile).http-read-open
+            request-method = HttpRequestMethod.get,
+            character-encoding = CharEncoding.utf8
+        }
+    {try
+        def handler = {SalesXmlHandler sales}
+        def parser = {SAXParser}
+        {parser.set-content-handler handler}
+        {sales.delete-all}
+        {parser.parse {InputSource character-stream = stream}}
+        {return handler.count}
+     finally
+        {stream.close}
+    }
+}
+
+|| ---------------------------------------------------------------------------
+|| Totals
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose Returns the total of a figure for a region and a quarter.}
+}
+{define-proc public {sum-of field:String, region:String, quarter:String}:int
+    let total:int = 0
+    {for rec in sales do
+        {if rec["region"] == region and rec["quarter"] == quarter then
+            {inc total, rec[field] asa int}
+        }
+    }
+    {return total}
+}
+
+{doc-next
+    {purpose Makes a table of a figure by quarter and region (the source of the charts). Unless region is "All regions", the other regions are 0.}
+}
+{define-proc public {pivot field:String, region:String}:RecordSet
+    def out =
+        {RecordSet
+            {RecordFields
+                {RecordField "quarter", domain = String},
+                {RecordField "Mid West", domain = int},
+                {RecordField "North East", domain = int},
+                {RecordField "South", domain = int},
+                {RecordField "West", domain = int}
+            }
+        }
+    {for q in quarters do
+        def row = {out.new-record}
+        {row.set "quarter", q}
+        {for-each-region r do
+            {if region == "All regions" or region == r then
+                {row.set r, {sum-of field, r, q}}
+             else
+                {row.set r, 0}
+            }
+        }
+        {out.append row}
+    }
+    {return out}
+}

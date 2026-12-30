@@ -1,0 +1,8 @@
+MODULE NoSpaceSubrange;
+
+TYPE
+  Digits = SET OF [0..9];
+  Vector = ARRAY [0..9] OF INTEGER;
+
+BEGIN
+END NoSpaceSubrange.

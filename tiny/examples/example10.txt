@@ -1,0 +1,3 @@
+BEGIN
+  WRITE 100
+END

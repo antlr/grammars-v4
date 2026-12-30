@@ -1,0 +1,10 @@
+[Event "Youth Cup"]
+[Site "Brussels"]
+[Date "2022.09.09"]
+[Round "1"]
+[White "Ivan"]
+[Black "Julia"]
+[Result "0-1"]
+[TimeControl "90+30"]
+
+1. 31-27 16-21 2. 27x16 11x31 3. 36x27 6-11 0-1

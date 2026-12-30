@@ -255,9 +255,41 @@ constant
     | blockLit
     ;
 
-// not specified in specification but used in tests
+// MessageValue of the Text Format Language Specification,
+// https://protobuf.dev/reference/protobuf/textformat-spec/#fields
+// An option value itself needs braces, messages inside of it can also use angle brackets.
 blockLit
-    : LC (ident COLON constant)* RC
+    : LC blockField* RC
+    ;
+
+blockField
+    : blockFieldName (COLON (scalarValue | scalarList) | COLON? (messageValue | messageList)) (
+        COMMA
+        | SEMI
+    )?
+    ;
+
+blockFieldName
+    : ident
+    | LB fullIdent (SLASH fullIdent)? RB
+    ;
+
+scalarValue
+    : strLit
+    | MINUS? (ident | intLit | floatLit)
+    ;
+
+scalarList
+    : LB scalarValue (COMMA scalarValue)* RB
+    ;
+
+messageValue
+    : blockLit
+    | LT blockField* GT
+    ;
+
+messageList
+    : LB (messageValue (COMMA messageValue)*)? RB
     ;
 
 emptyStatement_
@@ -316,9 +348,7 @@ intLit
     ;
 
 strLit
-    : STR_LIT
-    | PROTO3_LIT_SINGLE
-    | PROTO3_LIT_DOUBLE
+    : (STR_LIT | PROTO3_LIT_SINGLE | PROTO3_LIT_DOUBLE)+
     ;
 
 boolLit
@@ -539,6 +569,10 @@ PLUS
 
 MINUS
     : '-'
+    ;
+
+SLASH
+    : '/'
     ;
 
 STR_LIT

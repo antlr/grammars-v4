@@ -1,18 +1,55 @@
 import 'package:antlr4/antlr4.dart';
 import 'dart:io';
 import 'dart:convert';
+import 'PlSqlPreprocessor.dart';
 
 abstract class PlSqlLexerBase extends Lexer
 {
+    final PlSqlPreprocessor _preprocessor = PlSqlPreprocessor();
+    /// The input stream that the preprocessor has seen.
+    CharStream? _preprocessed;
+    bool _reported = false;
+
     PlSqlLexerBase(CharStream input) : super(input)
     {
     }
 
-    bool IsNewlineAtPos(int pos)
+    /// Values for conditional compilation, "debug:true, level:2"; to be set before the first token is read.
+    void setPlsqlCcflags(String ccflags)
     {
-        int la = inputStream.LA(pos)!;
-		if (la == -1) return true;
-		return '\n' == String.fromCharCode(inputStream.LA(pos)!);
+        _preprocessor.setCcflags(ccflags);
+    }
+
+    @override
+    void reset([bool resetInput = false])
+    {
+        _reported = false;
+        super.reset(resetInput);
+    }
+
+    /// SQL*Plus commands and conditional compilation go before the first token is read.
+    @override
+    Token nextToken()
+    {
+        if (!identical(inputStream, _preprocessed)) {
+            final text = inputStream.getText(Interval(0, inputStream.size - 1));
+            final code = _preprocessor.process(text);
+            if (code != text) {
+                final oldLine = line;
+                final oldColumn = charPositionInLine;
+                inputStream = InputStream.fromString(code);
+                line = oldLine;
+                charPositionInLine = oldColumn;
+            }
+            _preprocessed = inputStream;
+        }
+        if (!_reported) {
+            _reported = true;
+            for (final problem in _preprocessor.getProblems()) {
+                errorListenerDispatch.syntaxError(this, null, line + problem.line - 1, problem.column, problem.message, null);
+            }
+        }
+        return super.nextToken();
     }
 
     bool IsQQuoteDelimiter()

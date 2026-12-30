@@ -1,0 +1,8 @@
+declare{
+ bool flag;
+}
+
+program{
+ flag = FALSE;
+ if (!flag) flag = TRUE;
+}

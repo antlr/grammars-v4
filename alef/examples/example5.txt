@@ -1,0 +1,22 @@
+typedef int MyInt;
+
+int
+loops(int n, int m)
+{
+	int i;
+
+	i = 0;
+	while (i < n) {
+		if (i == m)
+			break;
+		i = i + 1;
+	}
+
+	do {
+		i = i - 1;
+		if (i < 0)
+			continue;
+	} while (i > 0);
+
+	return i;
+}

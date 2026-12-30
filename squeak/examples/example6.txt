@@ -1,0 +1,5 @@
+proc A = x? . A
+
+proc B = x! . B
+
+system = (A \ y) & B[x/y]

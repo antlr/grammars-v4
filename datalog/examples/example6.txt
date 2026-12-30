@@ -1,0 +1,5 @@
+(my-requirement).
+age(mary, 30).
+age(john, 25).
+older(X, Y) :- age(X, AX), age(Y, AY), AX != AY.
+older(mary, john)?

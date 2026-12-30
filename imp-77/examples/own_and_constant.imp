@@ -1,0 +1,28 @@
+own integer A,B=4, C=-1
+own real R=1.234@-5
+own string (7) WHO="ANON"
+own integer name CLOCK==72
+own integer array name SAVEAREA==16
+
+own integer array ARR1(2:5) = 7,7,7,7
+own integer array ARR2(2:5) = 7(4)
+own integer array ARR3(2:5) = 7(*)
+
+own string (3) array MONTH(1:12) =
+   "JAN", "FEB", "MAR",
+   "APR", "MAY", "JUN",
+   "JUL", "AUG", "SEP",
+   "OCT", "NOV", "DEC"
+
+own integer array VALUE(1:50) =
+   1,   2,  3,  0(7),
+   11,  22, 33,  4(3), 55(4),
+   111, 222,  3, -1(5),
+   -2(*)
+
+constant integer MAX = 17
+constant real PI = 3.14159
+constant string (7) VERSION = "vsn:1.6"
+constant integer array VAL(1:MAX) = 1,6,9,-1(*)
+constant integer name STATUSREG==160
+constant integer array name WORD==0

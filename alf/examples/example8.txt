@@ -1,0 +1,10 @@
+module compare.
+    export lt, eq.
+    pred lt : int, int infix.
+    pred eq : int, int infix.
+rules.
+    zero lt succ(zero).
+    X eq X.
+end compare.
+
+?- zero lt succ(zero), succ(zero) eq succ(zero).

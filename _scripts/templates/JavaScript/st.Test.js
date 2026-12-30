@@ -9,6 +9,7 @@ import strops from 'typescript-string-operations';
 import fs from 'fs-extra';
 import pkg from 'timer-node';
 import * as readline from 'node:readline';
+import { readBundle } from './BundleInput.js';
 
 const { Timer, Time, TimerOptions } = pkg;
 
@@ -68,10 +69,13 @@ var first_file_tokens = 0;
 var first_file_parse_seconds = 0;
 var inputs = [];
 var is_fns = [];
+var bundle_glob = null;
+var bundle_stop_after = null;
 
 function splitLines(t) { return t.split(/\r\n|\r|\n/); }
 
-function main() {
+async function main() {
+    if (process.argv.includes('-x') && process.argv.includes('--bundle-glob')) throw new Error('--bundle-glob cannot be combined with -x');
     for (let i = 2; i \< process.argv.length; ++i)
     {
         switch (process.argv[i]) {
@@ -121,6 +125,14 @@ function main() {
             case '--per-file':
                 per_file = true;
                 break;
+            case '--bundle-glob':
+                if (++i >= process.argv.length) throw new Error('--bundle-glob requires a pattern');
+                bundle_glob = process.argv[i];
+                break;
+            case '--bundle-stop-after':
+                if (++i >= process.argv.length) throw new Error('--bundle-stop-after requires a member name');
+                bundle_stop_after = process.argv[i];
+                break;
             case '--sll':
                 sll = true;
                 break;
@@ -135,18 +147,26 @@ function main() {
                 break;
         }
     }
-    if (inputs.length == 0) {
+    if (bundle_stop_after !== null && bundle_glob === null) throw new Error('--bundle-stop-after requires --bundle-glob');
+    if (bundle_glob !== null && inputs.length) throw new Error('--bundle-glob cannot be combined with file names or -input');
+    if (inputs.length == 0 && bundle_glob === null) {
         ParseStdin();
     }
     else {
         const timer = new Timer({ label: 'test-timer' });
         timer.start();
-        for (var f = 0; f \< inputs.length; ++f)
-        {
-            if (is_fns[f])
-                ParseFilename(inputs[f], f);
-            else
-                ParseString(inputs[f], f);
+        if (bundle_glob !== null) {
+            await readBundle(bundle_glob, bundle_stop_after, (name, body) => {
+                const row = inputs.length;
+                inputs.push(name);
+                DoParse(antlr4.CharStreams.fromString(body), name, row);
+            });
+        } else {
+            for (var f = 0; f \< inputs.length; ++f)
+            {
+                if (is_fns[f]) ParseFilename(inputs[f], f);
+                else ParseString(inputs[f], f);
+            }
         }
         timer.stop();
         var t = timer.time().m * 60 + timer.time().s + timer.time().ms / 1000;
@@ -273,4 +293,4 @@ function DoParse(str, input_name, row_number) {
 }
 
 
-main()
+main().catch(error => { console.error(error); process.exitCode = 2; });

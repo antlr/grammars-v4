@@ -1,0 +1,1 @@
+id=a3fWa; Max-Age=2592000; Domain=example-com; Path=/; Secure; HttpOnly; SameSite=Strict

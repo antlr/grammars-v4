@@ -1,0 +1,4 @@
+SKP V1
+SKNP V2
+LD V3, DT
+LD V4, K

@@ -36,7 +36,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar szf;
 
 file_
-    : header_* EOF
+    : (header_ | region_ | keyvalue_)* EOF
     ;
 
 header_
@@ -73,7 +73,7 @@ ID
     ;
 
 NUM
-    : [0-9]+ ('.' [0-9]+)?
+    : '-'? [0-9]+ ('.' [0-9]+)?
     ;
 
 COMMENT

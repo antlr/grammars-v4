@@ -1,0 +1,3 @@
+start: a=NAME b=STRING
+
+multi: c[expr*]=expr d[expr]=expr

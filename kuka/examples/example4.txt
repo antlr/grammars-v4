@@ -1,0 +1,7 @@
+DEF repeatExample()
+DECL INT i
+i=0
+REPEAT
+i=i+1
+UNTIL i>5
+END

@@ -1,0 +1,24 @@
+;Radix qualifiers, the glued "B" binary-shift operator, and floating-point
+;and K/M/G-suffixed decimal literals.
+
+^D23
+^D<5*2+13>
+^D<TEN*2+THREE>
+^D100-77
+^F167B17
+^B1011B8
+566B5
+1B0
+1B17
+1B35
+-1B35
+-1B53
+-1B70
+10B32
+NUM1: 17.2E-4
+NUM2: 3.85E2
+NUM3: -567.825E33
+17.0
+5K
+5M
+5G

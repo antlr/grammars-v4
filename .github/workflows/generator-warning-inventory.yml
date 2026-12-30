@@ -10,6 +10,7 @@ on:
       - '_scripts/collect-generator-diagnostics.py'
       - '_scripts/test-collect-generator-diagnostics.py'
       - '_scripts/test.sh'
+      - '_scripts/preload-antlr4-jars.sh'
       - '_scripts/templates/**/st.build.sh'
       - '_scripts/templates/Cpp/cmake/st.FindANTLR.cmake'
 
@@ -50,13 +51,14 @@ jobs:
       with:
         python-version: '3.10'
     - name: Set up Node.js
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: '22.12.0'
     - name: Install repository tools
       run: |
         python -m ensurepip --upgrade
         pip install _scripts/antlr4-tools
+        bash _scripts/preload-antlr4-jars.sh
         dotnet tool restore
         npm install --global tsx typescript
     - name: Install pinned antlr-ng

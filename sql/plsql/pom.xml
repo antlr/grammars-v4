@@ -53,6 +53,37 @@
 							<grammarName>PlSql</grammarName>
 							<packageName>${packageName}</packageName>
 							<exampleFiles>examples/</exampleFiles>
+							<testFileExtension>.sql</testFileExtension>
+						</configuration>
+					</execution>
+					<execution>
+						<id>test-examples-pkb-sql-script</id>
+						<goals>
+							<goal>test</goal>
+						</goals>
+						<configuration>
+							<verbose>false</verbose>
+							<showTree>false</showTree>
+							<entryPoint>sql_script</entryPoint>
+							<grammarName>PlSql</grammarName>
+							<packageName>${packageName}</packageName>
+							<exampleFiles>examples/</exampleFiles>
+							<testFileExtension>.pkb</testFileExtension>
+						</configuration>
+					</execution>
+					<execution>
+						<id>test-examples-pks-sql-script</id>
+						<goals>
+							<goal>test</goal>
+						</goals>
+						<configuration>
+							<verbose>false</verbose>
+							<showTree>false</showTree>
+							<entryPoint>sql_script</entryPoint>
+							<grammarName>PlSql</grammarName>
+							<packageName>${packageName}</packageName>
+							<exampleFiles>examples/</exampleFiles>
+							<testFileExtension>.pks</testFileExtension>
 						</configuration>
 					</execution>
 					<execution>

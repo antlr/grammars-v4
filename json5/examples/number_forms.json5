@@ -1,0 +1,14 @@
+{
+  plain: 1234,
+  negative: -42,
+  positive: +42,
+  float: 3.14,
+  leadingDot: .5,
+  trailingDot: 5.,
+  exponent: 1.5e10,
+  negExponent: 1.5e-10,
+  hex: 0xCAFE,
+  inf: Infinity,
+  negInf: -Infinity,
+  nan: NaN,
+}

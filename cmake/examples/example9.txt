@@ -1,0 +1,5 @@
+install(TARGETS mylib
+    EXPORT MyExport
+    RUNTIME DESTINATION bin
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib)

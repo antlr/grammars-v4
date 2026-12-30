@@ -1,0 +1,6 @@
+begin
+    outer: do
+        var k:int = 0;
+        leave outer
+    od
+end

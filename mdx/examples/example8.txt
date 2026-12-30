@@ -1,0 +1,10 @@
+WITH MEMBER [Measures].[SalesGrade] AS
+ CASE
+   WHEN [Measures].[Store Sales] > 1000 THEN "High"
+   WHEN [Measures].[Store Sales] > 500 THEN "Medium"
+   ELSE "Low"
+ END,
+SELECT
+    {[Measures].[SalesGrade]} ON COLUMNS,
+    {[Date].[2002], [Date].[2003]} ON ROWS
+ FROM Sales

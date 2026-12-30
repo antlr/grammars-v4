@@ -167,7 +167,9 @@
 				<module>bicep</module>
                 <module>bison</module>
                 <module>bliss</module>
+                <module>blood</module>
                 <module>blueprint</module>
+                <module>blyx</module>
                 <module>bms</module>
 				<module>bnf</module>
 				<module>c</module>
@@ -189,6 +191,7 @@
 				<module>cmake</module>
 				<module>cobol85</module>
 				<module>coc</module>
+				<module>coff</module>
 				<module>codeql</module>
 				<module>cookie</module>
 				<module>coral66</module>
@@ -200,13 +203,16 @@
 				<module>cql3</module>
 				<module>creole</module>
                 <module>croc</module>
+				<module>csharp/v15</module>
 				<module>csharp/v6</module>
 				<module>csharp/v7</module>
+				<module>csharp/v8-spec</module>
                 <module>csp</module>
 				<module>css3</module>
 				<module>csv</module>
 				<module>ctl</module>
 				<module>cto</module>
+				<module>curl</module>
 				<module>cypher</module>
 				<module>d2</module>
 				<module>dart2</module>
@@ -218,9 +224,11 @@
 				<module>dif</module>
 				<module>doiurl</module>
 				<module>dot</module>
+				<module>dwarf</module>
 				<module>dxf</module>
 				<module>dylan</module>
 				<module>ebnf</module>
+				<module>ecl</module>
 				<module>edif300</module>
 				<module>edifact</module>
 				<module>edn</module>
@@ -262,6 +270,9 @@
 				<module>guitartab</module>
                 <module>hals</module>
 				<module>harbour</module>
+				<module>harvard-ecl</module>
+				<module>harvard-ppl</module>
+				<module>hare</module>
 				<module>haskell</module>
 				<module>hexpat</module>
 				<module>hope</module>
@@ -272,6 +283,7 @@
 				<module>icalendar</module>
 				<module>icon</module>
 				<module>idl</module>
+				<module>imp-77</module>
 				<module>inf</module>
 				<module>informix</module>
 				<module>infosapient</module>
@@ -302,7 +314,9 @@
 				<module>kquery</module>
 				<module>l</module>
 				<module>lambda</module>
+				<module>langium</module>
 				<module>lark</module>
+				<module>latex</module>
                 <module>lazyk</module>
 				<module>lcc</module>
 				<module>lean</module>
@@ -318,7 +332,9 @@
 				<module>lrc</module>
 				<module>ltl</module>
 				<module>lua</module>
+				<module>luasing</module>
 				<module>lucene</module>
+				<module>macro10</module>
 				<module>mad</module>
 				<module>makefile</module>
 				<module>maml</module>
@@ -347,6 +363,7 @@
 				<module>natural</module>
 				<module>newick</module>
 				<module>nock</module>
+				<module>obj</module>
 				<module>oberon</module>
 				<module>occam</module>
 				<module>ocl</module>
@@ -364,7 +381,9 @@
 				<module>pdb</module>
 				<module>pddl</module>
 				<module>pdn</module>
+				<module>pe</module>
 				<module>peoplecode</module>
+				<module>pest</module>
 				<module>pf</module>
 				<module>pegen</module>
 				<module>pgn</module>
@@ -377,7 +396,9 @@
                 <module>plexil</module>
                 <module>plm</module>
 				<module>pl0</module>
-                <module>pl1</module>
+                <module>pl1/ibm-os-pli</module>
+		<module>pl1/pli-2000</module>
+                <module>pl1/subset-g</module>
                 <module>pl360</module>
 				<module>plucid</module>
                 <module>plus</module>
@@ -406,6 +427,7 @@
 				<module>racket-isl</module>
                 <module>rapid</module>
 				<module>ratfor</module>
+				<module>rattle</module>
 				<module>rcs</module>
                 <module>reaper</module>
 				<module>recfile</module>
@@ -430,6 +452,7 @@
 				<module>rust</module>
                 <module>sapf</module>
                 <module>sasl</module>
+                <module>scad</module>
                 <module>scala/scala2</module>
 				<module>scala/scala3</module>
 				<module>scotty</module>
@@ -466,6 +489,7 @@
 				<module>standardml</module>
 				<module>star</module>
 				<module>stellaris</module>
+				<module>step</module>
 				<module>stl</module>
 				<module>stringtemplate</module>
 				<module>structuredtext</module>
@@ -483,6 +507,7 @@
 				<module>telephone</module>
 				<module>terraform</module>
 				<module>thrift</module>
+				<module>tidal</module>
 				<module>tiny</module>
 				<module>tinybasic</module>
 				<module>tinyc</module>
@@ -495,6 +520,7 @@
 				<module>toml</module>
 				<module>trac</module>
 				<module>transactionlogic</module>
+				<module>trapc</module>
 				<module>treecalculus</module>
 				<module>tsv</module>
 				<module>ttm</module>
@@ -560,7 +586,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-source-plugin</artifactId>
-						<version>3.4.0</version>
+						<version>3.5.0</version>
 						<executions>
 							<execution>
 								<id>attach-sources</id>

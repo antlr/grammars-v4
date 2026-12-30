@@ -1,0 +1,11 @@
+!Type:Bank
+D12/31/23
+T0.00
+POpening Balance
+L[Savings]
+^
+D01/01/24
+T-9.99
+PSUBSCRIPTION SERVICE
+LSubscriptions
+^

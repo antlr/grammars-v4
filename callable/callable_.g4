@@ -36,7 +36,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar callable_;
 
 program
-    : line (EOL+ line)* EOF
+    : line (EOL+ line)* EOL* EOF
     ;
 
 line

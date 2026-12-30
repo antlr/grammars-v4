@@ -1,0 +1,13 @@
+document
+  prefix ex <http://example.org/>
+
+  agent(ex:ag1)
+  agent(ex:ag2)
+  activity(ex:a1)
+  actedOnBehalfOf(ex:ag1, ex:ag2, ex:a1)
+
+  entity(ex:e1)
+  entity(ex:e2)
+  entity(ex:e3)
+  wasDerivedFrom(ex:e3, ex:e2, ex:a1, -, -)
+endDocument

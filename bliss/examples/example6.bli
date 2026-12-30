@@ -1,0 +1,10 @@
+MODULE E6 (MAIN = PICK) =
+BEGIN
+GLOBAL ROUTINE PICK (X) =
+    CASE .X OF SET
+        10;
+        20;
+        30
+    TES
+END
+ELUDOM

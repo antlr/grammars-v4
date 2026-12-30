@@ -5,6 +5,7 @@ require_once 'vendor/autoload.php';
 <tool_grammar_tuples:{x | require_once './<x.GeneratedFileName>';
 } >
 require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/BundleInput.php';
 
 use SebastianBergmann\Timer\Timer;
 use Antlr\Antlr4\Runtime\CommonTokenStream;
@@ -99,6 +100,9 @@ function main($argv) : void {
     global $total_parse_seconds;
     global $first_file_tokens;
     global $first_file_parse_seconds;
+    $bundle_glob = null;
+    $bundle_stop_after = null;
+    if (in_array('-x', $argv) && in_array('--bundle-glob', $argv)) throw new InvalidArgumentException('--bundle-glob cannot be combined with -x');
     for ($i = 1; $i \< count($argv); $i++) {
         if ($argv[$i] == "-tokens") {
             $show_tokens = true;
@@ -126,6 +130,12 @@ function main($argv) : void {
             $perf = true;
         } else if ($argv[$i] == "--per-file") {
             $per_file = true;
+        } else if ($argv[$i] == "--bundle-glob") {
+            if (++$i >= count($argv)) throw new InvalidArgumentException('--bundle-glob requires a pattern');
+            $bundle_glob = $argv[$i];
+        } else if ($argv[$i] == "--bundle-stop-after") {
+            if (++$i >= count($argv)) throw new InvalidArgumentException('--bundle-stop-after requires a member name');
+            $bundle_stop_after = $argv[$i];
         } else if ($argv[$i] == "-trace") {
             $show_trace = true;
         } else if ($argv[$i][0] == "-") {
@@ -134,18 +144,26 @@ function main($argv) : void {
             array_push($is_fns, true);
         }
     }
-    if (count($inputs) == 0) {
+    if ($bundle_stop_after !== null && $bundle_glob === null) throw new InvalidArgumentException('--bundle-stop-after requires --bundle-glob');
+    if ($bundle_glob !== null && count($inputs) !== 0) throw new InvalidArgumentException('--bundle-glob cannot be combined with file names or -input');
+    if (count($inputs) == 0 && $bundle_glob === null) {
         ParseStdin();
     }
     else {
         $timer = new Timer;
         $timer->start();
-        for ($f = 0; $f \< count($inputs); ++$f)
-        {
-            if ($is_fns[$f])
-                ParseFilename($inputs[$f], $f);
-            else
-                ParseString($inputs[$f], $f);
+        if ($bundle_glob !== null) {
+            read_bundle($bundle_glob, $bundle_stop_after, function ($name, $body) use (&$inputs) {
+                $row = count($inputs);
+                $inputs[] = $name;
+                DoParse(InputStream::fromString($body), $name, $row);
+            });
+        } else {
+            for ($f = 0; $f \< count($inputs); ++$f)
+            {
+                if ($is_fns[$f]) ParseFilename($inputs[$f], $f);
+                else ParseString($inputs[$f], $f);
+            }
         }
         $duration = $timer->stop();
         if (! $quiet) {

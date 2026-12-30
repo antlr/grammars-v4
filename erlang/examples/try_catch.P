@@ -1,0 +1,16 @@
+-module(try_catch).
+
+-export([safe_div/2]).
+
+safe_div(A, B) ->
+    try
+        A / B
+    of
+        Result ->
+            Result
+    catch
+        error:badarith ->
+            infinity;
+        _:_ ->
+            error
+    end.

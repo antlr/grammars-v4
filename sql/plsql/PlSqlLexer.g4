@@ -106,6 +106,7 @@ ASCIISTR                       : 'ASCIISTR';
 ASIN                           : 'ASIN';
 ASIS                           : 'ASIS';
 ASSEMBLY                       : 'ASSEMBLY';
+ASSERTION                      : 'ASSERTION';
 ASSIGN                         : 'ASSIGN';
 ASSOCIATE                      : 'ASSOCIATE';
 ASYNC                          : 'ASYNC';
@@ -486,12 +487,6 @@ DNFS_ENABLE                    : 'DNFS_ENABLE';
 DNFS_READBUFFERS               : 'DNFS_READBUFFERS';
 DOCFIDELITY                    : 'DOCFIDELITY';
 DOCUMENT                       : 'DOCUMENT';
-DOLLAR_ELSE                    : '$ELSE';
-DOLLAR_ELSIF                   : '$ELSIF';
-DOLLAR_END                     : '$END';
-DOLLAR_ERROR                   : '$ERROR';
-DOLLAR_IF                      : '$IF';
-DOLLAR_THEN                    : '$THEN';
 DOMAIN_INDEX_FILTER            : 'DOMAIN_INDEX_FILTER';
 DOMAIN_INDEX_NO_SORT           : 'DOMAIN_INDEX_NO_SORT';
 DOMAIN_INDEX_SORT              : 'DOMAIN_INDEX_SORT';
@@ -548,7 +543,6 @@ ENTERPRISE                     : 'ENTERPRISE';
 ENTITYESCAPING                 : 'ENTITYESCAPING';
 ENTRY                          : 'ENTRY';
 EQUIPART                       : 'EQUIPART';
-ERR                            : 'ERR';
 ERROR_ARGUMENT                 : 'ERROR_ARGUMENT';
 ERROR                          : 'ERROR';
 ERROR_ON_OVERLAP_TIME          : 'ERROR_ON_OVERLAP_TIME';
@@ -572,7 +566,6 @@ EXCHANGE                       : 'EXCHANGE';
 EXCLUDE                        : 'EXCLUDE';
 EXCLUDING                      : 'EXCLUDING';
 EXCLUSIVE                      : 'EXCLUSIVE';
-EXEC                           : 'EXEC';
 EXECUTE                        : 'EXECUTE';
 EXEMPT                         : 'EXEMPT';
 EXISTING                       : 'EXISTING';
@@ -1341,7 +1334,6 @@ OR_EXPAND                      : 'OR_EXPAND';
 ORGANIZATION                   : 'ORGANIZATION';
 OR                             : 'OR';
 OR_PREDICATES                  : 'OR_PREDICATES';
-OSERROR                        : 'OSERROR';
 OTHER                          : 'OTHER';
 OUTER_JOIN_TO_ANTI             : 'OUTER_JOIN_TO_ANTI';
 OUTER_JOIN_TO_INNER            : 'OUTER_JOIN_TO_INNER';
@@ -1647,6 +1639,7 @@ RULES                          : 'RULES';
 RUNNING                        : 'RUNNING';
 SALT                           : 'SALT';
 SAMPLE                         : 'SAMPLE';
+SATISFY                        : 'SATISFY';
 SAVE_AS_INTERVALS              : 'SAVE_AS_INTERVALS';
 SAVEPOINT                      : 'SAVEPOINT';
 SAVE                           : 'SAVE';
@@ -1752,10 +1745,8 @@ SPFILE                         : 'SPFILE';
 SPLIT                          : 'SPLIT';
 SPREADSHEET                    : 'SPREADSHEET';
 SQLDATA                        : 'SQLDATA';
-SQLERROR                       : 'SQLERROR';
 SQLLDR                         : 'SQLLDR';
 SQL                            : 'SQL';
-FILE_EXT                       : 'FNC' | 'PKB' | 'PKS' | 'PRC' | 'TRG' | 'VW';
 SQL_MACRO                      : 'SQL_MACRO';
 SQL_TRACE                      : 'SQL_TRACE';
 SQL_TRANSLATION_PROFILE        : 'SQL_TRANSLATION_PROFILE';
@@ -2152,7 +2143,6 @@ TIMEZONE_MINUTE                : 'TIMEZONE_MINUTE';
 TIMEZONE_OFFSET                : 'TIMEZONE_OFFSET';
 TIMEZONE_REGION                : 'TIMEZONE_REGION';
 TIME_ZONE                      : 'TIME_ZONE';
-TIMING                         : 'TIMING';
 TINYINT                        : 'TINYINT';
 TIV_GB                         : 'TIV_GB';
 TIV_SSF                        : 'TIV_SSF';
@@ -2530,7 +2520,6 @@ PLUS_SIGN       : '+';
 MINUS_SIGN      : '-';
 COMMA           : ',';
 SOLIDUS         : '/';
-RSOLIDUS        : '\\';
 AT_SIGN         : '@';
 ASSIGN_OP       : ':=';
 HASH_OP         : '#';
@@ -2568,18 +2557,10 @@ INTRODUCER: '_';
 
 SINGLE_LINE_COMMENT : '--' ~('\r' | '\n')* NEWLINE_EOF -> channel(HIDDEN);
 MULTI_LINE_COMMENT  : '/*' .*? '*/'                    -> channel(HIDDEN);
-// SQL*Plus separates a command word from its arguments with a space or a tab.
-// https://docs.oracle.com/cd/E11882_01/server.112/e16604/ch_twelve034.htm#SQPUG054
-REMARK_COMMENT:
-    'REM' {this.IsNewlineAtPos(-4)}? 'ARK'? ([ \t] ~('\r' | '\n')*)? NEWLINE_EOF -> channel(HIDDEN)
-;
-
-// https://docs.oracle.com/cd/E11882_01/server.112/e16604/ch_twelve032.htm#SQPUG052
-PROMPT_MESSAGE: 'PRO' {this.IsNewlineAtPos(-4)}? 'MPT'? ([ \t] ~('\r' | '\n')*)? NEWLINE_EOF;
 
 REGULAR_ID: SIMPLE_LETTER (SIMPLE_LETTER | '$' | '_' | '#' | [0-9])*;
 
-INQUIRY_DIRECTIVE: '$$' (SIMPLE_LETTER | '_')+;
+INQUIRY_DIRECTIVE: '$$' (SIMPLE_LETTER | '_' | '#' | [0-9])+;
 
 SPACES: [ \t\r\n\u3000]+ -> channel(HIDDEN);
 

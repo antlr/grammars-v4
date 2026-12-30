@@ -18,3 +18,6 @@ Gavin Bierman; mailto:jls-jvms-spec-comments@openjdk.java.net.
 [wikipedia](https://en.wikipedia.org/wiki/Java_(programming_language))
 * [pldb](http://pldb.io/concepts/java)
 
+
+## License
+MIT

@@ -1,0 +1,1 @@
+9999=LOCAL_CS["Astra Minas Grid", LOCAL_DATUM["Astra Minas", 0], UNIT["m", 1.0], AXIS["Easting", EAST], AXIS["Northing", NORTH], AUTHORITY["EPSG","9999"]]

@@ -1,0 +1,5 @@
+##gff-version 3
+chr1	source1	gene	100	200	.	+	.	ID=gene1;Name=geneA
+chr1	source1	mRNA	100	200	.	+	.	ID=mRNA1;Parent=gene1
+chr1	source1	exon	100	150	.	+	.	ID=exon1;Parent=mRNA1
+chr1	source1	exon	160	200	.	+	.	ID=exon2;Parent=mRNA1

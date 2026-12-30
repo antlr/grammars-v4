@@ -1,0 +1,4 @@
+10 LET X = 5
+20 LET Y = X+3
+30 PRINT X, Y
+40 END

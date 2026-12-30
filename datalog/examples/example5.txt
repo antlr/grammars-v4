@@ -1,0 +1,4 @@
+# retraction example
+edge(a, b).
+edge(b, c).
+edge(a, b)~

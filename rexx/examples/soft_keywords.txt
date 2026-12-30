@@ -1,0 +1,8 @@
+/* exercise soft keywords usable as ordinary function/variable names */
+
+greeting = 'hello world'
+loud = upper(greeting)
+say loud
+
+arg name
+say 'you passed: ' name

@@ -1,0 +1,20 @@
+void run()
+{
+    function square = lambda (int x)
+    {
+        return x * x;
+    };
+
+    string err = catch
+    {
+        square(5);
+    };
+
+    int ms = gauge
+    {
+        square(5);
+    };
+
+    string line;
+    sscanf(line, "%d,%d", int a, int b);
+}

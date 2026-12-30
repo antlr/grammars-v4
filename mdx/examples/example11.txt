@@ -1,0 +1,6 @@
+WITH MEMBER [Measures].[Combined] AS
+ [Measures].[Store Sales] + [Measures].[Store Cost] * 2 - 1,
+SELECT
+    {[Measures].[Combined]} ON COLUMNS,
+    {[Date].[2002].CHILDREN} ON ROWS
+ FROM Sales

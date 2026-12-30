@@ -1,0 +1,6 @@
+MAIN
+DEFINE total DECIMAL(10,2)
+FOR total = 1 TO 5
+   DISPLAY total
+END FOR
+END MAIN

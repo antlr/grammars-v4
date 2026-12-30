@@ -14,6 +14,7 @@ use antlr4_runtime::{
 mod lexer_base;
 <if(ophirust_has_parser_base)>mod parser_base;
 <endif>mod r#gen;
+mod bundle_input;
 use r#gen::<ophirust_lexer_name>;
 use r#gen::<ophirust_parser_name>;
 <if(ophirust_has_parser_base)>use r#gen::<ophirust_parser_name>TypedHooks;
@@ -61,10 +62,13 @@ struct Flags {
     per_file: bool,
     sll: bool,
     output_dir: Option\<String>,
+    bundle_glob: Option\<String>,
+    bundle_stop_after: Option\<String>,
 }
 
 fn parse_input(
     input_name: &str,
+    body: Option\<&str>,
     idx: i32,
     flags: &Flags,
 ) -> (usize, usize, f64) {
@@ -93,7 +97,7 @@ fn parse_input(
         messages: Vec::new(),
     }));
 
-    let input = match fs::read_to_string(input_name) {
+    let input = match body.map(|s| Ok(s.to_owned())).unwrap_or_else(|| fs::read_to_string(input_name)) {
         Ok(s) => s,
         Err(e) => {
             eprintln!("Error reading {}: {}", input_name, e);
@@ -206,9 +210,15 @@ fn main() {
         per_file: false,
         sll: false,
         output_dir: None,
+        bundle_glob: None,
+        bundle_stop_after: None,
     };
 
     let args: Vec\<String> = env::args().collect();
+    if args.iter().any(|x| x == "-x") && args.iter().any(|x| x == "--bundle-glob") {
+        eprintln!("--bundle-glob cannot be combined with -x");
+        process::exit(2);
+    }
     let mut i = 1;
     while i \< args.len() {
         match args[i].as_str() {
@@ -232,6 +242,14 @@ fn main() {
             "-q" => flags.quiet = true,
             "--perf" => flags.perf = true,
             "--per-file" => flags.per_file = true,
+            "--bundle-glob" => {
+                i += 1;
+                flags.bundle_glob = Some(args.get(i).expect("--bundle-glob requires a pattern").clone());
+            }
+            "--bundle-stop-after" => {
+                i += 1;
+                flags.bundle_stop_after = Some(args.get(i).expect("--bundle-stop-after requires a member name").clone());
+            }
             "--sll" => flags.sll = true,
             "-trace" => flags.show_trace = true,
             "-x" => {
@@ -252,7 +270,15 @@ fn main() {
         i += 1;
     }
 
-    if flags.inputs.is_empty() {
+    if flags.bundle_stop_after.is_some() && flags.bundle_glob.is_none() {
+        eprintln!("--bundle-stop-after requires --bundle-glob");
+        process::exit(2);
+    }
+    if flags.bundle_glob.is_some() && !flags.inputs.is_empty() {
+        eprintln!("--bundle-glob cannot be combined with file names or -input");
+        process::exit(2);
+    }
+    if flags.inputs.is_empty() && flags.bundle_glob.is_none() {
         process::exit(1);
     } else {
         let mut exit_code = 0;
@@ -261,8 +287,10 @@ fn main() {
         let mut first_file_tokens: usize = 0;
         let mut first_file_parse_seconds: f64 = 0.0;
         let start_all = Instant::now();
-        for (idx, input) in flags.inputs.iter().enumerate() {
-            let (rc, tc, ps) = parse_input(input, idx as i32, &flags);
+        let mut file_count = 0usize;
+        let mut parse_one = |input: &str, body: Option\<&str>| {
+            let idx = file_count;
+            let (rc, tc, ps) = parse_input(input, body, idx as i32, &flags);
             total_tokens += tc;
             total_parse_seconds += ps;
             if idx == 0 {
@@ -272,7 +300,17 @@ fn main() {
             if rc > 0 {
                 exit_code = 1;
             }
+            file_count += 1;
+        };
+        if let Some(ref glob) = flags.bundle_glob {
+            if let Err(e) = bundle_input::read_bundle(glob, flags.bundle_stop_after.as_deref(), |name, body| parse_one(name, Some(body))) {
+                eprintln!("bundle input: {}", e);
+                process::exit(2);
+            }
+        } else {
+            for input in &flags.inputs { parse_one(input, None); }
         }
+        drop(parse_one);
         let elapsed = start_all.elapsed();
         if !flags.quiet {
             let overall_seconds = elapsed.as_secs_f64();
@@ -281,7 +319,7 @@ fn main() {
             } else {
             let warm_tokens = total_tokens - first_file_tokens;
             let warm_seconds = total_parse_seconds - first_file_parse_seconds;
-            let warm_tps = if flags.inputs.len() > 1 && warm_seconds > 0.0 {
+            let warm_tps = if file_count > 1 && warm_seconds > 0.0 {
                 format!("{:.0}", warm_tokens as f64 / warm_seconds)
             } else {
                 "n.a.".to_string()
@@ -291,7 +329,7 @@ fn main() {
             } else {
                 0.0
             };
-            let speedup = if flags.inputs.len() > 1 && warm_seconds > 0.0 && first_tps > 0.0 {
+            let speedup = if file_count > 1 && warm_seconds > 0.0 && first_tps > 0.0 {
                 format!("{:.2}", (warm_tokens as f64 / warm_seconds) / first_tps)
             } else {
                 "n.a.".to_string()

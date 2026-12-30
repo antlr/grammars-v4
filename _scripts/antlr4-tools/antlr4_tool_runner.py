@@ -8,6 +8,10 @@ from pathlib import Path
 from urllib.request import urlopen
 from urllib import error
 import json
+from io import BytesIO
+from http.client import IncompleteRead
+import tempfile
+import zipfile
 
 import jdk  # requires install-jdk package
 
@@ -46,41 +50,59 @@ def latest_version():
 
 def antlr4_jar(version):
     jar = os.path.join(mvn_repo, version, f'antlr4-{version}-complete.jar')
-    if not os.path.exists(jar):
-        return download_antlr4(jar, version)
-    return jar
+    if os.path.exists(jar) and zipfile.is_zipfile(jar):
+        return jar
+    if os.path.exists(jar):
+        print(f"Cached ANTLR JAR is invalid; replacing {jar}")
+    return download_antlr4(jar, version)
 
 
 def download_antlr4(jar, version):
-    s = None
+    # The Maven artifact is named antlr4-<version>-complete.jar, while the
+    # website download is named antlr-<version>-complete.jar. Cache either
+    # source under the Maven artifact name used by the build templates.
+    sources = (
+        ("Maven Central", f"https://repo.maven.apache.org/maven2/org/antlr/antlr4/{version}/antlr4-{version}-complete.jar"),
+        ("ANTLR website", f"https://github.com/antlr/website-antlr4/raw/refs/heads/gh-pages/download/antlr-{version}-complete.jar"),
+    )
     attempts = 5
+    missing = set()
     for attempt in range(1, attempts + 1):
-        try:
-            with urlopen(f"https://github.com/antlr/website-antlr4/raw/refs/heads/gh-pages/download/antlr-{version}-complete.jar",
-                     timeout=60) as response:
-                print(f"Downloading antlr-{version}-complete.jar")
-                os.makedirs(os.path.join(mvn_repo, version), exist_ok=True)
-                s = response.read()
-            break # success.
-        except (error.HTTPError) as e:
-            if e.code == 404:
-                print(f"ANTLR version {version} does not exist.")
-            else:
-                print(f"HTTPError {e.code} on get antlr-{version}-complete.jar")
-            break  # HTTP errors are permanent; no point retrying
-        except (error.URLError):
-            print(f"URLError on get antlr-{version}-complete.jar")
-        except (TimeoutError):
-            print(f"TimeoutError on get antlr-{version}-complete.jar")
+        for source, url in sources:
+            if source in missing:
+                continue
+            try:
+                with urlopen(url, timeout=60) as response:
+                    data = response.read()
+                if not zipfile.is_zipfile(BytesIO(data)):
+                    raise ValueError("response is not a JAR/ZIP file")
+                os.makedirs(os.path.dirname(jar), exist_ok=True)
+                temporary = None
+                try:
+                    with tempfile.NamedTemporaryFile(dir=os.path.dirname(jar),
+                                                     prefix=f".antlr4-{version}-",
+                                                     suffix=".tmp", delete=False) as output:
+                        temporary = output.name
+                        output.write(data)
+                    os.replace(temporary, jar)
+                finally:
+                    if temporary and os.path.exists(temporary):
+                        os.unlink(temporary)
+                print(f"Cached antlr4-{version}-complete.jar from {source}")
+                return jar
+            except error.HTTPError as exc:
+                print(f"{source} HTTP {exc.code} for ANTLR {version}")
+                if exc.code == 404:
+                    missing.add(source)
+                exc.close()
+            except (error.URLError, TimeoutError, IncompleteRead, OSError, ValueError) as exc:
+                print(f"{source} download failed for ANTLR {version}: {exc}")
+        if len(missing) == len(sources):
+            break
         if attempt < attempts:
-            print("Retrying...")
-            time.sleep(30)  # small delay before retry
-
-    if s is None:
-        return None
-    with open(jar, "wb") as f:
-        f.write(s)
-    return jar
+            print("Retrying ANTLR download...")
+            time.sleep(20)
+    return None
 
 
 def find_bin_dir(install_dir):

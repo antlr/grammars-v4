@@ -1,0 +1,193 @@
+{curl 8.0 applet}
+{curl-file-attributes character-encoding = "utf8"}
+{applet manifest = "manifest.mcurl"}
+
+{import * from CURL.GUI.STANDARD}
+
+|| Order form (an example that uses many macros)
+|| - Own macros: if-null, only-if, with-status (define-macro and expand-template)
+|| - Standard macros: after, with, with-busy-cursor, with-open-streams, with-compiler-directives,
+||   inc / dec, unless
+
+|| ---------------------------------------------------------------------------
+|| Own macros
+|| ---------------------------------------------------------------------------
+
+{doc-next
+    {purpose When the value is null, uses the value after then ({if-null v then ""}).}
+}
+{define-macro public {if-null
+                         ?val:expression
+                      then
+                         ?body:tokens
+                     }
+    {return
+        {expand-template
+            {value
+                {if-non-null v = ?val then
+                    v
+                 else
+                    ?body
+                }
+            }
+        }
+    }
+}
+
+{doc-next
+    {purpose Adds the graphic to the children only when the condition is true.}
+}
+{define-macro public {only-if
+                         ?cond:expression
+                         then
+                         ?body:statements
+                     }
+    {return
+        {expand-template
+            {splice
+                {if ?cond then
+                    {Arguments {value ?body}}
+                 else
+                    {Arguments}
+                }
+            }
+        }
+    }
+}
+
+{doc-next
+    {purpose Changes the status display while the body runs and restores it afterwards.}
+}
+{define-macro public {with-status
+                         ?message:expression
+                      do
+                         ?body:statements
+                     }
+    {return
+        {expand-template
+            {do
+                def saved = status.value
+                set status.value = ?message
+                {try
+                    ?body
+                 finally
+                    set status.value = saved
+                }
+            }
+        }
+    }
+}
+
+|| ---------------------------------------------------------------------------
+|| State and controls
+|| ---------------------------------------------------------------------------
+
+{let admin?:bool = false}
+{let saving?:bool = false}
+{let customer-name:#String = null}
+{let items:{Array-of String} = {new {Array-of String}}}
+{let total:int = 0}
+{let price-count:int = 0}
+
+{def item-field = {TextField width = 2in, prompt = "Item name"}}
+{def price-field = {TextField width = 1in, prompt = "Unit price"}}
+{def count-label = {TextDisplay width = 4in, value = "0 items"}}
+{def status = {TextDisplay width = 4in, value = "Ready"}}
+
+|| ---------------------------------------------------------------------------
+|| Actions
+|| ---------------------------------------------------------------------------
+
+{with-compiler-directives allow-implicit-any-casts? = true do
+
+    {define-proc {add-item}:void
+        def name = item-field.value
+        {unless name.size > 0 do
+            {popup-message "Enter an item name"}
+            {return}
+        }
+        def price = {price-field.value.to-int}
+        {with-status "Adding..." do
+            {items.append name}
+            {inc total, price}
+            set count-label.value =
+                items.size & " items (total " & total & " yen, customer " &
+                {if-null customer-name then "not set"} & ")"
+        }
+        || Clear the fields after the display has been updated
+        {after 0s do
+            set item-field.value = ""
+            set price-field.value = ""
+        }
+    }
+
+    {define-proc {remove-last}:void
+        {if items.empty? then
+            {return}
+        }
+        {items.pop}
+        {dec total, 100}
+        set count-label.value = items.size & " items"
+    }
+}
+
+{define-proc {load-prices}:void
+    || Do not load twice
+    {if saving? then
+        {return}
+    }
+    {with saving? = true do
+        {with-busy-cursor
+            {with-status "Loading the price list..." do
+                {with-open-streams in = {read-open {url "prices.csv"}} do
+                    {until in.end-of-stream? do
+                        def line = {in.read-line}
+                        {unless line == "" do
+                            {inc price-count}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    set status.value = price-count & " prices loaded"
+}
+
+{define-proc {clear-all}:void
+    {with-status "Clearing..." do
+        {items.clear}
+        set total = 0
+        set count-label.value = "0 items"
+    }
+    {after 1s do
+        set status.value = "Cleared everything"
+    }
+}
+
+|| ---------------------------------------------------------------------------
+|| Layout
+|| ---------------------------------------------------------------------------
+
+{title heading? = false, Order}
+
+{VBox
+    spacing = 6pt,
+    {HBox
+        spacing = 4pt,
+        "Item", item-field,
+        "Unit price", price-field,
+        {CommandButton label = "Add", {on Action do {add-item}}},
+        {CommandButton label = "Undo one", {on Action do {remove-last}}}
+    },
+    count-label,
+    {HBox
+        spacing = 4pt,
+        {CommandButton label = "Load prices", {on Action do {load-prices}}},
+        {only-if admin? then
+            {CommandButton label = "Clear all (administrator)", {on Action do {clear-all}}}
+        },
+        {Fill}
+    },
+    {text Customer: {value {if-null customer-name then "(not set)"}}},
+    status
+}

@@ -1,0 +1,50 @@
+{curl 8.0 package}
+{curl-file-attributes character-encoding = "utf8"}
+{package COM.EXAMPLE.FORWARD}
+
+|| Variables, procedures and classes used before they are defined (a Curl package imports all of its definitions at once, so forward references work)
+|| - The return types of procedures defined later are known
+|| - Classes are inherited from and instantiated at the top level before their definitions
+{define-proc public {total}:int
+    {return {sum-sizes names} + count + {later-text}.size}
+}
+{define-proc public {fetch-all}:String
+    {return {fetch-one "http://localhost/a.txt"}}
+}
+{define-class public Child {inherits Base}
+  {constructor public {default}
+    {construct-super}
+  }
+  {method public {describe}:String
+    {return self.label & {helper-label}}
+  }
+}
+{def public first = {Child}}
+{def public default-item = {Item}}
+{def public names = {{Array-of String} "a", "bb"}}
+{let count:int = 2}
+{define-proc {sum-sizes a:{Array-of String}}:int
+    let n:int = 0
+    {for s in a do
+        set n = n + s.size
+    }
+    {return n}
+}
+{define-proc {later-text}:String
+    {return "xyz"}
+}
+{define-proc {helper-label}:String
+    {return "!"}
+}
+{define-proc {fetch-one u:String}:String
+    def s = {read-open {url u}}
+    {return {{s.read-one-string}.to-String}}
+}
+{define-class public Base
+  field public label:String = "base"
+  {constructor public {default}
+  }
+}
+{define-class public Item
+  field public name:String = "item"
+}

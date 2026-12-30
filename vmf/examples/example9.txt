@@ -1,0 +1,13 @@
+entity
+{
+	"id" "300"
+	"classname" "prop_static"
+	"origin" "-128 256 0"
+	"angles" "0 0 0"
+	"model" "models/props/de_dust/hr_dust/dust_crate_01.mdl"
+	"skin" "0"
+	"solid" "6"
+	"disableshadows" "0"
+	"fademindist" "-1"
+	"fademaxdist" "0"
+}

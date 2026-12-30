@@ -1,0 +1,31 @@
+ini
+    section
+    section blank_line ini
+
+section
+    '[' name ']' blank_line pairs
+
+pairs
+    ""
+    pair blank_line pairs
+
+pair
+    name '=' value
+
+name
+    letter
+    letter name
+
+letter
+    'a' . 'z'
+    'A' . 'Z'
+
+value
+    ""
+    char value
+
+char
+    '0020' . '10FFFF' - '000A'
+
+blank_line
+    '000A'

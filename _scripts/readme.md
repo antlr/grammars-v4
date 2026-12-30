@@ -34,7 +34,7 @@ and provide a symbolic linked file for "make" once installed. I don't know why,
 but the package doesn't define just a plain old "make.exe".
 
     cd to a grammar directory, e.g., `cd abnf`.
-    trgen -t CSharp --template-sources-directory _scripts/templates/ --antlr-tool-path /tmp/antlr-4.9.3-complete.jar
+    trgen -t CSharp --template-sources-directory _scripts/templates/ --antlr-tool-path /tmp/antlr4-4.9.3-complete.jar
     make
     make test
 
@@ -49,7 +49,7 @@ a "~/.trgen.rc" file to override defaults for that program.
 For example,
 
     {
-        "antlr_tool_path" : "c:/users/kenne/downloads/antlr-4.9.3-complete.jar"
+        "antlr_tool_path" : "c:/users/kenne/downloads/antlr4-4.9.3-complete.jar"
     }
 
 For the trwdog tool, you may want to override the default 5 minute timeout
@@ -134,7 +134,7 @@ Trgen will construct and pass to the template evaluator the following attributes
 | Attribute | Type | Default |
 | ----- | ----- | ----- |
 | additional_sources | list<string> | This is a list of input files with the suffix for the target, e.g., all .cpp files for Cpp. |
-| antlr_tool_path | string | Ubuntu: "~/Downloads/antlr-4.9.1-complete.jar" Win: Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "/Downloads/antlr-4.9.1-complete.jar" |
+| antlr_tool_path | string | Ubuntu: "~/Downloads/antlr4-4.9.1-complete.jar" Win: Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "/Downloads/antlr4-4.9.1-complete.jar" |
 | cap_start_symbol | string | same as `start_symbol`, but first letter capitalized |
 | cli_bash | bool | Ubuntu: true; Win: false |
 | cli_cmd | bool | Ubuntu: false; Win: true |

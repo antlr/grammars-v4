@@ -1,0 +1,8 @@
+compute = proc () returns (int)
+   a: int := 1
+   begin
+      a := a + 1
+      a := a * 2
+      end
+   return (a)
+   end compute

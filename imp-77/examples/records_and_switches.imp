@@ -1,0 +1,23 @@
+record format F(integer X, record(F)name LINK)
+record (F) HEAD
+record (F) array CELL(1:15)
+record (integer ONE, TWO, THREE) R
+record (like R) S,T
+R_X = 1
+X = R_LINK_LINK_X
+
+integer N, X
+switch SW(4:9)
+switch S1, S2(1:10), S3(11:20)
+SW(4): X = 1
+SW(6):SW(6): X = 2
+->SW(N) if N > 0
+->SW(100+N)
+->SW(6)
+
+switch LET('A':'Z')
+LET('A'):LET('E'):LET('I'):LET('O'):LET('U'): X = 1
+LET(*): X = 2
+
+->MISSING if X = 0
+MISSING: X = 3

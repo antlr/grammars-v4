@@ -1,0 +1,5 @@
+0 @I14@ INDI
+1 BIRT
+2 DATE @#DJULIAN@ 1 JAN 1700
+1 NAME Henry /Clark/
+0 TRLR

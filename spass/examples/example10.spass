@@ -1,0 +1,22 @@
+begin_problem(NamedSettings).
+
+list_of_descriptions.
+name({* Named settings block *}).
+author({* Tom *}).
+status(unknown).
+description({* Exercises list_of_settings with a named setting label and free text. *}).
+end_of_list.
+
+list_of_symbols.
+predicates[p].
+end_of_list.
+
+list_of_formulae(axioms).
+formula(p).
+end_of_list.
+
+list_of_settings(SPASS).
+{* set_flag(Auto, 0). *}
+end_of_list.
+
+end_problem.

@@ -1,0 +1,6 @@
+fn checked_add(a: u32, b: u32) -> u32
+    total_if { a + b < 4294967296 }
+    panics_only_if { a + b ≥ 4294967296 }
+{
+    a + b
+}

@@ -1,0 +1,5 @@
+WITH MEMBER [Measures].[Simple] AS 1
+SELECT
+    { [Measures].[Simple] } ON COLUMNS,
+    { [&2002] } ON ROWS
+ FROM Sales

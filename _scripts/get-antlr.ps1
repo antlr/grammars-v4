@@ -44,7 +44,7 @@ function Test-Response {
 }
 
 # configs
-$mvnRepo = "https://repo1.maven.org/maven2"
+$mvnRepo = "https://repo.maven.apache.org/maven2"
 $retry = 6
 $retryInterval = 10
 

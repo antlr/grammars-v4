@@ -45,6 +45,10 @@ public class Test {
 
     public static void main(String[] args) throws  FileNotFoundException, IOException
     {
+        String bundle_glob = null;
+        String bundle_stop_after = null;
+        if (java.util.Arrays.asList(args).contains("-x") && java.util.Arrays.asList(args).contains("--bundle-glob"))
+            throw new IllegalArgumentException("--bundle-glob cannot be combined with -x");
         List\<Boolean> is_fns = new ArrayList\<Boolean>();
         List\<String> inputs = new ArrayList\<String>();
         for (int i = 0; i \< args.length; ++i)
@@ -112,6 +116,16 @@ public class Test {
             {
                 per_file = true;
             }
+            else if (args[i].equals("--bundle-glob"))
+            {
+                if (++i >= args.length) throw new IllegalArgumentException("--bundle-glob requires a pattern");
+                bundle_glob = args[i];
+            }
+            else if (args[i].equals("--bundle-stop-after"))
+            {
+                if (++i >= args.length) throw new IllegalArgumentException("--bundle-stop-after requires a member name");
+                bundle_stop_after = args[i];
+            }
             else if (args[i].equals("--sll"))
             {
                 sll = true;
@@ -131,19 +145,27 @@ public class Test {
             }
         }
         CharStream str = null;
-        if (inputs.size() == 0)
+        if (bundle_stop_after != null && bundle_glob == null) throw new IllegalArgumentException("--bundle-stop-after requires --bundle-glob");
+        if (bundle_glob != null && !inputs.isEmpty()) throw new IllegalArgumentException("--bundle-glob cannot be combined with file names or -input");
+        if (inputs.size() == 0 && bundle_glob == null)
         {
             ParseStdin();
         }
         else
         {
             Instant start = Instant.now();
-            for (int f = 0; f \< inputs.size(); ++f)
-            {
-                if (is_fns.get(f))
-                    ParseFilename(inputs.get(f), f);
-                else
-                    ParseString(inputs.get(f), f);
+            if (bundle_glob != null) {
+                BundleInput.read(bundle_glob, bundle_stop_after, (name, body) -> {
+                    int row = inputs.size();
+                    inputs.add(name);
+                    DoParse(CharStreams.fromString(body), name, row);
+                });
+            } else {
+                for (int f = 0; f \< inputs.size(); ++f)
+                {
+                    if (is_fns.get(f)) ParseFilename(inputs.get(f), f);
+                    else ParseString(inputs.get(f), f);
+                }
             }
             Instant finish = Instant.now();
             long timeElapsed = Duration.between(start, finish).toMillis();

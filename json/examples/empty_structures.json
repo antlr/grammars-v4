@@ -1,0 +1,5 @@
+{
+    "emptyObject": {},
+    "emptyArray": [],
+    "mixed": [{}, [], {"a": []}, []]
+}

@@ -1,0 +1,12 @@
+declare{
+ int index;
+ int bound;
+ }
+
+ program{
+ index = 0;
+
+ if (index < bound) index = index + 1;
+
+ generate(random, 5, 10) print(index);
+ }

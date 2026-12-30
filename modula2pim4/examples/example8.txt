@@ -1,0 +1,36 @@
+MODULE ControlFlow;
+
+VAR
+  x: INTEGER;
+
+BEGIN
+  IF x = 0 THEN
+    x := 1;
+  ELSIF x = 1 THEN
+    x := 2;
+  ELSE
+    x := 3;
+  END;
+
+  CASE x OF
+    1: x := 10;
+  | 2, 3: x := 20;
+  ELSE
+    x := 0;
+  END;
+
+  WHILE x > 0 DO
+    x := x - 1;
+  END;
+
+  REPEAT
+    x := x + 1;
+  UNTIL x >= 10;
+
+  LOOP
+    x := x - 1;
+    IF x = 0 THEN
+      EXIT;
+    END;
+  END;
+END ControlFlow.

@@ -1,0 +1,16 @@
+DEFINITION MODULE MathLib;
+
+CONST
+  Pi = 3.14159;
+
+TYPE
+  Real = REAL;
+
+VAR
+  Epsilon: REAL;
+
+PROCEDURE Square(x: REAL): REAL;
+
+PROCEDURE Sqrt(x: REAL): REAL;
+
+END MathLib.

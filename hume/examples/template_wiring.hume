@@ -1,0 +1,14 @@
+-- template declaration, replicate/instantiate wiring
+
+stream input from "in.txt";
+stream output to "out.txt";
+
+template addT box adderBox in (x::int 32,y::int 32) out (z::int 32)
+match
+ (x,y) -> x+y;
+
+instantiate adder1 as adderBox;
+
+replicate adder1 as adder2;
+
+wire adder1 (input,adder1.z) (output);

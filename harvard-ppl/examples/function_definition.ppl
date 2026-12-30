@@ -1,0 +1,6 @@
+$FACT(N):
+[1] FACT_1.0
+[2] FOR I_1:N DO FACT_FACT*I
+[3] $
+FACT(10)
+PRINT(FACT(FACT(4)))

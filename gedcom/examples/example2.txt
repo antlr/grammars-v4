@@ -1,0 +1,12 @@
+0 HEAD
+1 SOUR MyGenApp
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Mary /Johnson/
+1 SEX F
+1 BIRT
+2 DATE 12 JAN 1950
+2 PLAC Boston, Massachusetts, USA
+1 DEAT
+2 DATE 03 MAR 2020
+0 TRLR

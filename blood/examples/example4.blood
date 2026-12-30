@@ -1,0 +1,11 @@
+// Refinement type and a match expression over integer-alternative patterns.
+type Month = u8 where self >= 1 && self <= 12
+
+fn quarter(m: Month) -> str {
+    match m {
+        1 | 2 | 3 => "Q1",
+        4 | 5 | 6 => "Q2",
+        7 | 8 | 9 => "Q3",
+        10 | 11 | 12 => "Q4",
+    }
+}

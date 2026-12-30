@@ -1,0 +1,10 @@
+#[total]
+fn add_checked(left: u8, right: u8) -> u8
+    requires { left + right < 256 }
+{
+    prove! { left + right < 256 };
+    spec {
+        left + right ≡ right + left
+    };
+    left + right
+}

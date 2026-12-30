@@ -1,0 +1,1 @@
+10.0.0.5 - admin [03/Apr/2022:00:00:01 -0600] "DELETE /api/sessions/99 HTTP/1.1" 404 83

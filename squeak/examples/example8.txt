@@ -1,0 +1,4 @@
+proc Adder(x, y) =
+    sum!x+y . Adder(x, -y)
+
+main = Adder(1, 2)

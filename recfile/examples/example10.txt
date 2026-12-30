@@ -1,0 +1,8 @@
+%rec: Empty
+
+Field: value only with no descriptor extras here
+
+%rec: AnotherType
+
+Field: a second type in the same file
+Other: second field

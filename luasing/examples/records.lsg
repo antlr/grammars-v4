@@ -1,0 +1,29 @@
+# Records, a packed record, and a packed union.
+
+record Point
+x: integer
+y: integer
+end
+
+packed record Flags
+a: u8
+b: u8
+end
+
+packed union RawValue
+i: integer
+r: real
+end
+
+task distance(p: Point) -> integer
+give p.x * p.x + p.y * p.y
+end
+
+task main()
+make origin: Point = Point(0, 0)
+make corner: Point = Point(3, 4)
+make d: integer = distance(corner)
+say(d)
+make f: Flags = Flags(1, 2)
+say(f.a)
+end

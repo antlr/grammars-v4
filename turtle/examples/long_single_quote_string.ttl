@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/> .
+
+ex:a ex:longSingle '''a long
+multi-line 'quoted' string''' .

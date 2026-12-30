@@ -1,0 +1,5 @@
+message([==[
+a bracket argument with length 2
+]==])
+
+message([[a bracket argument with length 0]])

@@ -1,0 +1,8 @@
+0 @I11@ INDI
+1 NAME George /Taylor/
+1 ALIA @I12@
+1 ASSO @I13@
+2 RELA Witness
+1 CHAN
+2 DATE 01 JAN 2023
+0 TRLR

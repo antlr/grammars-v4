@@ -1,0 +1,10 @@
+@prefix ex: <http://example.org/> .
+
+ex:a ex:intVal 42 .
+ex:a ex:negIntVal -17 .
+ex:a ex:decimalVal 3.14 .
+ex:a ex:negDecimalVal -0.5 .
+ex:a ex:doubleVal 1.0e10 .
+ex:a ex:doubleVal2 .5e-3 .
+ex:a ex:isTrue true .
+ex:a ex:isFalse false .

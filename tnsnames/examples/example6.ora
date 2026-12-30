@@ -1,0 +1,10 @@
+BEQDB =
+  (DESCRIPTION =
+    (ADDRESS =
+      (PROTOCOL = BEQ)
+      (PROGRAM = oracle)
+      (ARGV0 = oracleBEQDB)
+      (ARGS = '(description=(local = yes)(address = (protocol = beq)))')
+    )
+    (CONNECT_DATA = (SID = BEQDB))
+  )

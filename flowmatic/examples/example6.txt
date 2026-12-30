@@ -1,0 +1,2 @@
+ (0)  TRANSFER A TO D ; WRITE-ITEM D ; READ-ITEM A .
+ (1)  STOP . (END)

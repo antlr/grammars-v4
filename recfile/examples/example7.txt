@@ -1,0 +1,7 @@
+# No descriptor, just plain records.
+
+Title: Untitled Document
+Author: Unknown Author
+
+Title: Second Untitled Document
+Author: Another Unknown Author

@@ -1,0 +1,36 @@
+# if-chains, while, repeat, for-in ranges, break and continue.
+
+task classify(n: integer) -> text
+when n > 100
+give "large"
+otherwise when n > 10
+give "medium"
+otherwise
+give "small"
+end
+end
+
+task main()
+make i: integer = 0
+while i < 10
+i += 1
+when i == 5
+continue
+end
+when i == 8
+break
+end
+end
+repeat
+i -= 1
+when i <= 0
+break
+end
+end
+for k in 0..5
+say(k)
+end
+say(classify(5))
+say(classify(50))
+say(classify(500))
+end

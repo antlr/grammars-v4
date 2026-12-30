@@ -7,7 +7,7 @@
       <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;TypeScript</targets>
    </test>
    <test>
-      <inputs>examples/CSharp8*.cs</inputs>
+      <inputs>examples/CSharp8*.cs;examples/Preprocessor.cs;examples/ByteOrderMark.cs;examples/SyntaxErrorInLocalVariableDeclaration.cs</inputs>
       <targets>Python3</targets>
    </test>
 </desc>

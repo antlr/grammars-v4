@@ -1,0 +1,10 @@
+[Event "Draughts Open"]
+[Site "Amsterdam"]
+[Date "2019.11.02"]
+[Round "3"]
+[White "Erik"]
+[Black "Fatima"]
+[Result "1/2-1/2"]
+[ECO "A10"]
+
+1. 32-28 19-23 2. 28x19 14x23 3. 37-32 10-14 4. 41-37 5-10 1/2-1/2

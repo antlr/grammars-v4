@@ -1,0 +1,8 @@
+module simple(sysmodule)
+
+	PROC Main()
+		Reset;
+		Stop;
+	ENDPROC
+
+endmodule

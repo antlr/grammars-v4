@@ -1,0 +1,3 @@
+if (exists(//multiplicativeExpression[multiplicativeExpression/multiplicativeExpression and primaryExpression]))
+then ""
+else "Equal-precedence multiplication and division must associate to the left."

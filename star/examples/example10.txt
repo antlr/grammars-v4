@@ -1,0 +1,10 @@
+# leading file comment
+data_comments
+
+    # comment before keyval
+    _key 'value' # trailing comment style not supported inline, kept simple
+
+    loop_
+        _a
+        _b
+        1 2

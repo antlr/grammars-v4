@@ -1,0 +1,14 @@
+MODULE Sets;
+  VAR
+    s1: INTEGER;
+    flags: SET;
+    a, b, c: INTEGER;
+
+BEGIN
+  flags := {a, b, c};
+  flags := {a .. b};
+  flags := {};
+  IF a IN flags THEN
+    s1 := a
+  END
+END Sets.

@@ -55,7 +55,7 @@ quotedVal
     ;
 
 escapedQuote
-    : STRING_LITERAL* WCHAR* STRING_LITERAL*
+    : (STRING_LITERAL | NUMBER | WCHAR)*
     ;
 
 /*

@@ -1,0 +1,20 @@
+MODULE IfCase;
+  VAR flag, result: BOOLEAN;
+
+  PROCEDURE Classify(n: BOOLEAN): BOOLEAN;
+  VAR r: BOOLEAN;
+  BEGIN
+    IF n = TRUE THEN
+      r := FALSE
+    ELSIF n = FALSE THEN
+      r := TRUE
+    ELSE
+      r := TRUE
+    END;
+    RETURN r
+  END Classify;
+
+BEGIN
+  flag := TRUE;
+  result := Classify(flag)
+END IfCase.

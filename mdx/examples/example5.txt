@@ -1,0 +1,4 @@
+SELECT
+    CrossJoin({[Date].[2002], [Date].[2003]}, {[Store].[USA], [Store].[Canada]}) ON COLUMNS,
+    {[Measures].[Store Sales]} ON ROWS
+ FROM Sales

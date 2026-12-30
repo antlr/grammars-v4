@@ -1,0 +1,42 @@
+# Vault: stores an encrypted password, then verifies it.
+# lsgc caja.lsg -o caja.exe
+# caja.exe create path.bin (prompts for the password and creates the vault)
+# caja.exe enter path.bin (prompts for the password and verifies it)
+
+task main()
+when argc() < 2
+say("usage: caja.exe create|enter <file>")
+exit(2)
+end
+make pw: bytes[64] = zero
+make n: integer = 0
+make r: integer = 0
+when str_eq(arg(1), "create")
+show("new password: ")
+n = read_password(pw)
+r = create_vault(arg(2), pw, n)
+when r == 0
+say("vault created")
+exit(0)
+end
+say(r)
+exit(1)
+end
+when str_eq(arg(1), "enter")
+show("password: ")
+n = read_password(pw)
+r = enter_vault(arg(2), pw, n)
+when r == 0
+say("access granted")
+exit(0)
+end
+when r == 1
+say("access denied")
+exit(1)
+end
+say(r)
+exit(1)
+end
+say("usage: caja.exe create|enter <file>")
+exit(2)
+end

@@ -1,0 +1,5 @@
+T: PROCEDURE;
+DO I = K TO J WHILE (A < 0);
+  PUT LIST (I);
+END;
+END T;

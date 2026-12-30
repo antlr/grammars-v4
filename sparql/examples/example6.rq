@@ -1,0 +1,6 @@
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+CONSTRUCT { ?person foaf:name ?name }
+WHERE {
+  ?person a foaf:Person .
+  ?person foaf:name ?name .
+}

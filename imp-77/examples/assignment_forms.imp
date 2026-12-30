@@ -1,0 +1,16 @@
+integer name N
+integer J
+integer array A(1:6)
+integer name array PT(2:12)
+J = 1
+N == A(J)
+J = 2
+N = 0
+PT(J) == A(4)
+
+string(4) S
+S <- "12345"
+
+record (FM) R1, R2
+R1 = R2
+R1 =0

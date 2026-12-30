@@ -1,0 +1,13 @@
+module example9;
+
+import console: writeln;
+
+local function process(f, state: int)
+{
+	return f(with state);
+}
+
+local value = process(\x -> x + 1, 10);
+
+scope (exit)
+	console.writeln("done");

@@ -313,7 +313,7 @@ simpleStmt
     : expressionStmt
     | incDecStmt
     | assignment
-    //    | noMutDecl       //  **: V语言在 for 循环有 C-like 式的 ;; 定义法，而第一个是 noMulDec 形式的定义
+    | noMutDecl       //  **: V语言在 for 循环有 C-like 式的 ;; 定义法，而第一个是 noMulDec 形式的定义
     //    | emptyStmt       //TODO: V语言目前不支持 ; 号结尾
     //    | sendStmt        //TODO: V语言目前没有类似Go的 send 机制
     ;
@@ -603,6 +603,7 @@ operand
     : literal
     | operandName
     | methodExpr
+    | mapType
     | '(' expression ')'
     ;
 

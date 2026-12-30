@@ -1,0 +1,8 @@
+(* symbols, tail, undef, and the "in" primary *)
+begin new s; new t;
+s <- "hello";
+t <- tail s;
+t <- undef;
+t <- in;
+out t
+end

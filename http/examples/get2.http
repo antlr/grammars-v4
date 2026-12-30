@@ -1,0 +1,5 @@
+GET /search?q=antlr&lang=en HTTP/1.1
+Host: www.example.org
+User-Agent: curl/8.4.0
+Accept-Language: en-US,en;q=0.9
+Connection: keep-alive

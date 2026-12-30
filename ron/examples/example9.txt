@@ -1,0 +1,8 @@
+(
+    name: "nested tuple",
+    position: (0, 0, 0),
+    children: [
+        Node(id: 1, label: "a"),
+        Node(id: 2, label: "b"),
+    ],
+)

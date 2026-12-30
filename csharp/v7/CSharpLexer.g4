@@ -22,7 +22,8 @@ options {
 
 // Insert here @header for lexer.
 
-BYTE_ORDER_MARK: '\u00EF\u00BB\u00BF';
+// The UTF-8 bytes of a BOM, or the character U+FEFF in targets that decode UTF-8 themselves (Java, Cpp, ...).
+BYTE_ORDER_MARK: '\u00EF\u00BB\u00BF' | '\uFEFF';
 
 SINGLE_LINE_DOC_COMMENT     : '///' InputCharacter*   -> channel(COMMENTS_CHANNEL);
 EMPTY_DELIMITED_DOC_COMMENT : '/***/'                 -> channel(COMMENTS_CHANNEL);

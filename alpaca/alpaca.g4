@@ -126,7 +126,7 @@ neigbourhood
     ;
 
 identifier
-    : ALPHA (ALPHA | DIGIT)*
+    : IDENTIFIER
     ;
 
 naturalnumber
@@ -145,16 +145,31 @@ QUOTE
     : '"'
     ;
 
-ALPHA
+// The four direction-arrow characters (up/down/left/right). Previously this
+// was the negated character class [^v<>] ("any char except v, <, >"), which
+// is backwards: it excluded two of the four intended arrow characters and
+// matched almost any unrelated character instead. Declared before IDENTIFIER
+// so that a lone "v" lexes as an arrow rather than a one-letter identifier
+// (the two tie in matched length; declaration order breaks the tie).
+ARROW
+    : [v<>^]
+    ;
+
+// A single lexer token for the whole identifier (rather than reassembling
+// single-character ALPHA/DIGIT tokens at the parser level) so that an
+// identifier containing a keyword substring (e.g. "Moore", "Ring", "Border")
+// lexes as one maximal-munch token instead of having the keyword substring
+// greedily lexed out from the middle of it.
+IDENTIFIER
+    : ALPHA (ALPHA | DIGIT)*
+    ;
+
+fragment ALPHA
     : [a-zA-Z]
     ;
 
 DIGIT
     : [0-9]
-    ;
-
-ARROW
-    : [^v<>]
     ;
 
 COMMENT

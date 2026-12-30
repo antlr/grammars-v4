@@ -1,0 +1,32 @@
+integer X
+
+on event 4 start
+   X = 1
+finish
+
+signal event 0
+signal event 3, X
+
+stop
+monitor
+
+integer function RESULT1
+   result = 1
+end
+
+integer map RESULT2
+   result == X
+end
+
+predicate PRED1
+   true
+end
+
+predicate PRED2
+   false
+end
+
+cycle
+   exit
+   continue
+repeat

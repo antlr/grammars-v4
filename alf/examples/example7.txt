@@ -1,0 +1,8 @@
+module mixed.
+    use nats(x) = natsX; bool.
+    use nats with zero for 0, succ for s.
+    export go.
+    func go : bool.bool -> bool.bool.
+rules.
+    go(x) = x.
+end mixed.

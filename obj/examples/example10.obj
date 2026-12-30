@@ -1,0 +1,8 @@
+# Parameter space vertices and scientific-notation coordinates
+vp 0.0 0.0
+vp 1.0 0.0
+vp 0.5 1.0
+v 1.5e-3 -2.5E+2 3.0e2
+v -1.0 1.0 1.0
+v 1.0 1.0 1.0
+f 1 2 3

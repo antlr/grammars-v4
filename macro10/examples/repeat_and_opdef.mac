@@ -1,0 +1,26 @@
+;REPEAT (with nesting), OPDEF user-defined operators, SYN synonyms, and
+;the extended instruction mnemonics.
+
+	REPEAT 3, <ADD 6,X(4)
+	ADDI 4,1>
+
+ADDX:	REPEAT 3,<A
+	REPEAT 2,<B
+	C>
+	D>
+
+	OPDEF CAL [MOVE 1,@SYM(2)]
+	CAL 1,BOL(2)
+
+	SYN K,X
+	SYN FAD,ADD
+
+	JEN
+	HALT
+	JRSTF
+	JOV
+	JCRY0
+	JCRY1
+	JCRY
+	JPOV
+	RSW

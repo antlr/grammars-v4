@@ -1,0 +1,4 @@
+(forall (?X)
+ (=>
+  (instance ?X Cat)
+  (instance ?X Animal)))

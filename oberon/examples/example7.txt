@@ -1,0 +1,13 @@
+MODULE Logic;
+  VAR a, b, c: BOOLEAN;
+
+BEGIN
+  a := TRUE;
+  b := FALSE;
+  c := a & b;
+  c := a OR b;
+  c := ~a;
+  IF (a = TRUE) & (b # TRUE) THEN
+    c := TRUE
+  END
+END Logic.

@@ -1,0 +1,14 @@
+CONST max = 10, min = 1;
+VAR i, total;
+
+BEGIN
+  i := min;
+  total := 0;
+  WHILE i <= max DO
+  BEGIN
+    total := total + i;
+    WRITE i;
+    i := i + 1
+  END;
+  WRITE total
+END.

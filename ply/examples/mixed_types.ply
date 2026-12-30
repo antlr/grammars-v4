@@ -1,0 +1,10 @@
+ply
+format ascii 1.0
+comment exercises several scalar property types
+element vertex 2
+property char x
+property double y
+property int32 z
+end_header
+0 0.5 1
+1 1.5 2

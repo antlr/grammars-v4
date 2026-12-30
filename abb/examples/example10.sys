@@ -1,0 +1,9 @@
+module nested(sysmodule)
+
+	VAR speeddata vSpeeds:=[[100,200],[300,400]];
+
+	PROC Noop()
+		Idle\On;
+	ENDPROC
+
+endmodule

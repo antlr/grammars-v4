@@ -1,0 +1,13 @@
+!Type:Cash
+D01/15/23
+T-45.00
+CX
+PCOFFEE SHOP
+LDining
+^
+D01/16/23
+T-12.50
+N101
+PNEWSSTAND
+LEntertainment
+^

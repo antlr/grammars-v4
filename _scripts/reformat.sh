@@ -98,7 +98,7 @@ rm -rf `find . -name 'Generated*' -type d`
 # Parse args, and update computation to perform.
 order="grammars"
 additional=()
-antlr4jar=/tmp/antlr4-complete.jar
+antlr4jar=""
 while getopts 'aghfc' opt; do
     case "$opt" in
         a)

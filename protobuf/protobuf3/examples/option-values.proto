@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package library.v1;
+
+import "google/api/annotations.proto";
+import "google/api/client.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+// Values of options, see
+// https://protobuf.dev/reference/protobuf/textformat-spec/#fields
+service Library {
+  option (google.api.default_host) = "library.example.com";
+  // String literals next to each other are one value.
+  option (google.api.oauth_scopes) =
+      "https://www.googleapis.com/auth/cloud-platform,"
+      'https://www.googleapis.com/auth/books';
+
+  rpc GetBook(GetBookRequest) returns (Book) {
+    option (google.api.http) = {
+      get: "/v1/{name=shelves/*/books/*}"
+      // The colon in front of a message is optional.
+      additional_bindings { get: "/v1/{name=books/*}" }
+      additional_bindings: { get: "/v1/library/{name=books/*}" };
+      additional_bindings < get: "/v1/all/{name=books/*}" >
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Get a book",
+      description: "Returns a book "
+                   "of a shelf.";
+      tags: ["books", "v1"]
+      schemes: [HTTP, HTTPS],
+      consumes: [],
+      deprecated: false
+      security: [
+        { security_requirement: { key: "OAuth2", value: { scope: ["read", "write"] } } },
+        { security_requirement < key: "ApiKeyAuth" value < > > }
+      ]
+      extensions: { key: "x-order", value { number_value: -1.5 } }
+      extensions { key: "x-limit"; value: { number_value: -inf } }
+    };
+  }
+}
+
+message GetBookRequest {
+  string name = 1;
+}
+
+message Book {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema { title: "Book", required: ["name"] }
+  };
+
+  string name = 1;
+  int32 pages = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {minimum: 1, maximum: 1e4}];
+}

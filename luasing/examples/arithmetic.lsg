@@ -1,0 +1,24 @@
+# Arithmetic, bitwise and comparison operators.
+
+task main()
+make a: integer = 7
+make b: integer = 2
+make sum: integer = a + b
+make diff: integer = a - b
+make prod: integer = a * b
+make quot: integer = a / b
+make rem: integer = a % b
+make bits: integer = (a & b) | (a ^ b)
+make shifted: integer = (a << 2) >> 1
+make flag: boolean = a > b and b < a
+make other: boolean = a == b or not (a != b)
+say(sum)
+say(diff)
+say(prod)
+say(quot)
+say(rem)
+say(bits)
+say(shifted)
+say(flag)
+say(other)
+end

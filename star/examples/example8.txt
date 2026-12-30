@@ -1,0 +1,9 @@
+data_multiSave
+
+    save_frame1
+        _date 2021-01-01
+        _note 'first frame'
+
+    save_frame2
+        _date 2021-02-02
+        _note 'second frame'

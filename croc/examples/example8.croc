@@ -1,0 +1,18 @@
+module example8;
+
+local function sum(vararg)
+{
+	local total = 0;
+	local n = #vararg;
+
+	for (local i = 0; i < n; i++)
+		total += vararg[i];
+
+	return total;
+}
+
+local total = sum(1, 2, 3, 4);
+
+local f = \x -> x * 2;
+
+local g = f(10);

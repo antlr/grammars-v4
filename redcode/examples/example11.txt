@@ -1,0 +1,5 @@
+ORG start
+start: MOV 0, 1
+loop: ADD #4, loop
+JMP loop
+DAT #0, #0

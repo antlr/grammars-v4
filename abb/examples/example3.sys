@@ -1,0 +1,10 @@
+module decls(sysmodule)
+
+	PERS tooldata tTool:=[TRUE,[[0.0,0.0,0.0],[1.0,0.0,0.0,0.0]],[0.0,[0.0,0.0,0.0],[1,0,0,0],0.0,0.0,0.0]];
+	LOCAL VAR wobjdata wObj:=[FALSE,TRUE,"",[[0,0,0],[1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+	CONST speeddata vFast:=[500,1000,5000,1000];
+	VAR zonedata zBig:=[FALSE,100,100,100,10,10,1];
+	VAR clock cTimer;
+	VAR bool bDone:=FALSE;
+
+endmodule

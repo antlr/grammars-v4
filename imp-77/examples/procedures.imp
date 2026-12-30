@@ -1,0 +1,35 @@
+integer X, Y
+routine CONVERT
+   if X < Y start
+      X = X+Y
+   finish else start
+      X = X-Y
+   finish
+end
+CONVERT
+CONVERT unless X = 0
+
+integer function SUM
+   result = X+Y
+end
+
+integer map MIN
+   if X < Y then result == X else result == Y
+end
+
+integer N
+predicate SINGLEDIGIT
+   true if 0 <= N <= 9
+   false
+end
+N = N//10 unless SINGLEDIGIT
+
+integer function spec MAX(real SIZE)
+
+routine spec B(integer X)
+routine A(integer Y)
+   B(Y-1)
+end
+routine B(integer X)
+   A(X+3)
+end

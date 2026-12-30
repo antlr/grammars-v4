@@ -1,0 +1,1 @@
+PRINT(CONCAT(CONCAT("a", "b"), "c"))

@@ -1,0 +1,19 @@
+begin_problem(Generated).
+
+list_of_descriptions.
+name({* Freely generated sort *}).
+author({* Tom *}).
+status(satisfiable).
+description({* Exercises gen_decl with freely generated_by. *}).
+end_of_list.
+
+list_of_symbols.
+functions[zero,s].
+sorts[nat].
+end_of_list.
+
+list_of_declarations.
+sort nat freely generated_by [zero,s].
+end_of_list.
+
+end_problem.

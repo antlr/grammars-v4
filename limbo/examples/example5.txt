@@ -1,0 +1,15 @@
+implement Test;
+
+Shape: adt
+{
+    pick {
+    circle =>
+        radius: cyclicopt real;
+    square =>
+        side: cyclicopt real;
+    };
+};
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}

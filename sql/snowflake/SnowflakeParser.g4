@@ -4177,6 +4177,7 @@ non_reserved_words
     | PATH_
     | PATTERN
     | PORT
+    | PRECEDING
     | PRIORITY
     | PROCEDURE_NAME
     | PROPERTY
@@ -4185,6 +4186,7 @@ non_reserved_words
     | QUARTER
     | QUERY
     | QUERY_TAG
+    | RANGE
     | RANK
     | RECURSIVE
     | REFERENCES
@@ -4217,6 +4219,7 @@ non_reserved_words
     | TARGET_LAG
     | TIMEZONE
     | TRANSACTIONS
+    | UNBOUNDED
     | URL
     | USERADMIN
     | USERNAME
@@ -4344,7 +4347,7 @@ object_name
 
 object_name_or_identifier
     : object_name
-    | IDENTIFIER LR_BRACKET string RR_BRACKET
+    | IDENTIFIER LR_BRACKET (string | bind_variable) RR_BRACKET
     ;
 
 num
@@ -4392,6 +4395,7 @@ expr
     | expr NOT? ( LIKE | ILIKE) expr (ESCAPE expr)?
     | expr NOT? RLIKE expr
     | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET (ESCAPE expr)?
+    | bind_variable
     | primitive_expression //Should be latest rule as it's nearly a catch all
     ;
 
@@ -4503,19 +4507,34 @@ order_by_expr
 //    : ORDER BY expr_list
 //    ;
 
-//over_clause_window
-//    : OVER '(' partition_by? order_by_expr (cumulative_frame | sliding_frame)? ')'
-//    ;
-
 asc_desc
     : ASC
     | DESC
     ;
 
 over_clause
-    : OVER '(' window_partition_by order_by_expr? ')'
-    | OVER '(' order_by_expr ')'
+    : OVER '(' window_partition_by (order_by_expr window_frame?)? ')'
+    | OVER '(' order_by_expr window_frame? ')'
     | OVER '(' ')'
+    ;
+
+// https://docs.snowflake.com/en/sql-reference/functions-window-syntax
+// A frame requires ORDER BY. BETWEEN accepts any two bounds, a superset of
+// the combinations Snowflake lists.
+window_frame
+    : (ROWS | RANGE) (BETWEEN window_frame_bound AND window_frame_bound | window_frame_bound)
+    ;
+
+window_frame_bound
+    : UNBOUNDED (PRECEDING | FOLLOWING)
+    | CURRENT ROW
+    | window_frame_offset (PRECEDING | FOLLOWING)
+    ;
+
+// RANGE offsets on a TIMESTAMP/DATE ORDER BY are INTERVAL constants.
+window_frame_offset
+    : num
+    | INTERVAL string
     ;
 
 // Kept separate from partition_by, the unrelated file-layout clause of COPY INTO <location>,
@@ -4568,25 +4587,6 @@ aggregate_function
         WITHIN GROUP '(' order_by_clause ')'
     )?
     ;
-
-//rows_range
-//    : ROWS | RANGE
-//    ;
-
-//cumulative_frame
-//    : rows_range BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-//    | rows_range BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING
-//    ;
-
-//preceding_following
-//    : PRECEDING | FOLLOWING
-//    ;
-
-//sliding_frame
-//    : ROWS BETWEEN num preceding_following AND num preceding_following
-//    | ROWS BETWEEN UNBOUNDED PRECEDING AND num preceding_following
-//    | ROWS BETWEEN num preceding_following AND UNBOUNDED FOLLOWING
-//    ;
 
 literal
     : STRING // string, date, time, timestamp
@@ -4647,18 +4647,19 @@ select_statement
 
 set_operators
     : (UNION ALL? by_name? | EXCEPT | MINUS_ | INTERSECT) select_statement_in_parentheses //EXCEPT and MINUS have same SQL meaning
-    | select_statement_in_parentheses
     ;
 
 by_name
     : BY NAME
     ;
 
+// A WITH clause starts a top-level query (query_statement) or a
+// parenthesized one; it isn't a query body by itself.
 select_statement_in_parentheses
     : LR_BRACKET select_statement_in_parentheses RR_BRACKET
+    | LR_BRACKET with_expression select_statement_in_parentheses RR_BRACKET
     | select_statement_in_parentheses set_operators
     | select_statement
-    | with_expression
     ;
 
 select_optional_clauses
@@ -4701,9 +4702,12 @@ column_elem
     | object_name_or_alias? DOLLAR column_position
     ;
 
+// Both alternatives end in DOT: without it on object_name, `a col_a` matched
+// as a qualified column (object_name a, column_name col_a) instead of column a
+// with alias col_a.
 object_name_or_alias
-    : object_name
-    | alias DOT
+    : alias DOT
+    | object_name DOT
     ;
 
 exclude_clause
@@ -4744,6 +4748,17 @@ var
     : COLON id_
     ;
 
+// A value bound when the statement runs: a Snowflake Scripting variable
+// (:name), or a connector/SQL API bind by number (:1) or position (?).
+// https://docs.snowflake.com/en/developer-guide/snowflake-scripting/variables
+// https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests
+// https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-example
+bind_variable
+    : COLON id_
+    | COLON num
+    | QUESTION
+    ;
+
 from_clause
     : FROM table_sources // object_ref join_clause*
     ;
@@ -4762,13 +4777,18 @@ table_source_item_joined
     | '(' table_source_item_joined ')' join_clause*
     ;
 
+// Table aliases are non-greedy: a word that could be either the alias or
+// the start of what follows is taken as what follows. Snowflake bars LEFT,
+// RIGHT, JOIN, USING, etc. as FROM-clause table names/aliases to avoid this
+// ambiguity; LEFT and RIGHT are valid column names, so they are in id_, and
+// greedy matching parsed `t LEFT JOIN u` as table t aliased LEFT.
 object_ref
-    : object_name at_before? changes? match_recognize? pivot_unpivot? as_alias? column_list_in_parentheses? sample?
+    : object_name at_before? changes? match_recognize? pivot_unpivot? as_alias?? column_list_in_parentheses? sample?
     | object_name START WITH predicate CONNECT BY prior_list?
-    | TABLE '(' function_call ')' pivot_unpivot? as_alias? sample?
+    | TABLE '(' function_call ')' pivot_unpivot? as_alias?? sample?
     | values_table sample?
-    | LATERAL? '(' subquery ')' pivot_unpivot? as_alias? column_list_in_parentheses?
-    | LATERAL (flatten_table | splited_table) as_alias?
+    | LATERAL? '(' subquery ')' pivot_unpivot? as_alias?? column_list_in_parentheses?
+    | LATERAL (flatten_table | splited_table) as_alias??
     //| AT id_ PATH?
     //    ('(' FILE_FORMAT ASSOC id_ COMMA pattern_assoc ')')?
     //    as_alias?

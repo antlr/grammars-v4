@@ -1,0 +1,12 @@
+MODULE E9 (MAIN = USEMAP) =
+BEGIN
+MAP X, Y;
+GLOBAL ROUTINE USEMAP =
+    BEGIN
+    LOCAL P, Q;
+    P = @X;
+    Q = .P<,8>;
+    Q
+    END;
+END
+ELUDOM

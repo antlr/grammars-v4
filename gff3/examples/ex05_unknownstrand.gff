@@ -1,0 +1,3 @@
+##gff-version 3
+#!processor local
+scaffold0	prog	region	1	1000	.	.	.	ID=region1;Is_circular=false

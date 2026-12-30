@@ -1,0 +1,3 @@
+<expr> ::= <term> plus <expr> | <term> minus <expr> | <term>
+<term> ::= <factor> times <term> | <factor>
+<factor> ::= <digit> | lparen <expr> rparen

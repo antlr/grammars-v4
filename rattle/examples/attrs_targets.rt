@@ -1,0 +1,12 @@
+#![total]
+#![targets("x86_64-linux")]
+
+#[never_panics]
+fn safe_div(a: u32, b: u32) -> Option<u32> {
+    if b == 0 { None } else { Some(a / b) }
+}
+
+#[unconfined]
+fn main() -> u8 {
+    0
+}

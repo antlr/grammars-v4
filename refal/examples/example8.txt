@@ -1,0 +1,6 @@
+Classify {
+    e.1, <Type e.1> : {
+        'A' = 'first';
+        e.2 = 'other';
+    }
+}

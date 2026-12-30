@@ -1,0 +1,86 @@
+|| Control forms
+
+{define-proc {grade score:int}:String
+    {return
+        {if score >= 80 then
+            "A"
+         elseif score >= 60 then
+            "B"
+         else
+            "C"
+        }
+    }
+}
+
+{define-proc {walk items:{Array-of String}, table:{HashTable-of String, int}}:int
+    let count:int = 0
+    {for i = 0 below items.size do
+        {if items[i] == "" then
+            {continue}
+        }
+        {inc count}
+    }
+    {for i:int = 10 downto 0 step 2 do
+        {dump i}
+    }
+    {for s in items do
+        {unless s == "stop" do
+            {dump s}
+        }
+    }
+    {for v key k in table do
+        {dump k, v}
+    }
+    {while count > 0 do
+        {dec count}
+        {if count == 3 then {break}}
+    }
+    {until count >= 5 do
+        {inc count}
+    }
+    {return count}
+}
+
+{define-proc {pick x:any}:String
+    {type-switch x
+     case s:String do
+        {return s}
+     case i:int do
+        {return "int"}
+     else
+        {return "other"}
+    }
+}
+
+{define-proc {color-name c:int}:String
+    {switch c
+     case 0 do
+        {return "red"}
+     case 1, 2 do
+        {return "green"}
+     else
+        {return "blue"}
+    }
+}
+
+{define-proc {safe-div a:int, b:int}:int
+    {try
+        {if b == 0 then
+            {throw {Exception "zero"}}
+        }
+        {return a div b}
+     catch e:Exception do
+        {dump e.message}
+        {return 0}
+     finally
+        {dump "done"}
+    }
+}
+
+{define-proc {first-name p:#Person}:String
+    {if-non-null n = p.name then
+        {return n}
+     else
+        {return "?"}
+    }
+}

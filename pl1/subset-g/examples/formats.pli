@@ -1,0 +1,6 @@
+T: PROCEDURE;
+FMT: FORMAT(F(8,2), E(10,4), P'99', A(5), B(8), L,
+            TAB(3), LINE(2), X(1), SKIP(1), COLUMN(4), PAGE,
+            R(FMT));
+PUT EDIT (A) (R(FMT));
+END T;

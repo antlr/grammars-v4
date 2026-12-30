@@ -1,0 +1,22 @@
+MODULE Records;
+  TYPE
+    Point = RECORD
+      x, y: INTEGER
+    END;
+    ColorPoint = RECORD (Point)
+      color: INTEGER
+    END;
+    PointPtr = POINTER TO Point;
+
+  VAR
+    p: Point;
+    cp: ColorPoint;
+    pp: PointPtr;
+    v: INTEGER;
+
+BEGIN
+  p.x := v;
+  p.y := v;
+  cp.color := v;
+  pp^.x := v
+END Records.

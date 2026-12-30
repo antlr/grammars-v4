@@ -1,0 +1,8 @@
+// View types and string interpolation.
+fn longer(x: str, y: str) -> view str {
+    if x.len() >= y.len() { x } else { y }
+}
+
+fn describe(qty: u64) -> str {
+    "${price(qty)} USD each"
+}

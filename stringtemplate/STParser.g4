@@ -145,6 +145,7 @@ includeExpr
 primary
     : ID
     | STRING
+    | NUMBER
     | TRUE
     | FALSE
     | subtemplate

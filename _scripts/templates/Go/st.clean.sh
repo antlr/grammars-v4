@@ -1,13 +1,20 @@
 # Generated from trgen <version>
-version=<antlr_version>
-rm -f *.interp
-files=()
-JAR=`python -c "import os; from pathlib import Path; print(os.path.join(Path.home() , '.m2',  'repository', 'org', 'antlr', 'antlr4', '$version', 'antlr4-$version-complete.jar'))"`
+set -e
+# Clean generated files without invoking an ANTLR tool.
+clean_grammar() {
+  local name="$1" base
+  base="${name,,}"
+  base="${base%parser}"
+  base="${base%lexer}"
+  for dir in . parser; do
+    rm -f -- "$dir/$name.tokens" "$dir/$name.interp" \
+      "$dir/${base}_lexer.go" "$dir/${base}_parser.go" \
+      "$dir/${base}_listener.go" "$dir/${base}_base_listener.go" \
+      "$dir/${base}_visitor.go" "$dir/${base}_base_visitor.go"
+  done
+}
 <tool_grammar_tuples:{x |
-files+=( `java -jar "$JAR" -depend -encoding <antlr_encoding> -Dlanguage=Go <x.AntlrArgs> <antlr_tool_args:{y | <y> } > <x.GrammarFileNameTarget> | awk '{print $1\}' | grep -v ':'` )
+clean_grammar "<x.GrammarName>"
 } >
-for i in ${files[*]}
-do
-    rm -f $i
-done
-rm -f ./<if(os_win)>Test.exe<else>Test<endif>
+rm -f -- <if(os_win)>Test.exe<else>Test<endif>
+exit 0

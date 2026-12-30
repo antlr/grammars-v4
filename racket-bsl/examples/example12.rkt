@@ -1,0 +1,2 @@
+(define (greet) "hello")
+(greet)

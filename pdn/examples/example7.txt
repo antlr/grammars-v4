@@ -1,0 +1,10 @@
+[Event "Championship Final"]
+[Site "Rotterdam"]
+[Date "2018.06.20"]
+[Round "5"]
+[White "Georgi"]
+[Black "Hanna"]
+[Result "1-0"]
+[Annotator "Komputer"]
+
+1. 33-29 18-22 2. 39-33 12-18 3. 44-39 7-12 4. 50-44 1-7 5. 29x18 12x23 1-0

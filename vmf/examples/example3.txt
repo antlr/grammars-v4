@@ -1,0 +1,7 @@
+entity
+{
+	"id" "100"
+	"classname" "info_player_start"
+	"origin" "0 0 64"
+	"angles" "0 90 0"
+}

@@ -28,7 +28,7 @@ set_specification
 
 member_specification
     : MEMBER member_name AS (
-        (QUOTE value_expression QUOTE | value_expression) COMMA member_property_def_list?
+        (QUOTE value_expression QUOTE | value_expression) (COMMA member_property_def_list?)?
     )
     ;
 
@@ -171,6 +171,7 @@ value_expression_primary0
     | case_expression
     | STRING
     | NUMBER
+    | amp_quoted_identifier
     | identifier
     ;
 

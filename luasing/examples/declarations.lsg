@@ -1,0 +1,19 @@
+# namespace, include, heap and alias declarations alongside globals.
+
+namespace vaultlib
+
+include "boot.lsgh"
+include "util.lsgh" as util
+
+heap 65536
+
+alias Bytes64 = bytes[64]
+
+make counter: integer = 0
+
+task main()
+make local_buf: Bytes64 = zero
+make r: integer = util.helper(5)
+counter = counter + 1
+say(counter)
+end

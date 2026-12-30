@@ -1,0 +1,3 @@
+if (exists(//concatenationExpression[concatenationExpression and additiveExpression/additiveExpression]))
+then ""
+else "Addition must group inside concatenation."

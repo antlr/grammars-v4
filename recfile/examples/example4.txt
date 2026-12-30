@@ -1,0 +1,11 @@
+%rec: Movie
+%mandatory: Title
+%type: Year int
+
+Title: The Seventh Seal
+Director: Ingmar Bergman
+Year: 1957
+
+Title: Tokyo Story
+Director: Yasujiro Ozu
+Year: 1953

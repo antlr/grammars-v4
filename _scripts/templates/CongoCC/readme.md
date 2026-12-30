@@ -17,6 +17,13 @@ line while retaining the tree. The generated grammar sets
 Direct left-recursion lowering may still produce a different tree shape from
 an ANTLR parser.
 
+Use `cat sources.tar | bash run.sh --bundle-glob 'src/**/*.txt' --per-file`
+to parse matching regular members of a PAX/tar archive from stdin. The driver
+does not extract files or emit an archive. Add `--bundle-stop-after MEMBER`
+to stop reading after a known final matching archive member is parsed. Use input
+redirection (`< sources.tar`) with this option so a pipe producer is not left
+writing to a closed pipe.
+
 After building, run `make test` (or `bash test.sh`) to test the input patterns
 from the source grammar's `desc.xml`. `pwsh test.ps1` provides the same check
 on Windows. A nonempty sibling `.errors` file marks an expected rejection;

@@ -1,0 +1,4 @@
+;Angle-bracket grouping, nested assignment, and a nested-bracket statement.
+
+<<C-D+B-29>*<A-41>>+1
+A=<B=<C=10>>

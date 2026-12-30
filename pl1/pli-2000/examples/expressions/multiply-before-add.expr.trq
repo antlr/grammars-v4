@@ -1,0 +1,3 @@
+if (exists(//additiveExpression[additiveExpression/multiplicativeExpression/multiplicativeExpression and multiplicativeExpression]))
+then ""
+else "Multiplication must group inside addition."

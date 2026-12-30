@@ -1,0 +1,12 @@
+cc_defaults {
+    name: "foo_defaults",
+    cflags: ["-O2"] + ["-g"],
+    nums: [1, -2, 3],
+    debug: false,
+    props: {
+        a: 1,
+        b: {
+            c: 2,
+        },
+    },
+}

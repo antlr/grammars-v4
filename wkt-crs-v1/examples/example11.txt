@@ -1,0 +1,2 @@
+# ESRI-style lowercase/underscore key (previously unparseable)
+GCS_WGS_1984=GEOGCS["GCS_WGS_1984", DATUM["D_WGS_1984", SPHEROID["WGS_1984", 6378137.0, 298.257223563]], PRIMEM["Greenwich", 0.0], UNIT["Degree", 0.017453292519943295], AUTHORITY["ESRI","104326"]]

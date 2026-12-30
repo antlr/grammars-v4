@@ -1,0 +1,10 @@
+java_library {
+    name: "myjavalib",
+    srcs: ["src/**/*.java"],
+    static_libs: [
+        "libA",
+        "libB",
+    ],
+    enabled: true,
+    min_sdk_version: "21",
+}

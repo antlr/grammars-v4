@@ -1,0 +1,1 @@
+loggedOut=true; Max-Age=0; Path=/; SameSite=Lax

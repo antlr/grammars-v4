@@ -1,0 +1,7 @@
+# Hello world in Luasing: native, no interpreter.
+
+task main()
+say("hello, world")
+show("2 + 3 = ")
+say(2 + 3)
+end

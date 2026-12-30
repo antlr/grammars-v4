@@ -1,0 +1,7 @@
+cc_binary {
+    name: "multi_cond",
+    enable: select((arch(), os(), variant("a", "b")), {
+        (any @ a, "linux", default): true,
+        (default, default, default): unset,
+    }),
+}

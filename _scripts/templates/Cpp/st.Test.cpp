@@ -1,6 +1,7 @@
 // Generated from trgen <version>
 
 #include \<iostream>
+#include \<cstdio>
 #include \<iomanip>
 #include \<string>
 #include \<chrono>
@@ -12,6 +13,11 @@
 <tool_grammar_tuples:{x | #include "<x.GeneratedIncludeFileName>"
 } >
 #include "EncodingInputStream.h"
+#include "BundleInput.h"
+#ifdef _WIN32
+#include \<fcntl.h>
+#include \<io.h>
+#endif
 
 std::string formatDuration(uint64_t duration) {
     std::stringstream oss;
@@ -56,6 +62,8 @@ std::string prefix;
 bool quiet = false;
 bool perf = false;
 bool per_file = false;
+std::string bundle_glob;
+std::string bundle_stop_after;
 bool sll = false;
 std::string file_encoding = "<file_encoding>";
 long total_tokens = 0;
@@ -183,6 +191,9 @@ void ParseFilename(std::string input, int row_number)
 
 int TryParse(std::vector\<std::string>& args)
 {
+    if (std::find(args.begin(), args.end(), "-x") != args.end() &&
+        std::find(args.begin(), args.end(), "--bundle-glob") != args.end())
+        throw std::invalid_argument("--bundle-glob cannot be combined with -x");
     for (int i = 0; i \< args.size(); ++i)
     {
         if (args[i] == "-tokens")
@@ -240,6 +251,16 @@ int TryParse(std::vector\<std::string>& args)
         {
             per_file = true;
         }
+        else if (args[i] == "--bundle-glob")
+        {
+            if (++i >= args.size()) throw std::invalid_argument("--bundle-glob requires a pattern");
+            bundle_glob = args[i];
+        }
+        else if (args[i] == "--bundle-stop-after")
+        {
+            if (++i >= args.size()) throw std::invalid_argument("--bundle-stop-after requires a member name");
+            bundle_stop_after = args[i];
+        }
         else if (args[i] == "--sll")
         {
             sll = true;
@@ -258,31 +279,50 @@ int TryParse(std::vector\<std::string>& args)
             is_fns.push_back(true);
         }
     }
-    if (inputs.size() == 0)
+    if (!bundle_stop_after.empty() && bundle_glob.empty())
+        throw std::invalid_argument("--bundle-stop-after requires --bundle-glob");
+    if (!bundle_glob.empty() && !inputs.empty())
+        throw std::invalid_argument("--bundle-glob cannot be combined with file names or -input");
+    if (inputs.size() == 0 && bundle_glob.empty())
     {
         ParseStdin();
     }
     else
     {
         auto before = std::chrono::steady_clock::now();
-        for (int f = 0; f \< inputs.size(); ++f)
-        {
-            try
+        if (!bundle_glob.empty()) {
+#ifdef _WIN32
+            _setmode(_fileno(stdin), _O_BINARY);
+#endif
+            ReadBundle(std::cin, bundle_glob, bundle_stop_after, [](const std::string& name, const std::string& body) {
+                int row = static_cast\<int>(inputs.size());
+                inputs.push_back(name);
+                try {
+                    antlr4::ANTLRInputStream source(body);
+                    DoParse(&source, name, row);
+                } catch (const std::exception& e) {
+                    std::cerr \<\< e.what() \<\< std::endl;
+                    error_code = 1;
+                }
+            });
+        } else {
+            for (int f = 0; f \< inputs.size(); ++f)
             {
-                if (is_fns[f])
-                    ParseFilename(inputs[f], f);
-                else
-                    ParseString(inputs[f], f);
-            }
-            catch (const std::runtime_error& e)
-            {
-                std::cerr \<\< e.what() \<\< std::endl;
-                error_code = 1;
-            }
-            catch (...)
-            {
-                std::cerr \<\< "unknown exception" \<\< std::endl;
-                error_code = 1;
+                try
+                {
+                    if (is_fns[f]) ParseFilename(inputs[f], f);
+                    else ParseString(inputs[f], f);
+                }
+                catch (const std::runtime_error& e)
+                {
+                    std::cerr \<\< e.what() \<\< std::endl;
+                    error_code = 1;
+                }
+                catch (...)
+                {
+                    std::cerr \<\< "unknown exception" \<\< std::endl;
+                    error_code = 1;
+                }
             }
         }
         auto after = std::chrono::steady_clock::now();

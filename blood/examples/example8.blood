@@ -1,0 +1,18 @@
+// Effect clauses (needs/fails), error propagation, and the try/catch forms.
+fn save_note(path: str, body: [u8]) -> str
+    needs { std.sys.Fs, std.sys.Clock }
+    fails { std.sys.IoError }
+{
+    std.sys.Fs.write_atomic(path, body)?
+    let ts = std.sys.Clock.now()
+    ts
+}
+
+fn load_note(path: str) -> str {
+    let saved = try save_note(path, b"first")
+    assert saved is .Err
+    let rest = save_note(path, b"second") catch {
+        .IoError => "fallback",
+    }
+    rest
+}

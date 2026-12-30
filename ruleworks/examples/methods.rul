@@ -1,0 +1,22 @@
+;;; Object class inheritance plus method / generic-method declarations
+
+(object-class base-shape
+  ^name)
+
+(object-class square
+  (inherits-from base-shape)
+  ^side integer (default 1))
+
+(method area
+  (accepts <s> when instance of square)
+  (returns <result> integer)
+  (return (<s> * <s>)))
+
+(generic-method perimeter
+  (accepts <s> when instance of base-shape <n> integer)
+  (returns <result> integer))
+
+(external-routine print-c
+  (alias-for |printf|)
+  (accepts asciz)
+  (returns long))

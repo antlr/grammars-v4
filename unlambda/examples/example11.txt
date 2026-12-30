@@ -1,0 +1,6 @@
+# This program prints "Hi" one character at a time.
+.H
+# print the letter i
+.i
+# exit
+e
