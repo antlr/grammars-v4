@@ -5531,9 +5531,10 @@ drop_column_clause
 
 modify_column_clauses
     : MODIFY (
-        '(' modify_col_properties (',' modify_col_properties)* ')'
+        '(' (modify_col_properties | modify_virtcol_properties) (',' (modify_col_properties | modify_virtcol_properties))* ')'
         | '(' modify_col_visibility (',' modify_col_visibility)* ')'
         | modify_col_properties
+        | modify_virtcol_properties
         | modify_col_visibility
         | modify_col_substitutable
     )
@@ -5546,6 +5547,11 @@ modify_col_properties
         | DROP IDENTITY
     )? (ENCRYPT encryption_spec | DECRYPT)? inline_constraint* lob_storage_clause? annotations_clause?
     //TODO alter_xmlschema_clause
+    ;
+
+modify_virtcol_properties
+    : column_name datatype? (COLLATE column_collation_name)? (GENERATED ALWAYS)? AS '(' expression ')' VIRTUAL? evaluation_edition_clause?
+        unusable_editions_clause?
     ;
 
 modify_col_visibility
