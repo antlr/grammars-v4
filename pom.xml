@@ -469,6 +469,7 @@
 				<module>ruby</module>
 				<module>ruleworks</module>
 				<module>rust</module>
+                <module>s-lang-bell-labs</module>
                 <module>sapf</module>
                 <module>sasl</module>
                 <module>sather</module>
