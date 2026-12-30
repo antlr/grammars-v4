@@ -25,7 +25,7 @@ start_
     ;
 
 chunk
-    : block EOF
+    : block
     ;
 
 block

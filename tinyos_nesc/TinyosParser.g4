@@ -141,7 +141,7 @@ stat
     | call_stat
     | signal_stat
     | packet_define
-    | OTHER {System.err.println("unknown char: " + $OTHER.text);}
+    | OTHER
     ;
 
 packet_define

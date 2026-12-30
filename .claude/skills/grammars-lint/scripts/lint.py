@@ -160,7 +160,33 @@ def check_module_order(modules, errors):
                 break
 
 
+def read_desc_entry_point(moddir):
+    # Only a <entry-point> that is a DIRECT child of <desc> is the grammar's
+    # default/overall entry point. One nested inside a <test> block (e.g.
+    # pl1/pli-2000's "Expressions" test) only overrides the entry point for
+    # that one scoped test case's inputs, not the grammar as a whole.
+    desc = os.path.join(moddir, "desc.xml")
+    if not os.path.isfile(desc):
+        return None
+    try:
+        root = ET.parse(desc).getroot()
+    except ET.ParseError:
+        return None
+    el = root.find("entry-point")
+    return (el.text or "").strip() if el is not None and (el.text or "").strip() else None
+
+
 def read_entry_point(moddir):
+    # desc.xml's <entry-point> (used by the cross-target Trash toolkit) takes
+    # priority over pom.xml's <entryPoint> (used only by the Maven/Java test):
+    # a grammar can deliberately point its Maven test at a convenience
+    # sub-rule (e.g. lua's Maven entryPoint is `chunk`, a reusable rule with
+    # no EOF of its own, while desc.xml's real top-level entry point `start_`
+    # already wraps it with EOF) — checking the Maven entryPoint for EOF in
+    # that case is a false positive.
+    desc_entry = read_desc_entry_point(moddir)
+    if desc_entry:
+        return desc_entry, None
     pom = os.path.join(moddir, "pom.xml")
     if not os.path.isfile(pom):
         return None, "no pom.xml in module directory"
@@ -256,6 +282,31 @@ def find_rule_body(g4_text, rule_name):
     return m.group(1)
 
 
+def rule_ends_with_eof(g4_files, rule_name, _depth=0):
+    """True if `rule_name`'s last top-level alternative ends with EOF/ENDMARKER,
+    or — one level of indirection — is a single bare call to another rule that
+    itself does (e.g. protobuf3's `twoPassParse: {action} proto;`, where `proto`
+    is the one that actually ends in EOF)."""
+    if _depth > 3:
+        return None
+    for path in g4_files:
+        with open(path, "r", encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        body = find_rule_body(text, rule_name)
+        if body is None:
+            continue
+        last_alt = body.split("|")[-1].strip()
+        last_alt = re.sub(r"#\s*\w+\s*$", "", last_alt).strip()
+        if re.search(r"\b(EOF|ENDMARKER)\b\s*$", last_alt):
+            return True
+        if re.fullmatch(r"[A-Za-z_]\w*", last_alt) and last_alt != rule_name:
+            nested = rule_ends_with_eof(g4_files, last_alt, _depth + 1)
+            if nested is not None:
+                return nested
+        return False
+    return None
+
+
 def check_start_rule_eof(moddir, entry_point, grammar_name, errors, warnings):
     g4_files = sorted(glob.glob(os.path.join(moddir, "*.g4")))
     if not g4_files:
@@ -281,9 +332,12 @@ def check_start_rule_eof(moddir, entry_point, grammar_name, errors, warnings):
         if body is None:
             continue
         found_any = True
-        last_alt = body.split("|")[-1].strip()
-        last_alt = re.sub(r"#\s*\w+\s*$", "", last_alt).strip()
-        if not re.search(r"\bEOF\b\s*$", last_alt):
+        # ENDMARKER is a hand-maintained synonym for EOF in grammars translated
+        # from CPython's own grammar file (e.g. python/python2's Python2.g4,
+        # which injects it via lexer action code, not the literal EOF token).
+        if rule_ends_with_eof(g4_files, entry_point) is False:
+            last_alt = body.split("|")[-1].strip()
+            last_alt = re.sub(r"#\s*\w+\s*$", "", last_alt).strip()
             errors.append(
                 f"start rule '{entry_point}' in {os.path.basename(path)} does not appear to "
                 f"end with EOF: '...{last_alt[-60:]}'"
