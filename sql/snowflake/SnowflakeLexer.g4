@@ -1228,7 +1228,10 @@ DOUBLE_QUOTE_ID    : '"' (~'"' | '""')+ '"';
 DOUBLE_QUOTE_BLANK : '""';
 SINGLE_QUOTE       : '\'';
 
-ID  : [A-Z_] [A-Z0-9_@$]*;
+// Unquoted identifiers: a letter or underscore, then letters, digits,
+// underscores and dollar signs (no '@').
+// https://docs.snowflake.com/en/sql-reference/identifiers-syntax
+ID  : [A-Z_] [A-Z0-9_$]*;
 ID2 : '$' [A-Z0-9_]*;
 
 S3_PATH    : SINGLE_QUOTE 's3://' Uri SINGLE_QUOTE;

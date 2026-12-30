@@ -4647,18 +4647,19 @@ select_statement
 
 set_operators
     : (UNION ALL? by_name? | EXCEPT | MINUS_ | INTERSECT) select_statement_in_parentheses //EXCEPT and MINUS have same SQL meaning
-    | select_statement_in_parentheses
     ;
 
 by_name
     : BY NAME
     ;
 
+// A WITH clause starts a top-level query (query_statement) or a
+// parenthesized one; it isn't a query body by itself.
 select_statement_in_parentheses
     : LR_BRACKET select_statement_in_parentheses RR_BRACKET
+    | LR_BRACKET with_expression select_statement_in_parentheses RR_BRACKET
     | select_statement_in_parentheses set_operators
     | select_statement
-    | with_expression
     ;
 
 select_optional_clauses
