@@ -188,7 +188,7 @@
 				<module>cerbac</module>
                 <module>chip8</module>
                 <module>chip8octo</module>
-				<!-- <module>claire</module> -->
+				<module>claire</module>
 				<module>clarion</module>
 				<module>clean</module>
 				<module>clazz</module>
