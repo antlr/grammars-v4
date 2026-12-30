@@ -116,7 +116,8 @@ block
     ;
 
 statement
-    : expression2 ';'
+    : variables
+    | expression2 ';'
     | cond
     | while_stmt
     | do_while_stmt
@@ -263,6 +264,7 @@ sscanf
 lvalue
     : 'lambda' expression6
     | type_ identifier
+    | expression6
     ;
 
 lambda
@@ -323,6 +325,7 @@ type__
     | (ARRAYTYPE ('(' type_ ')')?)
     | (MULTISETTYPE ('(' type_ ')')?)
     | (FUNCTIONTYPE function_type?)
+    | VOIDTYPE
     ;
 
 function_type
@@ -367,6 +370,10 @@ MULTISETTYPE
 
 FUNCTIONTYPE
     : 'function'
+    ;
+
+VOIDTYPE
+    : 'void'
     ;
 
 IDENTIFIER
