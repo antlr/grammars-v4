@@ -1,0 +1,11 @@
+" A "while" control statement inside a multi-statement function body.
+sumto{n}:{
+	total_0;
+	i_1;
+	while(i<=n){
+		total_total+i;
+		i_i+1
+	};
+	total
+}
+s10_sumto{10}

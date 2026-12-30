@@ -1,0 +1,4 @@
+" A recursive factorial, using the "if ... else" control statement and
+" the "&" execution-stack self-reference.
+fact{n}:if(n>0) n*&{n-1} else 1
+f5_fact{5}
