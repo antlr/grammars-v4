@@ -156,7 +156,7 @@
 				<module>asm</module>
 				<module>asn</module>
 				<!-- AspectJ requires the Java grammar which is not on the AspectJ tree -->
-				<!-- <module>aspectj</module> -->
+				<module>aspectj</module>
                 <module>aterm</module>
 				<module>atl</module>
                 <module>autocode</module>
@@ -190,18 +190,18 @@
                 <module>chip8octo</module>
 				<module>claire</module>
 				<module>clarion</module>
-				<module>clean</module>
 				<module>clazz</module>
+				<module>clean</module>
 				<module>clf</module>
 				<module>clif</module>
-				<!-- <module>clipper</module> -->
+				<module>clipper</module>
 				<module>clojure</module>
 				<module>clu</module>
 				<module>cmake</module>
 				<module>cobol85</module>
 				<module>coc</module>
-				<module>coff</module>
 				<module>codeql</module>
+				<module>coff</module>
 				<module>coldfusion</module>
 				<module>comal</module>
 				<module>common-lisp</module>
@@ -245,7 +245,7 @@
 				<module>edif300</module>
 				<module>edifact</module>
 				<module>edn</module>
-                                <module>eiffel</module>
+                <module>eiffel</module>
 				<module>elixir</module>
 				<module>erlang</module>
 				<module>esolang</module>
@@ -261,10 +261,11 @@
 				<module>flatbuffers</module>
 				<module>flowmatic</module>
 				<module>focal</module>
-				<module>forth</module>
 				<module>fol</module>
+				<module>forth</module>
 				<module>fortran</module>
 				<module>fp</module>
+				<module>freedesktop</module>
 				<module>fusion-tables</module>
 				<module>gambas</module>
 				<module>gamegenie</module>
@@ -274,22 +275,23 @@
 				<module>gerber</module>
 				<module>gff3</module>
 				<module>gherkin</module>
-				<module>gql</module>
 				<module>glsl</module>
 				<module>gml</module>
 				<module>golang</module>
 				<module>gopher</module>
 				<module>gpss</module>
+				<module>gql</module>
 				<module>graphql</module>
 				<module>graphstream-dgs</module>
 				<module>gtin</module>
 				<module>guido</module>
 				<module>guitartab</module>
+				<module>gvpr</module>
                 <module>hals</module>
 				<module>harbour</module>
+				<module>hare</module>
 				<module>harvard-ecl</module>
 				<module>harvard-ppl</module>
-				<module>hare</module>
 				<module>haskell</module>
 				<module>hexpat</module>
 				<module>hope</module>
@@ -330,9 +332,9 @@
 				<module>koka</module>
 				<module>kotlin</module>
 				<module>kql</module>
-				<module>kuka</module>
 				<module>kquery</module>
 				<module>ksh</module>
+				<module>kuka</module>
 				<module>l</module>
 				<module>lambda</module>
 				<module>langium</module>
@@ -364,8 +366,8 @@
 				<module>mdx</module>
 				<module>memcached_protocol</module>
 				<module>mercury</module>
-				<module>mesa</module>
 				<module>mermaid</module>
+				<module>mesa</module>
 				<module>metamath</module>
 				<module>metric</module>
 				<module>microc</module>
@@ -384,21 +386,21 @@
 				<module>mumps</module>
 				<module>muparser</module>
 				<module>natural</module>
-				<module>newtonscript</module>
 				<module>newick</module>
+				<module>newtonscript</module>
 				<module>nock</module>
-				<module>obj</module>
 				<module>oberon</module>
+				<module>obj</module>
+				<module>objc</module>
 				<module>ocaml</module>
 				<module>occam</module>
 				<module>ocl</module>
                 <module>odin</module>
+				<module>oncrpc</module>
                 <module>opl</module>
                 <module>orc</module>
-				<!-- <module>objc</module> -->
-				<module>oncrpc</module>
-                <module>otc</module>
 				<module>orwell</module>
+                <module>otc</module>
 				<module>oz</module>
 				<module>p</module>
 				<module>parkingsign</module>
@@ -409,33 +411,33 @@
 				<module>pddl</module>
 				<module>pdn</module>
 				<module>pe</module>
+				<module>pegen</module>
 				<module>peoplecode</module>
 				<module>perl</module>
 				<module>pest</module>
 				<module>pf</module>
-				<module>pegen</module>
 				<module>pgn</module>
 				<module>pharo</module>
 				<module>php</module>
 				<module>pii</module>
-				<module>pilot</module>
 				<module>pike</module>
+				<module>pilot</module>
+				<module>pl0</module>
+                <module>pl1/ibm-os-pli</module>
+		        <module>pl1/pli-2000</module>
+                <module>pl1/subset-g</module>
+                <module>pl360</module>
 				<module>plantUML</module>
                 <module>plexil</module>
                 <module>plm</module>
-				<module>pl0</module>
-                <module>pl1/ibm-os-pli</module>
-		<module>pl1/pli-2000</module>
-                <module>pl1/subset-g</module>
-                <module>pl360</module>
 				<module>plucid</module>
                 <module>plus</module>
                 <module>pluscal</module>
 				<module>ply</module>
 				<module>pmmn</module>
 				<module>pop1</module>
-				<module>pop2</module>
 				<module>pop11</module>
+				<module>pop2</module>
 				<module>postalcode</module>
 				<module>postscript</module>
 				<module>powerbuilder</module>
@@ -462,17 +464,18 @@
 				<module>rebol</module>
 				<module>recfile</module>
 				<module>redcode</module>
+				<module>redis</module>
 				<module>refal</module>
 				<module>rego</module>
 				<module>restructuredtext</module>
 				<module>rex</module>
 				<module>rexx</module>
-				<module>rfc822</module>
 				<module>rfc1035</module>
 				<module>rfc1960</module>
 				<module>rfc3080</module>
-				<module>robotwars</module>
+				<module>rfc822</module>
                 <module>robotalk</module>
+				<module>robotwars</module>
 				<module>romannumerals</module>
 				<module>ron</module>
 				<module>rpg3</module>
@@ -517,8 +520,8 @@
                 <module>spk</module>
                 <module>spl</module>
                 <module>spss</module>
-                <module>squeak</module>
                 <module>sql</module>
+                <module>squeak</module>
                 <module>squirrel</module>
 				<module>srt</module>
 				<module>stacktrace</module>
@@ -548,6 +551,7 @@
 				<module>tinybasic</module>
 				<module>tinyc</module>
 				<module>tinymud</module>
+				<module>tinyos_nesc</module>
 				<module>tl</module>
 				<module>tlaplus</module>
 				<module>tmg</module>
@@ -595,6 +599,7 @@
 				<module>xpath/xpath20</module>
 				<module>xpath/xpath31</module>
 				<module>xpath/xpath4</module>
+				<module>xquery/xquery4</module>
 				<module>xsd-regex</module>
 				<module>xyz</module>
 				<module>yara</module>
@@ -604,7 +609,6 @@
 				<module>zil</module>
 				<module>zone</module>
 				<module>zpl</module>
-				<module>xquery/xquery4</module>
 			</modules>
 		</profile>
 		<profile>

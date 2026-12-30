@@ -13,7 +13,7 @@
 
   <modules>
     <module>fullbasic</module>
-    <module>minimalbasic</module>
     <module>jvmBasic</module>
+    <module>minimalbasic</module>
   </modules>
 </project>
