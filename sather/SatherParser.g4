@@ -157,7 +157,7 @@ exprStmt
 expr
     : expr DOT IDENTIFIER args?                      # callExpr
     | expr LBRACK expr RBRACK                          # indexExpr
-    | NEW typeSpec?                                    # newExpr
+    | NEW typeSpec?                                    # newInstanceExpr
     | MINUS expr                                      # unaryMinusExpr
     | NOT expr                                        # notExpr
     | expr (STAR | SLASH) expr                        # mulExpr

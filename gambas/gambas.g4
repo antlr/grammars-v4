@@ -326,10 +326,10 @@ exprUnary
     ;
 
 exprPow
-    : newExpr (POW exprUnary)?
+    : newInstanceExpr (POW exprUnary)?
     ;
 
-newExpr
+newInstanceExpr
     : NEW qualifiedName (LPAREN argList? RPAREN)? (AS STRING_LITERAL)?
     | postfixExpr
     ;

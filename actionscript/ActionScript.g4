@@ -169,7 +169,7 @@ statement
     | breakStatement
     | continueStatement
     | functionDeclaration
-    | emptyStatement
+    | emptyStmt
     | labeledStatement
     | expressionStatement
     ;
@@ -244,7 +244,7 @@ continueStatement
     : 'continue' Identifier? ';'
     ;
 
-emptyStatement
+emptyStmt
     : ';'
     ;
 
