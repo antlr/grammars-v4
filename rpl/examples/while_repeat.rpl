@@ -1,0 +1,7 @@
+<< -> N
+  <<
+    WHILE N 0 > REPEAT
+      N 1 - 'N' STO
+    END
+  >>
+>>

@@ -1,0 +1,9 @@
+<< -> N
+  <<
+    DO
+      N 1 - 'N' STO
+    UNTIL
+      N 0 ==
+    END
+  >>
+>>
