@@ -1,0 +1,16 @@
+// for / to / by / do, and foreach over an array and a frame, with collect.
+for x := 1 to 10 by 2 do
+    print(x);
+
+local dataFrame := [1, 3, 5, 7, 9];
+local squares := foreach value in dataFrame collect value * value;
+print(squares);
+
+local nameFrame := {name: "Carol", office: "San Diego", phone: "123-4567"};
+foreach slot, value in nameFrame do
+    print(slot && ":" && value);
+
+local combined := {four: 4, five: 5};
+local withProto := {six: 6, _proto: combined};
+local deepCollected := foreach item deeply in withProto collect item;
+print(deepCollected);

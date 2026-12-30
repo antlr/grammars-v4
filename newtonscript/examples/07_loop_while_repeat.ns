@@ -1,0 +1,23 @@
+// loop / break, while / do, repeat / until.
+local x := 4;
+loop
+    if x = 0 then
+        break
+    else
+        begin
+            print(x);
+            x := x - 1;
+        end;
+
+local y := 0;
+while y < 3 do
+    begin
+        print(y);
+        y := y + 1;
+    end;
+
+local z := 0;
+repeat
+    print(z);
+    z := z + 1;
+until z >= 3;
