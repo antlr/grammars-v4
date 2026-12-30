@@ -1,0 +1,39 @@
+(: IS / IN / LIKE / ILIKE / RLIKE / IS DISTINCT FROM bind tighter than AND and OR (#5356).
+   Each WHERE below must be "left AND|OR right", with the predicate inside the operand it belongs to;
+   before #5356, `a = 1 and b is null` parsed as `((a = 1) and b) is null`.
+   Each spec is: the operator joining the two terms, then the operator each term must have.
+   The WHERE with a leading NOT is skipped: the NOT* of search_condition still takes the whole condition. :)
+let $where := //where_clause[not(search_condition/NOT)]
+let $specs := (
+    "AND comparison_operator IS",   (: a = 1 and b is null :)
+    "OR IS IS",                     (: oldt.id is null or newt.id is null :)
+    "OR IN LIKE",                   (: a in (1, 2) or b like 'x%' :)
+    "AND not_distinct_from comparison_operator", (: a is not distinct from b + 1 and c = 1 :)
+    "AND LIKE comparison_operator", (: b like 'x%' and c = 1 :)
+    "OR ILIKE comparison_operator", (: b not ilike 'x!%' escape '!' or c = 1 :)
+    "AND LIKE comparison_operator", (: a like any ('a!%', 'b%') escape '!' and b = 1 :)
+    "AND IN RLIKE"                  (: a not in (select c from u) and d rlike '^x' :)
+)
+let $flag := //select_list_elem[as_alias//ID = "flag"]//expr[OR][1]
+return string-join((
+    if (count($where) != count($specs))
+    then concat("expected ", count($specs), " WHERE clauses without a leading NOT, found ", count($where))
+    else (),
+    for $i in 1 to min((count($where), count($specs)))
+    let $s := tokenize($specs[$i], " ")
+    let $top := $where[$i]/search_condition/predicate/expr
+    return
+        if ($top/*[2][local-name() = $s[1]]
+            and $top/expr[1]/*[local-name() = $s[2]]
+            and $top/expr[2]/*[local-name() = $s[3]])
+        then ()
+        else concat("WHERE ", $i, " must be (", $s[2], " ...) ", $s[1], " (", $s[3], " ...)"),
+    (: the right side of IS NOT DISTINCT FROM is b + 1, not b + 1 and c = 1 :)
+    if ($where[4]/search_condition/predicate/expr/expr[1]/expr[2]/PLUS)
+    then ()
+    else "IS NOT DISTINCT FROM must take b + 1 as its right side.",
+    (: a is null or b like 'x' as flag :)
+    if ($flag/expr[1]/IS and $flag/expr[2]/LIKE)
+    then ()
+    else "The select item flag must be (a is null) or (b like 'x')."
+), "; ")
