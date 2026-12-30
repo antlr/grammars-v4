@@ -294,6 +294,7 @@
 				<module>itn</module>
 				<module>iupac-inorganic</module>
                 <module>ixml</module>
+				<module>j</module>
 				<module>jam</module>
 				<module>janus</module>
 				<module>java</module>
