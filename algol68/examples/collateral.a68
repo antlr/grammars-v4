@@ -1,0 +1,5 @@
+begin
+    int a := 1, b := 2, c := 3;
+    print((a, b, c, newline));
+    print(("sum is ", a + b + c, newline))
+end

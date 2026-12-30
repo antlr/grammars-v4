@@ -1,0 +1,5 @@
+begin
+    proc square = (int n) int: n * n;
+    int result := square(7);
+    print((result, newline))
+end

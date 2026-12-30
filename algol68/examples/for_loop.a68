@@ -1,0 +1,7 @@
+begin
+    int sum := 0;
+    for i from 1 by 1 to 10 do
+        sum := sum + i
+    od;
+    print((sum, newline))
+end

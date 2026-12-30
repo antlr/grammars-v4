@@ -1,0 +1,9 @@
+begin
+    int n := 10;
+    int fact := 1;
+    while n > 1 do
+        fact := fact * n;
+        n := n - 1
+    od;
+    print((fact, newline))
+end
