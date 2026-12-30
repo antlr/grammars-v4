@@ -225,6 +225,7 @@
 				<module>datalog</module>
 				<module>dcm</module>
 				<module>dds</module>
+				<module>delphi</module>
 				<module>dice</module>
 				<module>dif</module>
 				<module>doiurl</module>
