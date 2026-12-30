@@ -2811,9 +2811,9 @@ view_alias_constraint
 
 object_view_clause
     : OF (schema_name '.')? tn = id_expression (
-        WITH OBJECT (IDENTIFIER | ID) (DEFAULT | '(' REGULAR_ID (',' REGULAR_ID)* ')')
+        WITH OBJECT (IDENTIFIER | ID) (DEFAULT | '(' (REGULAR_ID | VECTOR) (',' (REGULAR_ID | VECTOR))* ')')
         | UNDER (schema_name '.')? sv = id_expression
-    ) ('(' (','? (out_of_line_constraint | REGULAR_ID inline_constraint))+ ')')*
+    ) ('(' (','? (out_of_line_constraint | (REGULAR_ID | VECTOR) inline_constraint))+ ')')*
     ;
 
 inline_constraint
@@ -5668,7 +5668,7 @@ lob_retention_clause
     ;
 
 encryption_spec
-    : (USING CHAR_STRING)? (IDENTIFIED BY REGULAR_ID)? CHAR_STRING? (NO? SALT)?
+    : (USING CHAR_STRING)? (IDENTIFIED BY (REGULAR_ID | VECTOR))? CHAR_STRING? (NO? SALT)?
     ;
 
 tablespace
@@ -7723,6 +7723,7 @@ type_spec
 datatype
     : native_datatype_element precision_part? (WITH LOCAL? TIME ZONE | CHARACTER SET char_set_name)?
     | INTERVAL (YEAR | DAY) ('(' expression ')')? TO (MONTH | SECOND) ('(' expression ')')?
+    | VECTOR '(' (numeric | ASTERISK) (',' (regular_id | ASTERISK) (',' (regular_id | ASTERISK))?)? ')'
     ;
 
 precision_part
@@ -8120,6 +8121,7 @@ regular_id
     | DATE_FORMAT
     | CSV
     | CHARACTERSET
+    | VECTOR
     ;
 
 non_reserved_keywords_in_18c
