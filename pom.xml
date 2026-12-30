@@ -131,6 +131,7 @@
 				<module>alef</module>
                 <module>alf</module>
 				<module>algol60</module>
+				<module>algol68</module>
 				<module>alloy</module>
 				<module>alm</module>
 				<module>alpaca</module>

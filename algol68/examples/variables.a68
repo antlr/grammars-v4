@@ -1,0 +1,9 @@
+begin
+    int i := 0;
+    real x := 3.14;
+    bool flag := true;
+    char c := 'a';
+    string name := "algol";
+    i := i + 1;
+    print((i, x, flag, c, name, newline))
+end
