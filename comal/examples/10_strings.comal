@@ -1,0 +1,10 @@
+// basic string handling, boolean literals and logical operators
+greeting$ := "Hello"
+name$ := "World"
+PRINT greeting$ & ", " & name$ & "!"
+
+ok := TRUE
+done := FALSE
+IF ok AND NOT done THEN
+  PRINT "still working"
+ENDIF

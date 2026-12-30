@@ -1,0 +1,6 @@
+// REPEAT / UNTIL loop
+count := 10
+REPEAT
+  PRINT count
+  count := count - 1
+UNTIL count = 0

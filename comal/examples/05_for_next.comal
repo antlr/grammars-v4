@@ -1,0 +1,8 @@
+// FOR / NEXT, with and without STEP
+FOR i := 1 TO 10 DO
+  PRINT i * i
+NEXT i
+
+FOR j := 10 TO 0 STEP -2 DO
+  PRINT j
+NEXT j

@@ -1,0 +1,10 @@
+// optional classic-style line numbers, still structured by keywords
+10 DIM score(5)
+20 FOR i := 1 TO 5 DO
+30   INPUT "Enter score: ", score(i)
+40 NEXT i
+50 sum := 0
+60 FOR i := 1 TO 5 DO
+70   sum := sum + score(i)
+80 NEXT i
+90 PRINT "Average: ", sum / 5

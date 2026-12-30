@@ -1,0 +1,14 @@
+// CASE / WHEN / OTHERWISE / ENDCASE
+INPUT "Enter day number (1-7): ", d
+CASE d OF
+WHEN 1
+  PRINT "Monday"
+WHEN 2
+  PRINT "Tuesday"
+WHEN 3, 4, 5
+  PRINT "Midweek"
+WHEN 6, 7
+  PRINT "Weekend"
+OTHERWISE
+  PRINT "Invalid day"
+ENDCASE

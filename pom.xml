@@ -193,6 +193,7 @@
 				<module>coc</module>
 				<module>coff</module>
 				<module>codeql</module>
+				<module>comal</module>
 				<module>cookie</module>
 				<module>coral66</module>
 				<module>corundum</module>

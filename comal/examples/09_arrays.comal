@@ -1,0 +1,18 @@
+// DIM arrays and numeric/string operations
+DIM numbers(10)
+DIM names$(5)
+
+FOR i := 1 TO 10 DO
+  numbers(i) := i * 2
+NEXT i
+
+names$(1) := "Alice"
+names$(2) := "Bob"
+
+total := 0
+FOR i := 1 TO 10 DO
+  total := total + numbers(i)
+NEXT i
+
+PRINT "Total: ", total
+PRINT names$(1), " and ", names$(2)

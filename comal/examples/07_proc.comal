@@ -1,0 +1,12 @@
+// PROC definition and call, with REF parameter
+PROC swap(REF a, REF b)
+  LOCAL temp
+  temp := a
+  a := b
+  b := temp
+ENDPROC swap
+
+x := 1
+y := 2
+swap(x, y)
+PRINT x, y
