@@ -351,6 +351,7 @@
 				<module>mckeeman-form</module>
 				<module>mdx</module>
 				<module>memcached_protocol</module>
+				<module>mercury</module>
 				<module>mesa</module>
 				<module>mermaid</module>
 				<module>metamath</module>
