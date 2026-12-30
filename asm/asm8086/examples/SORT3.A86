@@ -1,0 +1,34 @@
+	title	'Sort Three Bytes'
+
+;---------------------------------------------
+; sort three byte values stored at BUF, BUF+1, BUF+2
+; into ascending order, using plain exchange logic.
+;---------------------------------------------
+
+true	equ	-1
+false	equ	not true
+
+	org	100h
+
+start:
+	mov	si,offset buf
+	mov	cx,3
+pass:
+	mov	bx,0
+inner:
+	mov	al,[si+bx]
+	mov	ah,[si+bx+1]
+	cmp	al,ah
+	jle	noswap
+	mov	[si+bx],ah
+	mov	[si+bx+1],al
+noswap:
+	inc	bx
+	cmp	bx,2
+	jl	inner
+	loop	pass
+	ret
+
+buf	db	3,1,2
+
+	end

@@ -1,0 +1,3 @@
+@prefix ex: <http://example.org/ns#> .
+
+ex:cart ex:items ( ex:apple ex:banana ex:cherry ) .

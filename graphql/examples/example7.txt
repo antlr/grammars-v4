@@ -1,0 +1,12 @@
+scalar Date
+
+enum Role {
+  ADMIN
+  USER
+  GUEST
+}
+
+input UserInput {
+  name: String!
+  age: Int
+}

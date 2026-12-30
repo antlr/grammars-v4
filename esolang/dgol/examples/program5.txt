@@ -1,0 +1,7 @@
+PROGRAM loopdemo
+LET i = 0
+LET limit = 0
+DO i < limit
+LET i > 0
+END DO
+END loopdemo

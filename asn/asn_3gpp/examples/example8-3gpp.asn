@@ -1,0 +1,17 @@
+ConstraintModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+BoundedInteger ::= INTEGER (0..65535)
+
+NamedInteger ::= INTEGER {
+	disabled (0),
+	enabled (1),
+	unknown (2)
+}
+
+ConstrainedString ::= OCTET STRING (SIZE (1..20), ...)
+
+RangeWithMinMax ::= INTEGER (MIN..MAX)
+
+END

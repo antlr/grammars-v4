@@ -1,0 +1,5 @@
+LOOP xi DO
+  LOOP xj DO
+    xk := xk + 1
+  END
+END

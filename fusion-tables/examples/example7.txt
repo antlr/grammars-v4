@@ -1,0 +1,1 @@
+UPDATE employees SET department = 'marketing' WHERE name = 'alice';

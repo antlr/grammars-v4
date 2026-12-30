@@ -1,0 +1,7 @@
+maximum = proc (x: int, y: int) returns (int)
+    if x then
+        return (x)
+    else
+        return (y)
+    end
+end maximum

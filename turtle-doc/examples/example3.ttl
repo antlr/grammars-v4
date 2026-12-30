@@ -1,0 +1,5 @@
+@base <http://example.org/> .
+@prefix : <http://example.org/ns#> .
+
+<carol> a :Person ;
+    :knows <alice>, <bob> .

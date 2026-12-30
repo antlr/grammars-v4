@@ -1,0 +1,7 @@
+ALTER TABLE accounts
+    ADD COLUMN email STRING NULL,
+    ADD CONSTRAINT email_unique UNIQUE (email),
+    ALTER COLUMN balance SET DEFAULT 100,
+    ALTER COLUMN name DROP NOT NULL;
+
+ALTER TABLE accounts CONFIGURE ZONE USING num_replicas = 5;

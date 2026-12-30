@@ -1,0 +1,7 @@
+PROGRAM checkit
+LET x = 0
+LET y = 0
+IF x = y
+LET x > 0
+END IF
+END checkit

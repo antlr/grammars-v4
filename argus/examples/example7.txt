@@ -1,0 +1,4 @@
+worker = proc (n: int) returns (int)
+    n := n
+    terminate
+end worker

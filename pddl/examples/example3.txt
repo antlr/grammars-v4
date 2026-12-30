@@ -1,0 +1,24 @@
+(define (domain logistics)
+  (:requirements :strips :typing :equality :existential-preconditions :universal-preconditions)
+  (:types truck location package)
+  (:predicates
+    (at_ ?obj - package ?loc - location)
+    (truck-at ?t - truck ?loc - location)
+    (in_ ?p - package ?t - truck)
+  )
+  (:action load
+    :parameters (?p - package ?t - truck ?loc - location)
+    :precondition (and (at_ ?p ?loc) (truck-at ?t ?loc))
+    :effect (and (not (at_ ?p ?loc)) (in_ ?p ?t))
+  )
+  (:action unload
+    :parameters (?p - package ?t - truck ?loc - location)
+    :precondition (and (in_ ?p ?t) (truck-at ?t ?loc))
+    :effect (and (not (in_ ?p ?t)) (at_ ?p ?loc))
+  )
+  (:action drive
+    :parameters (?t - truck ?from - location ?to - location)
+    :precondition (truck-at ?t ?from)
+    :effect (and (not (truck-at ?t ?from)) (truck-at ?t ?to))
+  )
+)

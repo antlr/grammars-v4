@@ -1,0 +1,11 @@
+syntax = "proto2";
+
+package shared;
+
+import public "weather.proto";
+import weak "legacy_types.proto";
+
+message Envelope {
+  required bytes payload = 1;
+  optional string content_type = 2 [default = "application/octet-stream"];
+}

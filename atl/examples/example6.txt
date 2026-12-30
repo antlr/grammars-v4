@@ -1,0 +1,16 @@
+module Lazy;
+create OUT: TargetMM from IN: SourceMM;
+
+lazy rule MakeElement {
+	from
+		s: SourceMM!Element
+	to
+		t: TargetMM!Element
+}
+
+rule Main {
+	from
+		s: SourceMM!Element (s.name = 'root')
+	to
+		t: TargetMM!Element
+}

@@ -1,0 +1,11 @@
+PROGRAM combo
+LET total = 0
+LET count = 0
+LET limit = 0
+DO count < limit
+IF count > total
+LET total > 0
+END IF
+LET count > 0
+END DO
+END combo

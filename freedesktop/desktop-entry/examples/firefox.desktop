@@ -1,0 +1,17 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Firefox Web Browser
+Name[de]=Firefox-Webbrowser
+Name[fr]=Navigateur Web Firefox
+GenericName=Web Browser
+GenericName[de]=Webbrowser
+Comment=Browse the World Wide Web
+Comment[de]=Im Internet surfen
+Exec=firefox %u
+Icon=firefox
+Terminal=false
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=firefox
+Categories=Network;WebBrowser;
+Keywords=Internet;WWW;Browser;Web;Explorer;

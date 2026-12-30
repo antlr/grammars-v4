@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/ns#> .
+@base <http://example.org/> .
+
+<item1> ex:relatedTo <item2> .

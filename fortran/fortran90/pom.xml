@@ -42,7 +42,7 @@
 					<entryPoint>program</entryPoint>
 					<grammarName>Fortran90</grammarName>
 					<packageName></packageName>
-					<exampleFiles>fast/</exampleFiles>
+					<exampleFiles>examples/</exampleFiles>
 				</configuration>
 				<executions>
 					<execution>

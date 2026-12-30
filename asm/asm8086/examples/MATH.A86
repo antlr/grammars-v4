@@ -1,0 +1,42 @@
+	title	'Arithmetic Utilities'
+
+debug_mode	equ	0
+
+	if	debug_mode eq 1
+dbg_flag	db	1
+	endif
+	if	debug_mode eq 0
+dbg_flag	db	0
+	endif
+
+	org	200h
+
+addw:
+	mov	ax,[bx]
+	add	ax,[bx+2]
+	mov	[bx+4],ax
+	ret
+
+shiftit:
+	mov	cl,4
+	shl	ax,cl
+	shr	dx,cl
+	ret
+
+bitops:
+	mov	al,0Fh
+	and	al,0F0h
+	or	al,1
+	xor	al,0FFh
+	not	al
+	ret
+
+ptrdemo:
+	cmp	byte ptr [bx],0
+	je	addw
+	ret
+
+table	dw	1,2,4,8,16
+longval	dd	12345
+
+	end

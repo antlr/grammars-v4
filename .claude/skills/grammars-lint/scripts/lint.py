@@ -8,11 +8,14 @@ Checks, for every directory listed as a <module> in the root pom.xml
   2. The directory is registered as a <module> in the root pom.xml.
   3. The grammar's start rule (read from <entryPoint> in the directory's own
      pom.xml) ends with EOF.
+  4. The directory has a README.md (any case).
+  5. The directory's example-inputs folder (<exampleFiles> in its own
+     pom.xml, default "examples/") has at least 10 example files.
 
 Also checks, once per pom.xml that declares a <module> list (the root
 pom.xml and every aggregator sub-pom reachable from it):
 
-  4. The <module> entries are listed in alphabetical order.
+  6. The <module> entries are listed in alphabetical order.
 
 Run from the repository root:
 
@@ -197,6 +200,46 @@ def check_desc_xml(moddir, errors, warnings):
         errors.append("desc.xml has no non-empty <targets> element")
 
 
+def check_readme(moddir, errors):
+    if not glob.glob(os.path.join(moddir, "[Rr][Ee][Aa][Dd][Mm][Ee].[Mm][Dd]")):
+        errors.append("missing README.md")
+
+
+def read_example_files_dir(moddir):
+    pom = os.path.join(moddir, "pom.xml")
+    if not os.path.isfile(pom):
+        return "examples/"
+    with open(pom, "r", encoding="utf-8", errors="replace") as f:
+        content = f.read()
+    m = re.search(r"<exampleFiles>\s*([^<\s]+)\s*</exampleFiles>", content)
+    return m.group(1) if m else "examples/"
+
+
+EXAMPLE_IGNORED_EXTENSIONS = {".errors", ".tree", ".trq"}
+
+
+def count_example_files(examples_dir):
+    count = 0
+    for _, _, files in os.walk(examples_dir):
+        for name in files:
+            if os.path.splitext(name)[1] in EXAMPLE_IGNORED_EXTENSIONS:
+                continue
+            count += 1
+    return count
+
+
+def check_examples(moddir, errors):
+    examples_dir = os.path.join(moddir, read_example_files_dir(moddir))
+    if not os.path.isdir(examples_dir):
+        errors.append(f"example-inputs directory '{os.path.relpath(examples_dir, moddir)}' does not exist")
+        return
+    count = count_example_files(examples_dir)
+    if count < 10:
+        errors.append(
+            f"only {count} example file(s) in '{os.path.relpath(examples_dir, moddir)}', need at least 10"
+        )
+
+
 def check_registered(moddir, registered_dirs, errors):
     rel = os.path.relpath(moddir, ROOT)
     if rel not in registered_dirs:
@@ -258,6 +301,8 @@ def lint_module(moddir, registered_dirs):
         # it has no grammar of its own, so desc.xml/entryPoint checks don't apply.
         return errors, warnings
     check_desc_xml(moddir, errors, warnings)
+    check_readme(moddir, errors)
+    check_examples(moddir, errors)
     entry_point, err = read_entry_point(moddir)
     if err:
         warnings.append(err)

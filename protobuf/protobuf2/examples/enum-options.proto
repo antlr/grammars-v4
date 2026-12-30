@@ -1,0 +1,20 @@
+syntax = "proto2";
+
+package weather;
+
+enum Condition {
+  option allow_alias = true;
+  UNKNOWN = 0;
+  SUNNY = 1 [(display_name) = "Sunny"];
+  CLEAR = 1 [(display_name) = "Clear"];
+  RAINY = 2;
+  reserved 3, 4;
+  reserved "STORMY";
+}
+
+message Forecast {
+  required Condition condition = 1;
+  optional float temperature_c = 2 [default = 0.0];
+  optional bool severe = 3 [default = false];
+  repeated int32 hourly_codes = 4 [packed = true];
+}

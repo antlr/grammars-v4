@@ -1,0 +1,7 @@
+$x instance of record(name as xs:string, age as xs:integer);
+$x instance of (xs:string | xs:integer);
+$x cast as enum("a", "b", "c");
+$color castable as enum("small", "medium", "large");
+$x treat as (function(node()) as xs:string)*;
+$x instance of jnode(*, xs:string);
+17 cast as apple;

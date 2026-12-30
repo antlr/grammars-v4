@@ -1,0 +1,15 @@
+rule8
+if
+distance
+are
+inVicinityOf
+5.0
+boundedAnd
+angle
+are
+near
+90.0
+then
+target
+s
+locked;

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Locale Sample
+Name[de]=Beispiel für Gebietsschema
+Name[en_GB]=Locale Example
+Name[sr@latin]=Primer lokalizacije
+Name[sr@ijekavianlatin]=Primjer lokalizacije
+Name[ca.UTF-8]=Mostra de configuració regional
+Comment=Exercises every locale modifier form
+Exec=localesample
+Icon=preferences-desktop-locale
+Terminal=false
+Categories=Utility;

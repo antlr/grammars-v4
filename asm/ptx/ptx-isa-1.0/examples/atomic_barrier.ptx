@@ -1,0 +1,13 @@
+.version 1.0
+.target sm_11
+        .reg    .b32 d, a;
+        .reg    .pred p;
+        .global .s32 counter;
+start:  bar.sync 0;
+        atom.global.add.s32 d,[a],1;
+        atom.shared.add.b32  d,[a],1;
+        atom.global.min.s32  d,[a],1;
+        atom.global.max.u32  d,[a],1;
+        trap;
+        brkpt;
+        exit;

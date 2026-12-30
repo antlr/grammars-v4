@@ -1,0 +1,1 @@
+SELECT name FROM employees WHERE ST_INTERSECTS(location, CIRCLE(LATLNG(37.5, -122.3), 10));

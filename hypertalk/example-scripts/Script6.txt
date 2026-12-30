@@ -1,0 +1,9 @@
+-- Function declaration and call
+function square n
+    return n * n
+end square
+
+on mouseUp
+    put square(5) into theResult
+    answer theResult
+end mouseUp

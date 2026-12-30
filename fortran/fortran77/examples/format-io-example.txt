@@ -1,0 +1,16 @@
+      program main
+
+c*********************************************************************72
+c
+      implicit none
+
+      integer i
+      real x
+
+      i = 42
+      x = 3.14
+
+      write ( *, '(1x,i5,1x,f10.2)' ) i, x
+
+      stop
+      end

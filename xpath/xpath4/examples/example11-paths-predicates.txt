@@ -1,0 +1,6 @@
+/bookstore/book[price>35]/title;
+//product[@price > 2.50];
+(ancestor::foo)[1]/@att1;
+a[position()=$first];
+$N[@x castable as xs:date][xs:date(@x) gt xs:date("2000-01-01")];
+//label[normalize-space(.)='Phone']/parent::div;

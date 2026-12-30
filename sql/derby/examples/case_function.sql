@@ -1,0 +1,10 @@
+select case when c1 > 0 then 1 when c1 < 0 then -1 else 0 end from t1;
+select case c1 when 1 then 'one' when 2 then 'two' else 'other' end from t1;
+select abs(c1), ceil(c2), cos(c3) from t1;
+select count(c1), avg(c1), max(c1), min(c1), sum(c1) from t1;
+select cast(c1 as varchar(10)) from t1;
+select nullif(c1, c2) from t1;
+select c1 from t1 where c1 between 1 and 10;
+select c1 from t1 where 'abc' like 'abc%';
+select c1 from t1 where c1 is not null;
+select c1 from t1 where c1 not in (1, 2, 3);

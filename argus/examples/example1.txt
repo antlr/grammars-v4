@@ -1,0 +1,3 @@
+p = proc (x: int, y: int) returns (int)
+    return (x)
+end p

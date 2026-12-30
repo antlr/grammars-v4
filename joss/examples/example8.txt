@@ -1,0 +1,4 @@
+B=sqrt(A)
+C=max(A
+,
+B)

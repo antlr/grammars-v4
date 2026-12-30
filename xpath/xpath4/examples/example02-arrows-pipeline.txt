@@ -1,0 +1,5 @@
+$string => upper-case() => normalize-space();
+$x -> fn:string() -> fn:upper-case();
+$items =!> string();
+$words =!> upper-case();
+avg(//employee/salary ! translate(., '$', '') ! number(.));

@@ -1,0 +1,1 @@
+deb-src [arch=amd64] http://deb.debian.org/debian bullseye main contrib non-free

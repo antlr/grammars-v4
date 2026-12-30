@@ -1,0 +1,9 @@
+ClassModule DEFINITIONS ::=
+BEGIN
+
+MY-CLASS ::= CLASS {
+    &Type,
+    &id INTEGER UNIQUE
+}
+
+END

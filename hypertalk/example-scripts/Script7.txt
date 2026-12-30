@@ -1,0 +1,5 @@
+-- Sorting cards
+on sortCards
+    sort cards by the name of this card
+    sort the marked cards of this stack descending numeric by the id of this card
+end sortCards

@@ -1,0 +1,16 @@
+module Abstract;
+create OUT: TargetMM from IN: SourceMM;
+
+abstract rule AbstractElement {
+	from
+		s: SourceMM!Element
+	to
+		t: TargetMM!Element
+}
+
+rule ConcreteElement extends AbstractElement {
+	from
+		s: SourceMM!ConcreteElement
+	to
+		t: TargetMM!ConcreteElement
+}

@@ -1,0 +1,4 @@
+case x of
+	(Cons n) -> n;
+	n -> n;
+:: int

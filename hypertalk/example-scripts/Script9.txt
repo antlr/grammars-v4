@@ -1,0 +1,10 @@
+-- Handlers communicating via a global and a message
+on mouseUp
+    global clickCount
+    add 1 to clickCount
+    sendClickMessage
+end mouseUp
+
+on sendClickMessage
+    answer "Button was clicked"
+end sendClickMessage

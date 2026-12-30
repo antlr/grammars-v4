@@ -1,0 +1,6 @@
+fn($x as xs:integer) { $x * 2 };
+function($x as xs:double, $y as xs:double) as xs:double { $x + $y };
+fn() as xs:integer { 42 };
+fn:string#1;
+upper-case#1;
+foo:bar#2;

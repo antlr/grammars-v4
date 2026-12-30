@@ -122,14 +122,6 @@ id_
     : IDENTIFIER
     ;
 
-IDENTIFIER
-    : [a-zA-Z] [a-zA-Z0-9]*
-    ;
-
-FP_LITERAL
-    : [0-9]* '.' [0-9]*
-    ;
-
 IF
     : 'if'
     ;
@@ -140,6 +132,14 @@ THEN
 
 ELSE
     : 'else'
+    ;
+
+IDENTIFIER
+    : [a-zA-Z] [a-zA-Z0-9]*
+    ;
+
+FP_LITERAL
+    : [0-9]* '.' [0-9]*
     ;
 
 WS

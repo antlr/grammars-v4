@@ -1,0 +1,18 @@
+; indirect jump through a two byte vector in zero page,
+; plus basic subroutine call/return and comparisons
+
+VECTOR EQU $30
+
+       LDA #$00
+       STA VECTOR
+       LDA #$C0
+       STA VECTOR+1
+       JSR DISPATCH
+       RTS
+
+DISPATCH LDX #$00
+       CPX #$05
+       BEQ SKIP
+       JMP (VECTOR)
+SKIP   NOP
+       RTS

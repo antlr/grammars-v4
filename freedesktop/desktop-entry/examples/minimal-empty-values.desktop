@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Minimal Sample
+Exec=minimalsample
+Icon=
+TryExec=
+Terminal=false
+OnlyShowIn=GNOME;KDE;
+NotShowIn=

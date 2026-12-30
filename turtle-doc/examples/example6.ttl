@@ -1,0 +1,7 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/ns#> .
+
+ex:thing ex:weight "3.14"^^xsd:decimal ;
+    ex:count 42 ;
+    ex:ratio 1.5e10 ;
+    ex:negativeAdjustment -3 .

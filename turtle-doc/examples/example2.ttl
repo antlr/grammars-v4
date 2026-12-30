@@ -1,0 +1,6 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+<http://example.org/person/bob> rdf:type foaf:Person ;
+    foaf:name "Bob" ;
+    foaf:age 42 .

@@ -1,0 +1,18 @@
+ImportExportModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+EXPORTS ExportedType, AnotherExportedType;
+
+IMPORTS
+	ImportedType,
+	AnotherImportedType
+FROM OtherModule;
+
+ExportedType ::= SEQUENCE {
+	value	ImportedType
+}
+
+AnotherExportedType ::= INTEGER (0..255)
+
+END

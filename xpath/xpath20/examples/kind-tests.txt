@@ -1,0 +1,14 @@
+element();
+element(book);
+element(book, xs:string);
+attribute();
+attribute(id);
+document-node();
+document-node(element(book));
+text();
+comment();
+processing-instruction();
+processing-instruction('xml-stylesheet');
+schema-element(book);
+schema-attribute(id);
+node();
