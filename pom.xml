@@ -419,7 +419,7 @@
 				<module>php</module>
 				<module>pii</module>
 				<module>pilot</module>
-				<!-- <module>pike</module> -->
+				<module>pike</module>
 				<module>plantUML</module>
                 <module>plexil</module>
                 <module>plm</module>

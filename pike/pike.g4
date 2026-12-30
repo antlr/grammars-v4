@@ -134,7 +134,7 @@ statement
     ;
 
 cond
-    : 'if' statement ('else' statement)?
+    : 'if' '(' expression ')' statement ('else' statement)?
     ;
 
 while_stmt
@@ -146,7 +146,7 @@ return_stmt
     ;
 
 do_while_stmt
-    : 'do' statement while_stmt '(' expression ')' ';'
+    : 'do' statement 'while' '(' expression ')' ';'
     ;
 
 for_stmt
@@ -276,15 +276,15 @@ constant_identifier
     ;
 
 array
-    : '({' expression_list '})'
+    : '(' '{' expression_list '}' ')'
     ;
 
 multiset
-    : '(<' expression_list '>)'
+    : '(' '<' expression_list '>' ')'
     ;
 
 mapping
-    : '([' (expression ':' expression (',' expression ':' expression)*)? ','? '])'
+    : '(' '[' (expression ':' expression (',' expression ':' expression)*)? ','? ']' ')'
     ;
 
 program_specifier
