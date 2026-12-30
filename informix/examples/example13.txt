@@ -1,0 +1,9 @@
+# This example demonstrates a clean WHILE / END WHILE loop
+MAIN
+DEFINE i INTEGER
+LET i = 0
+WHILE i < 10
+   LET i = i + 1
+   DISPLAY i
+END WHILE
+END MAIN
