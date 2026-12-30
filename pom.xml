@@ -430,6 +430,7 @@
 				<module>rattle</module>
 				<module>rcs</module>
                 <module>reaper</module>
+				<module>rebol</module>
 				<module>recfile</module>
 				<module>redcode</module>
 				<module>refal</module>
