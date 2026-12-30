@@ -312,6 +312,7 @@
 				<module>kql</module>
 				<module>kuka</module>
 				<module>kquery</module>
+				<module>ksh</module>
 				<module>l</module>
 				<module>lambda</module>
 				<module>langium</module>
