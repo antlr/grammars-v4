@@ -1,0 +1,6 @@
+" Vector (strand) and character-vector literals.
+v_1 2 3 4 5
+w_~1 2.5 3e2
+s_'hello'
+t_'it''s ok'
+cat_v,w

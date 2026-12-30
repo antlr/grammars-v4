@@ -1,0 +1,4 @@
+" A dyadic user-defined function, and its explicit brace call form.
+a correlate b:a-b
+r1_2 correlate 5
+r2_correlate{2;5}

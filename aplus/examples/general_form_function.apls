@@ -1,0 +1,6 @@
+" General-form function header (named arguments in braces), and a
+" niladic function definition.
+triple{a;b;c}:(a;b;c)
+g1_triple{1;2;3}
+g2_triple{;2;3}
+seed:42
