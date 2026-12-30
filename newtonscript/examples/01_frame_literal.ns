@@ -1,0 +1,8 @@
+// A simple frame literal, with a class slot and mixed value types.
+Jupiter := {
+    class: 'planet,
+    size: 491,
+    distance: 8110,
+    speed: 34,
+    name: "Jupiter"
+};

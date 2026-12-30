@@ -1,0 +1,11 @@
+// local variable declarations (typed and untyled), and plain assignment.
+local a := {x: 1, y: 3};
+local b := a;
+local count, total := 0, label;
+local label := "pending";
+
+b.x := 99;
+label := "done";
+print(a.x);
+print(b.x);
+print(count exists);

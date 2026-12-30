@@ -1,0 +1,17 @@
+/* This example exercises the "call ... with" invocation form,
+   block comments, and nested single-line comments inside them. */
+
+local adder := func(a, b) a + b; // function object stored in a local
+
+local result := call adder with (3, 4);
+print(result); // 7
+
+/*
+ * Multi-line block comment.
+ * // this line looks like a line comment but is still inside the block
+ */
+local nested := func() begin
+    return 42;
+end;
+
+print(nested());

@@ -1,0 +1,11 @@
+// Function (closure) literals, assigned to locals, with a native variant.
+local square := func(n) n * n;
+local difference := func(n1, n2)
+    if n1 > n2 then n1 - n2;
+    else n2 - n1;
+
+local nativeAdd := func native(a, b) a + b;
+
+print(square(5));
+print(difference(3, 9));
+print(nativeAdd(1, 2));
