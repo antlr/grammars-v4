@@ -1,0 +1,10 @@
+D,STEP,HWIO;
+GB,1;
+UE,0;
+OE,1;
+UNE,2;
+ONE,3;
+=A,0;
+SA,1;
+RA,2;
+DE;

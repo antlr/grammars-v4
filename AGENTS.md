@@ -9,6 +9,20 @@ reports and parse-tree terminology.
 Never run `git commit` (or `git push`) in this repository. Make and verify
 edits, but leave committing to the user.
 
+## Regenerate grammars.json after adding a grammar
+
+`grammars.json` at the repository root is generated, not hand-edited. After
+adding a new grammar (or changing a grammar's `pom.xml` metadata such as
+`grammarName`, `entryPoint`, `include`, or `exampleFiles`), regenerate it:
+
+```sh
+cd _scripts
+bash reindex.sh
+```
+
+This runs `mkindex.py` over the repo and overwrites `../grammars.json`.
+Verify the new grammar's entry appears before leaving it for commit.
+
 ## Trash toolkit
 
 `.config/dotnet-tools.json` declares one local .NET tool, `trash`. Restore it
