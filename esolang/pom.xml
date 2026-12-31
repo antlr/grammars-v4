@@ -14,8 +14,8 @@
 	<modules>
         <module>barrous</module>
         <module>bio</module>
-        <module>brainfuck</module>
         <module>brainflak</module>
+        <module>brainfuck</module>
         <module>cool</module>
         <module>dgol</module>
         <module>lolcode</module>

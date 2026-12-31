@@ -12,9 +12,10 @@
     </parent>
 
 	<modules>
-		<module>ada83</module>
-		<module>ada95</module>
 		<module>ada2005</module>
 		<module>ada2012</module>
+		<module>ada2022</module>
+		<module>ada83</module>
+		<module>ada95</module>
 	</modules>
 </project>

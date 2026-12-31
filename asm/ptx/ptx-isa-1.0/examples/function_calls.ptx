@@ -1,0 +1,18 @@
+.version 1.0
+.target sm_10
+        .func (.reg .b32 rval) square (.reg .b32 arg0) {
+            .reg .b32 result;
+            mul.lo.s32 result, arg0, arg0;
+            mov.b32 rval, result;
+            ret;
+        }
+        .func (.reg .f32 rval) half_it (.reg .f32 arg0) {
+            mul.f32 rval, arg0, 0.5;
+            ret;
+        }
+        .reg .pred p;
+        .reg .b32  d;
+start:  call init; // call function 'init'
+        call.uni g, (a); // call function 'g' with parameter 'a'
+        @p call (d), h, (a, b); // return value into register d
+        ret;

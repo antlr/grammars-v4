@@ -1,0 +1,20 @@
+SimpleModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+SimpleSequence ::= SEQUENCE {
+	id			INTEGER,
+	name		OCTET STRING,
+	flag		BOOLEAN	OPTIONAL
+}
+
+SimpleChoice ::= CHOICE {
+	intChoice		INTEGER,
+	stringChoice	OCTET STRING
+}
+
+SimpleEnum ::= ENUMERATED {
+	first, second, third
+}
+
+END

@@ -1,0 +1,14 @@
+(define (problem logistics-problem)
+  (:domain logistics)
+  (:objects
+    truck1 - truck
+    loc1 loc2 - location
+    pkg1 - package
+  )
+  (:init
+    (truck-at truck1 loc1)
+    (at_ pkg1 loc1)
+  )
+  (:goal (exists (?t - truck) (and (at_ pkg1 loc2) (truck-at ?t loc2))))
+  (:metric minimize total-time)
+)

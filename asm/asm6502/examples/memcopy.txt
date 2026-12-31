@@ -1,0 +1,14 @@
+; Copy a block of memory from SRC to DST
+; using zero-page indirect indexed addressing
+
+SRC   EQU $20
+DST   EQU $22
+LEN   EQU $10
+
+       LDY #$00
+COPY   LDA (SRC),Y
+       STA (DST),Y
+       INY
+       CPY #LEN
+       BNE COPY
+       RTS

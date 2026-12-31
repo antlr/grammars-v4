@@ -1,0 +1,10 @@
+ChoiceModule DEFINITIONS ::=
+BEGIN
+
+MyChoice ::= CHOICE {
+    asInteger INTEGER,
+    asBoolean BOOLEAN,
+    asOctets  OCTET STRING
+}
+
+END

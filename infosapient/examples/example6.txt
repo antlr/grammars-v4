@@ -1,0 +1,15 @@
+rule6
+if
+size
+are
+slightly
+bigger
+and
+weight
+are
+somewhat
+heavier
+then
+category
+s
+large;

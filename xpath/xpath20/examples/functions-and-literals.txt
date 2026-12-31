@@ -1,0 +1,15 @@
+count(//book);
+substring('Hello World', 1, 5);
+concat('foo', '-', 'bar');
+string-length('hello');
+true();
+false();
+not(1 = 2);
+sum((1, 2, 3));
+avg((1.5, 2.5, 3.5));
+current-date();
+3.14;
+1.0e10;
+42;
+-7;
++3;

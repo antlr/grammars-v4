@@ -87,7 +87,7 @@ word_constant
     ;
 
 word_constant_less_the_quotes
-    : (LETTER ALPHANUMERIC*)
+    : (LETTER (LETTER | DIGIT)*)
     | SIGN+
     | BRACKET
     | PERIOD
@@ -109,7 +109,7 @@ list_constant_element
     ;
 
 identifier
-    : LETTER ALPHANUMERIC*
+    : LETTER (LETTER | DIGIT)*
     ;
 
 prefix_operator
@@ -218,20 +218,6 @@ formals_list
 
 N_SIGN
     : '˜'
-    ;
-
-SIGN
-    : '+'
-    | '-'
-    | '*'
-    | '$'
-    | '&'
-    | '='
-    | '<'
-    | '>'
-    | ':'
-    | '#'
-    | 'ˆ'
     ;
 
 QUOTE
@@ -345,9 +331,29 @@ I_LUCID_OPERATOR
     | 'attime'
     ;
 
-ALPHANUMERIC
-    : DIGIT
-    | LETTER
+// NOTE: SIGN is declared after the P_*_OPERATOR/I_*_OPERATOR token rules
+// above (rather than near N_SIGN, where the original grammar placed it)
+// because its character set ('+', '-', '*', '=', '<', '>', ':', ...)
+// overlaps several single-character infix/prefix operator literals used
+// directly in parser rules (e.g. the '+' in I_NUMERIC_OPERATOR). On a
+// length tie, ANTLR's lexer favors whichever rule is declared first; with
+// SIGN declared earlier, ordinary arithmetic/comparison expressions could
+// never lex their operator as anything but SIGN. Declaring SIGN afterward
+// lets those operators win, while SIGN (used only inside
+// word_constant_less_the_quotes) still matches any multi-character run of
+// these characters that isn't itself a recognized operator literal.
+SIGN
+    : '+'
+    | '-'
+    | '*'
+    | '$'
+    | '&'
+    | '='
+    | '<'
+    | '>'
+    | ':'
+    | '#'
+    | 'ˆ'
     ;
 
 DIGIT

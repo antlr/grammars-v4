@@ -1,0 +1,12 @@
+(define (domain elevator)
+  (:requirements :strips :typing :durative-actions)
+  (:types floor)
+  (:predicates
+    (elevator-at ?f - floor)
+    (above ?f1 - floor ?f2 - floor)
+  )
+  (:durative-action move-up
+    :parameters (?from - floor ?to - floor)
+    :condition (and (at start (elevator-at ?from)) (at start (above ?from ?to)))
+  )
+)

@@ -1,0 +1,6 @@
+groupings ( v_WXY )
+
+define foo as (
+    non v_WXY
+    non - v_WXY
+)

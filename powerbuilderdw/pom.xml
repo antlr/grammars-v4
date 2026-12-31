@@ -40,6 +40,8 @@
 					<entryPoint>start_rule</entryPoint>
 					<grammarName>PowerBuilderDW</grammarName>
 					<packageName></packageName>
+					<exampleFiles>examples/</exampleFiles>
+					<testFileExtension>srd</testFileExtension>
 				</configuration>
 				<executions>
 					<execution>

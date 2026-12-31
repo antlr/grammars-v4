@@ -1,0 +1,7 @@
+strings ( s1 )
+
+define foo as (
+    insert 'hello'
+    attach 'world'
+    $s1 insert 'test'
+)

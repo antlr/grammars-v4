@@ -1,0 +1,1 @@
+deb [lang=en,target=deb] http://ftp.debian.org/debian stable main

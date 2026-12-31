@@ -1,0 +1,11 @@
+module Simple;
+create OUT: TargetMM refining IN: SourceMM;
+
+rule Main {
+	from
+		s: SourceMM!Element
+	to
+		t: TargetMM!Element (
+			name <- s.name
+		)
+}

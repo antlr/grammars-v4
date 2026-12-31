@@ -1,0 +1,15 @@
+rule4
+if
+income
+are
+roughly
+50000.0
+and
+age
+are
+about
+30.0
+then
+risk
+s
+low;

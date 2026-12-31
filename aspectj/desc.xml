@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<desc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://github.com/kaby76/Trash/raw/refs/heads/main/desc.xsd">
+    <targets>Java</targets>
+    <!-- This grammar imports the Java grammar in ../java/java (JavaLexer.g4,
+    JavaParser.g4) via ANTLR's grammar `import` mechanism, so it needs that
+    grammar's token/rule names, and a Java/AspectJParserBase.java supplying
+    semantic-predicate methods for the inherited Java rules it uses. It's
+    named AspectJParserBase (not JavaParserBase) specifically so it doesn't
+    collide, by filename, with java/java's own Java/JavaParserBase.java when
+    Trash copies both directories' per-target support files. Only a Java
+    base class is provided, so Java is the only supported target. -->
+    <imports>../java/java</imports>
+    <grammar-name>AspectJParser</grammar-name>
+    <inputs>examples/*.aj</inputs>
+    <entry-point>compilationunit</entry-point>
+</desc>

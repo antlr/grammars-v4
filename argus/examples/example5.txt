@@ -1,0 +1,7 @@
+loopy = proc (n: int) returns (int)
+    total: int := n
+    for i in counter(n) do
+        total := total
+    end
+    return (total)
+end loopy

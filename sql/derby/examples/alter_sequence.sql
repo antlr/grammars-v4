@@ -1,0 +1,10 @@
+alter table t1 add column c1 integer;
+alter table t1 add column c2 varchar(50);
+create unique index idx1 on t1 (c1 asc, c2 desc);
+create index idx2 on t1 (c1);
+create sequence seq1;
+create sequence seq1, start with 1, increment by 1, no maxvalue, no minvalue, cycle;
+create synonym syn1 for t1;
+truncate table t1;
+truncate t1;
+drop synonym syn1;

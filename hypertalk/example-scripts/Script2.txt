@@ -1,0 +1,10 @@
+-- Simple running-total calculator
+on mouseUp
+    put 0 into total
+    put 10 into num1
+    put 20 into num2
+    add num1 to total
+    add num2 to total
+    put "Total is " & total into msg
+    answer msg
+end mouseUp

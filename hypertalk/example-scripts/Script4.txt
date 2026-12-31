@@ -1,0 +1,11 @@
+-- Prompt the user for a name and greet them
+on mouseUp
+    global theName
+    ask "What is your name?"
+    put it into theName
+    if theName is empty then
+        answer "You must enter a name" with "OK"
+    else
+        answer "Hello " & theName
+    end if
+end mouseUp

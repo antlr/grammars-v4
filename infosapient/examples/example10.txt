@@ -1,0 +1,15 @@
+rule10
+if
+humidity
+are
+definitely
+low
+meanAnd
+temperature
+are
+definitely
+low
+then
+heater
+s
+active;

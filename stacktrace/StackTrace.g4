@@ -56,10 +56,10 @@ classFile
     ;
 
 qualifiedMethod
-    : qualifiedClass DOT (methodName | constructor)?
+    : qualifiedClass DOT (methodName | ctorMethod)?
     ;
 
-constructor
+ctorMethod
     : INIT
     ;
 

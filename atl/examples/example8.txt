@@ -1,0 +1,10 @@
+module Entrypoint;
+create OUT: TargetMM from IN: SourceMM;
+
+entrypoint rule Init() {
+	to
+		t: TargetMM!Root
+	do {
+		t;
+	}
+}

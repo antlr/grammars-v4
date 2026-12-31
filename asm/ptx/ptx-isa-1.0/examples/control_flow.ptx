@@ -1,0 +1,10 @@
+.version 1.0
+.target sm_10
+        .reg    .pred p, q;
+        .reg    .b32  r1, r2;
+start:  setp.eq.u32 p, r1, r2;
+        @p bra L1;
+        bra.uni L2;
+L1:     add.s32 r1, r1, 1;
+        @!p ret;
+L2:     exit;

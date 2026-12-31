@@ -1,0 +1,10 @@
+SetModule DEFINITIONS ::=
+BEGIN
+
+MySet ::= SET {
+    a INTEGER OPTIONAL,
+    b BOOLEAN DEFAULT TRUE,
+    c SET OF INTEGER
+}
+
+END

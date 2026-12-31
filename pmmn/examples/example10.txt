@@ -1,0 +1,7 @@
+if(dec(0)) {
+  while(dec(1)) {
+    inc(2);
+  }
+} else {
+  dec(3);
+}

@@ -1,0 +1,17 @@
+rule5
+if
+level
+are
+decreased
+and
+flow
+are
+decreased
+then
+pump
+s
+on
+else
+pump
+s
+off;

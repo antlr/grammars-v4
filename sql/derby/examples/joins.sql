@@ -1,0 +1,10 @@
+select a.c1, b.c2 from t1 as a inner join t2 as b on a.c1 = b.c1 where a.c1 > 10 order by a.c1;
+select a.c1 from t1 as a left outer join t2 as b on a.c1 = b.c1;
+select a.c1 from t1 as a right join t2 as b using (c1);
+select a.c1 from t1 as a cross join t2;
+select a.c1 from t1 as a natural join t2;
+select c1, count(c1) from t1 group by c1 having count(c1) > 1 order by c1 desc;
+select c1 from t1 where c1 in (select c2 from t2);
+select c1 from t1 where exists (select c2 from t2 where t2.c2 = t1.c1);
+select c1 from t1 union select c1 from t2;
+select c1 from t1 union all select c1 from t2 intersect select c1 from t3;

@@ -1,0 +1,15 @@
+// copy block x into block z, destroying y, using the classic 3-register shuffle
+0ox;
+0ox;
+0ox;
+0ox;
+0ix{
+  0oy;
+  0oz;
+  1ox;
+};
+0iy{
+  0ox;
+  1oy;
+};
+1iz;

@@ -1,0 +1,9 @@
+module Families2Persons;
+create OUT: Persons from IN: Families;
+
+rule Family2Persons {
+	from
+		f: Families!Family
+	to
+		out: Persons!Person
+}

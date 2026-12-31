@@ -1,9 +1,9 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<artifactId>tinyos_nesc</artifactId>
+	<artifactId>gvpr</artifactId>
 	<packaging>jar</packaging>
-	<name>tinyos_nesc grammar</name>
+	<name>GVPR grammar</name>
 	<parent>
 		<groupId>org.antlr.grammars</groupId>
 		<artifactId>grammarsv4</artifactId>
@@ -18,8 +18,8 @@
 				<configuration>
 					<sourceDirectory>${basedir}</sourceDirectory>
 					<includes>
-					   <include>TinyosLexer.g4</include>
-					   <include>TinyosParser.g4</include>
+					   <include>gvprLexer.g4</include>
+					   <include>gvprParser.g4</include>
 					</includes>
 					<visitor>true</visitor>
 					<listener>true</listener>
@@ -39,10 +39,11 @@
 				<configuration>
 					<verbose>false</verbose>
 					<showTree>false</showTree>
-					<entryPoint>compilationUnit</entryPoint>
-					<grammarName>Tinyos</grammarName>
+					<entryPoint>preds</entryPoint>
+					<grammarName>gvpr</grammarName>
 					<packageName></packageName>
 					<exampleFiles>examples/</exampleFiles>
+					<testFileExtension>.gvpr</testFileExtension>
 				</configuration>
 				<executions>
 					<execution>

@@ -1,0 +1,9 @@
+PROGRAM branch
+LET a = 0
+LET b = 0
+IF a = b
+LET a > 0
+ELSE
+LET b > 0
+END IF
+END branch

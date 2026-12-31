@@ -1,0 +1,14 @@
+// nested while loops using all three blocks
+0ox;
+0ox;
+0ox;
+0ix{
+  0oy;
+  0oy;
+  0iy{
+    0oz;
+    1oy;
+  };
+  1ox;
+};
+1iz;

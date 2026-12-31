@@ -1,0 +1,10 @@
+query {
+  user {
+    ...userFields
+  }
+}
+
+fragment userFields on User {
+  id
+  name
+}

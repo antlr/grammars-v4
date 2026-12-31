@@ -1,0 +1,8 @@
+element #foo {"content"};
+element {$name} {"value"};
+attribute #class {"selected"};
+text {"hello world"};
+comment {"a comment"};
+document {text {"root"}};
+namespace #ex {"http://example.com"};
+processing-instruction #xml-stylesheet {"type='text/xsl'"};

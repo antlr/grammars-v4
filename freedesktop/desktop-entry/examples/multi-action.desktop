@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Text Editor
+Comment=Edit text files
+Exec=texteditor %F
+Icon=accessories-text-editor
+Terminal=false
+MimeType=text/plain;
+Categories=Utility;TextEditor;
+Actions=new-window;new-document;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=texteditor --new-window
+
+[Desktop Action new-document]
+Name=New Document
+Name[de]=Neues Dokument
+Exec=texteditor --new-document

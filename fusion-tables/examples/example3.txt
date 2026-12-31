@@ -1,0 +1,1 @@
+SELECT SUM(salary) FROM employees GROUP BY department;

@@ -1,0 +1,14 @@
+child::node();
+descendant::*;
+descendant-or-self::node();
+ancestor::book;
+ancestor-or-self::*;
+following-sibling::*;
+following::*;
+namespace::*;
+parent::node();
+preceding-sibling::*;
+preceding::*;
+self::*;
+attribute::price;
+/child::catalog/child::book[attribute::id = '1']/child::title;

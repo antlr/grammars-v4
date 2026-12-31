@@ -1,0 +1,12 @@
+EnumModule DEFINITIONS ::=
+BEGIN
+
+Color ::= ENUMERATED {
+    red(0),
+    green(1),
+    blue(2)
+}
+
+MyFavoriteColor ::= Color
+
+END

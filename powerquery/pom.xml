@@ -38,6 +38,7 @@
 					<verbose>false</verbose>
 					<showTree>false</showTree>
 					<entryPoint>document</entryPoint>
+					<exampleFiles>examples/</exampleFiles>
 					<grammarName>PowerQuery</grammarName>
 					<packageName></packageName>
 				</configuration>

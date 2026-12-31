@@ -1,0 +1,6 @@
+let $x := 42 return $x * 2;
+let $x as xs:integer := 42, $y := $x + 1 return $y;
+for $x in 1 to 10 return $x * $x;
+for member $m in [1, 2, 3] return $m * 2;
+for key $k value $v in $map return $k || ": " || $v;
+let $($a, $b) := (1, 2) return $a + $b;

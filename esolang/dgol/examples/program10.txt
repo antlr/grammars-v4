@@ -1,0 +1,5 @@
+PROGRAM decrementer
+LET x = 0
+LET zero = 0
+LET x < zero
+END decrementer

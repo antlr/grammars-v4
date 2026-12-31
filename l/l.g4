@@ -32,6 +32,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar l;
 
 program
+   : program_body EOF
+   ;
+
+program_body
    : series
    | statement
    ;
@@ -85,15 +89,15 @@ secondary
    ;
 
 subExpression
-   : '(' program ')'
+   : '(' program_body ')'
    ;
 
 record
-   : '{' program '}'
+   : '{' program_body '}'
    ;
 
 block
-   : '[' program ']'
+   : '[' program_body ']'
    ;
 
 name

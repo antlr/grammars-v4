@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Escaped Sample
+Comment=Line one\nLine two\tTabbed
+Exec=sh -c "echo a\;b"
+X-Sample-Note=Back\\slash and semi\;colon together
+Icon=utilities-terminal
+Terminal=true

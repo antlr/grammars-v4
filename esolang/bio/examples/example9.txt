@@ -1,0 +1,1 @@
+// empty program is legal: zero instructions

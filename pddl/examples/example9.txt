@@ -1,0 +1,14 @@
+(define (domain vehicles)
+  (:requirements :strips :typing :equality)
+  (:types car truck - vehicle
+          sedan coupe - car)
+  (:constants depot - vehicle)
+  (:predicates
+    (at-location ?v - vehicle ?l)
+  )
+  (:action park
+    :parameters (?v - (either car truck) ?l)
+    :precondition (not (at-location ?v ?l))
+    :effect (at-location ?v ?l)
+  )
+)

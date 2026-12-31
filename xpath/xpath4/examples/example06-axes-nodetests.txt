@@ -1,0 +1,7 @@
+child::node();
+descendant-or-self::node()/attribute::*;
+following-sibling-or-self::element();
+preceding-sibling-or-self::text();
+ancestor-or-self::div/preceding-sibling-or-self::header;
+child::(element() | text());
+//para/child::(element() | comment() | processing-instruction());

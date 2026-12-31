@@ -1,0 +1,19 @@
+      program main
+
+c*********************************************************************72
+c
+      implicit none
+
+      integer i
+      integer total
+
+      total = 0
+
+      do 10 i = 1, 10
+         total = total + i
+10    continue
+
+      write ( *, '(a)' ) '  Done.'
+
+      stop
+      end
