@@ -1,0 +1,43 @@
+(: Keywords Snowflake does not reserve are names wherever a name can go, and keep their meaning
+   where the syntax uses them. For each statement, the spec lists the keyword tokens that must be
+   names (inside an id_) and, after the bar, those that must stay syntax (outside any id_). :)
+let $cmds := //sql_command
+let $specs := (
+    "FIRST LAST END DESC FORMAT HISTORY METADATA|",  (: select first, last, end, desc, format, history, metadata from t :)
+    "METADATA|",                                     (: select a from metadata :)
+    "HISTORY|",                                      (: select h.a from history h :)
+    "HEADER|",                                       (: select a header from t :)
+    "END|",                                          (: select a from t where a = :end :)
+    "FIRST|DESC NULLS LAST",                         (: order by first desc nulls last :)
+    "FIRST|TOP",                                     (: select top 5 first from t :)
+    "FIRST|LIMIT",                                   (: select first from t limit 10 :)
+    "FIRST LAST|CASE END"                            (: case when a then first else last end :)
+)
+return string-join((
+    if (count($cmds) != count($specs))
+    then concat("expected ", count($specs), " statements, found ", count($cmds))
+    else (),
+    for $i in 1 to min((count($cmds), count($specs)))
+    let $parts := tokenize($specs[$i], "\|")
+    return (
+        for $tok in tokenize(normalize-space($parts[1]), " ")
+        return
+            if (empty($cmds[$i]//*[local-name() = $tok]))
+            then concat("statement ", $i, ": no ", $tok, " token")
+            else if (exists($cmds[$i]//*[local-name() = $tok][not(ancestor::id_)]))
+            then concat("statement ", $i, ": ", $tok, " must be a name")
+            else (),
+        for $tok in tokenize(normalize-space($parts[2]), " ")
+        return
+            if (empty($cmds[$i]//*[local-name() = $tok]))
+            then concat("statement ", $i, ": no ", $tok, " token")
+            else if (exists($cmds[$i]//*[local-name() = $tok][ancestor::id_]))
+            then concat("statement ", $i, ": ", $tok, " must not be a name")
+            else ()
+    ),
+    (: where the names sit :)
+    if (not($cmds[2]//object_ref//METADATA)) then "metadata must be the table in statement 2." else (),
+    if (not($cmds[3]//object_ref//HISTORY and $cmds[3]//table_alias)) then "history must be the table, aliased h, in statement 3." else (),
+    if (not($cmds[4]//as_alias//HEADER)) then "header must be the column alias in statement 4." else (),
+    if (not($cmds[5]//bind_variable//END)) then ":end must be a bind variable in statement 5." else ()
+), "; ")
