@@ -2811,9 +2811,9 @@ view_alias_constraint
 
 object_view_clause
     : OF (schema_name '.')? tn = id_expression (
-        WITH OBJECT (IDENTIFIER | ID) (DEFAULT | '(' (REGULAR_ID | VECTOR | DOMAIN) (',' (REGULAR_ID | VECTOR | DOMAIN))* ')')
+        WITH OBJECT (IDENTIFIER | ID) (DEFAULT | '(' (REGULAR_ID | VECTOR | DOMAIN_) (',' (REGULAR_ID | VECTOR | DOMAIN_))* ')')
         | UNDER (schema_name '.')? sv = id_expression
-    ) ('(' (','? (out_of_line_constraint | (REGULAR_ID | VECTOR | DOMAIN) inline_constraint))+ ')')*
+    ) ('(' (','? (out_of_line_constraint | (REGULAR_ID | VECTOR | DOMAIN_) inline_constraint))+ ')')*
     ;
 
 inline_constraint
@@ -5570,8 +5570,8 @@ modify_col_substitutable
 
 modify_col_domain
     : MODIFY '(' modify_col_properties (',' modify_col_properties)* ')' (
-        ADD DOMAIN (schema_name '.')? id_expression
-        | DROP DOMAIN (PRESERVE (CONSTRAINT | CONSTRAINTS)?)?
+        ADD DOMAIN_ (schema_name '.')? id_expression
+        | DROP DOMAIN_ (PRESERVE (CONSTRAINT | CONSTRAINTS)?)?
     )
     ;
 
@@ -5681,7 +5681,7 @@ lob_retention_clause
     ;
 
 encryption_spec
-    : (USING CHAR_STRING)? (IDENTIFIED BY (REGULAR_ID | VECTOR | DOMAIN))? CHAR_STRING? (NO? SALT)?
+    : (USING CHAR_STRING)? (IDENTIFIED BY (REGULAR_ID | VECTOR | DOMAIN_))? CHAR_STRING? (NO? SALT)?
     ;
 
 tablespace
@@ -8135,7 +8135,7 @@ regular_id
     | CSV
     | CHARACTERSET
     | VECTOR
-    | DOMAIN
+    | DOMAIN_
     ;
 
 non_reserved_keywords_in_18c
