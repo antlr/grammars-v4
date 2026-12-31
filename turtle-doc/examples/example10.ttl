@@ -1,0 +1,6 @@
+@prefix ex: <http://example.org/ns#> .
+
+ex:doc ex:body '''This is a
+multi-line
+triple-quoted string.''' ;
+    ex:note "A simple note with \"escaped\" quotes and a \n newline." .

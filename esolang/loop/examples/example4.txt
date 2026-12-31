@@ -1,0 +1,2 @@
+/* set x to five */
+xi := 5;

@@ -1,0 +1,34 @@
+syntax = "proto2";
+
+package config;
+
+option java_package = "com.example.config";
+option optimize_for = SPEED;
+
+message Config {
+  message Entry {
+    required string key = 1;
+    optional string value = 2;
+  }
+
+  repeated Entry entries = 1;
+
+  map<string, string> labels = 2;
+
+  oneof source {
+    string file_path = 3;
+    bytes inline_data = 4;
+    Config.Entry default_entry = 5;
+  }
+
+  message Nested {
+    message DeeplyNested {
+      optional int32 depth = 1 [default = 0];
+    }
+    optional DeeplyNested inner = 1;
+  }
+
+  optional Nested nested = 6;
+  reserved 7, 8 to 10;
+  reserved "old_field", "legacy_field";
+}

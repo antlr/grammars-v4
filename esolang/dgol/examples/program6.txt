@@ -1,0 +1,5 @@
+USE mathlib
+PROGRAM caller
+LET x = 0
+CALL mathlib.square(x)
+END caller

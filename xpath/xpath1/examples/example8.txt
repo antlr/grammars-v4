@@ -1,0 +1,1 @@
+ancestor::div | following-sibling::p

@@ -1,0 +1,7 @@
+integers ( i1 i2 )
+
+define foo as (
+    $i1 = 5
+    $i1 += 1
+    $i2 = i1
+)

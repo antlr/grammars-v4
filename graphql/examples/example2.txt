@@ -1,0 +1,6 @@
+mutation CreateUser($name: String!, $age: Int) {
+  createUser(name: $name, age: $age) {
+    id
+    name
+  }
+}

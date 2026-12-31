@@ -1,0 +1,12 @@
+.version 1.0
+.target sm_10
+        .reg .pred p, q;
+        .reg .b32  r0, a, b, x, y, z;
+        .reg .f32  f0, t, xp;
+start:  set.lt.and.f32.s32 r0,a,b,x;
+        setp.lt.and.s32 p|q,a,b,x;
+        setp.eq.u32 p,a,b;
+        selp.s32 r0,a,b,p;
+        selp.f32 f0,t,x,xp;
+        slct.u32.s32 x,y,z,a;
+        ret;

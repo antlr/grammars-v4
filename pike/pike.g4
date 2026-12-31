@@ -40,7 +40,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar pike;
 
 program
-    : definition* EOF?
+    : definition_list EOF
+    ;
+
+definition_list
+    : definition*
     ;
 
 definition
@@ -99,7 +103,7 @@ class_def
     ;
 
 class_implementation
-    : 'class' identifier? '{' program '}'
+    : 'class' identifier? '{' definition_list '}'
     ;
 
 modifiers

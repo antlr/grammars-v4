@@ -1,0 +1,6 @@
+runner = proc (x: int) returns (int) signals (failure)
+    begin
+        pause
+    end
+    return (x)
+end runner

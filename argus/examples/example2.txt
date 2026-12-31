@@ -1,0 +1,4 @@
+add = proc (x: int, y: int) returns (int)
+    z: int := x
+    return (z)
+end add

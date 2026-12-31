@@ -1,0 +1,16 @@
+module WithAction;
+create OUT: TargetMM from IN: SourceMM;
+
+rule Main {
+	from
+		s: SourceMM!Element
+	to
+		t: TargetMM!Element
+	do {
+		if (s.name = 'x') {
+			t.name <- 'y';
+		} else {
+			t.name <- s.name;
+		}
+	}
+}

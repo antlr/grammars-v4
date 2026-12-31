@@ -1,0 +1,7 @@
+library MathHelpers;
+
+helper context Integer def: doubled(): Integer =
+	self * 2;
+
+helper context Integer def: isEven(): Boolean =
+	self.remainder(2) = 0;

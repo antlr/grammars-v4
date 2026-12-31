@@ -1,0 +1,11 @@
+(define (domain family)
+  (:requirements :strips :typing :derived-predicates)
+  (:types person)
+  (:predicates
+    (parent ?x - person ?y - person)
+    (grandparent ?x - person ?y - person)
+  )
+  (:derived ?x - person ?y - person
+    (exists (?z - person) (and (parent ?x ?z) (parent ?z ?y)))
+  )
+)

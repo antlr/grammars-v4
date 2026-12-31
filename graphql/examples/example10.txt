@@ -1,0 +1,11 @@
+query GetNode($id: ID!) {
+  node(id: $id) {
+    ... on User {
+      name
+    }
+    ... on Post {
+      title
+    }
+    alias1: field
+  }
+}

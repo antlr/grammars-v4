@@ -1,0 +1,8 @@
+.version 1.0
+.target sm_10
+        .struct point { .f32 x,y; };
+        .union  number { .s32 i; .f32 f; };
+        .global .struct point origin;
+        .reg    .b32 r1;
+start:  mov.b32 r1, %tid.0;
+        ret;

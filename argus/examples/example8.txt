@@ -1,0 +1,3 @@
+answer = proc () returns (int)
+    return (42)
+end answer

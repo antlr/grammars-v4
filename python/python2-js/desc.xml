@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <desc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://github.com/kaby76/Trash/raw/refs/heads/main/desc.xsd">
+   <!-- Python2.g4's @lexer::header/@lexer::members blocks contain hand-written
+   Python source (imports, class defs, self.*) for INDENT/DEDENT/NEWLINE
+   handling, copied verbatim into whatever target ANTLR generates, so
+   Python3 is the only target that can ever build this grammar. Left empty
+   at the user's explicit request, which disables all code generation for
+   this module (the grammars-lint tool will flag this as an error). -->
    <targets></targets>
+   <entry-point>file_input</entry-point>
 </desc>

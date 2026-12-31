@@ -1,0 +1,9 @@
+SUBROUTINE square(n)
+LET n > 0
+RETURN
+END square
+
+PROGRAM usesquare
+LET x = 0
+CALL square(x)
+END usesquare

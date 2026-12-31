@@ -1,0 +1,14 @@
+.version 1.0
+.target sm_10
+        .entry add_vectors[1] (.param .u32 n) {
+            .reg .b32 i;
+            .reg .f32 x, y, z;
+            ld.param.f32 x,[n];
+            add.f32 z, x, y;
+            ret;
+        }
+        .entry filter[16][16] {
+            .reg .b32 a;
+            ret;
+        }
+start:  exit;

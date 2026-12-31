@@ -1,0 +1,3 @@
+sig
+	x :: int;
+	y :: int = x;

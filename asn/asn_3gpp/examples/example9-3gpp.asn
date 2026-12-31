@@ -1,0 +1,19 @@
+NullAndMixedModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+Absent ::= NULL
+
+Measurement ::= INTEGER
+
+MixedSequence ::= SEQUENCE {
+	flag		NULL			OPTIONAL,
+	measurement	INTEGER			OPTIONAL,
+	status		ENUMERATED { ok, failed, unknown }
+}
+
+TrueOrFalse ::= BOOLEAN
+
+defaultValue BOOLEAN ::= TRUE
+
+END

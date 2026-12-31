@@ -1,0 +1,1 @@
+com.example.service.MyCustomException: custom error occurred

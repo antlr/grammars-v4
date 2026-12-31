@@ -1,0 +1,6 @@
+// decrement from zero wraps, then reset back with the while loop
+1ox;
+0ix{
+  1ox;
+};
+1iy;

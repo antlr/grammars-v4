@@ -1,0 +1,14 @@
+strings ( s )
+integers ( i )
+booleans ( b )
+
+define foo as (
+    do ( set Y_found )
+    backwards (
+        do goto v
+        setmark p1
+        among (
+            'a' 'b' 'c'
+        )
+    )
+)

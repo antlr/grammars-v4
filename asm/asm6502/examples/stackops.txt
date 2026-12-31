@@ -1,0 +1,15 @@
+; demonstrate stack, flag, and index register operations
+
+START  PHP
+       PHA
+       PHX
+       PHY
+       LDA #$01
+       CLC
+       ADC #$01
+       TAX
+       TAY
+       PLY
+       PLP
+       PLA
+       RTS

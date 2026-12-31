@@ -1,0 +1,6 @@
+some $x in $expr1 satisfies $x = 47;
+every $x in (1, 2, 3) satisfies $x gt 0;
+if (doc-available('abc.xml')) then doc('abc.xml') else ();
+if ($x gt 0) { $x };
+$title otherwise "untitled";
+$a otherwise $b otherwise $c;

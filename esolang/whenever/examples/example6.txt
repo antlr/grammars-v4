@@ -1,0 +1,2 @@
+1 forget (2) print("done");
+2 1,2;

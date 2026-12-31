@@ -1,0 +1,1 @@
+LOAD DATA LOCAL INPATH '/tmp/data/sales.csv' OVERWRITE INTO TABLE sales PARTITION (dt='2026-01-01')

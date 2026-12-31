@@ -1,0 +1,8 @@
+ParameterizedModule DEFINITIONS ::=
+BEGIN
+
+Generic {T} ::= SEQUENCE {
+    value T
+}
+
+END

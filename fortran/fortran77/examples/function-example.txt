@@ -1,0 +1,8 @@
+      real function square(x)
+
+      real x
+
+      square = x * x
+
+      return
+      end

@@ -44,6 +44,21 @@ qualifiedName
 componentDeclaration
     : moduleDeclaration
     | configurationDeclaration
+    | interfaceDeclaration
+    ;
+
+//This part is for a standalone interface declaration file
+
+interfaceDeclaration
+    : INTERFACE interfaceDeclarationName OBRACE interfaceDeclarationMember* CBRACE
+    ;
+
+interfaceDeclarationName
+    : singleLine
+    ;
+
+interfaceDeclarationMember
+    : (COMMAND | EVENT) VOID? common_name call_condition_block SCOL
     ;
 
 //This part is for the module file
@@ -53,7 +68,7 @@ moduleDeclaration
     ;
 
 moduleSignature
-    : MODULE moduleName OPAR? CPAR? moduleSignatureBody
+    : GENERIC? MODULE moduleName OPAR? CPAR? moduleSignatureBody
     ;
 
 moduleName
@@ -114,6 +129,7 @@ stat
     | event_stat
     | task_stat
     | static_stat
+    | command_stat
     | if_stat
     | enum_stat
     | while_stat
@@ -123,8 +139,9 @@ stat
     | atomic_stat
     | define_stat
     | call_stat
+    | signal_stat
     | packet_define
-    | OTHER {System.err.println("unknown char: " + $OTHER.text);}
+    | OTHER
     ;
 
 packet_define
@@ -135,12 +152,17 @@ call_stat
     : CALL common_name call_condition_block SCOL?
     ;
 
+signal_stat
+    : SIGNAL common_name call_condition_block SCOL?
+    ;
+
 call_condition_block
     : OPAR expr? CPAR
     ;
 
 define_stat
-    : HASHTAG DEFINE common_name singleLine OBRACE statement CBRACE statement
+    : HASHTAG DEFINE common_name singleLine?
+    | HASHTAG DEFINE common_name singleLine OBRACE statement CBRACE statement
     ;
 
 statement
@@ -149,9 +171,9 @@ statement
     ;
 
 event_stat
-    : EVENT VOID? common_name event_condition_block event_stat_block?
-    | EVENT VOID? common_name event_condition_block event_stat_block? (stat)* (
-        EVENT VOID? common_name event_stat_block
+    : ASYNC? EVENT VOID? common_name event_condition_block event_stat_block?
+    | ASYNC? EVENT VOID? common_name event_condition_block event_stat_block? (stat)* (
+        ASYNC? EVENT VOID? common_name event_stat_block
     )?
     ;
 
@@ -164,9 +186,9 @@ event_stat_block
     ;
 
 task_stat
-    : TASK VOID? common_name task_condition_block task_stat_block?
-    | TASK VOID? common_name task_condition_block task_stat_block? (stat)* (
-        TASK VOID? common_name task_stat_block
+    : ASYNC? TASK VOID? common_name task_condition_block task_stat_block?
+    | ASYNC? TASK VOID? common_name task_condition_block task_stat_block? (stat)* (
+        ASYNC? TASK VOID? common_name task_stat_block
     )?
     ;
 
@@ -179,9 +201,9 @@ task_stat_block
     ;
 
 static_stat
-    : STATIC VOID? common_name static_condition_block static_stat_block?
-    | STATIC VOID? common_name static_condition_block static_stat_block? (stat)* (
-        STATIC VOID? common_name static_stat_block
+    : ASYNC? STATIC VOID? common_name static_condition_block static_stat_block?
+    | ASYNC? STATIC VOID? common_name static_condition_block static_stat_block? (stat)* (
+        ASYNC? STATIC VOID? common_name static_stat_block
     )?
     ;
 
@@ -190,6 +212,21 @@ static_condition_block
     ;
 
 static_stat_block
+    : OBRACE block CBRACE
+    ;
+
+command_stat
+    : ASYNC? COMMAND VOID? common_name command_condition_block command_stat_block?
+    | ASYNC? COMMAND VOID? common_name command_condition_block command_stat_block? (stat)* (
+        ASYNC? COMMAND VOID? common_name command_stat_block
+    )?
+    ;
+
+command_condition_block
+    : OPAR expr? CPAR SCOL?
+    ;
+
+command_stat_block
     : OBRACE block CBRACE
     ;
 
@@ -322,11 +359,13 @@ chars
         | AT
         | COMMA
         | MULT
+        | DIV
         | GT
         | LT
         | DOT
         | ASSIGN
         | BITAND
+        | BITOR
         | OBRACK
         | CBRACK
     )
@@ -383,7 +422,7 @@ configurationSignature
     ;
 
 configurationSignatureBody
-    : OBRACE expr? CBRACE
+    : OBRACE usesOrProvides* CBRACE
     ;
 
 configurationName
@@ -435,7 +474,7 @@ wiring
     ;
 
 wiringName
-    : componentsName (FORWARDARROW | BACKARROW) componentsName
+    : componentsName (FORWARDARROW | BACKARROW | ASSIGN) componentsName
     ;
 
 componentsName

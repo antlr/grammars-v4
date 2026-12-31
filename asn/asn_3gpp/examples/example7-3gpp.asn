@@ -1,0 +1,18 @@
+SequenceOfModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IntegerList ::= SEQUENCE (SIZE (1..16)) OF INTEGER
+
+NestedSequenceOf ::= SEQUENCE {
+	items	SEQUENCE (SIZE (0..maxItems)) OF SEQUENCE {
+				itemId		INTEGER,
+				itemName	OCTET STRING
+			}	OPTIONAL
+}
+
+SetOfValues ::= SET OF INTEGER
+
+maxItems INTEGER ::= 16
+
+END

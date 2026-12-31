@@ -1,0 +1,10 @@
+define foo as (
+    repeat (
+        among (
+            'a'
+            'b' R1
+        )
+    )
+    atleast 3 next
+    loop 2 next
+)

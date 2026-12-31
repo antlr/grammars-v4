@@ -1,0 +1,6 @@
+subscription OnMessage {
+  messageAdded {
+    id
+    text
+  }
+}

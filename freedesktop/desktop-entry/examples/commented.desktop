@@ -1,0 +1,12 @@
+# This is a top-level comment before any group
+[Desktop Entry]
+# Basic identification
+Type=Application
+Name=Commented Sample
+# Translators: keep the trailing semicolon!
+Keywords=Example;Sample;Demo;
+# A comment between keys
+Exec=commentedsample
+Icon=accessories-text-editor
+# Trailing comment at end of file
+Terminal=false

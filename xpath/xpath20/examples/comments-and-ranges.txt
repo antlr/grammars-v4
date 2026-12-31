@@ -1,0 +1,7 @@
+(: this is a comment :) 1 + 1;
+1 to 10;
+(5 mod 2) to (5 + 2);
+(: nested (: comment :) here :) //book;
+-5 mod 2;
+10 idiv 3;
+10 div 3;

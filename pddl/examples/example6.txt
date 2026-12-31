@@ -1,0 +1,20 @@
+(define (domain tank)
+  (:requirements :strips :typing :fluents)
+  (:types tank)
+  (:predicates
+    (full ?t - tank)
+  )
+  (:functions
+    (fuel-level ?t - tank)
+  )
+  (:action fill
+    :parameters (?t - tank)
+    :precondition (not (full ?t))
+    :effect (and (increase (fuel-level ?t) 10) (full ?t))
+  )
+  (:action drain
+    :parameters (?t - tank)
+    :precondition (full ?t)
+    :effect (and (decrease (fuel-level ?t) 5) (not (full ?t)))
+  )
+)

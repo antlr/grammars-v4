@@ -1,0 +1,13 @@
+rule2
+if
+pressure
+are
+increased
+or
+temperature
+are
+increased
+then
+valve
+s
+open;

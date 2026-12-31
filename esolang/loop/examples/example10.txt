@@ -1,0 +1,3 @@
+LOOP xi DO
+  xj := xj + 1
+END ; xk := 0;

@@ -1,0 +1,3 @@
+PROGRAM hello
+LET x = 0
+END hello

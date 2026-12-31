@@ -1,0 +1,14 @@
+.version 1.0
+.target sm_10
+        .reg    .b32 p, q;
+        .reg    .f32 d, a;
+        .global .f32 array[10];
+        .shared .u8  mailbox[64];
+        .local  .u16 buf[4];
+start:  ld.global.f32 d,[p];
+        ld.shared.b32 d,[q];
+        ld.local.b64  d,[240];
+        st.global.f32 [p],d;
+        st.shared.s32 [100],d;
+        mov.u32 p, array;
+        ret;

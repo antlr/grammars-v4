@@ -4,6 +4,11 @@ This repository contains ANTLR grammars and example inputs. Read `House_Rules.md
 for contribution conventions. Read `GLOSSARY.md` when working on ambiguity
 reports and parse-tree terminology.
 
+## Never commit
+
+Never run `git commit` (or `git push`) in this repository. Make and verify
+edits, but leave committing to the user.
+
 ## Trash toolkit
 
 `.config/dotnet-tools.json` declares one local .NET tool, `trash`. Restore it

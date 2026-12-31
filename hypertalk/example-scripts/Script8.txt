@@ -1,0 +1,7 @@
+-- Screen lock and visual transitions
+on transitionDemo
+    lock screen
+    visual effect wipe left
+    unlock screen
+    unlock screen with visual effect zoom open
+end transitionDemo

@@ -1,0 +1,3 @@
+groupings ( v )
+
+define v 'aeiouy'

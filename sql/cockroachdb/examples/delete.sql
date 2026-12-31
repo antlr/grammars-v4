@@ -1,0 +1,3 @@
+DELETE FROM accounts
+WHERE balance < 0
+RETURNING NOTHING;

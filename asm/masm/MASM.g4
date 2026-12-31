@@ -465,10 +465,6 @@ time
     : TIMES
     ;
 
-Identifier
-    : Letter ('_' | Letter | Digit)*
-    ;
-
 DS
     : 'ds'
     ;
@@ -1487,6 +1483,16 @@ QUESTION
 
 TIMES
     : 'times'
+    ;
+
+// NOTE: Identifier is intentionally defined here, after every specific
+// keyword/mnemonic/register token rule above. ANTLR4 breaks same-length
+// lexer ties by rule definition order, so Identifier must come after all
+// keyword rules it could otherwise swallow (mov, ax, xchg, proc, ret, db,
+// ...); otherwise none of those keywords would ever actually lex as
+// themselves.
+Identifier
+    : Letter ('_' | Letter | Digit)*
     ;
 
 Hexnum

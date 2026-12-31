@@ -1,0 +1,3 @@
+/* increment xk by 2, twice */
+xk := xk + 2;
+xk := xk + 2

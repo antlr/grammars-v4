@@ -1,0 +1,15 @@
+NestedModule DEFINITIONS ::=
+BEGIN
+
+Matrix ::= SEQUENCE (SIZE(1..10)) OF SEQUENCE {
+    row INTEGER,
+    col INTEGER
+}
+
+ExtensibleSeq ::= SEQUENCE {
+    a INTEGER,
+    ...,
+    b BOOLEAN OPTIONAL
+}
+
+END

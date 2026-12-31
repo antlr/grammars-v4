@@ -416,21 +416,64 @@ ADDOP
     | '-'
     ;
 
-STRING
-    : CHAR+
-    ;
-
-CHAR
-    : ALPHA
-    | DIGIT
-    | SPECIALCHAR
-    ;
-
 ALPHA
     : [A-Za-z]
     ;
 
-SPECIALCHAR
+// NOTE on the ordering/`fragment` choices below: several of these rules
+// (DIGIT, NZDIGIT, SIGN, INTPART, DECIMALPART, NUMBERPART, SPECIALCHAR,
+// CHAR) are only ever used as building blocks inside other lexer rules and
+// are never referenced from a parser rule directly, so they are marked
+// `fragment` (the original grammar omitted `fragment`, which let them act
+// as independent tokens and silently win/lose ambiguous same-length ties
+// against ALPHA/NUMBER/PARTNUMBER/STRING). PARTNUMBER and STEPNUMBER are
+// declared before NUMBER, and NUMBER before STRING, so that on a plain
+// digit run (no sign, no decimal point) PARTNUMBER wins (needed for
+// `Form`/`step`/`part` contexts), while a literal with an explicit decimal
+// point still lexes as NUMBER rather than STRING.
+PARTNUMBER
+    : NZDIGIT
+    | NZDIGIT INTPART
+    ;
+
+STEPNUMBER
+    : PARTNUMBER '.' PARTNUMBER
+    ;
+
+NUMBER
+    : SIGN? NUMBERPART
+    ;
+
+fragment SIGN
+    : '+'
+    | '-'
+    ;
+
+fragment NUMBERPART
+    : INTPART
+    | INTPART '.' DECIMALPART
+    ;
+
+fragment INTPART
+    : '0'
+    | NZDIGIT
+    | NZDIGIT DECIMALPART
+    ;
+
+fragment DECIMALPART
+    : DIGIT+
+    ;
+
+fragment NZDIGIT
+    : [1-9]
+    ;
+
+fragment DIGIT
+    : '0'
+    | NZDIGIT
+    ;
+
+fragment SPECIALCHAR
     : '.'
     | ','
     | ';'
@@ -442,46 +485,14 @@ SPECIALCHAR
     | '?'
     ;
 
-NUMBER
-    : SIGN? NUMBERPART
+fragment CHAR
+    : ALPHA
+    | DIGIT
+    | SPECIALCHAR
     ;
 
-NUMBERPART
-    : INTPART
-    | INTPART '.' DECIMALPART
-    ;
-
-INTPART
-    : '0'
-    | NZDIGIT
-    | NZDIGIT DECIMALPART
-    ;
-
-DECIMALPART
-    : DIGIT+
-    ;
-
-DIGIT
-    : '0'
-    | NZDIGIT
-    ;
-
-NZDIGIT
-    : [1-9]
-    ;
-
-SIGN
-    : '+'
-    | '-'
-    ;
-
-PARTNUMBER
-    : NZDIGIT
-    | NZDIGIT INTPART
-    ;
-
-STEPNUMBER
-    : PARTNUMBER '.' PARTNUMBER
+STRING
+    : CHAR+
     ;
 
 WS

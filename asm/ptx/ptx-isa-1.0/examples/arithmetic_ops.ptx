@@ -1,0 +1,15 @@
+.version 1.0
+.target sm_10
+        .reg    .b32 r1, r2, r3;
+        .reg    .f32 f1, f2, f3;
+start:  add.f32   f1, f2, f3;
+        sub.s32   r1, r2, r3;
+        mul.f32   f1, f2, f3;
+        mad.lo.s32 r1, r2, r3, r1;
+        div.f32   f1, f2, f3;
+        rem.s32   r1, r2, r3;
+        neg.s32   r1, r2;
+        abs.f32   f1, f2;
+        min.s32   r1, r2, r3;
+        max.f32   f1, f2, f3;
+        ret;

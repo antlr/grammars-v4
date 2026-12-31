@@ -1,0 +1,10 @@
+define foo as (
+    setlimit substring for (
+        atmark 5
+    )
+    backwards (
+        reverse (
+            tolimit
+        )
+    )
+)

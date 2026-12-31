@@ -1,0 +1,1 @@
+# deb http://archive.canonical.com/ubuntu focal partner

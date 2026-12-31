@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Numeric Sample
+Comment=Exercises numeric and boolean value types
+Exec=numericsample
+Icon=utilities-system-monitor
+Terminal=true
+Hidden=false
+NoDisplay=false
+X-Sample-RefreshRate=60
+X-Sample-Version=2.5
+X-Sample-Timeout=30.125
+Categories=System;Monitor;

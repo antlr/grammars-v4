@@ -1,0 +1,1 @@
+deb [arch=amd64,by-hash=yes] http://security.ubuntu.com/ubuntu focal-security main restricted
