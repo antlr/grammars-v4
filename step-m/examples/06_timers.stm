@@ -1,0 +1,11 @@
+D,STEP,TIMERS;
+GT,1;
+UT,0;
+OT,1;
+UNT,2;
+ONT,3;
+SVT,4;
+RT,4;
+LT,30;
+LMT,2;
+DE;

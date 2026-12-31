@@ -1,0 +1,19 @@
+/* Combined example resembling the manual's style: multiplex, bracketed
+   AND/OR logic across hardware inputs, flags and a timer, then an output */
+D,STEP,PUMPSTART:100;
+GB,1;
+GM,1;
+GT,1;
+U(;
+UE,0;
+OE,1;
+);
+U(;
+UM,0;
+ONM,1;
+);
+UT,0;
+=A,0;
+SA,1;
+UP,PROBLEM,LOGPUMP;
+DE;
