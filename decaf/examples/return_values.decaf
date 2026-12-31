@@ -1,0 +1,22 @@
+class ReturnValues {
+    void main() {
+        bool ok;
+        ok = isEven(42);
+        if (ok) {
+            callout("print_string", "even");
+        }
+        noop();
+    }
+
+    bool isEven(int n) {
+        if (n % 2 == 0) {
+            return (true);
+        } else {
+            return (false);
+        }
+    }
+
+    void noop() {
+        return;
+    }
+}

@@ -1,0 +1,21 @@
+class Expressions {
+    void main() {
+        int a, b, c, result;
+        a = 3;
+        b = 4;
+        c = 5;
+
+        // precedence: unary minus/not tightest, then * /, + -, %, << >> rot,
+        // relational, equality, &&, || loosest
+        result = -a + b * c - (a + b) % c;
+        result = a << 1 >> 2;
+        result = 0x001 rot 2;
+        result = 0x001 rot -2;
+
+        if (!(a == b) && (c >= a || b <= c)) {
+            result = result + 1;
+        }
+
+        callout("print_int", result);
+    }
+}

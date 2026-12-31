@@ -1,0 +1,13 @@
+class HexConstants {
+    int mask = 0x0;
+    int flags = 0x12aE;
+
+    void main() {
+        int a, b, result;
+        a = 0x001;
+        b = 012;
+        result = a rot 1;
+        result = result + flags - mask;
+        callout("print_int", result);
+    }
+}
