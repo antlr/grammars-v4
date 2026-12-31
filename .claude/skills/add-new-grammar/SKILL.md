@@ -71,6 +71,11 @@ say), that's fine as long as the corresponding
 errors file exists" pitfall in `CLAUDE.md` if you hit a confusing Maven failure
 about zero-length `.errors` files.
 
+If a target reports a reserved-word or generated-code name collision, follow
+[Symbol Conflicts](../../../AGENTS.md#symbol-conflicts) for the tool,
+grammar-rename, and target-specific build options. Keep the fix out of CI
+workflow template patches.
+
 Aim for examples that exercise meaningfully different grammar paths — different
 statement types, nesting, edge-case syntax — not 10 trivial variations of the same
 one-liner. Ten examples that all hit the same two rules don't tell you much about

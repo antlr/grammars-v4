@@ -21,6 +21,54 @@ packages in the manifest. `trquery` is obsolete; use `dotnet trash xquery`.
 
 Trash source and documentation: https://github.com/kaby76/Trash
 
+## Keep trgen template edits out of workflows
+
+Do not add code to `.github/workflows/main.yml` or any other GitHub Actions
+workflow that creates, patches, or rewrites StringTemplate templates for
+`trgen` targets. Workflows should invoke the same checked-in build and test
+steps that developers can run locally; a CI-only template edit hides the
+actual behavior of the generated application.
+
+For a target-wide template change, edit the appropriate checked-in
+`_scripts/templates/<Target>/` file (or the upstream Trash
+`src/trgen/templates/<Target>/` source, when that is the source of the
+problem). For a grammar-specific transformation, put the change in that
+grammar's `transformGrammar.py` and invoke it from the generated
+application's build script. Verify the resulting generated driver locally
+with `build.sh` and `test.sh` before relying on CI.
+
+## Symbol Conflicts
+
+A grammar symbol can collide with a reserved word, type, method, or generated
+identifier in one target even when the grammar works in other targets. ANTLR
+may report `error(134): symbol ... conflicts with generated code in target
+language or runtime`, or the generated code may fail to compile. See
+[issue #2153](https://github.com/antlr/grammars-v4/issues/2153) and the
+[issues labeled symbol-conflict](https://github.com/antlr/grammars-v4/issues?q=label%3A%22symbol-conflict%22).
+Inspect the failing target's generated code and test the fix for that target;
+do not assume a successful build in another target resolves the collision.
+
+Resolve a conflict in one of these ways:
+
+1. Fix the ANTLR4 tool's target code generation or reserved-symbol list to
+   handle the offending symbol, then update the tool version used by this
+   repository's tests. This needs an ANTLR4 release; further releases are
+   uncertain, so do not make a grammar fix depend on an unavailable version.
+2. Rename the offending grammar symbol and all its references to a safe name,
+   such as `Function` to `Function_` for Dart, when a source-level rename is
+   acceptable for the other targets too. Check generated code and affected
+   parse-tree assertions after the rename.
+3. When the conflict is target-specific, rename it during that target's build
+   using `<grammar>/<Target>/transformGrammar.py`, or provide target-specific
+   `build.sh`/`build.ps1` files under `<grammar>/<Target>/` that perform the
+   rename before invoking ANTLR (for example, `actionscript/Dart/build.sh`).
+   Apply the change to the generated application's grammar copy so the source
+   grammar remains usable by other targets.
+
+Keep these changes in the grammar or its target-specific build files. Do not
+patch StringTemplate templates from a GitHub Actions workflow; see
+[Keep trgen template edits out of workflows](#keep-trgen-template-edits-out-of-workflows).
+
 ## Test a grammar
 
 To work on one grammar, start in its directory. For example:
