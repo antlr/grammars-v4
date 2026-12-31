@@ -5519,14 +5519,14 @@ add_modify_drop_column_clauses
 
 drop_column_clause
     : SET UNUSED (COLUMN column_name | ('(' column_name (',' column_name)* ')')) (
-        CASCADE CONSTRAINTS
+        CASCADE (CONSTRAINT | CONSTRAINTS)
         | INVALIDATE
     )* ONLINE?
     | DROP (COLUMN column_name | '(' column_name (',' column_name)* ')') (
-        CASCADE CONSTRAINTS
+        CASCADE (CONSTRAINT | CONSTRAINTS)
         | INVALIDATE
     )* (CHECKPOINT UNSIGNED_INTEGER?)?
-    | DROP (UNUSED COLUMNS | COLUMNS CONTINUE) (CHECKPOINT UNSIGNED_INTEGER?)?
+    | DROP (UNUSED (COLUMN | COLUMNS) | COLUMNS CONTINUE) (CHECKPOINT UNSIGNED_INTEGER?)?
     ;
 
 modify_column_clauses
@@ -5843,7 +5843,7 @@ drop_constraint_clause
     : DROP (
         PRIMARY KEY
         | UNIQUE '(' column_name (',' column_name)* ')'
-        | CONSTRAINT constraint_name
+        | (CONSTRAINT | CONSTRAINTS) constraint_name
     ) CASCADE? ((KEEP | DROP) INDEX)? ONLINE?
     ;
 
@@ -5856,7 +5856,9 @@ foreign_key_clause
     ;
 
 references_clause
-    : REFERENCES tableview_name paren_column_list? (ON DELETE (CASCADE | SET NULL_))?
+    : (REFERENCES tableview_name paren_column_list? | REFERENCING tableview_name paren_column_list) (
+        ON DELETE (CASCADE | SET NULL_)
+    )?
     ;
 
 on_delete_clause
