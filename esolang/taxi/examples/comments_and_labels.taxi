@@ -1,0 +1,5 @@
+[ Author: Taxi grammar for grammars-v4 ]
+[ This program demonstrates bracketed comments and labels. ]
+[start]
+Go to the Taxi Garage: north.
+[ End of program. ]
