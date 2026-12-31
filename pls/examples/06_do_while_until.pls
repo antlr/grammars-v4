@@ -1,0 +1,13 @@
+LOOPEX: PROC OPTIONS(MAIN);
+   DCL I FIXED BINARY(31);
+   I = 0;
+   DO WHILE (I < 10);
+      I = I + 1;
+   END;
+   DO UNTIL (I = 0);
+      I = I - 1;
+   END;
+   DO I = 10 TO 1 BY -1;
+      I = I;
+   END;
+END LOOPEX;

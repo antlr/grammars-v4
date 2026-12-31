@@ -1,0 +1,2 @@
+-- Section 5 ("adef"/"aexp", conditional, two-armed): p -> a+2b; 2a-b
+Print p -> a+2*b; 2*a-b

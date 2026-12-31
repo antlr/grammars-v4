@@ -1,0 +1,6 @@
+begin
+    integer I, J, K;
+    I := 1; J := 2;
+    K := I; I := J; J := K;
+    WRITE(I, J)
+end.

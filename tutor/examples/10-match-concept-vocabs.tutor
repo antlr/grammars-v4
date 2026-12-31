@@ -1,0 +1,13 @@
+* -match-/-storen- for key-word finding, and -concept-/-vocabs- for
+* building vocabulary-drill dialogs. Chapter 7, pp. 106-123.
+unit    dialog
+at      1210
+write   Describe the weather today.
+arrow   1810
+concept weather
+vocabs  (sunny,clear) (rainy,wet) (cloudy,overcast)
+match   sunny
+storen  whichword
+write   Good -- you used a weather word.
+wrong
+write   Try using one of the weather words.

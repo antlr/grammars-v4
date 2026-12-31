@@ -1,0 +1,4 @@
+-- Section 5 ("adef", functionform): f(x) = x(x+1)
+Def square(x) = x(x)
+
+Print square(a+2*b)

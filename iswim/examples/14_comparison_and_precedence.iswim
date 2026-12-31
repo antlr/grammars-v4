@@ -1,0 +1,10 @@
+-- Ordinary infixed arithmetic/comparison combinations (Section 5,
+-- "combination, ... a rator ... and a rand"), with the usual
+-- multiplicative-over-additive precedence used throughout the paper's
+-- own examples such as "ax^2+bx+c" (written here without exponentiation,
+-- which the paper does not give concrete syntax for).
+Print a*b+c*d
+
+Print (a+b)*(c-d)
+
+Print n>=0

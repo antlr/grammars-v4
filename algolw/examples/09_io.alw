@@ -1,0 +1,7 @@
+begin
+    integer A, B;
+    READ(A, B);
+    IOCONTROL(2);
+    WRITE("SUM =", A + B);
+    WRITEON(" DONE")
+end.

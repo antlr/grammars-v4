@@ -1,0 +1,13 @@
+* The conditional -mode- and -goto- commands, Chapter 6, pp. 85-90.
+unit    router
+calc    score<:=score+1
+mode    score>10,review,drill
+goto    drill
+
+unit    review
+at      1210
+write   Let's review what you have learned so far.
+
+unit    drill
+at      1210
+write   Here is another drill question.

@@ -1,0 +1,6 @@
+(Numerical subscripts: ".G5" and ".L10" use the .G/.L markers from Fig. 15
+ of Yngve 1958 to match a numerical subscript greater than 5, respectively
+ less than 10, and ".3" sets a new numerical-subscript value on the right
+ half.)
+COUNT NUM/.G5 = 1/.3 COUNT
+COUNT NUM/.L10 = 1/.9 *

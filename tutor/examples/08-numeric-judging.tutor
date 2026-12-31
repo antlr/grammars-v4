@@ -1,0 +1,15 @@
+* Numerical/algebraic judging (-ansv-/-wrongv-) and units handling
+* (-ansu-/-wrongu-/-storeu-), Chapter 7, pp. 126-137.
+unit    physics
+at      1210
+write   What is the kinetic energy, in joules?
+arrow   1810
+ansv    .5xmxvxv
+write   Right -- that is the kinetic energy.
+wrongv  mxvxv
+write   You forgot the factor of one-half.
+storeu  answerunits
+ansu    5,newton
+write   Correct, with correct units.
+wrongu  5,newton
+write   Check your units.

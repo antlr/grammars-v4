@@ -1,0 +1,9 @@
+X=2
+IF(X.GT.3) Y=Y+1
+IF(X.EQ.2) Y=Y+2
+IF(X.LT.5) Y=Y+3
+IF(X.NE.1) Y=Y+4
+IF(X.LE.2) Y=Y+5
+IF(X.GE.2) Y=Y+6
+IF(X.GT.0 .AND. X.LT.10) Y=Y+7
+IF(X.LT.0 .OR. X.GT.1) Y=Y+8

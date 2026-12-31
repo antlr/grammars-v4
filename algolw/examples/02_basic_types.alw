@@ -1,0 +1,16 @@
+begin
+    integer I;
+    real X, Y, Z;
+    long real W;
+    logical L;
+    bits G, H;
+    string (10) S, T;
+    I := 42;
+    X := 1.5; Y := 2.5;
+    Z := X + Y;
+    W := long Z;
+    L := X < Y;
+    G := #4F; H := #9;
+    S := "HELLO"; T := "WORLD";
+    WRITE(I, Z, W, L, S, T)
+end.

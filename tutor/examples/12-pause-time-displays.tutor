@@ -1,0 +1,15 @@
+* Timing/animation commands -pause-, -time-, -catchup-, and the
+* display-oriented -size-/-rotate-/-erase-/-pox-/-vector-/-circle-
+* commands. Chapter 2-3, pp. 23-39.
+unit    animate
+at      1010
+size    1.5
+rotate  45
+pox     510
+write   W
+vector  200;90
+circle  200,0,360
+pause   200
+time    300
+catchup
+erase   510

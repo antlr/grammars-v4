@@ -1,0 +1,10 @@
+begin
+    integer N, SUM;
+    N := 1; SUM := 0;
+    while N <= 10 do
+    begin
+        SUM := SUM + N;
+        N := N + 1
+    end;
+    WRITE(SUM)
+end.

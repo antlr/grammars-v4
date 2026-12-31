@@ -1,0 +1,13 @@
+-- Section 5 ("adef", programpoint): "ppf(x) = x(x+1)" is given as the
+-- paper's own example. A program-point definition has exactly the same
+-- concrete syntax as an ordinary functionform definition -- what makes
+-- it a program-point, per the paper's prose, is that applying it
+-- precipitates premature termination of the enclosing where-expression
+-- and delivers its result as the value of the whole where-expression.
+-- The grammar cannot (and, per the paper, does not need to) distinguish
+-- this from an ordinary function definition syntactically.
+Print result where
+    result = test(n) where
+        test(n) = (n>limit) -> ppf(n); n*2
+        ppf(x) = x(x+1)
+        limit = 10

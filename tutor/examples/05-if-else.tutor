@@ -1,0 +1,14 @@
+* Conditional -if-/-elseif-/-else-/-endif-, with the manual's own
+* "indented statement" convention (a leading period). Chapter 6,
+* pp. 90-93.
+unit    compare
+if      x>y
+.calc   z<:=5xy
+.draw   x,z;x+100,z+100
+elseif  x>halfy
+.at     1225
+.write  Between half y and y.
+else
+.at     1225
+.write  x is not greater than y.
+endif

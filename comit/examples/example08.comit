@@ -1,0 +1,8 @@
+(Adapted from Yngve/IFIP 1959, p.187: the dispatcher used for an n-way
+ program branch. INPUT brings in characters until none remain and sends a
+ dispatcher entry "STOP NO"; PROCESS does the per-character work; STOP
+ reads the dispatcher entry to decide whether to loop back to INPUT or
+ fall through, via the automatic "*" rule, to the end of the program.)
+INPUT $ = 1 + X //*RAA2, STOP NO PROCESS
+PROCESS $1 = 1 //*WAM1 INPUT
+STOP $ = 1 //*D1 *

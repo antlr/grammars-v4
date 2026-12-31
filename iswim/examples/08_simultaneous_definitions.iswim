@@ -1,0 +1,4 @@
+-- Section 5 ("adef", simultaneous, 'and'): x = a+2b and y = 2a-b
+Def x = a+2*b and y = 2*a-b
+
+Print x+y

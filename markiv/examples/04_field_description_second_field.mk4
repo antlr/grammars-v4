@@ -1,0 +1,4 @@
+CUSTMAS D1 CUSTNAME N "Customer legal name as it appears"
+CUSTMAS D2 CUSTNAME N "on the signed account agreement"
+CUSTMAS D1 CUSTBAL N "Current outstanding account balance"
+CUSTMAS D2 CUSTBAL N "in US dollars and cents"

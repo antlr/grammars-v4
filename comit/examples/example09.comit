@@ -1,0 +1,12 @@
+(Adapted from Yngve 1958, p.32-33, Fig. 11: a look-up rule naming a list
+ with "-DICT" in its name section. LOOKUP uses the *L routing abbreviation
+ to coalesce the constituents between two hyphen "space" markers into one
+ long symbol and search for it in the list; FOUND and NOMATCH handle the
+ two outcomes. Note: this grammar always requires a rule-header name, so
+ it does not model COMIT's separate convention of leaving later list
+ entries' name sections entirely blank -- see README.md Notes.)
+LOOKUP - + $1 + - = 1 + 2 //*L 2 NOMATCH
+-DICT CAT = 1 FOUND
+DOG = 1 FOUND
+NOMATCH $ = 1 //*WAM1 *
+FOUND $ = 1 //*WAM1 *

@@ -1,0 +1,11 @@
+GOTOEX: PROC OPTIONS(MAIN);
+   DCL I FIXED BINARY(31);
+   I = 0;
+LOOPTOP:
+   I = I + 1;
+   IF I < 5 THEN
+      GOTO LOOPTOP;
+   GO TO DONE;
+DONE:
+   I = I;
+END GOTOEX;

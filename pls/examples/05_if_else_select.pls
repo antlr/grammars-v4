@@ -1,0 +1,13 @@
+CONTROLEX: PROC OPTIONS(MAIN);
+   DCL CODE FIXED BINARY(15);
+   CODE = 2;
+   IF CODE = 1 THEN
+      CODE = 0;
+   ELSE
+      CODE = CODE + 1;
+   SELECT (CODE);
+      WHEN (0) CODE = 10;
+      WHEN (1, 2) CODE = 20;
+      OTHERWISE CODE = 99;
+   END;
+END CONTROLEX;

@@ -1,0 +1,6 @@
+-- Directly from Section 2 ("The where-Notation") of Landin's paper:
+--   f(b+2c) + f(2b-c)
+--   where f(x) = x(x+a)
+--   and b = u/(u+1)
+--   and c = v/(v+1)
+Print f(b+2*c) + f(2*b-c) where f(x) = x(x+a) and b = u/(u+1) and c = v/(v+1)

@@ -1,0 +1,4 @@
+(Yngve 1958, p.186: add a logical subscript ADJ to every occurrence of OLD,
+ then fall through to the next rule.)
+OLD-SUB OLD = 1/ADJ NEXT
+NEXT $ = 1 *

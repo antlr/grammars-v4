@@ -1,0 +1,4 @@
+SET=ARRAY(1,5:3,4,7,5,2)
+I=3
+SET(I)
+SUBSET=SET(I)
