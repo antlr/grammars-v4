@@ -1,0 +1,6 @@
+# Zone  NAME            GMTOFF  RULES   FORMAT  [UNTIL]
+Zone America/New_York   -4:56:02 -      LMT     1883 Nov 18 12:03:58
+                        -5:00   US      E%sT    1942
+                        -5:00   US      E%sT    1946
+                        -5:00   US      E%sT    1967
+                        -5:00   US      E%sT

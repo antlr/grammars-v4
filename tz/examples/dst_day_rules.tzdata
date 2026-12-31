@@ -1,0 +1,11 @@
+# Rule NAME  FROM    TO      TYPE    IN      ON      AT      SAVE    LETTER/S
+Rule    EU   1977    1980    -       Apr     Sun>=1  1:00u   1:00    S
+Rule    EU   1977    only    -       Sep     lastSun 1:00u   0       -
+Rule    EU   1978    only    -       Oct     1       1:00u   0       -
+Rule    EU   1979    1995    -       Sep     lastSun 1:00u   0       -
+Rule    EU   1981    max     -       Mar     lastSun 1:00u   1:00    S
+Rule    EU   1996    max     -       Oct     lastSun 1:00u   0       -
+Rule    Mexico  1996    2000    -     Apr     Sun>=1  2:00    1:00    D
+Rule    Mexico  1996    2000    -     Oct     lastSun 2:00    0       S
+Rule    Chile   2016    only    -     May     14      3:00u   0       -
+Rule    Chile   2016    only    -     Aug     14      4:00u   1:00    -

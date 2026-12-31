@@ -1,0 +1,3 @@
+Rule    NoNL    2020    max     -       Mar     Sun>=8  2:00    1:00    D
+Rule    NoNL    2020    max     -       Nov     Sun>=1  2:00    0       S
+Link    America/New_York        Etc/NoNL

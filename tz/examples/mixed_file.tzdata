@@ -1,0 +1,18 @@
+# A mix of Rule, Zone, and Link lines, as a real tzdata source file
+# (e.g. "northamerica") would contain.
+
+Rule    Canada  1918    only    -       Apr     14      2:00    1:00    D
+Rule    Canada  1918    only    -       Oct     31      2:00    0       S
+Rule    Canada  1942    only    -       Feb     9       2:00    1:00    W
+Rule    Canada  1945    only    -       Sep     30      2:00    0       S
+Rule    Canada  1974    1986    -       Apr     lastSun 2:00    1:00    D
+Rule    Canada  1974    2006    -       Oct     lastSun 2:00    0       S
+
+Zone America/St_Johns   -3:30:52 -      LMT     1884
+                        -3:30:52 St_Johns N%sT  1918
+                        -3:30:52 Canada  N%sT    1919
+                        -3:30:52 St_Johns N%sT   1935 Mar 30
+                        -3:30    St_Johns N%sT   1942 May 11
+                        -3:30    Canada  N%sT    2011 Nov
+
+Link    America/St_Johns        America/Goose_Bay
