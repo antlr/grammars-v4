@@ -517,6 +517,7 @@
 				<module>sieve</module>
                 <module>simscript</module>
                 <module>simula</module>
+                <module>skala-sim</module>
                 <module>slang</module>
                 <module>small</module>
 				<module>smalltalk</module>

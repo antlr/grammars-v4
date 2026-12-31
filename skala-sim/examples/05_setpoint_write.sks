@@ -1,0 +1,2 @@
+# Operator writes a new emergency-rising setpoint for drum pressure
+WRITE П0P0000 АП 88,2
