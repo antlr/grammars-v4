@@ -487,6 +487,7 @@ DNFS_ENABLE                    : 'DNFS_ENABLE';
 DNFS_READBUFFERS               : 'DNFS_READBUFFERS';
 DOCFIDELITY                    : 'DOCFIDELITY';
 DOCUMENT                       : 'DOCUMENT';
+DOMAIN                         : 'DOMAIN';
 DOMAIN_INDEX_FILTER            : 'DOMAIN_INDEX_FILTER';
 DOMAIN_INDEX_NO_SORT           : 'DOMAIN_INDEX_NO_SORT';
 DOMAIN_INDEX_SORT              : 'DOMAIN_INDEX_SORT';
