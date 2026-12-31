@@ -4409,9 +4409,12 @@ object_name
     | o = id_
     ;
 
+// IDENTIFIER() takes a string, a bind variable or a session variable
+// ($name, lexed as ID2).
+// https://docs.snowflake.com/en/sql-reference/identifier-literal
 object_name_or_identifier
     : object_name
-    | IDENTIFIER LR_BRACKET (string | bind_variable) RR_BRACKET
+    | IDENTIFIER LR_BRACKET (string | bind_variable | ID2) RR_BRACKET
     ;
 
 num
@@ -4853,7 +4856,7 @@ table_source_item_joined
     ;
 
 object_ref
-    : object_name at_before? changes? match_recognize? pivot_unpivot? table_as_alias? column_list_in_parentheses? sample?
+    : object_name_or_identifier at_before? changes? match_recognize? pivot_unpivot? table_as_alias? column_list_in_parentheses? sample?
     | object_name START WITH predicate CONNECT BY prior_list?
     | TABLE '(' function_call ')' pivot_unpivot? table_as_alias? sample?
     | values_table sample?

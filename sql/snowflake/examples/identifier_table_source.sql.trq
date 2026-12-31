@@ -1,0 +1,33 @@
+(: IDENTIFIER(...) is a table source in FROM and JOIN, with a string, a session variable or a bind variable,
+   and keeps its alias and time travel; TABLE(IDENTIFIER(...)) stays a table function. :)
+let $select := //select_statement
+let $ident := //object_ref[starts-with(upper-case(string(.)), "IDENTIFIER(")]
+return string-join((
+    if (count($select) != 6)
+    then concat("expected 6 SELECTs, found ", count($select))
+    else (),
+    (: select * from identifier('my_table') t where a = 1 :)
+    if (not($ident[ancestor::select_statement is $select[1]]//table_alias = "t"))
+    then "SELECT 1: identifier('my_table') must be the table source, aliased t."
+    else (),
+    (: select * from identifier($tbl) as t :)
+    if (not($ident[ancestor::select_statement is $select[2]][.//ID2 = "$tbl"]//table_alias = "t"))
+    then "SELECT 2: identifier($tbl) must be the table source, aliased t."
+    else (),
+    (: select * from identifier(:tbl) :)
+    if (not($ident[ancestor::select_statement is $select[3]]//bind_variable))
+    then "SELECT 3: identifier(:tbl) must be the table source."
+    else (),
+    (: select a from t join identifier('db.sch.u') u on t.id = u.id :)
+    if (not($select[4]//join_clause/object_ref[starts-with(upper-case(string(.)), "IDENTIFIER(")]//table_alias = "u"))
+    then "SELECT 4: identifier('db.sch.u') must be the joined table, aliased u."
+    else (),
+    (: select * from identifier('t') at (offset => -60) :)
+    if (not($ident[ancestor::select_statement is $select[5]]/at_before))
+    then "SELECT 5: the AT clause must belong to the identifier('t') table source."
+    else (),
+    (: select * from table(identifier('t')) :)
+    if (not($select[6]//object_ref[TABLE]/function_call))
+    then "SELECT 6: table(identifier('t')) must stay a table function."
+    else ()
+), "; ")
