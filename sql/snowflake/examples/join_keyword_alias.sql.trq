@@ -1,0 +1,33 @@
+(: A join keyword after a table starts the join; it is not the alias of the table (#5339, #5353).
+   In `from t left join u`, the first table source must be just t, and u must be joined.
+   The same words are still names where a name is expected: columns, and LEFT / RIGHT as functions.
+   Table sources are checked by their text, so the checks do not depend on how aliases are parsed. :)
+let $barred := ("LEFT", "RIGHT", "OUTER", "JOIN")
+let $joins := //select_statement[.//join_clause]
+let $names := //select_list[count(select_list_elem) = 6]
+return string-join((
+    if (count($joins) != 8)
+    then concat("expected 8 SELECTs with a JOIN, found ", count($joins))
+    else (),
+    for $s at $i in $joins
+    let $first := upper-case(string(($s//table_source_item_joined/object_ref)[1]))
+    let $joined := upper-case(string(($s//join_clause/object_ref)[1]))
+    return (
+        if (some $k in $barred satisfies ends-with($first, $k))
+        then concat("JOIN ", $i, ": the table before the join took a join keyword as its alias (", $first, ")")
+        else (),
+        if (not(starts-with($joined, "U")))
+        then concat("JOIN ", $i, ": u must be the joined table, found ", $joined)
+        else ()
+    ),
+    (: select left, right, join, outer, left(s, 1), right(s, 2) from t :)
+    if (count($names) != 1
+        or count($names/select_list_elem/column_elem) != 4
+        or count($names/select_list_elem//function_call) != 2)
+    then "left, right, join, outer must be columns, and left(s, 1), right(s, 2) function calls."
+    else (),
+    (: create table t (left int, right int, join int, outer int) :)
+    if (count(//create_table//col_decl) != 4)
+    then "left, right, join, outer must be the four columns of the CREATE TABLE."
+    else ()
+), "; ")
