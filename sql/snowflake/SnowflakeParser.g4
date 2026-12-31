@@ -244,7 +244,6 @@ commit
 
 execute_immediate
     : EXECUTE IMMEDIATE (string | id_ | ID2) (USING '(' id_ (COMMA id_)* ')')?
-    | EXECUTE IMMEDIATE DBL_DOLLAR
     ;
 
 execute_task
@@ -1849,7 +1848,6 @@ virtual_column_decl
 
 function_definition
     : string
-    | DBL_DOLLAR
     ;
 
 create_function
@@ -1967,7 +1965,6 @@ executa_as
 
 procedure_definition
     : string
-    | DBL_DOLLAR
     ;
 
 not_null
@@ -2192,7 +2189,6 @@ service_specification
 
 service_specification_text
     : string
-    | DBL_DOLLAR
     ;
 
 key_value_assoc_list
@@ -3980,8 +3976,11 @@ snowflake_region_id
     : id_
     ;
 
+// A dollar-quoted constant ($$it's$$) is valid wherever a string literal is.
+// https://docs.snowflake.com/en/sql-reference/data-types-text#dollar-quoted-string-constants
 string
     : STRING
+    | DBL_DOLLAR
     ;
 
 string_list
@@ -4633,6 +4632,7 @@ aggregate_function
 
 literal
     : STRING // string, date, time, timestamp
+    | DBL_DOLLAR
     | sign? DECIMAL
     | sign? (REAL | FLOAT)
     | true_false

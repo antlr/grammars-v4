@@ -1,0 +1,17 @@
+(: A dollar-quoted constant ($$...$$) is a string value wherever a string literal is:
+   every one of them must be parsed as a literal or a string, not only as a function body. :)
+let $all := //DBL_DOLLAR
+let $values := //(literal | string)/DBL_DOLLAR
+return string-join((
+    if (count($all) != 9 or count($values) != count($all))
+    then concat("expected 9 dollar-quoted values, each a literal or string; found ", count($all), ", of which ", count($values), " are")
+    else (),
+    (: select a from t where b = $$x$$ and c like $$%y%$$ :)
+    if (not(//where_clause/search_condition/predicate/expr[AND][expr[1]/comparison_operator][expr[2][LIKE]//DBL_DOLLAR]))
+    then "the WHERE must be (b = $$x$$) AND (c LIKE $$%y%$$)."
+    else (),
+    (: create table t (a int) comment = $$it's a table$$ :)
+    if (not(//create_table//comment_clause//DBL_DOLLAR))
+    then "the COMMENT option of the CREATE TABLE must take the dollar-quoted value."
+    else ()
+), "; ")
