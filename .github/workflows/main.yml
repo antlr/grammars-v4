@@ -353,6 +353,46 @@ jobs:
         fi
         bash _scripts/test-static-checks.sh -t ${{matrix.test}} -f diff $Before $After
 
+  grammars-json:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Test Dotnet
+      run: |
+        dotnet --version
+        dotnet --info
+        dotnet --list-runtimes
+        dotnet --list-sdks
+    - name: Install Python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.10'
+    - name: Install Trash
+      shell: bash
+      run: |
+        dotnet tool restore
+    - name: Regenerate grammars.json
+      shell: bash
+      run: |
+        cd _scripts
+        bash reindex.sh
+    - name: Open PR if grammars.json changed
+      uses: peter-evans/create-pull-request@v7
+      with:
+        commit-message: "Regenerate grammars.json"
+        title: "Regenerate grammars.json"
+        body: "grammars.json was out of date after the last merge to ${{ github.ref_name }}. This PR was opened automatically by the grammars-json CI job."
+        branch: grammars-json-update
+        delete-branch: true
+        add-paths: grammars.json
+
   maven:
     runs-on: ubuntu-latest
     strategy:
