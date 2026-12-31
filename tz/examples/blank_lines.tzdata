@@ -1,0 +1,13 @@
+Rule    Swiss   1941    1942    -       May     Mon>=1  1:00    1:00    S
+
+
+Rule    Swiss   1941    1942    -       Oct     Mon>=1  2:00    0       -
+
+
+Zone Europe/Zurich    0:34:08 -      LMT     1853 Jul 16
+
+
+                       0:29:46 -      BMT     1894 Jun
+
+                       1:00    Swiss  CE%sT   1981
+                       1:00    EU     CE%sT

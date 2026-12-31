@@ -581,6 +581,7 @@
 				<module>turtle</module>
 				<module>turtle-doc</module>
 				<module>tutor</module>
+				<module>tz</module>
 				<module>unicode</module>
                 <module>unlambda</module>
                 <module>unreal_angelscript</module>
