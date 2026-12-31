@@ -1,0 +1,6 @@
+[ Pick a string passenger up at Writer's Depot and drop it off at the Post Office. ]
+"Hi there" is waiting at the Writer's Depot.
+Go to the Writer's Depot: north.
+Pickup a passenger going to the Post Office.
+Go to the Post Office: north, 1st right.
+Go to the Taxi Garage: south.

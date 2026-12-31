@@ -1,0 +1,15 @@
+Interactive Pudding.
+
+This recipe reads a value from standard input using "Take ... from refrigerator.".
+
+Ingredients.
+0 g user number
+100 g sugar
+
+Method.
+Take user number from refrigerator.
+Put user number into the mixing bowl.
+Add sugar to the mixing bowl.
+Pour contents of the mixing bowl into the baking dish.
+
+Serves 1.

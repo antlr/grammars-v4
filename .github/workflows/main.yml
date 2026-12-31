@@ -353,6 +353,40 @@ jobs:
         fi
         bash _scripts/test-static-checks.sh -t ${{matrix.test}} -f diff $Before $After
 
+  grammars-json:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Test Dotnet
+      run: |
+        dotnet --version
+        dotnet --info
+        dotnet --list-runtimes
+        dotnet --list-sdks
+    - name: Install Python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.10'
+    - name: Install Trash
+      shell: bash
+      run: |
+        dotnet tool restore
+    - name: Regenerate grammars.json
+      shell: bash
+      run: |
+        cd _scripts
+        bash reindex.sh
+    - name: Fail on diff
+      shell: bash
+      run: |
+        if ! git diff --exit-code -- grammars.json; then
+          echo "::error::grammars.json is out of date. Run 'bash _scripts/reindex.sh' from the _scripts directory and commit the result."
+          exit 1
+        fi
+
   maven:
     runs-on: ubuntu-latest
     strategy:
