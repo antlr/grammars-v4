@@ -21,11 +21,11 @@ packages in the manifest. `trquery` is obsolete; use `dotnet trash xquery`.
 
 Trash source and documentation: https://github.com/kaby76/Trash
 
-## Keep trgen template edits out of workflows
+## Keep patches out of workflows
 
 Do not add code to `.github/workflows/main.yml` or any other GitHub Actions
-workflow that creates, patches, or rewrites StringTemplate templates for
-`trgen` targets. Workflows should invoke the same checked-in build and test
+workflow that creates, patches, or rewrites templates for
+`trgen` targets, or parser generators. Workflows should invoke the same checked-in build and test
 steps that developers can run locally; a CI-only template edit hides the
 actual behavior of the generated application.
 
@@ -66,8 +66,8 @@ Resolve a conflict in one of these ways:
    grammar remains usable by other targets.
 
 Keep these changes in the grammar or its target-specific build files. Do not
-patch StringTemplate templates from a GitHub Actions workflow; see
-[Keep trgen template edits out of workflows](#keep-trgen-template-edits-out-of-workflows).
+patch tools, runtimes, etc., from a GitHub Actions workflow; see
+[Keep patches out of workflows](#keep-patches-out-of-workflows).
 
 ## Test a grammar
 
