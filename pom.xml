@@ -541,6 +541,7 @@
 				<module>star</module>
 				<module>stellaris</module>
 				<module>step</module>
+				<module>step-m</module>
 				<module>stl</module>
 				<module>stringtemplate</module>
 				<module>structuredtext</module>
