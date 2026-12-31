@@ -1,0 +1,8 @@
+begin
+    integer X, Y;
+    X := 5; Y := 10;
+    if X < Y then WRITE(X) else WRITE(Y);
+    goto DONE;
+    WRITE(999);
+    DONE: WRITE(0)
+end.

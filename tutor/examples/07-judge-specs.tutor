@@ -1,0 +1,13 @@
+* -specs-, -long- and -judge- are judging commands; Chapter 7-8
+* ("Judging Student Responses" / "More About Judging"), pp. 95-141.
+unit    spelling
+long
+specs   toler,nodiff
+at      1215
+write   Spell "antidisestablishmentarianism".
+arrow   1915
+answer  antidisestablishmentarianism
+write   Correct!
+wrong
+write   Not quite -- try again.
+judge   match

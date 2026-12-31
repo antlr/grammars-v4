@@ -1,0 +1,10 @@
+begin
+    integer procedure FACTORIAL (integer value N);
+    begin
+        integer R, I;
+        R := 1;
+        for I := 1 until N do R := R * I;
+        R
+    end;
+    WRITE(FACTORIAL(5))
+end.

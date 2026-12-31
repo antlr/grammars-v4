@@ -1,0 +1,15 @@
+$$ Giving names to variables, and the basic -calc- statement.
+$$ Chapter 4, pp. 43-48.
+define  x=v1,y=v2
+define  radius=v3
+
+unit    vary
+calc    x<:=150
+calc    y<:=300
+calc    radius<:=100
+do      halfcirc
+
+unit    halfcirc
+at      x,y
+circle  radius,0,180
+draw    x-radius,y;x+radius,y

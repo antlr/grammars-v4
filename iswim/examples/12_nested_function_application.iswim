@@ -1,0 +1,8 @@
+-- Section 1: nested combinations, an infixed operator and a
+-- user-coined function used together, as in the paper's own
+-- illustrative pair "x(x+a) where x = b+2c" / "f(b+2c) where f(x) = x(x+a)".
+Print sin(a+2*b)
+
+Def h(f, p, q) = f(p+2*q, 2*p-q)
+
+Print h(f, p, q) where f(x, y) = x(x+y)

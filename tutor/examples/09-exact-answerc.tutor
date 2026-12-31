@@ -1,0 +1,12 @@
+* -exact-/-exactc- require character-for-character matches, and
+* -answerc- is used for language-drill units. Chapter 7, pp. 136-139.
+unit    drill
+at      1210
+write   Translate: "the cat sat on the mat"
+arrow   1810
+exact   le chat etait assis sur le tapis
+write   Perfect translation!
+exactc  Le chat etait assis sur le tapis
+write   Correct, but watch your capitalization.
+answerc (le,la) chat (etait,est) assis sur (le,la) tapis
+write   Close enough -- noted for the drill record.

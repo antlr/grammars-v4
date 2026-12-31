@@ -1,0 +1,3 @@
+-- Section 5 ("aexp", listing): a comma-separated aexp-list, e.g.
+--   a+b, c+d, e+f
+Print a+b, c+d, e+f

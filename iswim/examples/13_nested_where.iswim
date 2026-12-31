@@ -1,0 +1,4 @@
+-- A where-expression nested inside the supporting definition of another
+-- where-expression -- the paper notes (Section 2) that mixed nests of
+-- where-expressions are expected to "turn up quite naturally."
+Print result where result = x(x+1) where x = a+2*b

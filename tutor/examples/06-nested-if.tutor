@@ -1,0 +1,16 @@
+* A second level of indented -if- nesting, per p. 93 of the manual
+* ("It is possible to have additional levels of indented -if-
+* structures").
+unit    nested
+if      a=b
+.calc   x<:=b+2
+.if     count<8
+..at    2513
+..write Two levels!
+.else
+.do     subr
+.endif
+else
+.at     912
+.show   x
+endif

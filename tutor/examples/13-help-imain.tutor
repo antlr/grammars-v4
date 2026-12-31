@@ -1,0 +1,18 @@
+* -helpop-, -imain-, -bump-, -put-, -jkey-, -join-, -keytype-, and
+* -group-. Chapter 5-9, pp. 69-169.
+imain   setit
+
+unit    setit
+calc    tries<:=0
+
+unit    main
+helpop  See help page 3 for an overview.
+at      1210
+write   Enter your response.
+arrow   1810
+bump    tries,1
+put     laststring
+jkey    h,showhelp
+join    main
+keytype allow
+group   answer1,answer2

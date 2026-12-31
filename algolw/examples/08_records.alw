@@ -1,0 +1,7 @@
+begin
+    record PERSON (string (20) NAME; integer AGE; reference (PERSON) FATHER);
+    reference (PERSON) JACK, JILL;
+    JACK := PERSON("JACK", 40, null);
+    JILL := PERSON("JILL", 10, JACK);
+    WRITE(NAME(JILL), AGE(JILL), AGE(FATHER(JILL)))
+end.

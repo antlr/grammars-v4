@@ -134,6 +134,7 @@
                 <module>alf</module>
 				<module>algol60</module>
 				<module>algol68</module>
+				<module>algolw</module>
 				<module>alloy</module>
 				<module>alm</module>
 				<module>alpaca</module>
@@ -204,6 +205,7 @@
 				<module>coff</module>
 				<module>coldfusion</module>
 				<module>comal</module>
+				<module>comit</module>
 				<module>common-lisp</module>
 				<module>cookie</module>
 				<module>coral66</module>
@@ -233,6 +235,7 @@
 				<module>dcm</module>
 				<module>dds</module>
 				<module>delphi</module>
+				<module>dibol8</module>
 				<module>dice</module>
 				<module>dif</module>
 				<module>doiurl</module>
@@ -308,10 +311,12 @@
 				<module>informix</module>
 				<module>infosapient</module>
 				<module>intercal</module>
+				<module>interlisp</module>
 				<module>ipl</module>
 				<module>iri</module>
 				<module>iso8601</module>
 				<module>istc</module>
+				<module>iswim</module>
 				<module>itn</module>
 				<module>iupac-inorganic</module>
                 <module>ixml</module>
@@ -362,6 +367,7 @@
 				<module>mad</module>
 				<module>makefile</module>
 				<module>maml</module>
+				<module>markiv</module>
 				<module>matlab</module>
 				<module>mckeeman-form</module>
 				<module>mdx</module>
@@ -431,6 +437,7 @@
 				<module>plantUML</module>
                 <module>plexil</module>
                 <module>plm</module>
+				<module>pls</module>
 				<module>plucid</module>
                 <module>plus</module>
                 <module>pluscal</module>
@@ -487,6 +494,7 @@
 				<module>ruleworks</module>
 				<module>rust</module>
                 <module>s-lang-bell-labs</module>
+                <module>sako</module>
                 <module>sapf</module>
                 <module>sasl</module>
                 <module>sather</module>
@@ -570,6 +578,7 @@
 				<module>turing</module>
 				<module>turtle</module>
 				<module>turtle-doc</module>
+				<module>tutor</module>
 				<module>unicode</module>
                 <module>unlambda</module>
                 <module>unreal_angelscript</module>

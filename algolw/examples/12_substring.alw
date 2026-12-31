@@ -1,0 +1,7 @@
+begin
+    string (10) S;
+    integer I;
+    S := "HELLO";
+    I := 4;
+    WRITE(S(0|3), S(I|1))
+end.

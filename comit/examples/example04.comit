@@ -1,0 +1,4 @@
+(Yngve 1958, p.186-187: $1 is a definite dollar sign, matching any single
+ constituent, used here twice to require the same adjective both before
+ "IS" and carrying the ADJ subscript -- COMIT's pattern-variable binding.)
+ADJ-NOUN THE + $1 + IS + $1/ADJ = 1 + 4 + 2 ADJ-NOUN
