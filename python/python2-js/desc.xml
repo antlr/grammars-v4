@@ -2,10 +2,10 @@
 <desc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://github.com/kaby76/Trash/raw/refs/heads/main/desc.xsd">
    <!-- Python2.g4's @lexer::header/@lexer::members blocks contain hand-written
    Python source (imports, class defs, self.*) for INDENT/DEDENT/NEWLINE
-   handling, copied verbatim into whatever target ANTLR generates. The
-   JavaScript generation this module's name/README describe is a manual,
-   documented-as-imperfect exploration (see README), not something the
-   Trash/CI pipeline can build — so Python3 is the only target listed here. -->
-   <targets>Python3</targets>
+   handling, copied verbatim into whatever target ANTLR generates, so only
+   Python3 is actually expected to build; Java is listed at the user's
+   explicit request even though it's expected to fail code generation for
+   the same reason CSharp/JavaScript did. -->
+   <targets>Python3;Java</targets>
    <entry-point>file_input</entry-point>
 </desc>
