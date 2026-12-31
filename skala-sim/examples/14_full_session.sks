@@ -1,0 +1,13 @@
+# A combined session: operator requests, a setpoint write, a program run,
+# then the printed outputs that would follow
+REQUEST П0N0000 SET 1
+REQUEST К0G0000 SET 2
+WRITE П0P0000 АП 88,2
+RUN PROGRAM 1 SUBPROGRAM 0300
+
+1.23.39 АВАР ЗАЩИТА 5
+1.23.47 П0P0000 АП ВОЗН 88,2 КГС/СМ² +17,6%
+№135Д
+=0 НЕИСПРАВНОСТЬ ДАТЧИКА
+ОЗР МЕНЕЕ 26
+1 ПК-ВВЕРХ

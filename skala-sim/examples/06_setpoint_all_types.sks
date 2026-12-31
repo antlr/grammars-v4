@@ -1,0 +1,5 @@
+# One setpoint write per type: warning-rising, emergency-rising, warning-falling, emergency-falling
+WRITE П0N0000 ПП 3200
+WRITE П0N0000 АП 3400
+WRITE К0S0000 ПС 20
+WRITE К0S0000 АС 15

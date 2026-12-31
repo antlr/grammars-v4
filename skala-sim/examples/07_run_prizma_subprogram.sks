@@ -1,0 +1,2 @@
+# Queue a PRIZMA calculation under program 1
+RUN PROGRAM 1 SUBPROGRAM 0300

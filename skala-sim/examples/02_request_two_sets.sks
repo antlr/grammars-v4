@@ -1,0 +1,3 @@
+# Request thermal power on set 1, coolant flow on set 2
+REQUEST П0N0000 SET 1
+REQUEST К0G0000 SET 2
