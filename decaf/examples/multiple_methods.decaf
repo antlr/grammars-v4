@@ -1,0 +1,24 @@
+class MultipleMethods {
+    void main() {
+        int sum;
+        sum = add(square(2), square(3));
+        callout("print_int", sum);
+        printIfPositive(sum);
+    }
+
+    int square(int n) {
+        return (n * n);
+    }
+
+    int add(int a, int b) {
+        return (a + b);
+    }
+
+    void printIfPositive(int value) {
+        if (value > 0) {
+            callout("print_int", value);
+        } else {
+            callout("print_string", "not positive");
+        }
+    }
+}

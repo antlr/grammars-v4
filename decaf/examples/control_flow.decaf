@@ -1,0 +1,21 @@
+class ControlFlow {
+    int limit = 100;
+
+    void main() {
+        int i, sum;
+        i = 0;
+        sum = 0;
+        while (i < limit) {
+            if (i % 2 == 0) {
+                sum = sum + i;
+            } else {
+                continue;
+            }
+            if (sum > 500) {
+                break;
+            }
+            i = i + 1;
+        }
+        callout("print_int", sum);
+    }
+}

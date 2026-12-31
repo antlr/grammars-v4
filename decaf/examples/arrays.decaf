@@ -1,0 +1,21 @@
+class Arrays {
+    int numbers[10];
+    bool flags[5];
+    int total;
+
+    void main() {
+        int i;
+        i = 0;
+        for (i = 0; i < 10; i = i + 1) {
+            numbers[i] = i * i;
+        }
+        flags[0] = true;
+        flags[1] = false;
+        total = sumFirstThree();
+        callout("print_int", total);
+    }
+
+    int sumFirstThree() {
+        return (numbers[0] + numbers[1] + numbers[2]);
+    }
+}

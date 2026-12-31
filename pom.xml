@@ -234,6 +234,7 @@
 				<module>datalog</module>
 				<module>dcm</module>
 				<module>dds</module>
+				<module>decaf</module>
 				<module>delphi</module>
 				<module>dibol8</module>
 				<module>dice</module>

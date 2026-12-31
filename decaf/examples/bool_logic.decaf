@@ -1,0 +1,19 @@
+class BoolLogic {
+    bool done = false;
+
+    void main() {
+        bool a, b, c;
+        a = true;
+        b = false;
+        c = a && !b;
+        if (c == true) {
+            done = true;
+        }
+        if (a || b) {
+            callout("print_string", "at least one true");
+        }
+        if (a != b && !done) {
+            callout("print_string", "unreachable");
+        }
+    }
+}

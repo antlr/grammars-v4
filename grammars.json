@@ -8754,6 +8754,32 @@
   ]
  },
  {
+  "name": "decaf",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/decaf/decaf.g4",
+  "start": "program",
+  "example": [
+   "nested_blocks.decaf",
+   "gcd.decaf",
+   "bool_logic.decaf",
+   "arrays.decaf",
+   "control_flow.decaf",
+   "return_values.decaf",
+   "expressions.decaf",
+   "callouts.decaf",
+   "hex_constants.decaf",
+   "multiple_methods.decaf",
+   "char_constants.decaf"
+  ]
+ },
+ {
+  "name": "decaf",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/decaf/Generated-CSharp/decaf.g4",
+  "start": "program",
+  "example": []
+ },
+ {
   "name": "lrc",
   "lexer": "https://raw.githubusercontent.com/antlr/grammars-v4/master/lrc/lrcLexer.g4",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/lrc/lrcParser.g4",
@@ -12875,6 +12901,27 @@
  {
   "name": "underload",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/underload/underload.g4",
+  "start": "program",
+  "example": [
+   "multiline.ul",
+   "nested_quotations.ul",
+   "push_and_print.ul",
+   "eval.ul",
+   "helloworld.ul",
+   "quine.ul",
+   "concatenate.ul",
+   "enclose.ul",
+   "palindromic_quine.ul",
+   "duplicate_discard_swap.ul",
+   "deeply_nested_brackets.ul",
+   "infinite_loop_body.ul",
+   "addition.ul"
+  ]
+ },
+ {
+  "name": "underload",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/underload/Generated-CSharp/underload.g4",
   "start": "program",
   "example": []
@@ -12958,6 +13005,25 @@
  {
   "name": "chef",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/chef/chef.g4",
+  "start": "program",
+  "example": [
+   "auxiliary_recipes.chef",
+   "measures_and_ordinals.chef",
+   "minimal_recipe.chef",
+   "take_from_refrigerator.chef",
+   "cooking_time_and_oven.chef",
+   "fibonacci_caramel_sauce.chef",
+   "loop_with_set_aside.chef",
+   "looping_countdown.chef",
+   "hello_world_souffle.chef",
+   "all_major_verbs.chef",
+   "no_comments_no_time.chef"
+  ]
+ },
+ {
+  "name": "chef",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/chef/Generated-CSharp/chef.g4",
   "start": "program",
   "example": []
@@ -12984,9 +13050,48 @@
  {
   "name": "golfscript",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/golfscript/golfscript.g4",
+  "start": "program",
+  "example": [
+   "strings_double.gs",
+   "punctuation.gs",
+   "variables.gs",
+   "integers.gs",
+   "comments.gs",
+   "nested.gs",
+   "fibonacci.gs",
+   "operators.gs",
+   "array.gs",
+   "helloworld.gs",
+   "strings_single.gs",
+   "block.gs"
+  ]
+ },
+ {
+  "name": "golfscript",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/golfscript/Generated-CSharp/golfscript.g4",
   "start": "program",
   "example": []
+ },
+ {
+  "name": "thue",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/thue/thue.g4",
+  "start": "program",
+  "example": [
+   "single-rule.thue",
+   "digit-rules.thue",
+   "empty-substitution.thue",
+   "multi-rule.thue",
+   "long-initial-state.thue",
+   "nondeterministic-output.thue",
+   "truth-machine.thue",
+   "multiline-initial-state.thue",
+   "hello-world.thue",
+   "no-rules.thue",
+   "punctuation-rules.thue"
+  ]
  },
  {
   "name": "thue",
@@ -12998,6 +13103,26 @@
  {
   "name": "snusp",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/snusp/snusp.g4",
+  "start": "program",
+  "example": [
+   "comments.snusp",
+   "hello_world.snusp",
+   "straight_line.snusp",
+   "empty.snusp",
+   "multi_direction.snusp",
+   "skip_and_skipz.snusp",
+   "cat.snusp",
+   "nested_calls.snusp",
+   "call_return.snusp",
+   "wide_grid.snusp",
+   "constants.snusp",
+   "mirrors_simple.snusp"
+  ]
+ },
+ {
+  "name": "snusp",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/snusp/Generated-CSharp/snusp.g4",
   "start": "program",
   "example": []
@@ -13005,9 +13130,48 @@
  {
   "name": "shakespeare",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/shakespeare/shakespeare.g4",
+  "start": "play",
+  "example": [
+   "hello_world.spl",
+   "arithmetic.spl",
+   "input_output.spl",
+   "stack_ops.spl",
+   "multiple_scenes.spl",
+   "title_and_cast.spl",
+   "truth_machine.spl",
+   "entrances_exits.spl",
+   "insults_compliments.spl",
+   "multiple_characters.spl",
+   "comparison_conditional.spl",
+   "echo_cat.spl"
+  ]
+ },
+ {
+  "name": "shakespeare",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/shakespeare/Generated-CSharp/shakespeare.g4",
   "start": "play",
   "example": []
+ },
+ {
+  "name": "malbolge",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/malbolge/malbolge.g4",
+  "start": "program",
+  "example": [
+   "minimal.mb",
+   "mixed_tabs_newlines.mb",
+   "padded_whitespace.mb",
+   "two_char.mb",
+   "full_range_high.mb",
+   "cat_normalized.mb",
+   "hello_world.mb",
+   "full_range_low.mb",
+   "long_sequence.mb",
+   "whitespace_split.mb",
+   "cat.mb"
+  ]
  },
  {
   "name": "malbolge",
@@ -13102,9 +13266,49 @@
  {
   "name": "whitespace",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/whitespace/whitespace.g4",
+  "start": "program",
+  "example": [
+   "copy_slide.ws",
+   "flow_call_return.ws",
+   "output_char.ws",
+   "duplicate_swap.ws",
+   "push_pop.ws",
+   "input_char.ws",
+   "exit_program.ws",
+   "conditional_jumps.ws",
+   "input_num.ws",
+   "helloworld_commented.ws",
+   "heap_access.ws",
+   "output_num.ws",
+   "arithmetic.ws"
+  ]
+ },
+ {
+  "name": "whitespace",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/whitespace/Generated-CSharp/whitespace.g4",
   "start": "program",
   "example": []
+ },
+ {
+  "name": "arnoldc",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/arnoldc/arnoldc.g4",
+  "start": "program",
+  "example": [
+   "minimal.arnoldc",
+   "variable_declare_print.arnoldc",
+   "method_params_return.arnoldc",
+   "read_input.arnoldc",
+   "if_else.arnoldc",
+   "arithmetic.arnoldc",
+   "while_loop.arnoldc",
+   "equal_comparison.arnoldc",
+   "void_method_call.arnoldc",
+   "helloworld.arnoldc",
+   "boolean_expressions.arnoldc"
+  ]
  },
  {
   "name": "arnoldc",
@@ -13116,9 +13320,50 @@
  {
   "name": "taxi",
   "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/taxi/taxi.g4",
+  "start": "program",
+  "example": [
+   "helloworld.taxi",
+   "switch_plan_loop.taxi",
+   "arithmetic_addition.taxi",
+   "strings_post_office.taxi",
+   "three_passenger_capacity.taxi",
+   "minimal.taxi",
+   "arithmetic_multiplication.taxi",
+   "gas_station_termination.taxi",
+   "comments_and_labels.taxi",
+   "pickup_dropoff.taxi",
+   "driving_turns.taxi"
+  ]
+ },
+ {
+  "name": "taxi",
+  "lexer": "",
   "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/taxi/Generated-CSharp/taxi.g4",
   "start": "program",
   "example": []
+ },
+ {
+  "name": "befunge",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/befunge/befunge.g4",
+  "start": "program",
+  "example": [
+   "factorial.bf",
+   "end_only.bf",
+   "conditional_pipe.bf",
+   "conditional_underscore.bf",
+   "fibonacci.bf",
+   "input_echo.bf",
+   "helloworld.bf",
+   "stringmode.bf",
+   "bridge.bf",
+   "direction_changes.bf",
+   "putget.bf",
+   "cat.bf",
+   "comments_and_noop.bf",
+   "numeric_literals.bf"
+  ]
  },
  {
   "name": "befunge",
@@ -13181,6 +13426,26 @@
    "hello.txt",
    "example8.txt",
    "example9.txt"
+  ]
+ },
+ {
+  "name": "false",
+  "lexer": "",
+  "parser": "https://raw.githubusercontent.com/antlr/grammars-v4/master/esolang/false/false.g4",
+  "start": "program",
+  "example": [
+   "nested_lambda.f",
+   "io_ops.f",
+   "string_output.f",
+   "char_literal.f",
+   "variable.f",
+   "comments.f",
+   "combination.f",
+   "lambda.f",
+   "if_conditional.f",
+   "while_loop.f",
+   "integer.f",
+   "stack_ops.f"
   ]
  },
  {
