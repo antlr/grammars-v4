@@ -61,12 +61,20 @@ bash build.sh                   # runs antlr4, then dotnet build
 bash test.sh                    # parses every example, diffs against baselines
 ```
 
-`test.sh` prints `Test succeeded.` when every example parses and matches its
-committed `.tree`/`.errors` baseline. If an example is meant to legitimately fail
-to parse (testing error recovery, say), that's fine as long as the corresponding
+`test.sh` prints `Test succeeded.` when every example parses and any committed
+`.tree`, `.errors`, and `.trq` checks pass. You do not need a `.tree` baseline
+for every input. See [Test parse-tree structure](../../../AGENTS.md#test-parse-tree-structure)
+for focused `.trq` assertions and small inputs with specific entry points.
+If an example is meant to legitimately fail to parse (testing error recovery,
+say), that's fine as long as the corresponding
 `.errors` baseline is committed and non-empty — see the "no errors found, but
 errors file exists" pitfall in `CLAUDE.md` if you hit a confusing Maven failure
 about zero-length `.errors` files.
+
+If a target reports a reserved-word or generated-code name collision, follow
+[Symbol Conflicts](../../../AGENTS.md#symbol-conflicts) for the tool,
+grammar-rename, and target-specific build options. Keep the fix out of CI
+workflow patches.
 
 Aim for examples that exercise meaningfully different grammar paths — different
 statement types, nesting, edge-case syntax — not 10 trivial variations of the same
