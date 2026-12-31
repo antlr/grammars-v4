@@ -450,8 +450,40 @@ named_stage
     : AT object_name stage_path?
     ;
 
+// A segment is a name (keywords included: /path/, /data/), a number
+// (/2024/) or a file name with extensions (/a.csv, /data.json.gz; file
+// format names such as CSV lex as keywords outside id_). The grammar can't
+// see whitespace, so a name written after a trailing '/' (`@s/dir/ t`)
+// reads as one more segment.
 stage_path
-    : DIVIDE (ID (DIVIDE ID)* DIVIDE?)?
+    : DIVIDE (stage_path_segment (DIVIDE stage_path_segment)* DIVIDE?)?
+    ;
+
+stage_path_segment
+    : stage_path_part (DOT stage_path_part)*
+    ;
+
+stage_path_part
+    : id_
+    | num
+    | type_fileformat
+    ;
+
+// FROM @stage: querying staged files directly.
+// https://docs.snowflake.com/en/user-guide/querying-stage
+stage_location
+    : user_stage
+    | table_stage
+    | named_stage
+    ;
+
+stage_query_options
+    : LR_BRACKET stage_query_option (COMMA stage_query_option)* RR_BRACKET
+    ;
+
+stage_query_option
+    : FILE_FORMAT ASSOC string
+    | PATTERN ASSOC string
     ;
 
 put
@@ -4827,9 +4859,7 @@ object_ref
     | values_table sample?
     | LATERAL? '(' subquery ')' pivot_unpivot? table_as_alias? column_list_in_parentheses?
     | LATERAL (flatten_table | splited_table) table_as_alias?
-    //| AT id_ PATH?
-    //    ('(' FILE_FORMAT ASSOC id_ COMMA pattern_assoc ')')?
-    //    as_alias?
+    | stage_location stage_query_options? table_as_alias?
     ;
 
 flatten_table_option

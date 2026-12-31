@@ -1,0 +1,29 @@
+(: Staged files as a query source, and file names in stage paths.
+   Each SELECT reads FROM a stage (@stage, @~, @%t) with its options and alias attached to it;
+   each stage path is split into its directory and file segments, with file names such as a.csv kept whole,
+   and options written after a path (PATTERN =, PARALLEL =) are not taken as path segments. :)
+let $paths := (
+    "path", "data/2024", "staged", "a.json",   (: SELECT ... FROM @stage/path :)
+    "a.csv", "dir/data.json.gz",               (: COPY INTO t FROM @stage/path :)
+    "data/2024/01",                            (: LIST @stage/path :)
+    "dir", "dir"                               (: PUT ... @s/dir/ options, COPY ... @s/dir/ options :)
+)
+let $actual := for $p in //stage_path return string-join(for $s in $p/stage_path_segment return string($s), "/")
+let $select := //select_statement
+return string-join((
+    if (deep-equal($actual, $paths))
+    then ()
+    else concat("stage path segments must be (", string-join($paths, ", "), "), found (", string-join($actual, ", "), ")"),
+    if (count($select) != 7 or count($select[.//from_clause//object_ref[1]/stage_location]) != 7)
+    then "each of the 7 SELECTs must read FROM a stage_location."
+    else (),
+    (: select $1 from @mystage/path/ (file_format => 'myformat', pattern => '.*[.]csv') as t :)
+    if (count($select[3]//object_ref[stage_location][stage_query_options][.//table_alias = "t"]/stage_query_options/stage_query_option) != 2)
+    then "the FILE_FORMAT and PATTERN options and the alias t must belong to the stage in SELECT 3."
+    else (),
+    (: select ... from @mystage/a.json t join u on ... :)
+    if (not($select[7]//join_clause/object_ref[string(.) = "u"])
+        or not($select[7]//object_ref[stage_location]//table_alias = "t"))
+    then "SELECT 7 must join u to the stage aliased t."
+    else ()
+), "; ")
