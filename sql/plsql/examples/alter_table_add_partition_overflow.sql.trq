@@ -1,0 +1,4 @@
+(: Expect 4 add_table_partition, 1 add_overflow_clause and no column add :)
+if (count(//add_table_partition) = 4 and count(//add_overflow_clause) = 1 and count(//add_column_clause) = 0)
+then ""
+else "ADD PARTITION or ADD OVERFLOW without options not being parsed correctly."

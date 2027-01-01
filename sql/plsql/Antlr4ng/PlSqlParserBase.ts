@@ -1,4 +1,4 @@
-import { Parser, TokenStream, CommonTokenStream } from 'antlr4ng';
+import { Parser, Token, TokenStream, CommonTokenStream } from 'antlr4ng';
 import { PlSqlLexer } from './PlSqlLexer.js';
 
 export abstract class PlSqlParserBase extends Parser {
@@ -73,6 +73,45 @@ export abstract class PlSqlParserBase extends Parser {
     const lt1 = stream.LT(1);
     const lt2 = stream.LT(2);
     return lt1!.type !== PlSqlLexer.BULK || lt2!.type !== PlSqlLexer.COLLECT;
+  }
+
+  // Oracle reads ADD PARTITION with at most one word after it as a partition add, unless that word is one of the
+  // type keywords below. NATURALN, NULL and UNIQUE keep the column reading too: partition_name cannot take them.
+  isNotBarePartitionAdd(): boolean {
+    const stream = this.tokenStream as CommonTokenStream;
+    if (stream.LA(1) !== PlSqlLexer.ADD || stream.LA(2) !== PlSqlLexer.PARTITION)
+      return true;
+    const la3 = stream.LA(3);
+    if (PlSqlParserBase.isEndOfAlterTableAction(la3))
+      return false;
+    return PlSqlParserBase.isColumnWordAfterPartition(la3) || !PlSqlParserBase.isEndOfAlterTableAction(stream.LA(4));
+  }
+
+  static isColumnWordAfterPartition(type: number): boolean {
+    return type === PlSqlLexer.CHAR ||
+           type === PlSqlLexer.DATE ||
+           type === PlSqlLexer.DECIMAL ||
+           type === PlSqlLexer.FLOAT ||
+           type === PlSqlLexer.INTEGER ||
+           type === PlSqlLexer.LONG ||
+           type === PlSqlLexer.MLSLABEL ||
+           type === PlSqlLexer.NUMBER ||
+           type === PlSqlLexer.RAW ||
+           type === PlSqlLexer.ROWID ||
+           type === PlSqlLexer.SMALLINT ||
+           type === PlSqlLexer.VARCHAR ||
+           type === PlSqlLexer.VARCHAR2 ||
+           type === PlSqlLexer.NATURALN ||
+           type === PlSqlLexer.NULL_ ||
+           type === PlSqlLexer.UNIQUE;
+  }
+
+  static isEndOfAlterTableAction(type: number): boolean {
+    return type === Token.EOF ||
+           type === PlSqlLexer.SEMICOLON ||
+           type === PlSqlLexer.SOLIDUS ||
+           type === PlSqlLexer.ENABLE ||
+           type === PlSqlLexer.DISABLE;
   }
 
 }
