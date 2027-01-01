@@ -30,7 +30,8 @@ case "${1:-}" in
         exec bash "$runner" --run
         ;;
     --run)
-        exec bash "$script_dir/test-tps.sh"
+        bash "$script_dir/test-tps.sh"
+        exec bash "$script_dir/create-performance-pr.sh"
         ;;
     *)
         echo "Usage: bash $runner" >&2
