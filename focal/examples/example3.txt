@@ -1,0 +1,5 @@
+01.10 SET V1=fsin(1)
+01.20 SET V2=fcos(2)
+01.30 SET V3=fsqt(4)
+01.40 SET V4=fabs(-5)
+01.50 TYPE V1,V2,V3,V4,!

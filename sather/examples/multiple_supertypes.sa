@@ -1,0 +1,12 @@
+-- A class declaring several supertypes directly on the class header,
+-- combining an abstract ("$"-prefixed) interface type with ordinary
+-- parameterized supertypes -- Sather's multiple-inheritance syntax.
+class NAMED_PAIR{T} < $COMPARABLE, $HASHABLE, PAIR{T} is
+
+   attr tag: STR;
+
+   less(other: SAME): BOOL is
+      return false;
+   end;
+
+end;

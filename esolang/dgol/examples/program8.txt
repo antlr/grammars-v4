@@ -1,0 +1,6 @@
+PROGRAM exiter
+LET x = 0
+IF x = x
+EXIT exiter
+END IF
+END exiter

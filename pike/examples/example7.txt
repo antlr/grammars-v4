@@ -1,0 +1,17 @@
+program Point = class
+{
+    int x;
+    int y;
+
+    void move(int dx, int dy)
+    {
+        x = x + dx;
+        y = y + dy;
+    }
+};
+
+int main()
+{
+    object p;
+    return 0;
+}

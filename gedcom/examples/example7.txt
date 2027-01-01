@@ -1,0 +1,11 @@
+0 @I10@ INDI
+1 NAME Charles /Wilson/
+1 BIRT
+2 DATE 1888
+2 SOUR @S2@
+3 PAGE 7
+3 DATA
+4 TEXT Original record text here
+0 @S2@ SOUR
+1 TITL Parish Registry
+0 TRLR

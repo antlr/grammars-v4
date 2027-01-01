@@ -1,0 +1,25 @@
+//! Generic functions, traits, and impl blocks.
+
+pub trait Container {
+    fn count() -> i64 {
+        0
+    }
+}
+
+pub struct Stack {
+    top: i64,
+}
+
+impl Container for Stack {
+    fn count() -> i64 {
+        1
+    }
+}
+
+pub fn first<T, U: Copy>(a: T, b: U) -> T {
+    a
+}
+
+fn main() {
+    println!(first(1, 2));
+}

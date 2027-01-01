@@ -1,0 +1,2 @@
+(not
+ (instance Rex Cat))

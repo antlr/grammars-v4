@@ -14,9 +14,11 @@ A options {
     caseInsensitive = false;
 }: 'a';
 
+AS          : 'AS';
 ASC         : 'ASC';
 ASK         : 'ASK';
 BASE        : 'BASE';
+BIND        : 'BIND';
 BOUND       : 'BOUND';
 BY          : 'BY';
 CONSTRUCT   : 'CONSTRUCT';

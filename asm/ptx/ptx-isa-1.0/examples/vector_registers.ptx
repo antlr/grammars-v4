@@ -1,0 +1,10 @@
+.version 1.0
+.target sm_10, sm_11
+        .reg    .v4 .f32 vec1;
+        .reg    .v2 .u16 vec2;
+        .global .v4 .f32 varr[4];
+        .shared .v2 .u16 uv;
+start:  ld.global.v4.f32 vec1,[varr];
+        st.global.v4.f32 [varr],vec1;
+        mov.u16 vec2, uv;
+        ret;

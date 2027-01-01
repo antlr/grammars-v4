@@ -1,0 +1,1 @@
+SELECT f FROM Country f GROUP BY f HAVING :a = :b ORDER BY f.name

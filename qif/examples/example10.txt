@@ -1,0 +1,7 @@
+!Type:Bank
+D07/04/23
+T100.00
+Cx
+PCASH DEPOSIT
+L[Checking]
+^

@@ -1,0 +1,8 @@
+data_loopOnly
+
+loop_
+    _col1
+    _col2
+    1 2
+    3 4
+    5 6

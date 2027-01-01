@@ -1,0 +1,2 @@
+-- Simplest possible message: a numeric literal demand.
+Print 42

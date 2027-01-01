@@ -1,0 +1,13 @@
+MODULE Sets;
+
+TYPE
+  Digits = SET OF [0 .. 9];
+
+VAR
+  d: Digits;
+  p: POINTER TO INTEGER;
+
+BEGIN
+  d := {1, 2, 3};
+  p^ := 5;
+END Sets.

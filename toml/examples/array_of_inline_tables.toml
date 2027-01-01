@@ -1,0 +1,4 @@
+points = [ { x = 1, y = 2, z = 3 }, { x = 7, y = 8, z = 9 } ]
+nested = [ [ { a = 1 }, { b = 2 } ], [ 1, 2, 3 ] ]
+mixed_strings = [ 'C:\Users\nodejs', "literal \"quoted\"", """multi
+line""" ]

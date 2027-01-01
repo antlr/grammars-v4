@@ -1,0 +1,5 @@
+# CRLF line endings
+key1=value1
+key2=value2
+
+# trailing comment

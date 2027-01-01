@@ -65,11 +65,16 @@ func
    ;
 
 funccall
-   : identifier+
+   : callarg+
    ;
 
 identifierlist
-   : LBRACE identifier* RBRACE
+   : LBRACE callarg* RBRACE
+   ;
+
+callarg
+   : identifier
+   | NUMBER
    ;
 
 block

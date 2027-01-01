@@ -1,0 +1,23 @@
+ExtensionModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+ExtensibleSequence ::= SEQUENCE {
+	mandatoryField		INTEGER,
+	optionalField		BOOLEAN		OPTIONAL,
+	...,
+	extensionField-r9	OCTET STRING	OPTIONAL
+}
+
+ExtensibleEnum ::= ENUMERATED {
+	alpha, beta, gamma, ...
+}
+
+ExtensibleChoice ::= CHOICE {
+	a	INTEGER,
+	b	BOOLEAN,
+	...,
+	c-r10	OCTET STRING
+}
+
+END

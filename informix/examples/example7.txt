@@ -1,0 +1,7 @@
+MAIN
+DEFINE a, b INTEGER
+CALL compute_sum(a, b) RETURNING a
+END MAIN
+
+FUNCTION compute_sum(x, y)
+DEFINE x, y INTEGER LET x = x + y RETURN 0 END FUNCTION

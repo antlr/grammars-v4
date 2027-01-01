@@ -1,0 +1,6 @@
+counter = iter (n: int) yields (int)
+    i: int := n
+    while i do
+        yield (i)
+    end
+end counter

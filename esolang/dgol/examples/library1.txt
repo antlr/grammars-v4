@@ -1,0 +1,4 @@
+LIBRARY mathlib
+SUBROUTINE square
+SUBROUTINE cube
+END mathlib

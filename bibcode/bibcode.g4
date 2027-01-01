@@ -46,11 +46,12 @@ year
     ;
 
 publish
-    : (letter | digit | DOT) (letter | digit | DOT) (letter | digit | DOT) (letter | digit | DOT) (
+    : (letter | digit | DOT | AMP) (letter | digit | DOT | AMP) (letter | digit | DOT | AMP) (
         letter
         | digit
         | DOT
-    )
+        | AMP
+    ) (letter | digit | DOT | AMP)
     ;
 
 volume
@@ -75,6 +76,10 @@ author
 
 DOT
     : '.'
+    ;
+
+AMP
+    : '&'
     ;
 
 letter

@@ -1,0 +1,9 @@
+var x := 5
+
+if x < 0 then
+    put "negative"
+elsif x = 0 then
+    put "zero"
+else
+    put "positive"
+end if

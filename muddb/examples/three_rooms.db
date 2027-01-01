@@ -1,0 +1,49 @@
+#0
+Start Room
+The beginning of the dungeon.
+-1
+1
+-1
+-1
+-1
+
+
+
+glows faintly.
+1
+0
+0
+
+#1
+Second Room
+A dusty corridor stretches onward.
+0
+-1
+2
+-1
+-1
+
+
+
+
+1
+0
+19
+secretword
+#2
+Third Room
+Cobwebs line every corner here.
+1
+-1
+-1
+-1
+-1
+
+
+
+
+2
+15
+3
+
+***END OF DUMP***

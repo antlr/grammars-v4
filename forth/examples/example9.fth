@@ -1,0 +1,7 @@
+\ Variables and constants
+VARIABLE COUNTER
+3 CONSTANT THREE
+
+0 COUNTER !
+COUNTER @ THREE + COUNTER !
+COUNTER @ .

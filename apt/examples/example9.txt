@@ -1,0 +1,1 @@
+deb [check-valid-until=no] http://archive.ubuntu.com/ubuntu jammy main restricted universe

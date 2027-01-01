@@ -1,0 +1,30 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim iResult As Integer
+
+  iResult = Add(2, 3)
+  Print iResult
+
+  Greet("Tom")
+
+End
+
+Public Function Add(a As Integer, b As Integer) As Integer
+
+  Return a + b
+
+End
+
+Private Sub Greet(sName As String)
+
+  Print "Hello, " & sName & "!"
+
+End
+
+Public Function Average(a As Float, OPTIONAL b As Float = 0.0) As Float
+
+  Return (a + b) / 2
+
+End

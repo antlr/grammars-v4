@@ -1,0 +1,8 @@
+!Type:Oth L
+D04/05/23
+T-500.00
+N200
+PLOAN PAYMENT
+MMonthly car loan
+LLoan
+^

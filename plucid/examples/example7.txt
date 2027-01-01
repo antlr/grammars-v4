@@ -1,0 +1,1 @@
+if value then data else result fi

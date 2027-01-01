@@ -1,0 +1,12 @@
+MODULE E4 (MAIN = COUNTDOWN) =
+BEGIN
+GLOBAL ROUTINE COUNTDOWN (N) =
+    BEGIN
+    LOCAL I;
+    I = .N;
+    WHILE .I GTR 0 DO
+        I = .I - 1;
+    RETURN .I
+    END;
+END
+ELUDOM

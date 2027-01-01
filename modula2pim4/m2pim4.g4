@@ -558,7 +558,7 @@ INTEGER
     ;
 
 REAL
-    : DIGIT+ '.' DIGIT* SCALE_FACTOR?
+    : DIGIT+ '.' DIGIT+ SCALE_FACTOR?
     ;
 
 STRING

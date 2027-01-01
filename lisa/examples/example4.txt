@@ -1,0 +1,8 @@
+declare{
+ int counter;
+}
+
+program{
+ counter = 1;
+ WHILE (counter <= 10) counter = counter + 1;
+}

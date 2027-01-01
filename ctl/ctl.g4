@@ -44,6 +44,7 @@ file_
 proposition
     : CTL_DOWNTACK
     | CTL_UPTACK
+    | CTL_PROPOSITION
     | ATOMIC
     | CTL_INEVITABLE (CTL_NEXT | CTL_FINALLY | CTL_GLOBALLY) proposition
     | CTL_EXISTS (CTL_NEXT | CTL_FINALLY | CTL_GLOBALLY) proposition

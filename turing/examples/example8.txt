@@ -1,0 +1,8 @@
+var a := true
+var b := false
+
+assert a or b
+
+if a and not b then
+    put "a and not b"
+end if

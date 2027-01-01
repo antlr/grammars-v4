@@ -1,0 +1,9 @@
+$( A block scoping a hypothesis and an assertion that uses it $)
+$c term wff |- -> $.
+$v t r $.
+${
+    tt $f term t $.
+    tr $f term r $.
+    tt.e $e |- t $.
+    th $a wff t -> r $.
+$}

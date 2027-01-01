@@ -1,0 +1,22 @@
+shared abstract final external class Base
+{
+    int8 a;
+    uint16 b;
+    double c;
+
+    void virtual_method() override
+    {
+    }
+}
+
+interface IOther
+{
+    void other_method();
+}
+
+class Derived : Base, IOther
+{
+    void virtual_method() override
+    {
+    }
+}

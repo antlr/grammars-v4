@@ -1,0 +1,8 @@
+address command 'dir'
+trace off
+signal on error name handler
+exit
+
+handler:
+say 'error occurred'
+return

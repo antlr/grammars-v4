@@ -1,0 +1,9 @@
+%rec: Note
+%doc:
++ A short note whose value continues on the next physical line
+
+Title: First Note
+Body: This is the body of the first note
+
+Title: Second Note
+Body: This is the body of the second note

@@ -1,0 +1,13 @@
+-module(case_guard).
+
+-export([classify/1]).
+
+classify(N) ->
+    case N of
+        0 ->
+            zero;
+        N when N > 0 ->
+            positive;
+        N when N < 0 ->
+            negative
+    end.

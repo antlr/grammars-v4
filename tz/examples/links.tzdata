@@ -1,0 +1,7 @@
+# Link    TARGET                  LINK-NAME
+Link      America/New_York        America/Indianapolis
+Link      America/New_York        US/Eastern
+Link      Europe/London           Europe/Jersey
+Link      Europe/London           Europe/Guernsey
+Link      Europe/London           Europe/Isle_of_Man
+Link      America/Argentina/Buenos_Aires  America/Buenos_Aires

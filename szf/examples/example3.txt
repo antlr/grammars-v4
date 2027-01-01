@@ -1,0 +1,6 @@
+<group>
+loop_mode=loop_continuous
+ampeg_attack=0.01
+
+<region> sample=piano_c3.wav lokey=48 hikey=48 pitch_keycenter=48
+<region> sample=piano_d3.wav lokey=50 hikey=50 pitch_keycenter=50

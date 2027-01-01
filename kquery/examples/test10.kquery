@@ -1,0 +1,6 @@
+array data[4] : w32 -> w8 = [0x0 0x1 0x2 0x3]
+(query [(Eq N0:(ReadLSB w32 0 data) 0xFF)
+         (Eq N1:(ReadLSB w32 0 data) 0o17)
+         (Eq N2:(ReadLSB w32 0 data) 0b1010)
+         (Eq (Read w8 1 U0:[1=N2] @ data) N1)]
+        false)

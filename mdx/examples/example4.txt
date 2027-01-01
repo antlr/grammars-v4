@@ -1,0 +1,6 @@
+WITH MEMBER [Measures].[ProfitPct] AS
+ ([Measures].[Store Sales] - [Measures].[Store Cost]) / [Measures].[Store Sales],
+SELECT
+    { [Measures].[ProfitPct] } ON COLUMNS,
+    { [Date].[2002], [Date].[2003] } ON ROWS
+ FROM Sales

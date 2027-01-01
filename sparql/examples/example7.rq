@@ -1,0 +1,4 @@
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+ASK {
+  ?person foaf:name "Alice" .
+}

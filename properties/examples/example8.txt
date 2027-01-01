@@ -1,0 +1,8 @@
+# Keys with no value, and an empty value after the delimiter
+flagOnly
+emptyValue=
+anotherEmpty:
+
+# Duplicate key overwritten by later value
+retries=3
+retries=5

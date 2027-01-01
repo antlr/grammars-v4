@@ -1,0 +1,9 @@
+point = cluster is create, get
+   rep = int
+   create = proc (v: int) returns (cvt)
+      return (v)
+      end create
+   get = proc (p: cvt) returns (int)
+      return (p)
+      end get
+   end point

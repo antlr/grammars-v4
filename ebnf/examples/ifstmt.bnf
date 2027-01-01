@@ -1,0 +1,3 @@
+<ifstmt> ::= if <condition> then <stmt> | if <condition> then <stmt> else <stmt>
+<condition> ::= true | false
+<stmt> ::= skip

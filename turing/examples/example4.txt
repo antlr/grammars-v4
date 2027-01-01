@@ -1,0 +1,11 @@
+type Point : record
+    x : int
+    y : int
+end record
+
+var p : Point
+
+p.x := 3
+p.y := 4
+
+put p.x + p.y

@@ -1,0 +1,17 @@
+expression
+    term
+    term '+' expression
+    term '-' expression
+
+term
+    factor
+    factor '*' term
+    factor '/' term
+
+factor
+    digit
+    digit factor
+    '(' expression ')'
+
+digit
+    '0' . '9'

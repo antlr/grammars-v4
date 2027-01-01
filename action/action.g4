@@ -190,7 +190,7 @@ address
 
 memreference
    : memcontents
-   | '@' IDENTIFIER
+   | '@' IDENTIFIER ('.' IDENTIFIER)?
    ;
 
 memcontents
@@ -353,7 +353,7 @@ complexrel
    ;
 
 simprelexp
-   : arithexp RELOP arithexp
+   : arithexp (RELOP | EQ) arithexp
    ;
 
 arithexp
@@ -370,6 +370,7 @@ valuevalue
    : NUMCONST
    | memreference
    | '(' arithexp ')'
+   | ADDOP valuevalue
    ;
 
 compconst
@@ -412,7 +413,6 @@ SPECIALOP
 RELOP
    : 'XOR'
    | '!'
-   | EQ
    | '#'
    | '<>'
    | '<'
@@ -423,11 +423,6 @@ RELOP
 
 ADDOP
    : '+'
-   | '-'
-   ;
-
-UNARYOP
-   : '@'
    | '-'
    ;
 

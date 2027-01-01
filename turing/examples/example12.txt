@@ -1,0 +1,7 @@
+procedure PrintNum (n : int)
+    put n
+end PrintNum
+
+function Double (n : int) : int
+    put n * 2
+end Double

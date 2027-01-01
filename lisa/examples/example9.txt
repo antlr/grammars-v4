@@ -1,0 +1,9 @@
+declare{
+ int n;
+}
+
+program{
+ n = 1;
+ WHILE (n != 10) n = n * 2;
+ if (n >= 10) break;
+}

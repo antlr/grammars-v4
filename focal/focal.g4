@@ -70,7 +70,7 @@ ask
     ;
 
 askpair
-    : STRING_LITERAL ',' VARIABLE (',' VARIABLE)*
+    : STRING_LITERAL ',' variable (',' variable)*
     ;
 
 do_
@@ -78,7 +78,7 @@ do_
     ;
 
 for_
-    : ('FOR' | 'F') VARIABLE '=' expression ',' expression (',' expression)? ';' command
+    : ('FOR' | 'F') variable '=' expression ',' expression (',' expression)? ';' command
     ;
 
 quit
@@ -86,7 +86,7 @@ quit
     ;
 
 set_
-    : ('SET' | 'S') VARIABLE '=' expression (';' command)?
+    : ('SET' | 'S') variable '=' expression (';' command)?
     ;
 
 goto_
@@ -134,13 +134,28 @@ term
     | ('[' expression ']')
     | ('<' expression '>')
     | number
-    | VARIABLE
-    | (VARIABLE '(' expression ')')
+    | variable
+    | (variable '(' expression ')')
     | (BUILTIN '(' expression ')')
     ;
 
+// A single-letter variable name (A/D/F/S/G/T) collides with the single-letter
+// command-abbreviation keywords, which win the lexer tie as implicit literal
+// tokens; accepting those keyword tokens here as well lets them still be used
+// as ordinary variable references in expression position.
+variable
+    : VARIABLE
+    | 'A'
+    | 'D'
+    | 'F'
+    | 'S'
+    | 'G'
+    | 'T'
+    ;
+
 number
-    : mantissa ('e' signed_)?
+    : PLUSMIN? EXPNUM
+    | mantissa
     ;
 
 mantissa
@@ -163,6 +178,13 @@ MULOP
     : '*'
     | '/'
     | '^'
+    ;
+
+// Must be declared before VARIABLE so a digit run immediately followed by an
+// exponent (e.g. "1e10") lexes as one EXPNUM token instead of INTEGER + a
+// VARIABLE token that greedily swallows the "e" and the exponent digits.
+EXPNUM
+    : DIGIT+ ('.' DIGIT+)? [eE] [+-]? DIGIT+
     ;
 
 VARIABLE

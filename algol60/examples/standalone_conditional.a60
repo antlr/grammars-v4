@@ -1,0 +1,14 @@
+comment A minimal standalone if...then...else statement, previously known to
+    reproducibly fail to parse in isolation (while coincidentally succeeding
+    when deeply embedded in a larger program) due to an adaptive-LL prediction
+    inconsistency caused by the Relational_operator lexer bug;
+
+begin
+    integer x, n;
+
+    n := 1;
+    if n > 0 then
+        x := 1
+    else
+        x := 2;
+end

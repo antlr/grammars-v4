@@ -1,0 +1,18 @@
+; bitwise and shift operations on the accumulator
+
+MASK   EQU $0F
+
+       LDA $10
+       AND #MASK
+       ORA #$80
+       EOR #$FF
+       ASL A
+       ROL A
+       LSR A
+       ROR A
+       BIT $20
+       CMP #$00
+       BEQ DONE
+       JMP START
+START  NOP
+DONE   RTS

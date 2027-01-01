@@ -1,0 +1,16 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('omitted_and_unset.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+/* '$' means "value not defined / not applicable", '*' means "redefined
+   by a subtype" -- both are legal parameter values */
+#1=PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
+#2=APPLICATION_CONTEXT($);
+#3=PRESENTATION_STYLE_ASSIGNMENT((#4));
+#4=(FILL_AREA_STYLE_COLOUR($,#5) NAMED_UNIT(*));
+#5=COLOUR_RGB('',0.5,0.5,0.5);
+ENDSEC;
+END-ISO-10303-21;

@@ -1,0 +1,14 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('complex_entity.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+/* a complex (subtype/supertype) entity instance -- no commas between the
+   simple records that make it up */
+#1=( NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT() );
+#2=( LENGTH_MEASURE_WITH_UNIT(1.0) NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+#3=CARTESIAN_POINT('',(0.,0.,0.));
+ENDSEC;
+END-ISO-10303-21;

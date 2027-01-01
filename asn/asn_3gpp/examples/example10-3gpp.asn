@@ -1,0 +1,28 @@
+MultiModule-A DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+FirstType ::= SEQUENCE {
+	a	INTEGER,
+	b	OCTET STRING
+}
+
+END
+
+MultiModule-B DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+SecondType ::= CHOICE {
+	x	INTEGER,
+	y	BOOLEAN
+}
+
+NestedSet ::= SET {
+	member1	INTEGER,
+	member2	BOOLEAN
+}
+
+defaultCount INTEGER ::= 1
+
+END

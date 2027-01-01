@@ -1,0 +1,5 @@
+; ORG and CMP
+ORG 0
+CMP 2 , 3
+CMP.I 2 , 3
+DAT # 0 , # 0

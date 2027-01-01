@@ -1,0 +1,25 @@
+-- Iterator-call syntax: "!"-suffixed feature calls such as
+-- "1.upto!(10)" driving a loop, and an iterator feature defined with
+-- a "!"-suffixed name.
+class ITER_DEMO is
+
+   sum_range(lo: INT, hi: INT): INT is
+      total: INT;
+      i: INT;
+      total := 0;
+      loop
+         i := lo.upto!(hi);
+         total := total + i;
+      end;
+      return total;
+   end;
+
+   upto!(n: INT): INT is
+      loop
+         yield self;
+         self := self + 1;
+         while!(self <= n);
+      end;
+   end;
+
+end;

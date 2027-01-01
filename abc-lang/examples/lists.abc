@@ -1,0 +1,9 @@
+\ Compound data: lists (sequences) and the INSERT/REMOVE commands.
+HOW TO EXECUTE demo.lists:
+    PUT {} IN name.list
+    INSERT "ann" IN name.list
+    INSERT "bob" IN name.list
+    IF "ann" not.in name.list:
+        INSERT "ann" IN name.list
+    REMOVE "bob" FROM name.list
+    WRITE name.list /

@@ -1,0 +1,14 @@
+void
+withexc(byte* p, int n)
+{
+	check n > 0, "bad size";
+
+	rescue oops
+	{
+		raise;
+	}
+
+	alloc p[n];
+	task withexc(p, n);
+	unalloc p;
+}

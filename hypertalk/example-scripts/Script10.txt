@@ -1,0 +1,7 @@
+-- Chunk expressions used for simple string manipulation
+on mouseUp
+    put "Hello,World,Foo" into myList
+    put item 2 of myList into secondItem
+    put word 1 of secondItem into firstWord
+    answer firstWord & " - " & secondItem
+end mouseUp

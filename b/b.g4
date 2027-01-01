@@ -124,7 +124,7 @@ comparison
     ;
 
 assignment
-    : name assign rvalue
+    : lvalue assign rvalue
     ;
 
 expression
@@ -181,7 +181,7 @@ binary
 lvalue
     : name
     | '*' rvalue
-    | rvalue '[' rvalue ']'
+    | name '[' rvalue ']'
     ;
 
 constant

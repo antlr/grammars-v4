@@ -1,0 +1,19 @@
+@property Widget.color = "red" rc
+
+@rmproperty WidgetColor
+
+@set Widget.color to "blue"
+
+@display Widget.color
+
+@notedit Widget.color
+
+@edit Widget.color
+
+@kids Widget
+
+@parent Widget
+
+@contents Widget
+
+@addalias Widget, Thing to $generic_widget

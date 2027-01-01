@@ -1,0 +1,8 @@
+PREFIX sch-ont: <http://education.data.gov.uk/def/school/>
+SELECT ?name ?nextYear WHERE {
+  ?school a sch-ont:School.
+  ?school sch-ont:establishmentName ?name.
+  ?school sch-ont:yearOpened ?year.
+  BIND(?year + 1 AS ?nextYear)
+}
+ORDER BY ?name

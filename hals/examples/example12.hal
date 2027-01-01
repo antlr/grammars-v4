@@ -1,0 +1,14 @@
+EXAMPLE12: PROGRAM;
+  DECLARE FLAG BOOLEAN;
+  DECLARE I INTEGER;
+  FLAG = TRUE;
+  IF FLAG THEN
+    I = 1;
+  ELSE
+    I = 0;
+  I = 0;
+  DO UNTIL I >= 5;
+    I = I + 1;
+  END;
+CLOSE EXAMPLE12;
+_

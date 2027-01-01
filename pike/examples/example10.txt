@@ -1,0 +1,13 @@
+import Stdio;
+
+inherit Stdio.File : base;
+
+constant PI = 3;
+constant MAX_SIZE = 100, MIN_SIZE = 1;
+
+static int helper(int x);
+
+int helper(int x)
+{
+    return x + 1;
+}

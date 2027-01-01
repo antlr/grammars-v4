@@ -1,0 +1,6 @@
+BEGIN
+  x := 5
+  y := x - 1
+  z := y + x - 1
+  WRITE z
+END

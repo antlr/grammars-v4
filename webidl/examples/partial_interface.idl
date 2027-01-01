@@ -1,0 +1,7 @@
+interface Document {
+    readonly attribute DOMString title;
+};
+
+partial interface Document {
+    readonly attribute DOMString characterSet;
+};

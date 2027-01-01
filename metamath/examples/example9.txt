@@ -1,0 +1,5 @@
+$( include statement referencing another database file $)
+$[ set.mm $]
+$c term wff $.
+$v t $.
+tt $f term t $.

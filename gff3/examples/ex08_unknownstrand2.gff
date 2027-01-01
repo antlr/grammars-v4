@@ -1,0 +1,3 @@
+##gff-version 3
+#comment only line
+chrY	ann	repeat_region	1	50	.	?	.	ID=rep1;rpt_type=dispersed

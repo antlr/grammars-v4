@@ -1,0 +1,26 @@
+class Container
+{
+    array<int> items;
+
+    void add(int value)
+    {
+        items[value] += value;
+    }
+}
+
+void use_container()
+{
+    Container c;
+    c.add(x: 1.0);
+
+    array<int> nums = {1.0, 2.0, 3.0};
+
+    Namespace::func(x: 1.0);
+}
+
+namespace Namespace
+{
+    void func()
+    {
+    }
+}

@@ -1,0 +1,18 @@
+PROD,PROD.WORLD,PROD_ALIAS =
+  (DESCRIPTION_LIST =
+    (LOAD_BALANCE = ON)
+    (FAILOVER = TRUE)
+    (DESCRIPTION =
+      (ADDRESS_LIST =
+        (LOAD_BALANCE = YES)
+        (FAILOVER = YES)
+        (ADDRESS = (PROTOCOL = TCP)(HOST = prod-node1)(PORT = 1521))
+        (ADDRESS = (PROTOCOL = TCP)(HOST = prod-node2)(PORT = 1521))
+      )
+      (CONNECT_DATA =
+        (SERVICE_NAME = prod.world)
+        (INSTANCE_NAME = prod1)
+        (SERVER = DEDICATED)
+      )
+    )
+  )

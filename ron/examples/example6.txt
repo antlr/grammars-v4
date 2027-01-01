@@ -1,0 +1,1 @@
+Direction(North, East, South, West)

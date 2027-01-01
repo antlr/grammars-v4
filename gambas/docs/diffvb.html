@@ -1,0 +1,380 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" href="/wiki/style.css">
+  <link rel="stylesheet" href="/wiki/style-dark.css">
+  <link rel="stylesheet" href="/wiki/split.css">
+  <link rel="icon" href="/wiki/logo.png" type="image/png">
+  <title>Differences From Visual Basic — Gambas Documentation</title>
+  <script type="text/javascript" src="/wiki/common.js"></script>
+  <script type="text/javascript" src="/wiki/split.js"></script>
+  <!--<script type="text/javascript" src="/wiki/playground.js?l="></script>-->
+  </head>
+
+<body>
+
+
+<form name="form" method="post" enctype="multipart/form-data">
+
+<div class="view-frame">
+
+
+
+<div class="index-frame" id="index-frame">
+  
+  <!--<div class="root-title">Gambas Documentation</div>-->
+  
+  <div class="page-index">
+  <div class="entry" style="padding-left:0.5em;"><a href="/wiki">Gambas Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/app">Application Repository</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/snippets">Code Snippets</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/install">Compilation & Installation from source code</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/comp">Components</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/control">Controls pictures</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/comp-deprecated">Deprecated components</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/dev">Developer Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/ide">Development Environment Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/doc">Documents</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/formula">About The Best Formula In The World</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/arch">Architecture details</a></div>
+<div class="entry children" style="padding-left:2.5em;"><a href="/wiki/doc/benchmark">Benchmarks</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/book">Books</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/byref">By Reference Argument Passing</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/compat">Compatibility between versions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb-args">Complete guide of gb.args component</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb-highlight">Complete guide of gb.highlight component</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb-pcre">Complete guide of gb.pcre component</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/library">Creating And Using Libraries</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/db-type-mapping">Database Datatype Mapping</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/db-quoting">Database Request Quoting</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/date">Date & time management</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/calendar">Dates and calendars</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/dbus">DBus and Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/shellexec">Differences Between Shell And Exec</a></div>
+<div class="entry current" style="padding-left:2.5em;" id="current-entry"><a href="/wiki/doc">Differences From Visual Basic</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/distro">Distributions & Operating Systems</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/dragndrop">Drag & Drop</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/drawingarea">DrawingArea Internal Behaviour</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/extern">External functions datatype mapping</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/faq">Frequently Asked Questions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/farmproto">Gambas Farm Server Protocol</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/netiquette">Gambas Mailing List Netiquette</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/markdown">Gambas Markdown Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/convnaming">Gambas Naming Conventions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/object-model">Gambas Object Model</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/scripting">Gambas Scripting</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/serverpage">Gambas Server Pages</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/unittesting">Gambas Unit Testing</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/wiki">Gambas Wiki Markup Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/start">Getting Started With Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/startIDE">Getting Started With The IDE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/halloffame">Hall Of Fame</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/housekeeping">Housekeeping, cleaning up</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/imageconv">Image Management In Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/helpcomments">Including Help Comments in Source Code</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/packages">Installation from binary packages</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/limit">Interpreter limits</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/intro">Introduction</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/jit">Just In Time Compiler</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/oldjit">Just In Time Compiler (old version)</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/license">License</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/locale">Localisation and Internationalization</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/forum">Mailing Lists, Forums & Social networks</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/network">Network Programming</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/odbc">ODBC Component Documentation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/pcre">PCRE Pattern Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb2togb3">Porting from Gambas 2 to Gambas 3</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/oldnews">Previous News</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/project-structure">Project Directory Structure</a></div>
+<div class="entry children" style="padding-left:2.5em;"><a href="/wiki/doc/release">Release Notes</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/report">Reporting a problem, a bug or a crash</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/richtext">Rich Text Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/oldrichtext">Rich Text Syntax (old version)</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/screenshot">Screenshots</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/sqlite">SQLite component documentation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/highlight">Text highlighting definition file syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/crash">The Program has stopped unexpectedly by raising signal #11</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/wayland">Wayland and Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/webpage">WebPage Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/home">Web site home page</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/whatisgambas">What Is Gambas?</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/window-management">Window & Form Management</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/window-activate">Window Activation & Deactivation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/window">Window Life Cycle</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/xml">XML APIs</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/error">Error Messages</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/playground">Gambas Playground</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/howto">How To's</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/lang">Language Index</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/cat">Language Overviews</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/changes">Last Changes</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/learn">Learning topics</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/def">Lexicon</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/readme">README</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/search">Search the wiki</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/translate">To Do</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/topic">Topics</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/tutorial">Tutorials</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/license">Wiki License</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/wiki">Wiki Manual</a></div>
+  <script type="text/javascript">
+  try { document.getElementById('current-entry').scrollIntoView({'block':'center'}); } catch(e) {}
+  </script>
+  </div>
+  
+</div>
+
+<div class="page-frame" id="page-frame">
+
+
+    <div class="header header-small">
+    
+    <div class="header-inside">
+    
+      <div class="header-bar">
+                <div class="header-expand"></div>
+                <div class="header-right">
+                  <div class="command"><input type="submit" class="header-button" name="ident" value="Login"></div>
+                <select id="lang" name="lang" onchange="document.form.submit();">
+<option value="ar">ar</option>
+<option value="ca">ca</option>
+<option value="cs">cs</option>
+<option value="de">de</option>
+<option value="en" selected>en</option>
+<option value="eo">eo</option>
+<option value="es">es</option>
+<option value="fa">fa</option>
+<option value="fr">fr</option>
+<option value="hu">hu</option>
+<option value="id">id</option>
+<option value="it">it</option>
+<option value="ja">ja</option>
+<option value="ko">ko</option>
+<option value="mk">mk</option>
+<option value="nl">nl</option>
+<option value="pl">pl</option>
+<option value="pt">pt</option>
+<option value="pt_BR">pt_BR</option>
+<option value="ru">ru</option>
+<option value="sq">sq</option>
+<option value="tr">tr</option>
+<option value="vi">vi</option>
+<option value="zh">zh</option>
+<option value="zh_TW">zh_TW</option>
+</select>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+
+
+
+<div id="page" class="page " tabindex="2">
+
+
+
+
+  <h1>Differences From Visual Basic</h1>
+While Gambas is not intended to be a clone of Microsoft Visual Basic, it's still BASIC and there are many similarities between the two languages, and many one-to-one relationships between features.<p></p>
+There are probably more similarities than differences, but you can't simply copy your VB projects over and expect them to compile under Gambas.<p></p>
+The symbol %vb% will sometimes appear on a page in this documentation to indicate that there are notes available on how using the feature described on that page differs from accomplishing the same task in VB, to help those programmers who may be migrating to Gambas from that language.<p></p>
+<h2>Non-Language-Specific Differences</h2>
+<ul>
+  <li>VB embeds the class code for each form object into the same file as the form definition. Gambas keeps them separate, in a .form and a .class file.<p></p>
+</li>
+  <li><a href="/wiki/comp/gb/file">File</a> extensions:</li>
+</ul>
+<table class="table">
+<tr><th>Type of file</th>
+<th>Visual Basic</th>
+<th>Gambas</th>
+</tr>
+<tr>
+<td>Project definition file</td>
+<td>.vbp</td>
+<td>.project (just .project, one per directory)</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>.bas</td>
+<td>.module</td>
+</tr>
+<tr>
+<td><a href="/wiki/comp/gb/class">Class</a> file</td>
+<td>.cls</td>
+<td>.class</td>
+</tr>
+<tr>
+<td><a href="/wiki/comp/gb.qt4/form">Form</a> definition file</td>
+<td>.frm</td>
+<td>.form</td>
+</tr>
+<tr>
+<td>Binary resource files</td>
+<td>.frx</td>
+<td>Any other file stored in the project directory.</td>
+</tr>
+</table>
+<p></p>
+<ul>
+  <li>Gambas projects are defined as a directory with a .project file in it, and all of the files in that directory. VB can have multiple project files in each directory and can pull the same source file from a different directory into different projects, which has its benefits and disadvantages.<p></p>
+</li>
+  <li>Screen measurements in VB are done in "twips", units of 1/1440 of an inch; in Gambas they're done in actual pixels.<p></p>
+</li>
+  <li><a href="/wiki/comp/gb.qt4/form">Form</a> controls in Gambas programs are private by default. You can change this by going into the <em>Project Properties dialog</em> and checking the <em>Make form controls public</em> checkbox.<p></p>
+</li>
+  <li><a href="/wiki/lang/str">Str</a>, <a href="/wiki/lang/val">Val</a>, <a href="/wiki/lang/cstr">CStr</a>... conversion functions behave differently. For example, <a href="/wiki/lang/str">Str</a> and <a href="/wiki/lang/val">Val</a> use the localization settings in Gambas, whereas they don't in Visual Basic. Read the documentation carefully for more details. Note that Gambas behavior is more logical :-).<p></p>
+</li>
+</ul>
+<h2>Visual Basic Has It, Gambas Doesn't</h2>
+<ul>
+  <li>You can't edit code in Break mode in Gambas; you need to end program execution first.<p></p>
+</li>
+  <li>In Gambas, simple datatypes (integer, string, etc.) are passed by value to procedures and functions. They cannot be passed by reference as in Visual Basic. Note that VB passes parameters by reference if you do not use its ByVal keyword, so be careful when you try to port a VB project. Also, the contents of object datatypes (array types, collections, objects) are always passed by reference in both languages!<p></p>
+</li>
+</ul>
+<div class="table info">Passing arguments by reference is now possible in the development version.</div>
+<p></p>
+<ul>
+  <li>There is no such thing as a project-wide global variable in Gambas. As a workaround, consider making a class called <code style="white-space:nowrap;">Global</code> and declaring your global variables as static public variables in that class, and then referring to them as <code style="white-space:nowrap;">Global.VariableName</code> in your project. It's still poor programming practice but at least they'll be identified as global variables whenever you use them ;)<p></p>
+</li>
+  <li>Unless you include <code style="white-space:nowrap;">Option Explicit</code> in a VB module, you don't need to declare variables prior to using them. Gambas behaves as if <code style="white-space:nowrap;">Option Explicit</code> were always turned on, which makes for much better code at the expense of a bit more work.<p></p>
+</li>
+  <li>There's no direct Gambas equivalent to the <a href="/wiki/comp/gb.db/index">Index</a> property of VB form controls. You can easily create arrays of controls, but you have to do it in code. There's currently no way to do it graphically. Thus, when you copy a control and paste it back on the form it came from, rather than prompting you to create a control array it automatically renames the copied control to an appropriate name.<p></p>
+</li>
+  <li>You can't currently create transparent labels in Gambas; the background is always opaque.</li>
+</ul>
+<div class="table info">This is now possible in the development version.</div>
+<p></p>
+<ul>
+  <li>The MouseMove event only occurs when a mouse button is depressed in Gambas. The exception is the <a href="/wiki/comp/gb.qt4/drawingarea">DrawingArea</a> control, which has a Tracking property that allows getting mouse move events even if no mouse button is pressed.<p></p>
+</li>
+  <li>In VB you could put two strings together with the symbol <code style="white-space:nowrap;">+</code> . Because the <code style="white-space:nowrap;">+</code> sign is only used for mathematical addition in Gambas, you should use &amp; instead, when you want to add one string to another.<p></p>
+</li>
+  <li>The colon <code style="white-space:nowrap;">:</code> does not work to separate your code. You must take a new line instead.<p></p>
+</li>
+  <li>The print command in VB 3.0 did not make a Linefeed. If you used it to print out some text with <a href="/wiki/comp/gb.qt4/printer/print">Printer.Print</a>, then text got lost. The Print Command in Gambas puts everything in one line. There is nothing lost.<p></p>
+</li>
+  <li>Non-ASCII characters which can be legal for use in identifiers in VB code, are not acceptable in Gambas.<p></p>
+</li>
+  <li>Thankfully, in Gambas you cannot use <a href="/wiki/lang/goto">GOTO</a> to trap errors! Instead, use <a href="/wiki/lang/catch">CATCH</a>, <a href="/wiki/lang/finally">FINALLY</a> or <a href="/wiki/lang/try">TRY</a>.<p></p>
+</li>
+</ul>
+<h2>Gambas Has It, Visual Basic Doesn't</h2>
+<ul>
+  <li>Unlike VB, you're not required to compile in GUI support if you want to write a Gambas command-line application. Just unselect the <a href="/wiki/comp/gb.qt4">gb.qt4</a> component in Project Properties and make sure you define a <a href="/wiki/lang/sub">SUB</a> Main().<p></p>
+</li>
+  <li>Instead of the <code style="white-space:nowrap;">WITH EVENTS</code> keyword, you must provide an "event name" to objects that raise events. See the documentation of <a href="/wiki/lang/new">NEW</a> for more information.<p></p>
+</li>
+  <li>Gambas has the concept of control groups, which allow you to handle events from any number of different controls with one handler subroutine. This reduces redundant code and can be used to do many of the things VB's control indexes can do, and some things that VB can't.<p></p>
+</li>
+  <li>Whereas VB makes it impossible to run a program synchronously and receive its output without learning how to do API calls (Shell merely launches the program in the background), Gambas allows you to do so using <a href="/wiki/lang/shell">SHELL</a> and <a href="/wiki/lang/exec">EXEC</a>, control the processes you start using the <a href="/wiki/comp/gb/process">Process</a> class, and even read from and write to them, allowing you to easily add functionality with helper applications. This makes it incredibly easy to write Gambas front-ends for almost any command-line procedure.<p></p>
+</li>
+  <li>You can do all of the above with Unix devices and special files as well, such as serial or parallel ports. Use the <code style="white-space:nowrap;">/proc</code> file system to write a RAID monitor, for example, or use named pipes to get multiple channels of information from a back-end program in any other language.<p></p>
+</li>
+  <li>To make an odd-shaped window you just set the <a href="/wiki/lang/me">ME</a>.<a href="/wiki/comp/gb.qt4/window/picture">Picture</a> and <a href="/wiki/lang/me">ME</a>.<a href="/wiki/comp/gb.qt4/window/mask">Mask</a> property of the current window to a picture that has transparent areas. VB requires API calls and a bit more work.<p></p>
+</li>
+  <li>You can create controls and menu dynamically, just by instantiating them with the <a href="/wiki/lang/new">NEW</a> instruction.<p></p>
+</li>
+  <li>You can embed a Gambas form into another one: when you instantiate the first, specify the second as the parent.<p></p>
+</li>
+  <li>Controls have Enter and Leave events, which allow you to know when the mouse pointer enters a control and when it leaves it. You can use them to easily implement mouse-over effects.<p></p>
+</li>
+  <li>You can read data in binary files and automatically manage the endianness of its format, by using the <a href="/wiki/comp/gb/stream/byteorder">ByteOrder</a> property of the <a href="/wiki/comp/gb/stream">Stream</a> class.<p></p>
+</li>
+  <li>Gambas uses UTF-8 charset internally, and so projects are fully and easily internationalizable.<p></p>
+</li>
+  <li>Gambas is Free Software whose development environment is written in itself, allowing you to customize it to a large degree using just your BASIC skill set.<p></p>
+</li>
+</ul>
+And many many other things... Just add them as you like! :-)<p></p>
+<h2>Same Functionality, Different Terminology</h2>
+<ul>
+  <li><code style="white-space:nowrap;">End Sub</code> / <code style="white-space:nowrap;">End Function</code>: see <a href="/wiki/lang/end">END</a>.<p></p>
+</li>
+  <li><code style="white-space:nowrap;">Exit Sub</code> / <code style="white-space:nowrap;">Exit Function</code>: see <a href="/wiki/lang/return">RETURN</a>. Also, rather than setting a variable with the same name as the function and then exiting the function, you can simply include the desired return value as a parameter to <a href="/wiki/lang/return">RETURN</a>.<p></p>
+</li>
+  <li><code style="white-space:nowrap;">End</code> (end program): see <a href="/wiki/lang/quit">QUIT</a>.<p></p>
+</li>
+  <li>Arrays use brackets instead braces. So use <code style="white-space:nowrap;"><a href="/wiki/lang/dim">DIM</a> x[9] <a href="/wiki/lang/as">AS</a></code> instead <code style="white-space:nowrap;">DIM x(9) AS Float</code><p></p>
+</li>
+  <li>Arrays do not have the extra element for indexing as 1..n, index must always be 0..(n-1)<p></p>
+</li>
+  <li><code style="white-space:nowrap;">On Error Goto</code>: see <a href="/wiki/lang/try">TRY</a>, <a href="/wiki/lang/catch">CATCH</a> and <a href="/wiki/lang/finally">FINALLY</a>.<p></p>
+</li>
+  <li><code style="white-space:nowrap;">Msgbox</code>: see <a href="/wiki/comp/gb.qt4/message">Message</a>. Normally you'd want <a href="/wiki/comp/gb.qt4/message">Message</a>.<a href="/wiki/comp/gb.info/info">info</a>.<p></p>
+</li>
+  <li>VB's default <code style="white-space:nowrap;">InputBox</code> function (pop up a <a href="/wiki/comp/gb.form/dialog">dialog</a> prompting for a value which is returned to the calling program) has no direct equivalent in Gambas yet, but see the <a href="/wiki/comp/gb.form/inputbox">InputBox</a> page for a class you can download and include in your projects to serve the same purpose (and more). <strong>The development version has an <a href="/wiki/comp/gb.form/inputbox">InputBox</a> method.</strong><p></p>
+</li>
+  <li><code style="white-space:nowrap;">DoEvents</code>: see <a href="/wiki/lang/wait">WAIT</a>. <a href="/wiki/lang/wait">WAIT</a> also replaces the frequently used Windows API "Sleep" function.<p></p>
+</li>
+  <li>Inserting double quotes in strings: Rather than two consecutive double quotes as in VB, use the backslash as an escape character as in C or Perl (<code style="white-space:nowrap;">\"</code>).<p></p>
+</li>
+  <li>VScrollBar, HScrollBar: Gambas&#x27; <a href="/wiki/comp/gb.qt4/scrollbar">ScrollBar</a> replaces both of these. It automatically figures out whether you want a vertical or horizontal scrollbar based on the control's dimensions: make it wide, and you get a horizontal scrollbar; make it tall, and get a vertical one.<p></p>
+</li>
+  <li>Open and Save dialogs: You can use either the <a href="/wiki/comp/gb.qt4/qt">qt</a> or enhanced KDE dialogs in place of the <a href="/wiki/comp/gb.qt4/windows">Windows</a> common dialog. Some of the properties are named differently and filters are specified with a <a href="/wiki/comp/gb/string">String</a> array, like this: <code style="white-space:nowrap;">[ "Filter 1 (*.foo)" , "Filter 2 (*.bar)" ]</code>. <strong>The syntax has changed in the development version.</strong><p></p>
+</li>
+  <li>Validating text entry: In VB, certain events have a Cancel parameter you can set to prevent the event from being handled normally after your handler is done, so that for instance you can allow only letters or numbers to be typed, perform field validation, or force entry to be all upper or lower case. In Gambas, this is done by using the <a href="/wiki/lang/stopevent">STOP EVENT</a> instruction.<p></p>
+</li>
+  <li>Keyboard and mouse event handlers do not take parameters. They use instead static public members of the <a href="/wiki/comp/gb.qt4/mouse">Mouse</a> and <a href="/wiki/comp/gb.qt4/key">Key</a> classes. For example:
+  <ul>
+    <li><a href="/wiki/comp/gb.qt4/mouse/x">Mouse.X</a> and <a href="/wiki/comp/gb.qt4/mouse/y">Mouse.Y</a> for the mouse coordinates.</li>
+    <li><a href="/wiki/comp/gb.qt4/mouse/left">Mouse.Left</a> to know if the left button is pressed.</li>
+    <li><a href="/wiki/comp/gb.qt4/key/code">Key.Code</a> to get the code of a key.</li>
+    <li><a href="/wiki/comp/gb.qt4/key/shift">Key.Shift</a> to know if the SHIFT key is pressed.</li>
+    <li>...and so on.<p></p>
+</li>
+  </ul>
+</li>
+  <li>In Gambas, the <a href="/wiki/lang/timer">Timer</a> routine returns the number of elapsed seconds since the program start. In VB, it returns the number of elapsed seconds since midnight.<p></p>
+</li>
+  <li>Do not use the <a href="/wiki/comp/gb.qt4/form/load">Form.Load</a> method. It is a completely different method from the Visual Basic Load instruction. In Gambas, it is just a static method that creates the implicit form instance.</li>
+</ul>
+
+  <p></p>
+      <!--<script type="text/javascript">
+      try { document.getElementById('login').focus(); } catch(e) {}
+    </script>-->
+  
+<div></div>
+
+</div>
+</div>
+
+</div>
+
+</form>
+
+<script type="text/javascript">
+  
+  if (document.getElementById('index-frame'))
+  {
+    var sizes = localStorage.getItem('split-sizes');
+
+    if (sizes)
+      sizes = JSON.parse(sizes);
+    else
+      sizes = [15, 85];
+
+    Split(['#index-frame','#page-frame'], 
+      { 
+        sizes: sizes, 
+        maxSize: [512, Infinity], 
+        gutterSize: 8,
+        onDragEnd: function (sizes) { localStorage.setItem('split-sizes', JSON.stringify(sizes)); }
+      });
+  }
+  
+  try {
+    document.getElementById('page').focus();
+    }
+  catch(e) {}
+</script>
+
+</body>
+</html>
+

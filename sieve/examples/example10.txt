@@ -1,0 +1,9 @@
+require ["fileinto"];
+
+#
+# A comment on its own line
+#
+if true
+    {
+    fileinto "catchall";
+    }

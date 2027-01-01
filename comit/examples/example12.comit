@@ -1,0 +1,8 @@
+(Yngve 1958, p.187/Fig.9: "*C" in place of a subscript's values, in the
+ right half, complements the values the subscript already has in the
+ workspace -- a logical-subscript operation written with the same
+ asterisk-plus-reference notation used elsewhere for carry-over. Also
+ shows a dispatcher entry naming several alternative subrules, BRANCH A B
+ D, from which the dispatcher chooses at random.)
+COMPLEMENT X/F = 1/F*C //BRANCH A B D NEXT
+NEXT $ = 1 *

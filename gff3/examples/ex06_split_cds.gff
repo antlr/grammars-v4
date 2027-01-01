@@ -1,0 +1,6 @@
+##gff-version 3
+##sequence-region seq1 1 300
+seq1	custom	gene	10	300	.	+	.	ID=gene2;Dbxref=taxon:1234
+seq1	custom	mRNA	10	300	.	+	.	ID=mrna2;Parent=gene2
+seq1	custom	CDS	10	100	.	+	0	ID=cds2a;Parent=mrna2
+seq1	custom	CDS	200	300	.	+	2	ID=cds2b;Parent=mrna2

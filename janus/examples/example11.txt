@@ -1,0 +1,5 @@
+PROCEDURE subtract
+  FROM x - y
+  DO
+    x1 += x2
+  UNTIL (x - y)

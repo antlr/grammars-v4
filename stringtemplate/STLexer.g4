@@ -79,6 +79,8 @@ RDELIM : .      { this.isRDelim() }? -> mode(DEFAULT_MODE);
 
 STRING: DQuoteLiteral;
 
+NUMBER: [0-9]+;
+
 IF     : 'if';
 ELSEIF : 'elseif';
 ELSE   : 'else';

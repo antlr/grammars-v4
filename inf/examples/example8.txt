@@ -1,0 +1,5 @@
+[SourceDisksNames]
+1="My Device Installation Disk"
+
+[SourceDisksFiles]
+mydriver.sys=1

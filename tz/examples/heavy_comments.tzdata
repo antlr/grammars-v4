@@ -1,0 +1,15 @@
+# This file is in the public domain, so clarified as of
+# 2009-05-17 by Arthur David Olson.
+
+# This file is intended as a "backward compatibility" file.
+# Please see the notes below for more information.
+
+# Rule NAME FROM TO TYPE IN ON AT SAVE LETTER/S
+Rule   EU   1977   1980   -   Apr   Sun>=1   1:00u   1:00   S  # DST begins
+Rule   EU   1977   only   -   Sep   lastSun  1:00u   0      -  # DST ends
+
+# A plain Zone line, with a trailing comment.
+Zone Europe/Dublin   -0:25:00  -   LMT  1880 Aug 2  # pre-standard time
+                      -0:25:21 -   DMT  1916 May 21 2:00s
+                      -0:25:21 1:00 IST 1916 Oct 1 2:00s
+                      0:00     EU   GMT/IST

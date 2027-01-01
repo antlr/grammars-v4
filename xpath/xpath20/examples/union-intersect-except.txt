@@ -1,0 +1,5 @@
+//book | //magazine;
+//book union //magazine;
+(//book/author) intersect (//book/editor);
+(//book/author) except (//book/editor);
+//node()[1] | //node()[2] | //node()[3];

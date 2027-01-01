@@ -1,0 +1,7 @@
+# Line continuations across multiple lines
+longValue = This is a very long value \
+            that spans \
+            three physical lines.
+
+# Escaped delimiter inside a key
+odd\:key = value for odd colon key

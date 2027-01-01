@@ -1,0 +1,11 @@
+// While loop, SIMD call, slices, and a trailing-block method call.
+fn has_byte(data: [u8], b: u8) -> bool {
+    let needle = std.simd.u8x32.splat(b)
+    let pos: u64 = 0
+    while pos + 32 <= data.len() {
+        let block = std.simd.u8x32.load(data, pos)
+        if (block == needle).any() { return true }
+        pos += 32
+    }
+    data[pos..].any { byte => byte == b }
+}

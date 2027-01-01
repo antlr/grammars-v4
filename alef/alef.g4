@@ -147,7 +147,7 @@ indsp
     ;
 
 arglist
-    : arglistp* ',' arg
+    : (arglistp ',')* arg
     ;
 
 arglistp

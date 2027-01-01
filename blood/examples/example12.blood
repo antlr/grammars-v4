@@ -1,0 +1,24 @@
+// Generic items, where/requires/ensures clauses, quote, and move/view params.
+struct Box<T> {
+    value: T,
+}
+
+fn first<T>(items: [T]) -> T
+    where T: Copy
+    requires items.len() > 0u64
+    ensures true
+{
+    items[0]
+}
+
+fn apply(mut v: Vault, move msg: Action) {
+    match msg {
+        .Deposit(n) => v.balance += n,
+        .Lock => v.balance -= 0u64,
+        .Named { name } => v.balance += 0u64,
+    }
+}
+
+fn make_template() -> str {
+    quote { "${1 + 1}" }
+}

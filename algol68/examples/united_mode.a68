@@ -1,0 +1,10 @@
+comment
+    A united mode ("union") lets a single variable hold a value of any
+    one of its listed constituent modes -- here, either an int or a
+    string.
+comment
+begin
+    mode intorstring = union (int, string);
+    int count := 42;
+    print((count, newline))
+end

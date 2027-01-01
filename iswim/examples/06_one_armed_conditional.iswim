@@ -1,0 +1,2 @@
+-- Section 5 ("aexp", conditional, one-armed): q -> 2a-b
+Print q -> 2*a-b

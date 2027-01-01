@@ -1,0 +1,9 @@
+solid Exponents1
+  facet normal 1e-05 0.0 1E+2
+    outer loop
+      vertex 0.0 0.0 0.0
+      vertex 1e3 0.0 0.0
+      vertex 0.0 1e-2 0.0
+    endloop
+  endfacet
+endsolid Exponents1

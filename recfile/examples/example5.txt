@@ -1,0 +1,11 @@
+%rec: Config
+%key: Name
+
+Name: timeout
+Value: 30
+
+Name: retries
+Value: 5
+
+Name: verbose
+Value: true

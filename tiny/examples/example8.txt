@@ -1,0 +1,7 @@
+BEGIN
+  READ a
+  READ b
+  c := a + b
+  d := c - a - b
+  WRITE c, d
+END

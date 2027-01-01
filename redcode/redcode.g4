@@ -36,11 +36,20 @@ file_
     ;
 
 line
-    : (comment | instruction) EOL
+    : label? (comment | instruction) EOL
+    ;
+
+label
+    : IDENTIFIER ':'
     ;
 
 instruction
-    : opcode ('.' modifier)? mmode? number (',' mmode? number)? comment?
+    : opcode ('.' modifier)? mmode? operand (',' mmode? operand)? comment?
+    ;
+
+operand
+    : number
+    | IDENTIFIER
     ;
 
 opcode
@@ -182,6 +191,10 @@ ORG
 
 NUMBER
     : [0-9]+
+    ;
+
+IDENTIFIER
+    : [a-zA-Z_][a-zA-Z_0-9]*
     ;
 
 COMMENT

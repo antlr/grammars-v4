@@ -1,0 +1,4 @@
+PUT /users/42 HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+Content-Length: 15

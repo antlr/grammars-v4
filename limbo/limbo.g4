@@ -278,17 +278,23 @@ pqualifier
     ;
 
 expression
-    : binary_expression
-    | lvalue_expression ASSIGNMENT_OPERATOR expression
-    | '(' lvalue_expression_list ')' ASSIGN expression
-    | send_expression
-    | declare_expression
-    | load_expression
-    ;
-
-binary_expression
-    : monadic_expression
-    | binary_expression BINARY_OPERATOR binary_expression
+    : monadic_expression                                              # ExprPrimary
+    | expression op = (MULT | '/' | '%') expression                   # ExprMulDivMod
+    | expression op = (PLUS | MINUS) expression                       # ExprAddSub
+    | expression op = ('<<' | '>>') expression                        # ExprShift
+    | expression op = ('<' | '>' | '<=' | '>=') expression            # ExprRelational
+    | expression op = ('==' | '!=') expression                        # ExprEquality
+    | expression '&' expression                                       # ExprBitAnd
+    | expression '^' expression                                       # ExprBitXor
+    | expression '|' expression                                       # ExprBitOr
+    | expression '&&' expression                                      # ExprLogicalAnd
+    | expression '||' expression                                      # ExprLogicalOr
+    | <assoc = right> expression '::' expression                      # ExprCons
+    | <assoc = right> lvalue_expression ASSIGNMENT_OPERATOR expression # ExprAssign
+    | '(' lvalue_expression_list ')' ASSIGN expression                # ExprTupleAssign
+    | send_expression                                                 # ExprSend
+    | declare_expression                                              # ExprDeclare
+    | load_expression                                                 # ExprLoad
     ;
 
 lvalue_expression
@@ -311,7 +317,7 @@ init_list
 
 term
     : IDENTIFIER
-    //  | constant
+    | int_constant
     | real_constant
     | string_constant
     | 'nil'
@@ -324,6 +330,10 @@ term
     | term '[' expression ':' ']'
     | term '++'
     | term '--'
+    ;
+
+int_constant
+    : INT
     ;
 
 real_constant
@@ -394,28 +404,6 @@ ASSIGNMENT_OPERATOR
 
 ASSIGN
     : '='
-    ;
-
-BINARY_OPERATOR
-    : MULT
-    | '/'
-    | '%'
-    | PLUS
-    | MINUS
-    | '<<'
-    | '>>'
-    | '<'
-    | '>'
-    | '<='
-    | '>='
-    | '=='
-    | '!='
-    | '&'
-    | '^'
-    | '|'
-    | '::'
-    | '&&'
-    | '||'
     ;
 
 MONADICOPERATOR

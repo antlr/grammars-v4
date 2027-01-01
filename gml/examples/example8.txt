@@ -1,0 +1,13 @@
+graph [
+	node [
+		id -5
+		label "negative id node"
+	]
+	node [
+		id 100
+		label "positive id node"
+		graphics [
+			center [ x 0.0 y 0.0 ]
+		]
+	]
+]

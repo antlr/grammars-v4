@@ -1,0 +1,10 @@
+void
+typeswitch(byte* p, int n)
+{
+	typeof p {
+	case int:
+		n = 1;
+	default:
+		n = 0;
+	}
+}

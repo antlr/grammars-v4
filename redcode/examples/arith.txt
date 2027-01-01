@@ -1,0 +1,5 @@
+; arithmetic opcodes
+MUL # 2 , 1
+DIV # 2 , 1
+MOD # 3 , 1
+SUB # 1 , 1

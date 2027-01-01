@@ -1,0 +1,15 @@
+visgroups
+{
+	visgroup
+	{
+		"name" "group_a"
+		"visgroupid" "1"
+		"color" "255 0 0"
+		visgroup
+		{
+			"name" "group_a_sub"
+			"visgroupid" "2"
+			"color" "0 255 0"
+		}
+	}
+}

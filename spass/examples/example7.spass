@@ -1,0 +1,25 @@
+begin_problem(Clauses).
+
+list_of_descriptions.
+name({* CNF and DNF clauses *}).
+author({* Tom *}).
+status(unsatisfiable).
+description({* Exercises list_of_clauses with cnf and dnf clause bodies. *}).
+end_of_list.
+
+list_of_symbols.
+predicates[p,q].
+sorts[nat].
+end_of_list.
+
+list_of_clauses(axioms,cnf).
+clause(or(p,q),1).
+clause(forall([nat(x)],or(not(p),q)),2).
+end_of_list.
+
+list_of_clauses(conjectures,dnf).
+clause(and(p,q),3).
+clause(exists([nat(x)],and(p,not(q))),clausename).
+end_of_list.
+
+end_problem.

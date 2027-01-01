@@ -1,0 +1,8 @@
+$( A provable statement with an uncompressed proof $)
+$c term wff |- -> ( ) = $.
+$v t r $.
+tt $f term t $.
+tr $f term r $.
+tt.e $e |- t $.
+weq $a wff t = r $.
+thm1 $p |- t = t $= tt tt weq $.

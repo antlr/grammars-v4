@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<TITLE>Regions</TITLE>
+<META NAME="description" CONTENT="Regions">
+<META NAME="keywords" CONTENT="paper">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="paper.css">
+</HEAD>
+<BODY LANG="EN">
+ <A NAME="tex2html686" HREF="node23.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="/pub/icons/latex2html/next_motif.gif"></A> <A NAME="tex2html684" HREF="node14.html"><IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="/pub/icons/latex2html/up_motif.gif"></A> <A NAME="tex2html678" HREF="node21.html"><IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="/pub/icons/latex2html/previous_motif.gif"></A> <A NAME="tex2html688" HREF="node1.html"><IMG WIDTH=65 HEIGHT=24 ALIGN=BOTTOM ALT="contents" SRC="/pub/icons/latex2html/contents_motif.gif"></A> <A NAME="tex2html689" HREF="node102.html"><IMG WIDTH=43 HEIGHT=24 ALIGN=BOTTOM ALT="index" SRC="/pub/icons/latex2html/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME="tex2html687" HREF="node23.html">Derived Regions</A>
+<B>Up:</B> <A NAME="tex2html685" HREF="node14.html">Data Types</A>
+<B> Previous:</B> <A NAME="tex2html679" HREF="node21.html">Directions</A>
+<BR> <P>
+<H2><A NAME="SECTION00045000000000000000">Regions</A></H2>
+<P>
+<A NAME="secregions">&#160;</A>
+<P>
+<A NAME="262">&#160;</A>
+Regions are index sets that are used to define parallel arrays and define
+the domain for parallel array operations.  Regions can be defined as follows:
+<P>
+<PRE>    region    R    = [1..n, 1..m];</PRE>
+Constants and config variables are the only integral expressions which can
+be used to define the bounds of a named region.
+<P>
+Once defined, regions can be used to declare parallel arrays:
+<PRE>    var       A, B: [R] float;
+              I:    [R] integer;</PRE>
+Regions are applied to statements to define the domain over which the
+computation should occur.  The following use of the region <TT>[R]</TT>
+indicates that each element of <TT>B</TT> in the index set <TT>R</TT> will be
+assigned to the corresponding element of <TT>A</TT>.
+<P>
+<PRE>    [R]         A := B;</PRE>
+All parallel arrays in a statement must have storage for the indices of
+the region that applies to it.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME="tex2html690" HREF="node23.html#SECTION00045100000000000000">Derived Regions</A>
+<LI> <A NAME="tex2html691" HREF="node24.html#SECTION00045200000000000000">Region Scope Rules</A>
+<LI> <A NAME="tex2html692" HREF="node25.html#SECTION00045300000000000000">Restrictions on Regions</A>
+<LI> <A NAME="tex2html693" HREF="node26.html#SECTION00045400000000000000">Dynamic Regions</A>
+<LI> <A NAME="tex2html694" HREF="node27.html#SECTION00045500000000000000">Floodable Regions</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Kay Nettle <BR>
+Fri Feb 21 21:14:29 CST 1997</I>
+</ADDRESS>
+</BODY>
+</HTML>

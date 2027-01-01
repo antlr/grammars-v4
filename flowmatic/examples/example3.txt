@@ -1,0 +1,2 @@
+ (0)  TEST PRODUCT-NO (A) AGAINST 5 .
+ (1)  STOP . (END)

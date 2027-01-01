@@ -1,0 +1,12 @@
+module ForEach;
+create OUT: TargetMM from IN: SourceMM;
+
+rule Main {
+	from
+		s: SourceMM!Container
+	to
+		t: TargetMM!Container,
+		items: distinct TargetMM!Item foreach (e in s.elements) (
+			name <- e.name
+		)
+}

@@ -1,0 +1,12 @@
+(defn add [a b]
+  (+ a b))
+
+(let [x 1 y 2]
+  (if (> x y)
+    (println "x wins")
+    (println "y wins")))
+
+(cond
+  (= 1 2) "no"
+  (= 1 1) "yes"
+  :else "default")

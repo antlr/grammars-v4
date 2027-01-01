@@ -1,0 +1,7 @@
+[ar:Some Artist]
+[ti:Some Title]
+[al:Some Album]
+[by:lyricist]
+[offset:0]
+[00:12.00][00:45.00]Repeated line
+[00:17.20]Line 2 lyrics

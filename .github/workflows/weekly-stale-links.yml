@@ -1,0 +1,22 @@
+name: Weekly Stale Links
+
+on:
+  schedule:
+    - cron: '0 9 * * 2'   # Tuesday at 09:00 UTC, independent of Monday's weekly dev build
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  stale-links:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Check all grammars for stale links
+      shell: bash
+      run: |
+        chmod +x _scripts/find-stale-links.sh _scripts/find-stale-link-grammars.sh
+        bash _scripts/find-stale-link-grammars.sh

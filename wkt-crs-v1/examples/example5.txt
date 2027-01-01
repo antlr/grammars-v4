@@ -1,0 +1,1 @@
+5711=VERT_CS["AHD height", VERT_DATUM["Australian Height Datum", 2005, AUTHORITY["EPSG","5111"]], UNIT["m", 1.0], AXIS["Gravity-related height", UP], AUTHORITY["EPSG","5711"]]

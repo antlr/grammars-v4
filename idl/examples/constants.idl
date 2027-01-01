@@ -1,0 +1,8 @@
+module Constants
+{
+  const long MAX_SIZE = 1024;
+  const double PI = 3.14159;
+  const boolean DEBUG = FALSE;
+  const string VERSION_STRING = "1.0.0";
+  const char SEPARATOR = ',';
+};

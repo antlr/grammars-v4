@@ -1,0 +1,1 @@
+SELECT c FROM Country AS c WHERE c.age > 18 AND c.name = 'Alice'

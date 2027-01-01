@@ -1,0 +1,10 @@
+# quoted keys with characters not allowed in bare keys
+"127.0.0.1" = "value"
+"character encoding" = "value"
+'key2' = "value"
+
+empty_array = [ ]
+empty_inline_table = { }
+
+[dog."tater.man"]
+type.name = "pug"

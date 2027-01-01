@@ -1,0 +1,7 @@
+! Exclamation-style comment file
+app.name=MyApp
+app.version:2.0.1
+app.debug=false
+
+! blank line above, then more keys
+app.author = Jane Doe

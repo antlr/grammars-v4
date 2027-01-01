@@ -1,0 +1,6 @@
+function count lambda n
+comment Count n down to zero by repeated iteration;
+define
+     n *0 equal then *0 end
+     n tl -> n repeat
+up

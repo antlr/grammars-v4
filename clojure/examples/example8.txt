@@ -1,0 +1,6 @@
+(ns my.app.core
+  (:require [clojure.string :as str]))
+
+(str/join "," [1 2 3])
+
+(my.app.core/helper 1 2)

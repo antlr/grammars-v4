@@ -1,0 +1,12 @@
+@verb Widget:spin this none this rxd
+@program Widget:spin
+try
+  this.spin = this.spin + 1;
+except error_code
+  player:tell("Error caught while spinning.");
+endtry
+do
+  this.count = this.count + 1;
+while (this.count < 10)
+return this.spin;
+.

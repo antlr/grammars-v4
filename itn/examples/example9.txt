@@ -1,0 +1,2 @@
+111|222|Hotel Amsterdam Centraal|4|
+333|444|Restaurant De Prins|0|

@@ -1,0 +1,5 @@
+SELECT
+    Filter({[Store].[USA].CHILDREN}, [Measures].[Store Sales] > 1000) ON COLUMNS,
+    {[Measures].[Store Sales]} ON ROWS
+ FROM Sales
+ WHERE ([Date].[2003])

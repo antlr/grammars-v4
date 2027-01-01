@@ -1,0 +1,5 @@
+start: expr NEWLINE
+
+expr: term '+' term | term
+
+term: NAME | STRING

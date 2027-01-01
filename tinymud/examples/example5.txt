@@ -1,0 +1,4 @@
+@name sword=Excalibur secret
+@newpassword Bob=newpass
+@password oldpass=newpass
+

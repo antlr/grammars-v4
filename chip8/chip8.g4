@@ -154,7 +154,7 @@ shl
     ;
 
 sne2
-    : REGISTER ',' REGISTER
+    : 'SNE' REGISTER ',' REGISTER
     ;
 
 ld3
@@ -162,7 +162,7 @@ ld3
     ;
 
 jp2
-    : 'JP' 'V' '0' ',' ADDR
+    : 'JP' REGISTER ',' ADDR
     ;
 
 rnd
@@ -210,7 +210,7 @@ ld9
     ;
 
 ld10
-    : '[' 'I' ']' ',' REGISTER
+    : 'LD' '[' 'I' ']' ',' REGISTER
     ;
 
 ld11

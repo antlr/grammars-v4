@@ -1,0 +1,4 @@
+interface mixin NavigatorID {
+    readonly attribute DOMString userAgent;
+    DOMString taintEnabled();
+};

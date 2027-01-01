@@ -1,0 +1,13 @@
+graph [
+	id n1
+	Creator "me"
+	Version 2.0
+	node [
+		id 1
+		graphics [
+			x -10.5
+			y 20.25
+			fill "#ABCDEF"
+		]
+	]
+]

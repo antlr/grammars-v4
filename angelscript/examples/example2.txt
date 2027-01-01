@@ -1,0 +1,11 @@
+class Foo : IBar
+{
+    void method()
+    {
+    }
+}
+
+interface IBar
+{
+    void method();
+}

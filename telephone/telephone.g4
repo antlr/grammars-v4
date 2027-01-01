@@ -44,13 +44,17 @@ number
     ;
 
 variation
-    : nanp
-    | japan
+    : trunkprefix areacode exchange subscriber
     ;
 
-// North American Numbering Plan
-nanp
-    : '011' areacode exchange subscriber
+// International trunk/exit prefix (e.g. '011' for NANP international dialing,
+// '010' for Japan) - modeled generically as three digits rather than as
+// dedicated literal tokens, since a literal '011'/'010' token collides with
+// plain DIGIT wherever that 3-digit sequence appears anywhere else in a
+// number (not just as a leading prefix), breaking areacode/exchange/subscriber
+// digits that happen to contain the same sequence.
+trunkprefix
+    : DIGIT DIGIT DIGIT
     ;
 
 areacode
@@ -65,11 +69,6 @@ exchange
 // Subscriber
 subscriber
     : DIGIT DIGIT DIGIT DIGIT
-    ;
-
-// Japan
-japan
-    : '010' areacode exchange subscriber
     ;
 
 DIGIT

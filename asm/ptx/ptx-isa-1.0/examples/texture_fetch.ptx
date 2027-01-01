@@ -1,0 +1,8 @@
+.version 1.0
+.target sm_11
+        .reg .b32 r1, r2, r3, r4;
+        .reg .f32 f1, f2, f3;
+start:  tex.3d.v4.s32.f32 {r1,r2,r3,r4},tex_a,{f1,f2,f3};
+        tex.1d.v4.s32.f32 {r1,r2,r3,r4},tex_a,{f1};
+        tex.2d.v4.s32.f32 {r1,r2,r3,r4},tex_b,{f1,f2};
+        ret;

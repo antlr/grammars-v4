@@ -1,0 +1,28 @@
+REM Array declarations (integer, string and long-integer variables), a
+REM hexadecimal long-integer constant, and VECTOR/ENDV multi-way branching.
+PROC vectest:
+  LOCAL a%(5),names$(5,12),z&(3),p%
+  a%(1)=56
+  a%(2)=345
+  names$(1)="Fred"
+  z&(1)=&C8
+  p%=a%(1)
+  VECTOR p%
+    funca,funcb
+    funcc
+  ENDV
+  PRINT "Not 1/2/3"
+  GET
+  STOP
+funca::
+  PRINT "a%(1) was 1"
+  GET
+  STOP
+funcb::
+  PRINT "a%(1) was 2"
+  GET
+  STOP
+funcc::
+  PRINT "a%(1) was 3"
+  GET
+ENDP

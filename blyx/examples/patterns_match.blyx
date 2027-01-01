@@ -1,0 +1,14 @@
+//! Pattern matching including tuple and negative-literal patterns.
+
+fn describe(pair: i64) -> str {
+    match pair {
+        (0, 0) => "origin",
+        -1 => "minus one",
+        n if n > 100 => "big",
+        _ => "other",
+    }
+}
+
+fn main() {
+    println!(describe(5));
+}

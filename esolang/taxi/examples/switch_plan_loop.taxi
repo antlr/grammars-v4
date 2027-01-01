@@ -1,0 +1,9 @@
+[ A labeled loop using the conditional and unconditional "Switch to plan" jumps. ]
+30 is waiting at Starchild Numerology.
+[loop]
+Go to Starchild Numerology: north.
+Pickup a passenger going to Addition Alley.
+Switch to plan "loop" if no one is waiting.
+Switch to plan "end_loop".
+[end_loop]
+Go to the Taxi Garage: south.

@@ -1,0 +1,8 @@
+IPCDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = IPC)(KEY = extproc_key))
+    (CONNECT_DATA =
+      (SID = PLSExtProc)
+      (SERVER = SHARED)
+    )
+  )

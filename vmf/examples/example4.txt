@@ -1,0 +1,10 @@
+entity
+{
+	"id" "200"
+	"classname" "logic_relay"
+	"targetname" "relay_start"
+	connections
+	{
+		"OnTrigger" "relay_start,Trigger,,0,-1"
+	}
+}

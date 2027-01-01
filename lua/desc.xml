@@ -8,5 +8,6 @@
    <test>
       <targets>Antlr4ng;Cpp;CSharp;Dart;Go;Java;JavaScript;Python3;TypeScript</targets>
       <inputs>examples/*.lua</inputs>
-   </test> -->
+   </test>
+   <entry-point>start_</entry-point>
 </desc>

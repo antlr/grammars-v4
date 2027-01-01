@@ -1,0 +1,5 @@
+data_globalOnly
+
+global_
+
+    _shared_value 42

@@ -1,0 +1,4 @@
+filegroup(
+    name: "my_filegroup",
+    srcs: ["a.txt", "b.txt"],
+)

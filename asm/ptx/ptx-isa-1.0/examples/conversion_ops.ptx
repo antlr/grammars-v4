@@ -1,0 +1,10 @@
+.version 1.0
+.target sm_10
+        .reg .f32 f, g;
+        .reg .s32 i, j;
+        .reg .f64 r;
+start:  cvt.f32.s32  f,i;
+        cvt.sat.s32.f64 j,r;
+        cvt.rni.f32.f32 f,g;
+        cvt.rzi.s32.f32 i,f;
+        ret;

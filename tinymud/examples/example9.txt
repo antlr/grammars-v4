@@ -1,0 +1,7 @@
+@describe me=A tall wizard with a long grey beard.
+@fail me
+@create potion
+@find
+@osuccess chest=The chest creaks open.
+@success door=You walk through the door.
+

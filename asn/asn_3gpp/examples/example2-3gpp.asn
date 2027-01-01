@@ -1,0 +1,20 @@
+SetAndBitStringModule DEFINITIONS IMPLICIT TAGS ::=
+
+BEGIN
+
+SimpleSet ::= SET {
+	a	INTEGER,
+	b	BOOLEAN
+}
+
+Capabilities ::= BIT STRING {
+	cap1	(0),
+	cap2	(1),
+	cap3	(2)
+}
+
+RawBits ::= BIT STRING (SIZE (8..32))
+
+OctetData ::= OCTET STRING (SIZE (1..256))
+
+END

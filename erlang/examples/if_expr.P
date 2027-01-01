@@ -1,0 +1,11 @@
+-module(if_expr).
+
+-export([abs_val/1]).
+
+abs_val(X) ->
+    if
+        X < 0 ->
+            -X;
+        true ->
+            X
+    end.

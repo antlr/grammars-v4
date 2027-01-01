@@ -1,0 +1,12 @@
+class CharConstants {
+    void main() {
+        int letterA, quoteChar, backslashChar, newlineChar;
+        letterA = 'A';
+        quoteChar = '\'';
+        backslashChar = '\\';
+        newlineChar = '\n';
+        callout("print_int", letterA);
+        callout("print_string", "escaped quote test: \"quoted\"");
+        callout("print_string", "a newline escape follows\n");
+    }
+}

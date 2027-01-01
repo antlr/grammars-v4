@@ -1,0 +1,11 @@
+foreach i {1 2 3} {
+    print i is $i
+}
+
+func sum3 {a b c} {
+    local total
+    set total $a
+    print total is $total
+}
+
+sum3 1 2 3

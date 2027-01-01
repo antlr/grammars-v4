@@ -1,0 +1,9 @@
+# dotted keys create implicit tables
+name = "Orange"
+physical.color = "orange"
+physical.shape = "round"
+site."google.com" = true
+
+[fruit]
+apple.color = "red"
+apple.taste.sweet = true

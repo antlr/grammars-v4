@@ -1,0 +1,2 @@
+VAR-SET("x", "0")
+LOOP(PRINT(VAR-GET("x")))

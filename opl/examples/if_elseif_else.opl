@@ -1,0 +1,14 @@
+REM IF/ELSEIF/ELSE/ENDIF, the %-prefixed character-code operator, and OR.
+PROC zcode:
+  LOCAL g%
+  PRINT "Are you going to press Z?"
+  g%=GET
+  IF g%=%Z OR g%=%z
+    PRINT "Yes!"
+  ELSEIF g%=%N
+    PRINT "Definitely not."
+  ELSE
+    PRINT "No."
+  ENDIF
+  PAUSE 60
+ENDP

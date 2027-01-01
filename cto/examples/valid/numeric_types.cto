@@ -1,0 +1,8 @@
+namespace org.sample.numeric
+
+asset Measurement identified by id {
+  o String id
+  o Double weight default = 1.5
+  o Long distance range=[0,1000]
+  o Integer count range=[,100]
+}

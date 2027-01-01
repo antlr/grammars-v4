@@ -18,7 +18,7 @@ public abstract class DatabankParserBase : Parser
 
     protected bool isdatatype()
     {
-        var text = ((ITokenStream)this.InputStream).LT(-1).Text;
+        var text = ((ITokenStream)this.InputStream).LT(1).Text;
         return text == "-1" || text == "-4" || text == "-12";
     }
 }

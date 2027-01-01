@@ -1,0 +1,44 @@
+syntax = "proto2";
+
+package catalog;
+
+import "google/protobuf/any.proto";
+
+message Item {
+  required string name = 1;
+  optional int32 quantity = 2 [default = 1];
+  repeated string tags = 3;
+
+  enum Status {
+    UNKNOWN = 0;
+    ACTIVE = 1;
+    RETIRED = 2;
+  }
+
+  optional Status status = 4 [default = ACTIVE];
+
+  message Dimensions {
+    required double width = 1;
+    required double height = 2;
+  }
+
+  optional Dimensions dimensions = 5;
+
+  oneof identifier {
+    string sku = 6;
+    int64 upc = 7;
+  }
+
+  extensions 1000 to 1999;
+}
+
+extend Item {
+  optional string warehouse_code = 1000;
+}
+
+service Catalog {
+  rpc GetItem(Item) returns (Item);
+  rpc Watch(stream Item) returns (stream Item) {
+    option deprecated = true;
+  }
+}

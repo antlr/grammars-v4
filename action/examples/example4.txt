@@ -1,0 +1,9 @@
+CARD FUNC Square(CARD n)
+RETURN (n*n)
+
+PROC Main()
+   CARD result
+
+   result = Square(5)
+   PrintF("%U", result)
+RETURN

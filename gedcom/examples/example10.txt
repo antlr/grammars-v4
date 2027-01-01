@@ -1,0 +1,17 @@
+0 HEAD
+1 SOUR FullTest
+1 DEST OtherApp
+1 DATE 15 MAY 1999
+1 FILE test.ged
+1 COPR Copyright 1999 by Example Corp
+1 LANG English
+0 @I15@ INDI
+1 NAME Patricia /Moore/
+1 SEX F
+1 FAMC @F3@
+1 FAMS @F4@
+0 @F3@ FAM
+1 CHIL @I15@
+0 @F4@ FAM
+1 WIFE @I15@
+0 TRLR

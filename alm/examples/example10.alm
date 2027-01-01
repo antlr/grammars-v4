@@ -1,0 +1,13 @@
+"   example10 -- macro definition/invocation and call-like operand forms
+    name    example10
+    entry   alpha,beta
+
+alpha:
+    call    subr(arg1,arg2)     "call-like paren form
+    macro   reset_regs
+    lda     0,du
+&end
+
+beta:
+    reset_regs
+    ret

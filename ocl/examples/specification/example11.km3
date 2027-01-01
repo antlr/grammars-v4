@@ -1,0 +1,11 @@
+package app10 {
+
+  usecase resetCounter() : int {
+
+    activity:
+      var c : int ;
+      c := 0 ;
+
+  }
+
+}

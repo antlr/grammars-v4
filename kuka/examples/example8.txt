@@ -1,0 +1,4 @@
+DEF waitExample()
+WAIT SEC 2
+WAIT FOR $IN[1]
+END

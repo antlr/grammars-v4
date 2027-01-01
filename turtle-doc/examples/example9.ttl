@@ -1,0 +1,5 @@
+@prefix ex: <http://example.org/ns#> .
+
+ex:alice ex:knows [ ex:name "Dave" ; ex:age 30 ] ;
+    ex:age 29 ;
+    ex:nickname "Al" .

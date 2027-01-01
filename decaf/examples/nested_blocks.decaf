@@ -1,0 +1,20 @@
+class NestedBlocks {
+    void main() {
+        int x;
+        x = 1;
+        {
+            int y;
+            y = 2;
+            {
+                int z;
+                z = x + y;
+                callout("print_int", z);
+            }
+        }
+        if (x == 1) {
+            {
+                callout("print_string", "nested block as statement");
+            }
+        }
+    }
+}

@@ -1,0 +1,1 @@
+[ \key<2> \meter<"3/4"> d e f# g a b ]

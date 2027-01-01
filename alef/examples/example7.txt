@@ -1,0 +1,11 @@
+adt Stack[T]
+{
+	int cap;
+	T val;
+};
+
+void
+Stack.push(Stack* s, int v)
+{
+	s->cap = v;
+}

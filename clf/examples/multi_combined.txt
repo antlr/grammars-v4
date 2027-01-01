@@ -1,0 +1,3 @@
+www.example.com - bob [25/Dec/2019:09:15:22 -0700] "GET /index.html HTTP/1.1" 200 1024 "https://www.google.com/search" "Mozilla/5.0"
+www.example.com - - [25/Dec/2019:09:15:23 -0700] "GET /style.css HTTP/1.1" 200 450 "https://www.example.com/index.html" "Mozilla/5.0"
+www.example.com - - [25/Dec/2019:09:15:24 -0700] "GET /favicon.ico HTTP/1.1" 404 209 "-" "curl/7.68.0"

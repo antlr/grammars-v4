@@ -1,0 +1,14 @@
+//! Closures, including async and zero-argument forms.
+
+fn apply(f: i64) -> i64 {
+    f
+}
+
+fn main() {
+    let add_one = |x| x + 1;
+    let zero = || 0;
+    let make_async = async |x| x;
+    println!(apply(add_one(2)));
+    println!(apply(zero()));
+    println!(apply(make_async(3)));
+}

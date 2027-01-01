@@ -1,0 +1,1 @@
+FUNCTION F(X), X+1 ENDFUN;

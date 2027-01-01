@@ -1,0 +1,9 @@
+genrule {
+    name: "gen1",
+    cmd: "cat $(in) > $(out)",
+    out: ["out.txt"],
+    enabled: select(variant(), {
+        "foo": true,
+        default: false,
+    }),
+}

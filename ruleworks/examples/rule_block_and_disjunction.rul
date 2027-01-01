@@ -1,0 +1,25 @@
+;;; rule-block with clauses, negated/disjunctive condition elements, trace action
+
+(object-class task
+  ^status)
+
+(object-class blocker
+  ^task-id)
+
+(rule-block |main-block|
+	(strategy lex)
+	(uses helper-block))
+
+(entry-block |main|)
+
+(startup
+	(trace on *)
+	(make task ^status |pending|))
+
+(rule ready-when-unblocked
+	(task ^$id <t> ^status << |pending| |waiting| >>)
+	- (blocker ^task-id <t>)
+      -->
+	(modify <t> ^status |ready|))
+
+(end-block |main|)

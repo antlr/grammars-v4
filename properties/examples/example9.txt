@@ -1,0 +1,5 @@
+# Unicode escapes and other escape sequences in values
+greeting.japanese=\u3053\u3093\u306b\u3061\u306f
+greeting.tab=Hello\tWorld
+greeting.newline=Line1\nLine2
+path.windows=C:\\Program Files\\MyApp

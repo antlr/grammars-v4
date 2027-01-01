@@ -1,0 +1,3 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<http://example.org/person/alice> foaf:name "Alice" .

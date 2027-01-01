@@ -1,0 +1,25 @@
+typedef float real_t;
+
+funcdef void Callback();
+
+namespace Util
+{
+    void helper()
+    {
+    }
+}
+
+class Circle
+{
+    float radius
+    {
+        get const property
+        {
+            return radius;
+        }
+        set property
+        {
+            radius += value;
+        }
+    }
+}

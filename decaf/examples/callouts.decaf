@@ -1,0 +1,9 @@
+class Callouts {
+    void main() {
+        int result;
+        callout("print_string", "hello, world");
+        result = callout("read_int");
+        callout("print_int", result);
+        callout("print_string", "done", "extra_flag_arg");
+    }
+}

@@ -1,0 +1,3 @@
+<group>
+<region> sample=snare.wav trigger=attack lorand=0.0 hirand=0.5
+<region> sample=snare2.wav trigger=attack lorand=0.5 hirand=1.0

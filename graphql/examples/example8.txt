@@ -1,0 +1,5 @@
+interface Node {
+  id: ID!
+}
+
+union SearchResult = User | Post

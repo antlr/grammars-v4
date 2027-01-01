@@ -33,7 +33,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar cerbac;
 
 policy
-    : 'PolicyStatement' ':' policylist
+    : 'PolicyStatement' ':' policylist EOF
     ;
 
 policylist

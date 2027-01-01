@@ -1,0 +1,10 @@
+begin
+    integer I;
+    I := 2;
+    case I of
+    begin
+        WRITE(1);
+        WRITE(2);
+        WRITE(3)
+    end
+end.

@@ -1,0 +1,1 @@
+//item[@price > 10 and @price < 100]

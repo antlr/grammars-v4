@@ -1,0 +1,12 @@
+implement Test;
+
+Point: adt
+{
+    x: cyclicopt int;
+    y: cyclicopt int;
+    dist: fn(p: self Point): int;
+};
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}

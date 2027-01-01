@@ -1,0 +1,5 @@
+@startuml
+class Vehicle <<Abstract>>
+enum Color <<Enumeration>>
+Vehicle --> Color
+@enduml

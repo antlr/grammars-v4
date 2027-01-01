@@ -1,0 +1,8 @@
+\ PUT (assignment) and WRITE, including multiple targets at once.
+HOW TO EXECUTE demo.put:
+    PUT 1, 2 IN a, b
+    WRITE a, b /
+    PUT a+1, ({}, {1..a}) IN a, b
+    WRITE a /
+    PUT a, b IN b, a
+    WRITE a, b /

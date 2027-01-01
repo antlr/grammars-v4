@@ -156,7 +156,11 @@ Eor_
     : '^='
     ;
 
-Eq_
+// Fragment, not its own token: this rule's text ties in matched length with
+// Relational_operator (whose body dereferences this exact rule) and, being
+// declared earlier, would always win -- making Relational_operator (the
+// token `relation` actually requires) permanently unreachable for "=".
+fragment Eq_
     : '='
     ;
 
@@ -169,11 +173,13 @@ Exp_
     | '^'
     ;
 
-Gt_
+// Fragment -- see Eq_'s comment: same declaration-order tie with
+// Relational_operator for every relational symbol.
+fragment Gt_
     : '>'
     ;
 
-Ge_
+fragment Ge_
     : '≥'
     | '>='
     ;
@@ -186,7 +192,7 @@ Lb_
     : '['
     ;
 
-Le_
+fragment Le_
     : '<='
     | '≤'
     ;
@@ -195,7 +201,7 @@ LP_
     : '('
     ;
 
-Lt_
+fragment Lt_
     : '<'
     ;
 
@@ -209,7 +215,7 @@ Mult_
     | '*'
     ;
 
-Ne_
+fragment Ne_
     : '≠'
     | '!='
     ;
@@ -396,8 +402,10 @@ Comment
 
 // 2.4.1
 // rewritten to avoid MLR.
+// Must start with a letter (real ALGOL 60 identifiers always do) so a pure-digit
+// run never ties with Unsigned_integer for the lexer's declaration-order tie-break.
 Identifier
-    : (Letter | Digit)+
+    : Letter (Letter | Digit)*
     ;
 
 // 2.5.1
@@ -421,16 +429,23 @@ Exponential_part
     : '10' (Unsigned_integer | Plus_ Unsigned_integer | Minus_ Unsigned_integer)
     ;
 
-Decimal_number
-    : Unsigned_integer
-    | Decimal_fraction
-    | Unsigned_integer Decimal_fraction
+// Must actually contain a fraction: a bare digit run is Unsigned_integer's job.
+// Previously this had a bare "Unsigned_integer" alternative, which tied in
+// matched length with Unsigned_integer itself and (being declared earlier)
+// always won, making Unsigned_number permanently unreachable for any literal.
+// Also a fragment, not its own token: left as a standalone token it would tie
+// in matched length with Unsigned_number's own first alternative (which is
+// just Decimal_number) and -- being declared earlier -- would win that tie
+// too, reproducing the exact same unreachability one level up.
+fragment Decimal_number
+    : Unsigned_integer Decimal_fraction
     ;
 
 Unsigned_number
     : Decimal_number
-    | Exponential_part
+    | Unsigned_integer Exponential_part
     | Decimal_number Exponential_part
+    | Exponential_part
     ;
 
 number
@@ -519,7 +534,7 @@ parameter_delimiter
 
 actual_parameter
     : String
-    | expression
+    | conditional_expression
     | array_identifier
     | switch_identifier
     | procedure_identifier
@@ -546,7 +561,8 @@ multiplying_operator
     ;
 
 primary
-    : Unsigned_number
+    : Unsigned_integer
+    | Unsigned_number
     | variable
     | function_designator
     | LP_ arithmetic_expression Rp_
@@ -719,9 +735,27 @@ left_part_list
     | left_part_list left_part
     ;
 
+// Real ALGOL 60 semantics: whether an expression is "arithmetic" or "Boolean"
+// is a semantic (type-system) question, not a syntactic one -- the official
+// report's own grammar has this exact overlap (an if-then-else RHS, or even a
+// bare variable, can match either arithmetic_expression or boolean_expression).
+// Previously these were offered as two separate alternatives here, forcing
+// ANTLR to predict which *whole rule* to enter before knowing the RHS's type;
+// since both can derive identical/overlapping token sequences (most acutely
+// for an if...then...else RHS, where both share the if_clause prefix and only
+// diverge arbitrarily deep inside the then/else branches), that decision
+// needed unbounded lookahead and triggered inconsistent ANTLR adaptive-LL
+// prediction (same input parsing differently depending on surrounding
+// context). Unifying both shapes into one rule, used from one decision point,
+// makes the (still inherently ambiguous) choice resolve deterministically.
+conditional_expression
+    : simple_arithmetic_expression
+    | simple_boolean
+    | if_clause conditional_expression Else_ conditional_expression
+    ;
+
 assignment_statement
-    : left_part_list arithmetic_expression
-    | left_part_list boolean_expression
+    : left_part_list conditional_expression
     ;
 
 // 4.3.1

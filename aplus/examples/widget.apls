@@ -1,0 +1,5 @@
+" A+'s graphical widget-building primitives are ordinary system
+" functions, so they parse like any other function call expression.
+w_window{`title;'My Window'}
+b_button{w;'OK'}
+layout{w;b}

@@ -1,0 +1,5 @@
+Digit {
+    0 = 'zero';
+    1 = 'one';
+    s.1 = 'other';
+}

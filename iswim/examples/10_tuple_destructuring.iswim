@@ -1,0 +1,6 @@
+-- Section 5 ("adef", Group 1 rule (D'')): a definee can be a bracketed
+-- list of names, e.g. "(x, (y, z), w) = M", destructuring a tuple-like
+-- value M into x, the pair (y, z), and w.
+Def (x, (y, z), w) = triple(a, b, c)
+
+Print x+y+z+w

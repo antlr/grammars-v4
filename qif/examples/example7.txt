@@ -1,0 +1,9 @@
+!Type:Bank
+D05/20/23
+T1234,567.89
+CX
+N350
+PBIG DEPOSIT
+MBonus payment
+LSalary
+^

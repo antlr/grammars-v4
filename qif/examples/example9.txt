@@ -1,0 +1,13 @@
+!Type:CCard
+D06/06/06
+T-3.50
+PGAS STATION
+^
+D06/07/06
+T-15.00
+N999
+CX
+PRESTAURANT
+MLunch with team
+LBusiness Meals
+^

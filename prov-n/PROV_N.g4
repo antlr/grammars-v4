@@ -395,7 +395,6 @@ fragment PN_LOCAL
 
 fragment PN_CHARS_OTHERS
     : '/'
-    | '@'
     | '~'
     | '&'
     | '+'

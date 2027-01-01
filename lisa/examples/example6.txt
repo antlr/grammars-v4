@@ -1,0 +1,9 @@
+declare{
+ int i;
+}
+
+program{
+ i = 1;
+ WHILE (i <= 5) i = i + 1;
+ if (i == 6) print(i);
+}

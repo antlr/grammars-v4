@@ -1,0 +1,17 @@
+// for/while loops, continue/break, byte strings, raw strings, and bitwise ops.
+fn scan(data: [u8]) -> u64 {
+    let mut total: u64 = 0u64
+    for i in 0..10 {
+        if i == 5 { continue }
+        total += i
+    }
+    total
+}
+
+fn xor_rows(s: Sheet, i: u64, bit: u8) {
+    s.rows[s.beat][i / 8u64] ^= bit
+}
+
+const GREETING: [u8] = b"hello"
+const PATTERN: str = r"C:\no\escapes\here"
+const MASK: u64 = 0xFFu64 & 0b1010u64 | 0o17u64

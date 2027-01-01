@@ -1,0 +1,7 @@
+(def ok true)
+(def nope false)
+(def n nil)
+(def c \a)
+(def nl \newline)
+(def kw :foo)
+(def mk ::bar)

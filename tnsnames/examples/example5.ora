@@ -1,0 +1,11 @@
+SPXDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = SPX)(SERVICE = spx_service_name))
+    (CONNECT_DATA = (SID = SPXSID))
+  )
+
+NMPDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = NMP)(SERVER = nmpserver)(PIPE = nmppipe))
+    (CONNECT_DATA = (SID = NMPSID))
+  )

@@ -1,0 +1,1 @@
+deb [trusted=yes] http://local.mirror.example.com/ubuntu focal main

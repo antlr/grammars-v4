@@ -1,0 +1,4 @@
+myvar = 'Hello World'
+len = length(myvar)
+sub = substr(myvar, 1, 3)
+say strip(myvar) || ' ' || reverse(myvar)

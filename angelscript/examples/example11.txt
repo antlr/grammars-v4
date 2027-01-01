@@ -1,0 +1,14 @@
+import void greet(string name) from "greetings.as";
+
+void main()
+{
+    float x;
+    x = 5.0;
+    float y = x + 1.0;
+    float z = y - 1.0;
+    float w = -z;
+    float mask = x & y;
+    x += 1.0;
+    greet("world");
+    print();
+}

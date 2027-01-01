@@ -1,0 +1,5 @@
+@boot Igor
+@chown sword=Bob
+@create sword=10
+@dig north
+

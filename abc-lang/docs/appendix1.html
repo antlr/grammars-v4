@@ -1,0 +1,1083 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="generator" content="HTML Tidy, see www.w3.org" />
+<link rel="stylesheet" href="abc.css" />
+<title>Appendix A</title>
+</head>
+<body bgcolor="#ffffff">
+
+
+<p class="ident"><a href="handbook.html">The ABC Programmer's Handbook</a> by Leo Geurts, Lambert Meertens, and Steven Pemberton</p>
+
+<h1 class="Chapter">Appendix A</h5>
+
+<h1 class="Title">ABC Quick Reference</h1>
+
+<h2>COMMANDS</h2>
+
+<table>
+<tr>
+<td>
+<p><code>WRITE</code> expr</p>
+</td>
+<td>
+<p>Write to screen; <code>/</code> before or after expr gives new line</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>READ</code> address <code>EG</code> expr</p>
+</td>
+<td>
+<p>Read expression from terminal to address; expr is example of type to be
+read.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>READ</code> address <code>RAW</code></p>
+</td>
+<td>
+<p>Read line of text</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>PUT</code> expr <code>IN</code> address</p>
+</td>
+<td>
+<p>Put
+value of expr in address</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>SET RANDOM</code> expr</p>
+</td>
+<td>
+<p>Start
+random sequence for <code>random</code> and <code>choice</code></p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>REMOVE</code> expr <code>FROM</code> list</p>
+</td>
+<td>
+<p>Remove one item from list</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>INSERT</code> expr <code>IN</code> list</p>
+</td>
+<td>
+<p>Insert in right place</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>DELETE</code> address</p>
+</td>
+<td>
+<p>Delete location or table entry</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>PASS</code></p>
+</td>
+<td>
+<p>Do
+nothing</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>KEYWORD</code> expr <code>KEYWORD</code>
+...</p>
+</td>
+<td>
+<p>Execute user-defined command</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>KEYWORD</code></p>
+</td>
+<td>
+<p>Execute refined command</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>CHECK</code> test</p>
+</td>
+<td>
+<p>Check
+test and stop if it fails</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>IF</code> test<code>:</code></p>
+
+<p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commands</p>
+</td>
+<td>
+<p>If
+test succeeds, execute commands;</p>
+
+<p>
+&nbsp;&nbsp;&nbsp;&nbsp;no <code>ELSE</code> allowed</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>SELECT:</code></p>
+</td>
+<td>
+<p>
+Select one alternative:</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code></code> test<code>:</code> commands</p>
+</td>
+<td>
+<p>try
+each test in order</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code></code> ...</p>
+</td>
+<td>
+<p>(one
+must succeed;</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code></code> test<code>:</code> commands</p>
+</td>
+<td>
+<p>the
+last test may be <code>ELSE</code> )</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>WHILE</code> test<code>:</code></p>
+
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> commands</p>
+</td>
+<td>
+<p>As
+long as test succeeds,</p>
+
+<p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute commands</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>FOR</code> name <code></code> ...<code>IN</code> train<code>:<br />
+</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commands</p>
+</td>
+<td>
+<p>Take
+each item of train in turn</p>
+</td>
+</tr>
+</table>
+
+<h2>HOW-TO's</h2>
+
+<table>
+<tr>
+<td>
+<p><code>HOW TO KEYWORD</code> . . . : commands</p>
+</td>
+<td>
+<p>
+Defines new command KEYWORD . . .</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>HOW TO RETURN</code> f<code>:</code>
+commands</p>
+</td>
+<td>
+<p>
+Defines new function f with no arguments (returns a value)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>HOW TO RETURN</code> f x<code>:</code>
+commands</p>
+</td>
+<td>
+<p>
+Defines new function f with one argument</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>HOW TO RETURN</code> x f y<code>:</code>
+commands</p>
+</td>
+<td>
+<p>
+Defines new function f with two arguments</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>HOW TO REPORT</code> pr<code>:</code>
+commands</p>
+</td>
+<td>
+<p>
+Defines new predicate pr with no arguments (succeeds/fails)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>HOW TO REPORT</code> pr x<code>:</code>
+commands</p>
+</td>
+<td>
+<p>
+Defines new predicate pr with one argument</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>HOW TO REPORT</code> x pr y<code>:</code>
+commands</p>
+</td>
+<td>
+<p>
+Defines new predicate pr with two arguments</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>SHARE</code> name<code>,</code> . . .</p>
+</td>
+<td>
+<p>
+(Before commands of how-to) share names</p>
+</td>
+</tr>
+</table>
+
+<h3>
+Refinements (after the commands of a how-to)</h3>
+
+<table>
+<tr>
+<td>
+<p>
+KEYWORD <code>:</code> commands</p>
+</td>
+<td>
+<p>
+Defines command-refinement</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+name<code>:</code> commands</p>
+</td>
+<td>
+<p>
+Defines expression- or test-refinement</p>
+</td>
+</tr>
+</table>
+
+<h3 class="UHeading2">
+Terminating command</h3>
+
+<table>
+<tr>
+<td>
+<p><code>QUIT</code></p>
+</td>
+<td>
+<p>Leave
+command-how-to or command-refinement, or leave ABC</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>RETURN</code> expr</p>
+</td>
+<td>
+<p>Leave
+function-how-to or expression-refinement, return value of expr</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>REPORT</code> test</p>
+</td>
+<td>
+<p>Leave
+predicate-how-to or test-refinement, report outcome of test</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>SUCCEED</code></p>
+</td>
+<td>
+<p>The
+same, report success</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>FAIL</code></p>
+</td>
+<td>
+<p>The
+same, report failure</p>
+</td>
+</tr>
+</table>
+
+<h2>
+EXPRESSIONS AND ADDRESSES</h2>
+
+<table>
+<tr>
+<td>
+<p><code>666</code> , <code>3.14</code> , <code>3.14e-9</code></p>
+</td>
+<td>
+<p>Exact
+constants</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+expr<code>,</code> expr<code>,</code> . . .</p>
+</td>
+<td>
+<p>
+Compound</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+name<code>,</code> name<code>,</code> . . .</p>
+</td>
+<td>
+<p>
+Naming (may also be used as address)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>text
+<code>@</code> p</p>
+</td>
+<td>
+<p><code>"ABCD"@2 = "BCD"</code> (also address)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>text
+<code>|</code> q</p>
+</td>
+<td>
+<p><code>"ABCD"|3 = "ABC"</code> (also address)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>text
+<code>@</code> p<code>|</code> q</p>
+</td>
+<td>
+<p><code>"ABCD"@2|1 = "BCD"|1 = "B"</code></p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+table<code>[</code> expr<code>]</code></p>
+</td>
+<td>
+<p>Table
+selection (also address)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>"Jan"</code> ,<code>'Feb'</code> ,<code>'Won''t!'</code></p>
+</td>
+<td>
+<p>
+Textual displays (empty: <code>""</code> or <code>''</code> )</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>"value = `</code> expr<code>`;"</code></p>
+</td>
+<td>
+<p>
+Conversion of expr to text</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>{1; 2; 2;</code> . . .<code>}</code></p>
+</td>
+<td>
+<p>List
+display (empty: <code>{}</code> )</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>{1..9;</code> . . .<code>}</code> ,<code>{"a".."z";</code> . . .<code>}</code></p>
+</td>
+<td>
+<p>List
+of consecutive values</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>{["Jan"]: 1; ["Feb"]: 2;</code> . . .<code>}</code></p>
+</td>
+<td>
+<p>Table
+display (empty: <code>{}</code> )</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>f, f
+x, x f y</p>
+</td>
+<td>
+<p>
+Result of function f (no permanent effects)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+name</p>
+</td>
+<td>
+<p>
+Result of refinement (no permanent effects)</p>
+</td>
+</tr>
+</table>
+
+<h2>
+TESTS</h2>
+
+<table>
+<tr>
+<td>
+<p>x <code>&gt;</code> y, x <code>&lt;=</code> y, x <code>&gt;=</code> y, x <code>&gt;</code> y</p>
+</td>
+<td>
+<p>Order
+tests</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>x <code>=</code> y, x <code>&lt;&gt;</code> y</p>
+</td>
+<td>
+<p>(<code>&lt;&gt;</code> means `not equals')</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p></p>
+</td>
+<td>
+<p><code>0 &lt;= d &lt; 10</code></p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>pr,
+pr x, x pr y</p>
+</td>
+<td>
+<p>
+Outcome of predicate pr (no permanent effects)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>
+name</p>
+</td>
+<td>
+<p>
+Outcome of refinement (no permanent effects)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>test
+<code>AND</code> test <code>AND</code> . . .</p>
+</td>
+<td>
+<p>Fails
+as soon as one of the tests fails</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>test
+<code>OR</code> test <code>OR</code> . . .</p>
+</td>
+<td>
+<p>
+Succeeds as soon as one of the tests succeeds</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>NOT</code> test</p>
+</td>
+<td>
+<p></p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>SOME</code> name<code>,</code> . . . <code>IN</code> train <code>HAS</code> test</p>
+</td>
+<td>
+<p>Sets
+name, . . . on success</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>EACH</code> name<code>,</code> . . . <code>IN</code> train <code>HAS</code> test</p>
+</td>
+<td>
+<p>Sets
+name, . . . on failure</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>NO</code> name<code>,</code> . . . <code>IN</code> train <code>HAS</code> test</p>
+</td>
+<td>
+<p>Sets
+name, . . . on failure</p>
+</td>
+</tr>
+</table>
+
+<h2>
+PREDEFINED FUNCTIONS AND PREDICATES</h2>
+
+<h3>
+Functions and predicates on numbers</h3>
+
+<table>
+<tr>
+<td>
+<p><code>~</code> x</p>
+</td>
+<td>
+<p>
+Approximate value of x</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>exactly</code> x</p>
+</td>
+<td>
+<p>Exact
+value of x</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>exact</code> x</p>
+</td>
+<td>
+<p>Test
+if x is exact</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>+</code> x, x<code>+</code> y, x<code>-</code> y,<code>-</code> x, x<code>*</code> y, x<code>/</code> y</p>
+</td>
+<td>
+<p>Plain
+arithmetic</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>x<code>**</code> y</p>
+</td>
+<td>
+<p>x
+raised to the power y</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>root</code> x, n <code>root</code> x</p>
+</td>
+<td>
+<p>
+Square root, n-th root</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>abs</code> x,<code>sign</code> x</p>
+</td>
+<td>
+<p>
+Absolute value, sign (= -1, 0, or +1)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>round</code> x,<code>floor</code> x,<code>ceiling</code> x</p>
+</td>
+<td>
+<p>
+Rounded to whole number</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>n <code>round</code> x</p>
+</td>
+<td>
+<p>x
+rounded to n digits after decimal point</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>a <code>mod</code> n</p>
+</td>
+<td>
+<p>
+Remainder of a on division by n</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>*/</code> x</p>
+</td>
+<td>
+<p>
+Numerator of exact number x</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>/*</code> x</p>
+</td>
+<td>
+<p>
+Denominator</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>random</code></p>
+</td>
+<td>
+<p>
+Random approximate number r, 0 &pound; r &lt; 1</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>e</code> , <code>exp</code> x</p>
+</td>
+<td>
+<p>Base
+of natural logarithms, exponential function</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>log</code> x, b <code>log</code> x</p>
+</td>
+<td>
+<p>
+Natural logarithm, logarithm to the base b</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>pi</code> , <code>sin</code> x, <code>cos</code> x, <code>tan</code> x, <code>arctan</code> x</p>
+</td>
+<td>
+<p>
+Trigonometric functions, with x in radians</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>angle</code> (x, y),<code>radius</code> (x,
+y)</p>
+</td>
+<td>
+<p>Angle
+of and radius to point (x, y)</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>c <code>sin</code> x, c <code>cos</code> x, c <code>tan</code> x</p>
+</td>
+<td>
+<p>
+Similar, with the circle divided into c parts</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>c <code>arctan</code> x, c <code>angle</code> (x,
+y)</p>
+</td>
+<td>
+<p>(e.g.
+360 for degrees)</p>
+</td>
+</tr>
+</table>
+
+<h3>
+Functions on texts</h3>
+
+<table>
+<tr>
+<td>
+<p>t<code>^</code> u</p>
+</td>
+<td>
+<p>t and
+u joined into one text</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>t<code>^^</code> n</p>
+</td>
+<td>
+<p>t
+repeated n times</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>lower</code> t</p>
+</td>
+<td>
+<p><code>lower "aBc" = "abc"</code></p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>upper</code> t</p>
+</td>
+<td>
+<p><code>upper "aBc" = "ABC"</code></p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>stripped</code> t</p>
+</td>
+<td>
+<p>t
+with leading and trailing spaces removed</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>split</code> t</p>
+</td>
+<td>
+<p>t
+split into words</p>
+</td>
+</tr>
+</table>
+
+<h3>
+Function on tables</h3>
+
+<table>
+<tr>
+<td>
+<p><code>keys</code> table</p>
+</td>
+<td>
+<p>List
+of all keys in table</p>
+</td>
+</tr>
+</table>
+
+<h3>
+Functions and predicates on trains</h3>
+
+<table>
+<tr>
+<td>
+<p><code>#</code> train</p>
+</td>
+<td>
+<p>
+Number of items in train</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>e<code>#</code> train</p>
+</td>
+<td>
+<p>
+Number of items equal to e</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>e <code>in</code> train, e <code>not.in</code>
+train</p>
+</td>
+<td>
+<p>Test
+for presence or absence</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>min</code> train</p>
+</td>
+<td>
+<p>
+Smallest item of train</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>e <code>min</code> train</p>
+</td>
+<td>
+<p>
+Smallest item larger than e</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>max</code> train, e <code>max</code> train</p>
+</td>
+<td>
+<p>
+Largest item</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>train
+<code>item</code> n</p>
+</td>
+<td>
+<p>n-th
+item</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p><code>choice</code> train</p>
+</td>
+<td>
+<p>
+Random item</p>
+</td>
+</tr>
+</table>
+
+<h3>
+Functions on all types</h3>
+
+<table>
+<tr>
+<td>
+<p>x<code>&lt;&gt;</code> n</p>
+</td>
+<td>
+<p>x
+converted to text, aligned left in width n</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>x<code>&gt;&gt;</code> n</p>
+</td>
+<td>
+<p>
+Similar but centred</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<p>x<code>&gt;&gt;</code> n</p>
+</td>
+<td>
+<p>
+Similar but aligned right</p>
+</td>
+</tr>
+</table>
+
+<h2>THE CHARACTERS</h2>
+
+<table>
+<tr>
+<td>
+<p><code>&nbsp;!"#$%&amp;'()*+,-./<br />
+0123456789:;&lt;=&gt;?<br />
+@ABCDEFGHIJKLMNO<br />
+PQRSTUVWXYZ[\]^_<br />
+`abcdefghijklmno<br />
+pqrstuvwxyz{|}~</code></p>
+</td>
+<td>
+<p>This
+is the order of all characters that may occur in a text. (The first
+is a space.)</p>
+</td>
+</tr>
+</table>
+
+
+<p class="ident"><a href="handbook.html">The ABC Programmer's Handbook</a> by Leo Geurts, Lambert Meertens, and Steven Pemberton</p>
+
+<p class="copyright">Copyright &copy; 1990, 2002, Leo Geurts, Lambert Meertens, and Steven Pemberton. All rights reserved.</p>
+
+</body>
+</html>
+

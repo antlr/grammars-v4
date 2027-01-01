@@ -1,0 +1,5 @@
+(* procedure with multiple formal parameters *)
+begin new add3;
+add3 <- 'formal x; formal y; formal z; x+y+z';
+out add3(1, 2, 3)
+end

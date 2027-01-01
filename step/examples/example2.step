@@ -1,0 +1,14 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('axis_placement.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('origin',(0.,0.,0.));
+#2=DIRECTION('z axis',(0.,0.,1.));
+#3=DIRECTION('x axis',(1.,0.,0.));
+#4=AXIS2_PLACEMENT_3D('placement',#1,#2,#3);
+#5=DIRECTION('',(0.,1.,0.));
+ENDSEC;
+END-ISO-10303-21;

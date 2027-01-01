@@ -1,0 +1,20 @@
+/* various DO loop forms */
+do i = 1 to 10 by 2
+   say i
+end
+
+do j = 10 to 1 by -1 while j > 3
+   say j
+end
+
+do forever
+   leave
+end
+
+do 5
+   say 'repeat'
+end
+
+do k = 1 to 3
+   iterate
+end

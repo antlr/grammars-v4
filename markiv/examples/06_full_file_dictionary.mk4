@@ -1,0 +1,13 @@
+CUSTMAS FD CUSTOMER N N F 0200 010 08000 N
+CUSTMAS D1 CUSTNO N "Customer account number field used"
+CUSTMAS D2 CUSTNO N "for all billing system lookups"
+CUSTMAS L1 CUSTNO N "ACCOUNT"
+CUSTMAS L2 CUSTNO N "NUMBER"
+CUSTMAS D1 CUSTNAME N "Customer legal name as it appears"
+CUSTMAS D2 CUSTNAME N "on the signed account agreement"
+CUSTMAS L1 CUSTNAME N "CUSTOMER"
+CUSTMAS L2 CUSTNAME N "NAME"
+CUSTMAS D1 CUSTBAL N "Current outstanding account balance"
+CUSTMAS D2 CUSTBAL N "in US dollars and cents owed today"
+CUSTMAS L1 CUSTBAL N "CURRENT"
+CUSTMAS L2 CUSTBAL N "BALANCE"

@@ -1,0 +1,9 @@
+* The iterative -do-: repeated execution of a subroutine unit.
+* Chapter 4, pp. 49-51.
+unit    design
+calc    i<:=1
+do      spoke,i<:=1,12
+
+unit    spoke
+calc    angle<:=30xi
+draw    x,y;x+100xcos(angle),y+100xsin(angle)

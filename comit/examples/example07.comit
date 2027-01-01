@@ -1,0 +1,8 @@
+(Adapted from Yngve 1958, Fig. 3, p.27: pure flow of control between named
+ rules, an automatically-run "*" rule, and a loop back to B until some
+ condition -- here modeled simply -- sends control on to D.)
+A $ = 1 C
+* $ = 1 B
+B $ = 1 C
+C $ = 1 D
+D $ = 1 *

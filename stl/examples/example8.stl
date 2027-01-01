@@ -1,0 +1,16 @@
+solid NegativeCoords3
+  facet normal -1.0 -1.0 -1.0
+    outer loop
+      vertex -1.5 -2.5 -3.5
+      vertex -0.5 1.5 -1.0
+      vertex 2.5 -1.5 0.5
+    endloop
+  endfacet
+  facet normal 1.0 0.0 0.0
+    outer loop
+      vertex -1.5 -2.5 -3.5
+      vertex 2.5 -1.5 0.5
+      vertex 1.0 1.0 1.0
+    endloop
+  endfacet
+endsolid NegativeCoords3

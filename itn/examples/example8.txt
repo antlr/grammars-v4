@@ -1,0 +1,4 @@
+10|20|Gas Station 1|2|
+30|40|Gas Station 2|2|
+50|60|Gas Station 3|2|
+70|80|Gas Station 4|2|

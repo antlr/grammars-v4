@@ -1,0 +1,2 @@
+set msg `hello ${name} how are you`
+print msg is `${msg}`

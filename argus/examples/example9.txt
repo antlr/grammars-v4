@@ -1,0 +1,4 @@
+myconstants = equates
+    pi = 3
+    e = 2
+end myconstants

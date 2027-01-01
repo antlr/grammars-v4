@@ -1,0 +1,17 @@
+model Switch
+  parameter Boolean startOn = false;
+  Boolean isOn;
+initial equation
+  isOn = startOn;
+equation
+  when time > 1 then
+    isOn = not pre(isOn);
+  end when;
+algorithm
+  if isOn then
+    Modelica.Utilities.Streams.print("on");
+  else
+    Modelica.Utilities.Streams.print("off");
+  end if;
+end Switch;
+

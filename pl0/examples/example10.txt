@@ -1,0 +1,17 @@
+VAR x, y;
+
+PROCEDURE gcd;
+BEGIN
+  WHILE x # y DO
+  BEGIN
+    IF x > y THEN x := x - y;
+    IF y > x THEN y := y - x
+  END
+END;
+
+BEGIN
+  ? x;
+  ? y;
+  CALL gcd;
+  ! x
+END.

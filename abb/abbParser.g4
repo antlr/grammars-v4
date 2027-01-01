@@ -65,7 +65,7 @@ procParameter
     ;
 
 functionCall
-    : IDENTIFIER (functionParameter COMMA)* functionParameter SEMICOLON
+    : IDENTIFIER ((functionParameter COMMA)* functionParameter)? SEMICOLON
     ;
 
 functionParameter

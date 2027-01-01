@@ -42,11 +42,20 @@ RB: ']' -> pushMode (LINETEXT);
 
 TIMESTAMP: NUM ':' NUM '.' NUM;
 
+TAG: [a-zA-Z]+ ':' -> pushMode (TAGVALUE);
+
 NUM: [0-9]+;
 
 WS: [ \r\n\t]+ -> skip;
 
 mode LINETEXT;
-TEXT: ~ [\r\n]+;
+TEXT: ~ [\r\n[]+;
+
+LTEXT_LB: '[' -> type(LB), popMode;
 
 EOL: [\r\n]+ -> skip, popMode;
+
+mode TAGVALUE;
+TAGTEXT: ~ [\]\r\n]+;
+
+TAGVALUE_RB: ']' -> type(RB), popMode;

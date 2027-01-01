@@ -1,0 +1,10 @@
+-- Loop forms
+on countToTen
+    repeat with i = 1 to 10
+        put i into msg
+    end repeat
+
+    repeat until counter > 100
+        add 1 to counter
+    end repeat
+end countToTen

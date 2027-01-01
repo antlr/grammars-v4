@@ -1,0 +1,7 @@
+sum_range = proc (lo, hi: int) returns (int)
+   total: int := 0
+   for i: int in int$from_to(lo, hi) do
+      total := total + i
+      end
+   return (total)
+   end sum_range

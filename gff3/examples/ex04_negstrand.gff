@@ -1,0 +1,3 @@
+##gff-version 3
+ctgA	TEST	gene	1	500	0.9	-	.	ID=g1
+ctgA	TEST	CDS	1	500	0.9	-	0	ID=cds1;Parent=g1

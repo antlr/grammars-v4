@@ -1,0 +1,3131 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>k tutorial &mdash; Shakti k tutorial</title>
+
+    <link rel="shortcut icon" href="./img/favicon.ico">
+    <link rel="stylesheet" href="./css/alabaster.css" type="text/css">
+    <link rel="stylesheet" href="./css/alabaster-overrides.css" type="text/css">
+
+    
+      <link href="sections.css" rel="stylesheet">
+    
+
+    
+      <script src="search/main.js"></script>
+    
+
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9">
+
+    
+  
+</head>
+<body>
+
+  <div class="document">
+    <div class="documentwrapper">
+      <div class="bodywrapper">
+        <div class="body" role="main">
+          
+            <h1 id="k-tutorial">k tutorial<a class="headerlink" href="#k-tutorial" title="Permanent link">¶</a></h1>
+<p>Stevan Apter, Fintan Quill, and Dennis Shasha</p>
+<p>date: July  2020 (with frequent updates)</p>
+<p> Note that this document plagiarizes freely from the earlier tutorial
+for k7 by Alexander Belopolsky and Dennis Shasha.
+<p>Since 1992, Arthur Whitney's k and its derivatives
+have served a small number of highly skilled  programmers, enabling them
+to create high performance (and high value)
+applications for finance and other data-intensive domains.
+While implementation efforts in other languages such as C++ and
+Java (and, to a lesser extent, Python, R, and Matlab) often involve thousands
+of lines of code, much of it built on top of libraries,
+a typical k application is on the order of scores of lines of code 
+without the need for libraries. The expressive power is in the language itself.</p>
+<p>This tutorial aims to familiarize users of conventional programming languages
+with the latest iteration of k, Shakti k. The language is capable of managing
+streaming, in-memory, historical, relational, and time-series data. The
+distributed model extends out to multiple machines whether on-premise or in the cloud.</p>
+<p>Shakti k provides connectivity via Python, HTTP, SSL/TLS, and json.
+Shakti k supports compression and encryption for data, whether in-memory,
+in-flight or on disk. Shakti k also has primitives for blockchain operations.</p>
+<p>The tutorial introduces language concepts, then presents examples.
+A good way to learn the language is to try to program the examples on your
+own.</p>
+<p>Readers are invited to suggest corrections or new examples. You can contact the authors at
+<a href="mailto:tutorial@shakti.com">tutorial@shakti.com</a>.</p>
+<h2 id="first-encounter">First encounter<a class="headerlink" href="#first-encounter" title="Permanent link">¶</a></h2>
+<h3 id="installing-k">Installing k<a class="headerlink" href="#installing-k" title="Permanent link">¶</a></h3>
+<!--
+<p><a href="https://anaconda.org/shaktidb/shakti"><img alt="Anaconda-Server Badge" src="https://anaconda.org/shaktidb/shakti/badges/version.svg" /></a></p>
+-->
+<p>This can change, but as of August 2020, Shakti Software distributes a
+free evaluation version of k through its <a href=https://shakti.com/> 
+website</a>.
+Just unzip and go.
+<!--
+<p>Please follow the installation instructions at
+<a href="https://anaconda.org/shaktidb/shakti">https://anaconda.org/shaktidb/shakti</a>.</p>
+-->
+<p>Shakti k does not have any dependencies and once you install it, you
+are ready to go.  Simply type k at the command prompt and you will see
+the k banner and the prompt will change to a single space:</p>
+<pre><code class="sh">$ k
+2020.05.03 (c) shakti
+ █
+</code></pre>
+
+<p>The banner starts with the timestamp corresponding to the modification
+time of the k program.  The timestamp is followed by a letter that
+will be M if you are using macOS and L if you are using Linux.  The
+Ncore and Mgb parts show how many CPU cores (N) your k session will
+use and how much memory (M gigabytes) is earmarked for k use.</p>
+
+<p>
+Power tip: for better interactive experience we recommend installing
+the <code>rlwrap</code> utility so that you can (among other things) bring
+back previous commands using an up-arrow.</p>
+<pre><code class="sh">alias k=&quot;rlwrap k&quot;
+</code></pre>
+
+<p>this will allow editing the expression that you enter at the k prompt
+and to recall any previous input from history.</p>
+<h3 id="using-k-as-a-calculator">Using k as a calculator<a class="headerlink" href="#using-k-as-a-calculator" title="Permanent link">¶</a></h3>
+<p>You can start using k as a powerful calculator: enter an expression at
+the prompt, press Enter and k will evaluate the expression and print
+the result.  Many avaliable operations will look familiar, but you
+will soon discover some features that are unique to k.</p>
+
+<h4 id="arithmetics">Arithmetics<a class="headerlink" href="#arithmetics" title="Permanent link">¶</a></h4>
+<p>In k, <code>+</code>, <code>-</code>, and <code>*</code> work as the usual addition, subtraction and
+multiplication operations, e.g.,</p>
+<pre><code class="kc"> 3*4
+12
+</code></pre>
+
+<p>but the division operator is <code>%</code> while <code>/</code> has several uses including
+serving as a prefix for comments that k will ignore:</p>
+<pre><code class="kc"> 10%3      / 10 divided by 3
+3.333333
+</code></pre>
+
+<p>The next feature that may come as a surprise is that k does not use
+the traditional order of operations</p>
+<pre><code class="kc"> 3*2+4     / addition is performed first
+18
+</code></pre>
+
+<p>Instead of the (P)EMDAS order, k consistently evaluates its
+expressions from right to left with only the parentheses having higher
+precedence</p>
+<pre><code class="kc"> (3*2)+4   / multiplication is performed first
+10
+</code></pre>
+
+<h4 id="elementary-functions">Elementary functions<a class="headerlink" href="#elementary-functions" title="Permanent link">¶</a></h4>
+<p>As any good scientific calculator, k comes with a number of built-in
+functions.  You can apply these functions by simpy typing their names
+before the argument separated by a space</p>
+<pre><code class="kc"> sqrt 2
+1.414214
+</code></pre>
+
+<p>Trigonometric functions operate on arguments in radians and you will
+often need the π constant to convert from degrees.  The π constant is
+built in in k and if you are using k on a Mac, you can type it using the
+alt-p key combination</p>
+<pre><code class="kc"> sin 3.1
+0.04158066
+</code></pre>
+
+<h4 id="special-values">Special values<a class="headerlink" href="#special-values" title="Permanent link">¶</a></h4>
+<p>The log function is base <i> e</i> which is about 2.7.
+<pre><code class="kc"> log 3
+1.098612
+</code></pre>
+<p> The exp is also <i> e </i> to the power given
+<pre><code class="kc"> 
+ exp 2
+7.389056
+</code></pre>
+
+<p>When the result is completely undefined, k will return <code>0w</code>, which stands for
+missing data</p>
+<pre><code class="kc"> 1 % 0
+0w
+</code></pre>
+
+<h4 id="unary-operators">Unary operators<a class="headerlink" href="#unary-operators" title="Permanent link">¶</a></h4>
+<p>In the previous sections, we have seen operators that take two numbers as
+operands and functions that take one number as an argument.  From elementary
+math, you are familiar with a unary <code>-</code> operator that takes a single operand
+and returns its negation.  Not surprisingly, <code>-</code> does the same in k:</p>
+<pre><code class="kc"> - 42
+-42
+</code></pre>
+
+<!--
+<p>However, k takes this idea of the same operator having both binary and unary
+forms to the whole new level.  Most operators in k have both unary and binary
+forms.  For example, similar to <code>-</code>, the k division operator, <code>%</code>, has a unary
+form that computes the inverse</p>
+<pre><code class="kc"> % 3
+0.3333333
+</code></pre>
+-->
+
+<h3 id="reference-card">Reference card<a class="headerlink" href="#reference-card" title="Permanent link">¶</a></h3>
+<p>Within a k session, you can type <code>\</code> to get
+a summary of the basic operations.</p>
+<pre><code class="kc"> \
+
+Verb                      Adverb                 Noun               System  
+:                         '  each                bool  011b         \       
++   plus      flip        /  eachright over      int   0 2 3        \l a.k  
+-   minus     minus       \  eachleft  scan      float 0 2 3.4      \v [d]  
+*   times     first       ': eachprior           char  " ab"       *\f [d]  
+%   divide                /: initover converge   name  ``ab         \w [x]  
+&   and       where       \: initscan converge   date   2024.01.01  \t:n x  
+|   or        reverse                            time 12:34:56.789  \u:n x  
+<   less      asc         I/O                                               
+>   more      dsc         0: read/write line     List (2;3.4;`a)    \fl line
+=   equal     group       1: read/write char     Dict {x:2;y:`a}    \fc char
+~   match     not         2: *read/write data    Func {[x;y]x+y}    \cd dir 
+!   key       enum        3: *kipc/set           Expr :x+y                  
+,   cat       enlist      4: *http/get                                      
+^   cut       sort                                                          
+#   take      count       #[t;c;b[;a]]  select   Table  [[]a:..;b:..]       
+_   drop      floor      *_[t;c;b[;a]]  update   NTable `a`b![[]c:..]       
+?   find      unique     *?[x;i;f[;y]]  splice   TTable  [[a:..]b:..]       
+@   at        type        @[x;i;f[;y]]  amend                               
+.   dot       eval        .[x;i;f[;y]]  dmend    atom/list/dict/table       
+$   value     string      $[c;t;f]      cond     scalar/vector/matrix       
+
+select A by B from T where C; count first last min max sum avg              
+sqrt exp log sin cos div mod bar ema ; in bin has                           
+
+date/cuando: 2024.01.01T12:34:56.123456789 .z.[DTV] MDHRSTUV                
+time/cuanto: 2m 2d ..   12:34:56.123456789 .z.[dtv] mdhrstuv                
+x~`json?`json x:(23;3.4;"abc");x~`csv?`csv x                                
+
+ffi:"./a.so"2:`f!"j"  /long f(long j){return 1+j;} //cblas ..               
+c-k:"./b.so"2:`f!1    /K f(K x){return kj(1+xj);}  //feeds ..               
+python: from k import k;k("+",(2,3)))  (nodejs: require("k"))               
+
+error: value class rank length type domain (parse stack limit)              
+limit: {[param8]local8 global32 const128 jump256} name8     
+
+
+</code></pre>
+
+<h2 id="lists">Lists<a class="headerlink" href="#lists" title="Permanent link">¶</a></h2>
+<p>Much of the expressiveness of k derives from
+the fact that most operations that operate
+on single values (atoms) generalize nicely to lists.</p>
+<p>The simplest list is simply a sequence of numbers separated by
+spaces.  When you apply one of the arithmetic operations between an
+atom and a list, k computes the result of the operation between each element of
+the list and the atom. For example,</p>
+<pre><code class="kc"> 1 2 3 4 * 10
+10 20 30 40
+</code></pre>
+
+<p>You can also perform operations on the lists of the same length and k
+will pair up the corresponding elements and apply the operation to
+each pair.</p>
+<pre><code class="kc"> 1 2 3 + 3 2 1
+4 4 4
+</code></pre>
+
+<p>However, if the lengths don't match, k will signal an error</p>
+<pre><code class="ke"> 1 2 3 + 3 2
+1 2 3 + 3 2
+:length
+</code></pre>
+
+<h3 id="generating-lists">Generating lists<a class="headerlink" href="#generating-lists" title="Permanent link">¶</a></h3>
+<p>Entering long lists into k can soon become tedious and k provides
+nice ways to generate lists either deterministically or randomly.
+You can generate a uniform list of any length by placing <code>&amp;</code>, <code>!</code> or <code>rand</code> in
+front of a number:</p>
+<ul>
+<li><code>&amp;N</code> - N zero bits</li>
+<li><code>!N</code> - 0 through N-1</li>
+<li><code>? N</code> - N random numbers drawn uniformly from [0, 1]</li>
+<li><code>? -N ? M </code> - N random numbers drawn without replacement from !M (here M &ge; N) </li>
+</ul>
+<h4 id="zeros">Zeros<a class="headerlink" href="#zeros" title="Permanent link">¶</a></h4>
+<p>Instead of typing <code>0</code> twelve times for a list of twelve zeros,
+we can tell k to generate a list for us</p>
+<pre><code class="kc"> &amp;12
+0 0 0 0 0 0 0 0 0 0 0 0
+</code></pre>
+
+<h4 id="index">Index<a class="headerlink" href="#index" title="Permanent link">¶</a></h4>
+<pre><code class="kc"> x: !10
+ x 
+0 1 2 3 4 5 6 7 8 9
+</code></pre>
+
+<pre><code class="kc"> 5 + x
+5 6 7 8 9 10 11 12 13 14
+</code></pre>
+
+<h4 id="random-lists">Random lists<a class="headerlink" href="#random-lists" title="Permanent link">¶</a></h4>
+<pre><code class="kc"> 10 ? 50 / generate randomly and uniformly with replacement (so there can be duplicates)
+31 1 10 31 29 4 29 23 11 9
+</code></pre>
+
+<p>(because of randomness, your results might not match the above or below)</p>
+<pre><code class="kc"> 
+? 10 / generate 10 floating point numbers between 0 and 1
+0.8380079 0.9375869 0.7381769 0.6844356 0.6763259 0.698496 0.7214945 0.8788969 0.6747493 0.570967
+
+
+</code></pre>
+
+<pre><code class="kc"> 
+
+ -10 ? 10 / generate randomly without replacement (no duplicates)
+3 7 0 5 1 2 9 6 4 8
+ -10 ? 20
+18 13 19 3 14 10 15 9 8 0
+</code></pre>
+
+
+<h4 id="saving-your-work">Assignment <a class="headerlink" href="#saving-your-work" title="Permanent link">¶</a></h4>
+<p>Assignment in k uses a colon.
+</p>
+<pre><code class="kc"> a: 5+!12
+</code></pre>
+
+<p>From the next little while, <code>a</code> will refer to the sequence
+5 through 16 until we reuse this name
+by assigning it to something else.</p>
+<pre><code class="kc"> a
+5 6 7 8 9 10 11 12 13 14 15 16
+</code></pre>
+
+<h4 id="cut-and-reshape">Drop and Take<a class="headerlink" href="#cut-and-reshape" title="Permanent link">¶</a></h4>
+<p>From simple lists, k can create other by cutting the list or "dropping"
+using the <code>_</code> operator.  
+For example, we can take the list
+in <code>a</code> varible before and cut off the first 2 elements:</p>
+<pre><code class="kc"> 2  _ a
+7 8 9 10 11 12 13 14 15 16
+</code></pre>
+
+<p> Or we can delete certain elements in a list as the left argument
+<code>_</code>.  
+For example, we can take the list
+in <code>a</code> and remove those elements:</p>
+<pre><code class="kc">  8 11 _ a
+5 6 7 9 10 12 13 14 15 16
+</code></pre>
+
+<p>If we want to create a matrix with some single initial value<code>#</code>
+(reshape) operator:</p>
+<pre><code class="kc"> 3 4 # 0
+(0 0 0 0;0 0 0 0;0 0 0 0)
+</code></pre>
+
+<p>If we want to extract ("take") from a list all instances of
+a pattern, then use the take  <code>#</code>
+(reshape) operator:</p>
+<pre><code class="kc"> 3 4 # 2 3 4 5 3 15 222 4 55
+3 4 3 4
+</code></pre>
+
+<!--
+<p>The reshape operator generalizes even further allowing cutting lists
+into lists of lists of lists and so on ( <code>a</code> is still 12 zeros):</p>
+<pre><code class="kc"> 3 2 2 # a
+(0 0;0 0)
+(0 0;0 0)
+(0 0;0 0)
+</code></pre>
+
+<p>Note that if k had a 3d display, it could show this as a stack of 2x2
+matrices, but because we only have two dimensions, k shows stacked matrices
+in a linear notation.  The same notation can be used for input</p>
+<pre><code class="kc"> (1 2;3 4)
+1 2
+3 4
+</code></pre>
+-->
+
+<p>If the reshape operator is given a list on the right that contains fewer
+items than is necessary to fill the shape, items from the front of the list
+will be reused</p>
+<pre><code class="kc"> 30 # a
+5 6 7 8 9 10 11 12 13 14 15 16 5 6 7 8 9 10 11 12 13 14 15 16 5 6 7 8 9 10
+</code></pre>
+
+<!--
+<p>This property can be used to build a unit
+matrix by filling an n x n shape with a length n+1 unit vector:</p>
+<pre><code class="kc"> 5 5 # 1,&amp;5
+1 0 0 0 0
+0 1 0 0 0
+0 0 1 0 0
+0 0 0 1 0
+0 0 0 0 1
+</code></pre>
+
+<p>While we have not introduced the <code>,</code> operation, you have probably guessed
+that in the above example <code>1,</code> prepends <code>1</code> to the following list.  We will
+discuss <code>,</code> in greater detail next.</p>
+-->
+
+<h4 id="enlist-and-join">Lists, enlist, and join<a class="headerlink" href="#enlist-and-join" title="Permanent link">¶</a></h4>
+<p> A list in k is simply a sequence of elements, e.g.,
+<pre><code class="kc"> x: 3 1 6 4
+x
+3 1 6 4
+</code></pre>
+<p>
+Lists have length:
+<pre><code class="kc"> #x
+4
+</code></pre>
+<p>
+A list with one element can be created using an "enlist" operator which
+is just a comma:
+<pre><code class="kc"> y: ,42
+y
+,42
+</code></pre>
+<p>
+The result has a comma to indicate that this is a list with a single element
+as opposed to just a single element.
+<p>
+Lists can be concatenated also using a comma, e.g., 
+<pre><code class="kc"> y,y
+42 42
+</code></pre>
+<pre><code class="kc"> x,y
+3 1 6 4 42
+</code></pre>
+<pre><code class="kc"> x,x
+3 1 6 4 3 1 6 4
+</code></pre>
+
+<p>
+One can generate multi-dimensional lists using semicolons, e.g.,
+<pre><code class="kc"> z: (5 3; 15 30; 50 60)
+z
+ 5  3
+15 30
+50 60
+</code></pre>
+<p>
+This matrix can then be accessed using bracket notation in row-column format
+<pre><code class="kc"> z[2;0]
+50
+</code></pre>
+<pre><code class="kc"> z[0;1]
+3
+</code></pre>
+<p>
+Further, we can take entire rows:
+<pre><code class="kc"> z[0]
+5 3
+</code></pre>
+<p>
+or columns
+<pre><code class="kc"> z[;1]
+3 30 60
+</code></pre>
+<p>
+Arithmetic works on both single dimensional arrays 
+<pre><code class="kc"> x + x
+6 2 12 8
+</code></pre>
+<p> 
+and multi-dimensional arrays
+<pre><code class="kc"> z + z
+ 10   6
+ 30  60
+100 120
+</code></pre>
+<p> 
+Concatenation works on multi-dimensional arrays
+<pre><code class="kc"> z,x
+5 3  
+15 30
+50 60
+3    
+1    
+6    
+4  
+</code></pre>
+
+
+<h2 id="verbs-adverbs-and-user-defined-functions">Verbs, Adverbs, and User-defined Functions<a class="headerlink" href="#verbs-adverbs-and-user-defined-functions" title="Permanent link">¶</a></h2>
+<p>The operators in k are called 'verbs' and often have
+two meanings depending on whether they are 'unary' (apply
+to a single argument)
+or 'binary' (apply to a pair of arguments).
+Usually, the binary verb  will be the more familiar one.
+Much of the power comes from applying  verbs to arrays.</p>
+<h3 id="verbs">Verbs<a class="headerlink" href="#verbs" title="Permanent link">¶</a></h3>
+<h4 id="unary-flip-or-transpose">unary + (flip or transpose)<a class="headerlink" href="#unary-flip-or-transpose" title="Permanent link">¶</a></h4>
+<pre><code class="kc"> x: (1 2 3 4; 5 6 7 8) / assign to x  a two row array whose first row is 1 2 3 4
+ x
+1 2 3 4
+5 6 7 8
+
+ +x                    / a four row array (transpose of x) whose first row is 1 5
+1 5
+2 6
+3 7
+4 8
+</code></pre>
+
+<h4 id="binary-plus">binary + (plus)<a class="headerlink" href="#binary-plus" title="Permanent link">¶</a></h4>
+<pre><code class="kc"> 2 + 3 / scalar (single element) addition
+5
+
+ x + x / array addition (element by element)
+2 4 6 8
+10 12 14 16
+
+ 2 + x / element to array addition
+3 4 5 6
+7 8 9 10
+</code></pre>
+
+<p>Just as most human languages have verb modifiers called adverbs,
+k does too. Adverbs apply to most unary and binary operators.
+Thus, the <code>/</code> adverb (called 'over'), instead of indicating a comment,
+can cause the binary version of the verb to apply to the elements
+in the array in sequence and yields a single result.
+The <code>\</code> adverb (called 'scan') does the same but keeps all the intermediate
+results.</p>
+<h4 id="over-and-scan">over and scan<a class="headerlink" href="#over-and-scan" title="Permanent link">¶</a></h4>
+<pre><code class="kc"> +/ 1 2 3 4  / Apply the + operator between every pair of elements; produce sum
+10
+
+  +\ 1 2 3 4 / Same as above but produce all partial sums
+1 3 6 10
+</code></pre>
+
+<p>Adverbs can modify verbs directly
+but can also modify verb-adverb combinations. 
+The ' (each) adverb takes both roles.</p>
+<pre><code class="kc"> x
+1 2 3 4
+5 6 7 8
+
+ +/'x / Apply +/ to each row of x
+10 26
+
+ +\'x / Apply +\ to each row of y
+1 3 6 10
+5 11 18 26
+</code></pre>
+
+<p>Adverbs can modify user-defined functions as well.</p>
+<pre><code class="kc"> f:{[a] (a*a)+3 } / function that squares its arg and adds three
+ f[4]
+19
+</code></pre>
+
+<p>Now we can apply f to each element of an array using the each adverb.</p>
+<pre><code class="kc"> f'1 2 3 4
+4 7 12 19
+</code></pre>
+
+<pThe slashes \ and / have binary meanings as well (in previous versions
+of k, these were associated with \: and /:).
+Examples:</p>
+<p>There is \ (each left):</p>
+<pre><code class="kc"> 1 2 3 4 +\ 10
+11 12 13 14
+</code></pre>
+
+<p>There is each right:</p>
+<pre><code class="kc"> 20 +/ 1 2 3 4
+21 22 23 24
+</code></pre>
+
+<p>There is each left each right (which should be interpreted
+as performing an each left on successive elements of the right array):</p>
+<pre><code class="kc"> 1 2 3 4 +\/ 10 20 30 40 50
+(11 12 13 14;21 22 23 24;31 32 33 34;41 42 43 44;51 52 53 54)
+</code></pre>
+<p>
+Note that the value of the above expression is the same as this:
+<pre><code class="kc"> x: 1 2 3 4 +\/ 10 20 30 40 50
+ x
+11 12 13 14
+21 22 23 24
+31 32 33 34
+41 42 43 44
+51 52 53 54
+</code></pre>
+So the only difference is layout.
+
+<p>Eachright eachleft considers each element of the left array one at a time
+and applies
+<pre><code class="kc"> 1 2 3 4 +/\ 10 20 30 40 50
+11 21 31 41 51
+12 22 32 42 52
+13 23 33 43 53
+14 24 34 44 54
+</code></pre>
+
+<p>
+Just as each applies to user-defined functions, so does eachleft and eachright.
+This is one of the coolest features of the language.
+</p>
+
+<h3 id="lambdas">Functions Arguments and Adverbs<a class="headerlink" href="#lambdas" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> g:{[a;b] a + (7 * b)}
+ g[2;3]
+23
+</code></pre>
+
+<p>Eachleft considers each element of the left array one at a time and applies
+g to that element and to the entire right array.</p>
+<pre><code class="kc"> 1 2 3 4 g\ 10 20
+(71 141;72 142;73 143;74 144)
+</code></pre>
+
+<p>Eachright considers each element of the right array one at a time and applies
+g to the left array and that element.</p>
+<pre><code class="kc"> 1 2 3 4 g/ 10 20
+(71 72 73 74;141 142 143 144)
+</code></pre>
+
+<p>Eachleft eachright considers each element of the right array one at a time
+and applies
+g\: to the left array and that element.</p>
+<pre><code class="kc"> 1 2 3 4 g\/ 10 20
+(71 72 73 74;141 142 143 144)
+</code></pre>
+Note that the operators inside g are + and * which apply equally well
+to scalars as to vectors, so g\/ will have the same result as g/.
+That is not always the case as we'll see when we look at matrix
+multiplication.
+
+
+
+
+<p>Finally, each can apply to the first argument</p>
+<pre><code class="kc"> x1: 1 2 3 4
+ x2: 50
+
+ g[;x2]'x1
+351 352 353 354
+
+</code></pre>
+<!--
+It seems this is an error as of July 2020.
+ g[x1]'x2
+351 352 353 354
+-->
+
+
+<h3 id="extended-example-matrix-multiplication">Extended Example: matrix multiplication<a class="headerlink" href="#extended-example-matrix-multiplication" title="Permanent link">¶</a></h3>
+<p>Recall that matrix multiplication involves the dot products between rows of the left
+matrix and the columns of the right matrix.</p>
+<pre><code class="kc"> leftmat: (1 2 3; 4 5 6; 7 8 9; 10 11 12)
+ leftmat
+1 2 3
+4 5 6
+7 8 9
+10 11 12
+
+ rightmat: (100 200 300 400 500; 1000 2000 3000 4000 5000; 10000 20000 30000 40000 50000)
+ rightmat
+100 200 300 400 500
+1000 2000 3000 4000 5000
+10000 20000 30000 40000 50000
+
+ dot:{[v1;v2] +/ v1 * v2} / dot product function
+
+ dot[4 5 6; 300 3000 30000]
+196200
+
+ matmult:{[m1;m2] m1 dot/\ +m2}
+ matmult[leftmat; rightmat]
+(32100 64200 96300 128400 160500;65400 130800 196200 261600 327000;98700 197400 296100 394800 493500;132000 264000 396000 528000 660000)
+
+/ To see that we need the /\, consider the following slightly changed
+/ multiplication functions.
+/ If you try them, you'll get a length error.
+ matmultleft:{[m1;m2] m1 dot\ +m2}
+ matmultright:{[m1;m2] m1 dot/ +m2}
+
+</code></pre>
+
+<h3 id="adverbs-replace-loops">Adverbs Replace Loops<a class="headerlink" href="#adverbs-replace-loops" title="Permanent link">¶</a></h3>
+<p>K programmers tend not to need loops. In fact, some of them 
+(like the first author of this document) militantly disdain loops.
+The reason is simply that the language uses adverbs instead of loops.</p>
+<p>For example, the loop in a python-like language</p>
+<pre><code class="pascal">result = 0
+for i = 1 to len(myarray)
+  result += f(myarray[i])
+</code></pre>
+
+<p>becomes</p>
+<pre><code class="k">result: +/f'array
+</code></pre>
+
+<p>Each invocation of f could be done
+in parallel, depending on the implementation.</p>
+
+<p>By contrast, we might want sequentiality, at least semantically.
+For example, cumulating calculations within a loop such as:</p>
+<pre><code class="pascal">result = 0
+for i = 1 to len(myarray)
+  if result = f(result, myarray[i])
+</code></pre>
+
+<p>become / or \ at least for some f's</p>
+<pre><code class="kc"> myarray: 2 2 2 2
+ f:{[x;y] x + 2*y}
+
+ f\ myarray
+2 6 10 14
+
+ f/ myarray
+14
+</code></pre>
+
+
+<h2 id="beyond-numbers">Beyond numbers<a class="headerlink" href="#beyond-numbers" title="Permanent link">¶</a></h2>
+<div class='epigraph'>
+"The easiest machine applications are the technical/scientific computations."
+Edsger W.Dijkstra
+</div>
+
+<h3 id="names-characters-and-strings">Names, characters and strings<a class="headerlink" href="#names-characters-and-strings" title="Permanent link">¶</a></h3>
+<p>Character strings are simply an array of characters</p>
+<pre><code class="kc"> x: &quot;fast, cool, and really concise&quot;
+ #x
+30
+ x[2 4]
+&quot;s,&quot;
+ x[&lt;x] / The &lt; is a sorting operator (to be discussed in more detail below)
+&quot;    ,,aaacccdeefilllnnooorssty&quot;
+</code></pre>
+
+<p>Whereas character strings occupy one byte per character, symbols
+are hashed and therefore take less space, a useful feature in a large data
+application in which a symbol is repeated many times.</p>
+<pre><code class="kc"> x: (`abc; `defg)
+ x
+`abc`defg
+ #x
+2
+</code></pre>
+
+<p>Here is some guidance in choosing between symbols and characters.
+If there are a few distinct character sequences and they are repeated many times
+(e.g., a history of all trades where there are only a few thousand
+stock symbols but millions of trades),
+then symbols are best for operations like sorting and matching.
+Otherwise char vectors are probably better especially if you need to do substring matching.</p>
+
+<h3 id="dates-times-and-durations">Dates, times and durations<a class="headerlink" href="#dates-times-and-durations" title="Permanent link">¶</a></h3>
+<p>Date format is year-month-day and you can get the day by .z.D</p>
+<pre><code class="kc"> x: .z.D
+ x
+2020.07.24
+
+
+ x + 44
+2020.09.06
+</code></pre>
+
+<!--
+ .z.D+/:10 rand 24:00:00 / generate random datetimes
+2019-12-04T22:55:55 2019-12-04T03:09:39 2019-12-04T02:03:52 2019-12-04T02:48:02 2019-12-04T18:44:05 2019-12-04T10:35:13 2019-12-04T18:19:04 2019-12-04T07:30:19 2019-12-04T05:40:20 2019-12-04T15:48:08
+<i> Arthur/Fintan: Random
+datetimes are still to be implemented</i>
+-->
+
+<p>Time format is hour:minutes:minutes.milliseconds</p>
+<pre><code class="kt"> x: .z.t / greenwich mean time
+ x
+22:52:01.424
+
+
+
+ x + 609 / add to milliseconds
+22:52:02.033
+
+</code></pre>
+
+<!--
+<pre><code class="kc"> 09:30+10 ? 06:30 / generate random times up to 6.5 hours into the future (your results may differ because of randomness)
+11:20 13:05 10:03 14:12 12:14 11:08 15:47 10:49 12:23 12:34
+</code></pre>
+<i> Arthur/Fintan: still to be implemented </i>
+-->
+
+<h3 id="dictionaries-and-tables">Dictionaries <a class="headerlink" href="#dictionaries-and-tables" title="Permanent link">¶</a></h3>
+<p>/ Dictionaries are key to value structures. There are many ways to create a dictionary.</p>
+<p>/ From partitions</p>
+<pre><code class="kc"> mypart: =&quot;many sentences have the letter e very often&quot;
+ mypart
+ |4 14 19 23 30 32 37        
+a|1 16                       
+c|11                         
+e|6 9 12 18 22 25 28 31 34 41
+f|39                         
+h|15 21                      
+l|24                         
+m|0                          
+n|2 7 10 42                  
+o|38                         
+r|29 35                      
+s|5 13                       
+t|8 20 26 27 40              
+v|17 33                      
+y|3 36       
+
+ / Note that the first entry corresponds to the blank between words   
+
+
+ mypart[&quot;e&quot;]
+6 9 12 18 22 25 28 31 34 41
+</code></pre>
+
+<p>/ One can also create dictionaries directly </p>
+<pre><code class="kc"> mydict: `bob`carol!(2;3)
+ mydict
+bob  |2
+carol|3
+
+ mydict[`bob]
+2
+</code></pre>
+
+<p>/ dictionaries can be heteogeneous in their values</p>
+<pre><code class="kc"> mydict2: `alice`bill`tom`judy`carol!(1 2 3 4; 8 7; 5; &quot;we the people&quot;; `abc)
+
+ mydict2[`carol]
+`abc
+ mydict2[`judy]
+&quot;we the people&quot;
+</code></pre>
+
+<h2 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">¶</a></h2>
+<p>In the row-wise vs. column-wise table debate, k comes out as columnwise.
+We'll work up to this slowly.</p>
+<p>Consider a list:</p>
+<pre><code class="kc"> x: 1 2 3 4 5 10 15
+ x
+1 2 3 4 5 10 15
+</code></pre>
+
+<p>Create a one column table from this:</p>
+<pre><code class="kc"> xtab: +`numcol!x
+ xtab
+numcol
+------
+     1
+     2
+     3
+     4
+     5
+    10
+    15
+</code></pre>
+
+<p>Here the table has one column and its header is numcol.</p>
+<pre><code class="kc">  select numcol from xtab
+[[]numcol:1 2 3 4 5 10 15]
+
+
+  select sum numcol from xtab
+[numcol:40]
+
+   select sum numcol from xtab where numcol &gt; 4
+[numcol:30]
+</code></pre>
+
+<p>Ok, now let's create a multiple column table. Your results may differ because
+of the use of randomness.
+</p>
+<pre><code class="kc"> n: 10
+ newtab: +(`stock`date`price`vol)!(n ? `ibm`goog`hp;.z.D+/n ? 10;100 + n ? 200; n ? 5000)
+ newtab
+stock date       price vol 
+----- ---------- ----- ----
+goog  2020.07.29   182 2797
+ibm   2020.08.02   171   18
+goog  2020.08.02   165  676
+goog  2020.07.27   148 1087
+ibm   2020.07.26   188 4855
+goog  2020.08.02   279 3445
+ibm   2020.07.26   256 3497
+ibm   2020.07.24   218 2213
+goog  2020.07.28   181 3019
+hp    2020.07.28   100 2255
+
+
+  select sum price*vol by stock from newtab
+[[stock:`goog`hp`ibm]vol:2289064 225500 2293484]
+
+
+
+
+  select sum price*vol by stock from newtab where vol &gt; 1500
+[[stock:`goog`hp`ibm]vol:2016648 225500 2290406]
+
+</code></pre>
+
+<p>User-defined functions:</p>
+<pre><code class="kc"> f:{[x] 1.5*x}
+ select sum f[price*vol] by stock from newtab where vol &gt; 1500
+[[stock:`goog`hp`ibm]vol:3024972 338250 3435609f]
+</code></pre>
+
+<p>Extracting Data from Tables into Other Structures</p>
+<p>/ select always gives a table</p>
+<pre><code class="kc"> select date from newtab
+ select date from newtab
+[[]date:2020.07.29 2020.08.02 2020.08.02 2020.07.27 2020.07.26 2020.08.02 2020.07.26 2020.07.24 2020.07.28 2020.07.28]
+
+</code></pre>
+<p>/ Indexing by column name gives an array.</p>
+
+ newtab[`date]
+2020.07.29 2020.08.02 2020.08.02 2020.07.27 2020.07.26 2020.08.02 2020.07.26 2020.07.24 2020.07.28 2020.07.28
+
+
+
+</code></pre>
+
+
+<p>Modifying Tables</p>
+<i> Arthur/Fintan: update is not working for me. Still to be implemented. </i>
+<pre><code class="kc-nyi"> select vol from newtab
+[[]vol:2797 18 676 1087 4855 3445 3497 2213 3019 2255]
+
+
+ update vol:1+vol from newtab
+vol
+---
+101
+101
+201
+201
+
+</code></pre>
+
+<p>/ but the table itself is not changed because there  no assignment:</p>
+<pre><code class="kc">  newtab
+tradeid stock timeindi price vol
+------- ----- -------- ----- ---
+      1 goog        50  1237 100
+      2 msft        51   109 100
+      3 goog        52  1240 200
+      4 msft        53   112 200
+</code></pre>
+
+<p>/ Similarly delete without assignment gives a result but the underlying table is not changed. </p>
+<pre><code class="kc">
+ delete from newtab where vol > 100
+[[]stock:,`ibm;date:,2020.08.02;price:,171;vol:,18]
+
+
+ newtab
+stock date       price vol 
+----- ---------- ----- ----
+goog  2020.07.29   182 2797
+ibm   2020.08.02   171   18
+goog  2020.08.02   165  676
+goog  2020.07.27   148 1087
+ibm   2020.07.26   188 4855
+goog  2020.08.02   279 3445
+ibm   2020.07.26   256 3497
+ibm   2020.07.24   218 2213
+goog  2020.07.28   181 3019
+hp    2020.07.28   100 2255
+
+</code></pre>
+
+
+<p>/ On the other hand</p>
+<i> 
+Arthur/Fintan: update is not working for me. Still to be implemented.  </i>
+<pre><code class="kc-nyi"> newtabupdated: update vol:1+vol from newtab
+ newtabupdated
+vol
+---
+101
+101
+201
+201
+
+
+</code></pre>
+
+<p>/ Would need to assign to newtab to see this effect.
+/  e.g. newtab:  delete from newtab where vol &gt; 100</p>
+<p>/ Here is a row to insert.</p>
+<pre><code class="kc"> x: {stock:`amzn;date:2020.06.28;price:281;vol:4009}
+
+</code></pre>
+
+<p>/ An insert: 
+</p>
+<pre><code class="kc"> newtab: newtab,x
+ newtab
+stock date       price vol 
+----- ---------- ----- ----
+goog  2020.07.29   182 2797
+ibm   2020.08.02   171   18
+goog  2020.08.02   165  676
+goog  2020.07.27   148 1087
+ibm   2020.07.26   188 4855
+goog  2020.08.02   279 3445
+ibm   2020.07.26   256 3497
+ibm   2020.07.24   218 2213
+goog  2020.07.28   181 3019
+hp    2020.07.28   100 2255
+amzn  2020.06.28   281 4009
+</code></pre>
+
+<p>/ There is a notion of a keyed table where each key  value is supposed
+/ to occur only once. tradeid is an example.</p>
+<i> Arthur/Fintan: This keyed table facility is not working for me.  
+Still to be implemented. </i>
+<pre><code class="kc-segv"> u:`tradeid key newtab
+</code></pre>
+
+<p>/ Note that the , operator will insert if the new row has a new key
+/ (tradeid of 45)</p>
+<pre><code class="kc-err"> y: {tradeid:45;stock:`goog;time:16:26:50.123;price:3337f;vol:75}
+ u,y
+tradeid|stock time         price vol
+-------|----- ------------ ----- ---
+ 1     |goog  15:16:50.000 1237  100
+ 2     |msft  15:16:51.000 109   100
+ 3     |goog  15:18:50.000 1240  200
+ 4     |msft  15:18:52.000 112   200
+15     |goog  15:26:50.123 2337  200
+45     |goog  16:26:50.123 3337   75
+</code></pre>
+
+<p>/ but update if the new row has an existing key (tradeid of 4).
+/ So the , operator is called an upsert.</p>
+<pre><code class="kc-err"> y: {tradeid:4;stock:`goog;time:16:26:50.123;price:3337f;vol:75}
+
+ u,y
+tradeid|stock time         price vol
+-------|----- ------------ ----- ---
+ 1     |goog  15:16:50.000 1237  100
+ 2     |msft  15:16:51.000 109   100
+ 3     |goog  15:18:50.000 1240  200
+ 4     |goog  16:26:50.123 3337   75
+15     |goog  15:26:50.123 2337  200
+</code></pre>
+
+<p>/ This is an upsert because this is an operation that specifies
+/ the key and all fields.</p>
+<pre><code class="kc-err"> u
+tradeid|stock time         price vol
+-------|----- ------------ ----- ---
+ 1     |goog  15:16:50.000 1237  100
+ 2     |msft  15:16:51.000 109   100
+ 3     |goog  15:18:50.000 1240  200
+ 4     |msft  15:18:52.000 112   200
+15     |goog  15:26:50.123 2337  200
+</code></pre>
+
+
+<p>Importing from a csv file</p>
+<p>Create a small csv file mytrade.csv whose schema is:
+tradeid,stock,timeindicator,price,vol</p>
+<i> Arthur/Fintan: I/O is not working for me. </i>
+<pre><code class="txt">mytrade.csv:
+1,goog,50,1237,100
+2,msft,51,109,100
+3,goog,52,1240,200
+4,msft,53,112,200
+</code></pre>
+
+<pre><code class="kc"> (&quot;iCiii&quot;;&quot;,&quot;)0:&quot;mytrade.csv&quot;
+1    2    3    4   
+goog msft goog msft
+50   51   52   53  
+1237 109  1240 112 
+100  100  200  200 
+
+
+
+ mytrade1: +(`tradeid`stock`timeindicator`price`vol)!(&quot;iCiii&quot;;&quot;,&quot;)0:&quot;mytrade.csv&quot;
+
+ mytrade1
+tradeid stock timeindi price vol
+------- ----- -------- ----- ---
+      1 goog        50  1237 100
+      2 msft        51   109 100
+      3 goog        52  1240 200
+      4 msft        53   112 200
+
+
+ select tradeid, price, vol from mytrade1
+[[]tradeid:1 2 3 4;price:1237 109 1240 112;vol:100 100 200 200]
+
+
+
+
+ select tradeid, price, vol from mytrade1  where price &gt; 500
+[[]tradeid:1 3;price:1237 1240;vol:100 200]
+</code></pre>
+<p>
+Many operations are faster on key fields of tables. Recall that a key
+in a table is a field with the property that no two rows of the table
+have the same value in that field.
+To specify a table with keys, we can use:
+
+<pre><code class="kc"> 
+
+mykeytable: [[a:1 2 3]b:4 5 6]
+</code></pre>
+
+In the above, a is the key field.
+Now if we want to append to this table, we can do that as follows.
+
+<pre><code class="kc"> 
+
+x: 10 + !15
+y: |100+ !15
+
+mykeytable,:[[a:x]b:y] / append
+
+ mykeytable
+a |b  
+--|---
+ 1|  4
+ 2|  5
+ 3|  6
+10|114
+11|113
+12|112
+13|111
+14|110
+15|109
+16|108
+17|107
+18|106
+19|105
+20|104
+21|103
+22|102
+23|101
+24|100
+
+</code></pre>
+
+An "upsert" is an append if the key being introduced is not in the table
+and is an update if it is.
+
+<pre><code class="kc">
+mykeytable,: [[a:3 6 15]b:3000 3001 3002]
+
+ mykeytable
+a |b   
+--|----
+ 1|   4
+ 2|   5
+ 3|3000
+10| 114
+11| 113
+12| 112
+13| 111
+14| 110
+15|3002
+16| 108
+17| 107
+18| 106
+19| 105
+20| 104
+21| 103
+22| 102
+23| 101
+24| 100
+ 6|3001
+</code></pre>
+
+Notice in the above that 6 is a new key value but 3 and 15 were already present,
+so their b fields were updated.
+<h2 id="control-flow">Control Flow<a class="headerlink" href="#control-flow" title="Permanent link">¶</a></h2>
+<p>Before we get to control flow in the classical
+sense, it's important to remember
+how  to read a k expression. As mentioned earlier, there is no
+precedence as there is in some languages where for example
+* binds more than + or -.
+Instead the precedence is right to left which, in case you're wondering, 
+conforms with mathematical usage (e.g., for sum of x * y we first
+multiply x and y and then take the sum)</p>
+<h3 id="order-of-operations">Order of operations<a class="headerlink" href="#order-of-operations" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 20*4-3
+20
+
+ (20*4) - 3 / to make * bind closer than -, you need parentheses
+77
+
+ 20*(4-3) / otherwise, precedence is right to left.
+20
+</code></pre>
+
+<p>Let's say we want the sum of the elements having values greater than 35</p>
+<pre><code class="kc"> x: 90 30 60 40 20 19
+ x &gt; 35 / put a boolean 1 where values are greater than 35 and a 0 otherwise
+101100b
+
+
+ &amp; x &gt; 35 / indexes in x where values are greater than 35
+0 2 3
+
+ x[&amp;x &gt; 35] / elements in x that are greater than 35
+90 60 40
+
+ +/ x[&amp;x &gt; 35]  / sum of elements of x whose values are greater than 35
+190
+</code></pre>
+
+<h3 id="ctf-conditional"><code>$[c;t;f]</code>    (Conditional)<a class="headerlink" href="#ctf-conditional" title="Permanent link">¶</a></h3>
+<p>if c is true then execute the t branch else the f branch)</p>
+<pre><code class="kc"> x: 3 4 5
+ y: 10 20 30
+
+ $[5 &gt; 3; +/x; +/y]
+12
+ $[5 &lt; 3; +/x; +/y]
+60
+</code></pre>
+
+<h3 id="xify-replace-the-index-positions-by-what-comes-afterwards">?[x;I;[f;]y] (replace the index positions by what comes afterwards)<a class="headerlink" href="#xify-replace-the-index-positions-by-what-comes-afterwards" title="Permanent link">¶</a></h3>
+
+<i> Arthur/Fintan ? for replacement is not working for me. Still to be implemented. </i>
+<pre><code class="kc"> x: 3 4 5 6 7 8 9 10
+ y: 100 200 300 400
+
+ ?[x;3;y] / replace what's in position 3 by y
+3 4 5 100 200 300 400 6 7 8 9 10
+
+ ?[x;3 4; y] / starting in position 3 and counting 4, replace by y
+3 4 5 100 200 300 400 10
+</code></pre>
+
+
+<h2 id="inputoutput-and-interprocess-communication">Input/Output and Interprocess Communication<a class="headerlink" href="#inputoutput-and-interprocess-communication" title="Permanent link">¶</a></h2>
+<p>Create a file having these three lines and call it tmp:</p>
+<pre><code class="txt">We the people
+of the
+United States
+</code></pre>
+
+<!--
+
+<pre><code class="kc"> &quot;tmp&quot;0:(&quot;We the people&quot;;&quot;of the&quot;;&quot;United States&quot;);
+</code></pre>
+
+-->
+
+<p>Read in the file</p>
+<i> Fintan: Perhaps you can help me with the I/O part. This is not
+working for me. Dennis is stopping here  on July 24.</i>
+<pre><code class="kc"> x: 0: &quot;tmp&quot;
+ x
+We the people
+of the
+United States
+ x[1] / x is just an array so x[1] is the second element, viz.
+&quot;of the&quot;
+
+ y: (x[0]; x[1]; x[2]; x[1])
+ y
+We the people
+of the
+United States
+of the
+
+ &quot;tmp2&quot; 0: y
+</code></pre>
+
+<p>Now look at tmp2 and see that you have:</p>
+<pre><code class="txt">We the people
+of the
+United States
+of the
+</code></pre>
+
+<h3 id="1-write-binary-image"><code>1:</code> (write binary image)<a class="headerlink" href="#1-write-binary-image" title="Permanent link">¶</a></h3>
+
+<i> Fintan/Arthur: I know you're working on IPC</i>
+<pre><code class="kc"> x: 1 2 3 4
+ &quot;tmp3&quot; 1: x
+
+ y: 1: &quot;tmp3&quot;
+ y
+1 2 3 4
+</code></pre>
+
+<h3 id="text-inputoutput-is-0">Text input/output is <code>0:</code><a class="headerlink" href="#text-inputoutput-is-0" title="Permanent link">¶</a></h3>
+<!-- Alex, how is this difference from 0:?
+0: writes text, 2: writes k data if you 2: text data,
+you still get a binary file because it includes k metadata.
+
+Compare:
+
+ "foo" 0: ,"abc"
+ 1:"foo"
+"abc\n"
+
+and
+
+ "foo" 2: ,"abc"
+ 1:"foo"
+0x00000000010000000000000103000000616263
+
+ -->
+
+<i> Fintan: If you can show me different input/output, that would be good. 
+These examples below do not seem to work.</i>
+
+<pre><code class="kc"> &quot;foo&quot;2:(&quot;This is line 1\n This is line 2&quot;)
+
+ 2:&quot;foo&quot;
+&quot;This is line 1\n This is line 2&quot;
+</code></pre>
+
+<h3 id="interactive-prompt-is-1">Interactive prompt is <code>1:</code><a class="headerlink" href="#interactive-prompt-is-1" title="Permanent link">¶</a></h3>
+<pre><code class="k"> name:1:&quot;&quot;1:&quot;What is your name? &quot;
+What is your name? Carol
+ name
+&quot;Carol&quot;
+</code></pre>
+
+<h2 id="scripts-and-meta-functions">Scripts and Meta-functions<a class="headerlink" href="#scripts-and-meta-functions" title="Permanent link">¶</a></h2>
+<h3 id="l-ak-load"><code>\l a.k</code>  load<a class="headerlink" href="#l-ak-load" title="Permanent link">¶</a></h3>
+<p>create a file foo.k with the two lines</p>
+<pre><code class="kc"> x: 1 2 3 4
+ g: {[x] x*x}
+</code></pre>
+
+<!--
+
+<pre><code class="kc"> &quot;foo.k&quot; 0: (&quot;x: 1 2 3 4&quot;;&quot;f: {[x] x*x}&quot;);
+</code></pre>
+
+-->
+
+<p>Then start a k session and then load foo.k in that session using the \l command:</p>
+<pre><code class="kc"> \l foo.k
+ x
+1 2 3 4
+ g
+{[x] x*x}
+ g'x
+1 4 9 16
+</code></pre>
+
+<h3 id="v-variables-f-functions"><code>\v</code> variables  <code>\f</code> functions<a class="headerlink" href="#v-variables-f-functions" title="Permanent link">¶</a></h3>
+<pre><code class="k"> \l foo.k
+
+ \v / creates a dictionary where the key f is for functions and v for variables
+f|g
+v|x
+
+</code></pre>
+
+<h3 id="w-workspace"><code>\w</code> workspace<a class="headerlink" href="#w-workspace" title="Permanent link">¶</a></h3>
+<p>how much memory are you using</p>
+<pre><code class="kc"> \w
+332
+</code></pre>
+
+<!--
+4) \d directory (go into subdirectory). What's defined in directory is not
+defined in the subdirectory.
+
+<pre><code class="kc"> \l foo.k
+
+ \v
+^`a`b`e`leftmat`myarray`mydict`mydict2`mydict3`mymulti`mypart`r`rightmat`x`x1`x2`y`z
+</code></pre>
+
+-->
+
+<!--
+
+<pre><code class="kc-nyi"> \d mysub
+ \v
+ 0#,`
+</code></pre>
+
+
+5) \a doesn't work
+-->
+<h2 id="shortcuts">Shortcuts<a class="headerlink" href="#shortcuts" title="Permanent link">¶</a></h2>
+<p>1) We would be remiss to fail to mention some shortcuts that k afficionados
+love to use, even though some of us feel that they reduce clarity.
+For example, unary functions implicitly perform "each" when applied
+to arrays. For example,</p>
+<pre><code class="kc"> f:{[a] (a*a)+3 }
+
+ f'1 2 3 4
+4 7 12 19
+
+ f 1 2 3 4
+4 7 12 19
+
+ x:(1 2 3 4;5 6 7 8)
+ f'x
+ 4  7 12 19
+28 39 52 67
+
+ f x
+ 4  7 12 19
+28 39 52 67
+
+</code></pre>
+
+<p>Default function parameters are x y z, e.g. {z+x*y}[3;2;1] is 7</p>
+<pre><code class="kc"> f:{z + x*y}
+ f[10; 20; 30]
+230
+</code></pre>
+
+<h3 id="eval">Eval<a class="headerlink" href="#eval" title="Permanent link">¶</a></h3>
+<p>It is possible to make strings be evaluated as k expressions using the dot operator:</p>
+<pre><code class="kc"> . &quot;2+3&quot;
+5
+</code></pre>
+
+<!--
+but also to evaluate parse trees
+
+<pre><code class="kc-nyi"> !(::;`x;7 8)  / x:7 8
+ x
+7 8
+
+ !(+:;`x;20 30) / x: 27 28
+ x
+27 38
+</code></pre>
+
+-->
+
+<h2 id="system-calls-in-progress">System Calls (in progress)<a class="headerlink" href="#system-calls-in-progress" title="Permanent link">¶</a></h2>
+
+<i> System calls: To get the Unix system calls, just precede with 
+backslash.
+</i>
+
+<p>e.g. \ls \date</p>
+<h2 id="debugging_1">Debugging<a class="headerlink" href="#debugging_1" title="Permanent link">¶</a></h2>
+
+<p>On error(inspect variables and assign to them)</p>
+<pre><code class="kd"> f:{[x;y] x + y}
+ f[5;6]
+11
+ f[5;`abc]
+{[x;y] x + y}
+         ^
+type error
+&gt; x
+5
+&gt; y
+`abc
+&gt; y:7
+&gt; x+y
+12
+</code></pre>
+
+<p><code>\</code> up a level in the call stack (e.g. if in function f, go to caller of f).
+<code>\</code> 
+
+<p> Another Example: </p>
+<pre><code class="k"> fib:{[n] fib[n-1] + fib[n-2]}
+
+ fib[5]
+{[n] fib[n-1] + fib[n-2]}
+^
+error: stack
+&gt; 
+
+</code></pre>
+
+<p>To debug this, we can do several things.
+First, just query the variables, e.g.</p>
+<pre><code class="kd">&gt; n
+-193
+</code></pre>
+<p>We might realize that n should never be negative when computing fib.
+</p>
+
+<h2 id="k-reference">k reference<a class="headerlink" href="#k-reference" title="Permanent link">¶</a></h2>
+<p>Until now, we have touched on only a few of the verbs and types.
+Here is a more systematic list.
+From what you understand already, these won't be hard to learn.</p>
+<pre><code class="txt">+  plus        flip     
+-  minus       negate   
+*  times       first    
+%  divide      inverse  
+&amp;  min|and     where    
+|  max|or      reverse
+&lt;  less        up       
+&gt;  more        down     
+=  equal       group    
+~  match       not      
+!  dict|mod    key|enum 
+,  concat      enlist   
+^  except      null
+$  pad|cast    string   
+#  take|select count    
+_  drop|delete floor    
+?  find|rand   uniq|rand
+@  index       type     
+.  apply       value    
+</code></pre>
+
+<p>First, let's look at how to read this table.
+In each row, the binary meaning precedes the unary meaning.</p>
+<p>Let's go through each in turn.</p>
+<p>/ this is a comment
+\\ if alone on a line exits the k session or a debugging environment</p>
+<h3 id="gets"><code>:</code> gets<a class="headerlink" href="#gets" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: 1 2 3 4 / gets indicates assignment
+</code></pre>
+
+<h3 id="plus-flip"><code>+</code> plus       flip<a class="headerlink" href="#plus-flip" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 2 + 3
+5
+</code></pre>
+
+<p>/ Unary + (transpose)</p>
+<pre><code class="kc"> +(1 2 3 4; 5 6 7 8)
+1 5
+2 6
+3 7
+4 8
+</code></pre>
+
+<h3 id="-minus-negate"><code>-</code> minus      negate<a class="headerlink" href="#-minus-negate" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 2 - 3
+-1
+</code></pre>
+
+<p>/ Unary - (negation)</p>
+<pre><code class="kc"> - 3 4 5
+-3 -4 -5
+</code></pre>
+
+<h3 id="times-first"><code>*</code> times      first<a class="headerlink" href="#times-first" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 4*5
+20
+</code></pre>
+
+<p>/ Unary * (first in list)</p>
+<pre><code class="kc"> * 15 24 19 10
+15
+</code></pre>
+
+<h3 id="divide-inverse"><code>%</code> divide     inverse<a class="headerlink" href="#divide-inverse" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 % 3
+1.666667
+</code></pre>
+
+<!--
+<p>/ Unary % (inverse)</p>
+<i> Not yet implemented. I don't think it's a big deal if it's not used.  </i>
+<pre><code class="kc"> % 81
+0.01234568
+</code></pre>
+-->
+
+<h3 id="moddiv-enum"><code>!</code> mod|div    enum<a class="headerlink" href="#moddiv-enum" title="Permanent link">¶</a></h3>
+<p>/ The following is 14 mod 3 (it turns out to be convenient to put the modulus first)</p>
+<pre><code class="kc"> 3\ 14
+2
+</code></pre>
+
+<p>/ Unary ! enumerate either by integer (in this case numbers 0, 1, 2, ... 19) </p>
+<pre><code class="kc"> !20
+!20
+</code></pre>
+
+<h3 id="amp-minand-and-if-1-is-interpreted-as-true-and-0-as-false-where"><code>&amp;</code> min|and (and, if 1 is interpreted as true and 0 as false)   where<a class="headerlink" href="#amp-minand-and-if-1-is-interpreted-as-true-and-0-as-false-where" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 &amp; 3
+3
+
+ 1 &amp; 1
+1
+
+ 1 &amp; 0
+0
+</code></pre>
+
+<p>/ Unary &amp; (indexes where a there is a non-zero)</p>
+<pre><code class="kc"> x: 4 8 9 2 9 8 4
+
+ x = 9 / 1 will indicate a match
+0010100b
+
+
+ &amp; x = 9 / locations in the list above that are 1
+2 4
+
+ x &gt; 4
+0110110b
+
+ &amp; x &gt; 4
+1 2 4 5
+</code></pre>
+
+<h3 id="maxor-reverse"><code>|</code> max|or     reverse<a class="headerlink" href="#maxor-reverse" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 | 3
+5
+</code></pre>
+
+<p>/ Unary | reverses lists</p>
+<pre><code class="kc"> | 2 3 4 5 6
+6 5 4 3 2
+</code></pre>
+
+<h3 id="lt-less-asc"><code>&lt;</code> less       asc<a class="headerlink" href="#lt-less-asc" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 &lt; 3 / returns 0 because false
+0b
+ 3 &lt; 5 / returns 1 because true
+1b
+</code></pre>
+
+<p>/ Unary &lt; says which order of indices gives data in ascending order</p>
+<pre><code class="kc"> x: 6 2 4 1 10 4
+ xind: &lt; x / index locations from smallest value to highest
+ xind      / Notice that x[3] is 1, the lowest value in the list
+3 1 2 5 0 4
+
+ x[xind] / sort the values in ascending order
+1 2 4 4 6 10
+</code></pre>
+
+<h3 id="gt-more-dsc"><code>&gt;</code> more       dsc<a class="headerlink" href="#gt-more-dsc" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 &gt;gt; 3
+1b
+ 3 &gt; 5
+0b
+</code></pre>
+
+<p>/ Unary &gt; says which order of indices gives data in descending order</p>
+<pre><code class="kc"> x: 6 2 4 1 10 4
+xind: &gt; x / index locations from highest value to smallest
+ xind
+4 0 2 5 1 3
+ x[xind] / descending sorted order
+10 6 4 4 2 1
+</code></pre>
+
+<h3 id="equal-group"><code>=</code> equal      group<a class="headerlink" href="#equal-group" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 = 5
+1b
+
+ 1 2 13 10 = 1 2 13 10 / element by element
+1111b
+
+
+ 1 2 14 10 = 1 2 13 10 / 0 at position 2 indicates inequality
+1101b
+</code></pre>
+
+<p>/ Unary = gives a dictionary that each value v to the indexes where
+v is present</p>
+<pre><code class="kc"> = 30 20 50 60 30 50 20 20
+20|1 6 7
+30|0 4  
+50|2 5  
+60|3    
+</code></pre>
+
+<p>/ In the above example value 20 is at positions 1 6 and 7</p>
+
+<h3 id="match-not"><code>~</code> match      not<a class="headerlink" href="#match-not" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 1 2 13 10 ~ 1 2 13 10 / should match
+1b
+
+ 1 2 10 13 ~ 1 2 13 10 / does not match (order matters)
+0b
+</code></pre>
+
+<p>/ Unary ~ (like the Boolean not operator except that any non-zero becomes zero)</p>
+<pre><code class="kc"> ~ 1
+0b
+ ~ 0
+1b
+ ~ 5
+0b
+ ~ -5
+0b
+</code></pre>
+
+<h3 id="concat-enlist"><code>,</code> concat     enlist<a class="headerlink" href="#concat-enlist" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: 10 11 12 13
+ y: 4 3
+
+ x,y / concatenate one way
+10 11 12 13 4 3
+
+ y,x / concatenate the other
+4 3 10 11 12 13
+
+ z: y,x
+ z[4] / can index these as if these were an array
+12
+
+ z[2+!3] / can fetch many indexes
+10 11 12
+</code></pre>
+
+<p>/ Unary , converts a scalar (atom) into a list or a list into a deeper list</p>
+<pre><code class="kc"> x: 5
+ x / x is an atom
+5
+ *x / first on an atom is just the atom itself
+5
+
+ x: ,5 / x is now a list
+
+ x / Note the comma in front indicating that x is  list
+,5
+
+ y: x,15
+ y / the comma goes away since two or more elements already form a list
+5 15
+
+ *y / The * operator takes the first element of a list
+5
+
+ *|y
+15
+</code></pre>
+
+<h3 id="except-null"><code>^</code> cut <a class="headerlink" href="#except-null" title="Permanent link">¶</a></h3>
+Takes a list and splits it up (in the example below, gets the values at indexes
+0 1; 2 3 4 5; 6 7 8 9 10; the rest)
+<pre><code class="kc"> x: 0 2 6 11
+y: 5 + !30
+
+ x ^ y 
+5 6                                                     
+7 8 9 10                                                
+11 12 13 14 15                                          
+16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34
+
+</code></pre>
+
+
+<h3 id="takeshape-count"><code>#</code> take|shape count<a class="headerlink" href="#takeshape-count" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: 10 20 30 40 50 60
+/ scalar take vector to take portions of a vector with wrapping
+ 3 # x
+10 20 30
+
+ 10 # x / Notice x is of length 6; result wraps
+10 20 30 40 50 60 10 20 30 40
+
+/ vector take scalar to create a matrix
+
+3 7 # 100
+
+100 100 100 100 100 100 100
+100 100 100 100 100 100 100
+100 100 100 100 100 100 100
+
+/ vector extract from right vector the elements from the left vector in order
+ "abcdef" # "I never thought I'd see you again"
+"eedeeaa"
+
+</code></pre>
+
+<p>/ Take vector. Unary # counts the lengths of lists</p>
+<pre><code class="kc"> x
+10 20 30 40 50 60
+
+ # x / number of elements in x
+6
+
+ y: 9 8 5
+ z: (x;y)
+ z
+10 20 30 40 50 60
+9 8 5
+ #'z / counts each list
+6 3
+</code></pre>
+
+<h3 id="_-dropcut-floor"><code>_</code> drop|cut   floor<a class="headerlink" href="#_-dropcut-floor" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: 10 20 30 40 50 60
+ 3 _ x / cut away 3 elements from the beginning
+40 50 60
+
+ 10 _ x / Notice x is of length 6; so this eliminates more than necessary
+!0
+</code></pre>
+
+<pre><code class="kc"> x: 10 20 30 40 50 60 60 60 30 24
+ 30 35 60 _ x / delete elements on the left from the right
+10 20 40 50 24
+</code></pre>
+
+
+<p>/ !0 means an empty list</p>
+<p>/ Now unary _ is the floor operator</p>
+<pre><code class="kc"> 15 % 4
+3.75
+ _ 15 % 4
+3
+</code></pre>
+
+<h3 id="cast-string"><code>$</code> cast|+/*   string<a class="headerlink" href="#cast-string" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> ` $ &quot;abc&quot; / cast string to symbol (name)
+`abc
+
+ . &quot;18&quot; / cast string to int
+18
+ . &quot;18.2&quot; / cast string to float
+18.2
+</code></pre>
+
+<p>/ Unary form</p>
+<pre><code class="kc"> $ `abc / cast symbol to string
+&quot;abc&quot;
+</code></pre>
+
+<h3 id="rand-randfind-unique"><code>?</code> rand|find  unique<a class="headerlink" href="#rand-randfind-unique" title="Permanent link">¶</a></h3>
+<p>/ Random as discussed in section 1</p>
+<pre><code class="kc"> 10 ? 12 / with replacement (can be duplicates) from 0 to 11, but your results may differ because of the randomness
+10 1 9 2 4 4 7 10 10 10
+
+
+ 15 ? 12 / there can be more elements (15) than the domain (0 to 11)
+9 6 3 2 10 1 0 6 10 5 8 1 10 1 3
+
+ -10 ? 12 / random and uniform without replacemnt (no duplicsates)
+9 1 2 4 3 0 7 11 10 5
+</code></pre>
+
+
+<p>/ With list as left argument we can find the index of the first match</p>
+<pre><code class="kc"> 40 20 30 10 20 30 ? 30
+2
+</code></pre>
+
+<p>/ Unary <code>rand</code> for atoms (scalars)</p>
+<pre><code class="kc"> rand 7 / random between 0 and 1 (uniform)
+.6717299 0.7831465 0.5664253 0.7210294 0.928477 0.6923788 0.7408487
+</code></pre>
+
+<p>/ Unary ? for arrays removes duplicates but and sorts them</p>
+<pre><code class="kc"> ? 40 20 30 10 20 30
+10 20 30 40
+</code></pre>
+
+<h3 id="at-type"><code>@</code> at         type<a class="headerlink" href="#at-type" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: 40 20 30 10 20 30
+ @[x;2 4 5]
+30 20 30
+
+ x / unchanged
+40 20 30 10 20 30
+</code></pre>
+
+<pre><code class="kc-nyi"> @[x; 2 4 5;: ;  -17 -12 -8]
+40 20 -17 10 -12 -8
+</code></pre>
+
+<pre><code class="kc"> x / still unchanged
+40 20 30 10 20 30
+
+ f: {[x] x * x}
+NOT YET IMPLEMENTED
+ @[x; 2 4 5; f] / squares locations 2 4 and 5
+40 20 900 10 400 900
+
+ x / still unmodified
+40 20 30 10 20 30
+
+</code></pre>
+
+
+<p>/ Unary @ finds the type of an object</p>
+<pre><code class="kc"> @ 18
+`i
+
+ @ &quot;18&quot;
+`C
+
+ @ `abc
+`s
+</code></pre>
+
+<h3 id="dot-value"><code>.</code> dot        value<a class="headerlink" href="#dot-value" title="Permanent link">¶</a></h3>
+<!--
+/ Amend  still to come ??? Alex?
+nyi
+-->
+
+<p>/ Unary . Can evaluate a string</p>
+<pre><code class="kc"> . &quot;18 + 5&quot;
+23
+ . &quot;f: {[x] x * x * x}&quot;
+
+ f[5]
+125
+</code></pre>
+
+<h3 id="in-membership-test"><code>in</code> (membership test)<a class="headerlink" href="#in-membership-test" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> 5 in 10 20 30 5 6 9 10
+1b
+
+ 5 in 10 20 30 5 6 5 10 / even if there are two instances, still return 1
+1b
+
+ 5 in 10 20 30 50 6 15 10
+0b
+</code></pre>
+
+<h3 id="bin-binary-search-assumes-ascending-sorted-order"><code>bin</code> (binary search assumes ascending sorted order))<a class="headerlink" href="#bin-binary-search-assumes-ascending-sorted-order" title="Permanent link">¶</a></h3>
+
+<i> Not yet implemented. Arthur probably knows. </i>
+<pre><code class="kc"> x: 5 * (3 + !10)
+ x
+15 20 25 30 35 40 45 50 55 60
+
+ x bin 33 / index location that is less than or equal to 33
+3
+
+ x bin 35 / index location that is less than or equal to 35 (here, equal)
+4
+</code></pre>
+
+<h3 id="within"><code>within</code><a class="headerlink" href="#within" title="Permanent link">¶</a></h3>
+<p>(upper  bound for singleton right hand side lists
+and closed lower and open upper bound for binary right hand side lists)</p>
+<pre><code class="kc"> x: 40 10 20 23 15 16 18
+  x within 12 20
+0000111b
+
+
+ x within 16 23  / between 16 (inclusive) and 23 (exclusive)
+0010011b
+</code></pre>
+
+<p>/ No unary version</p>
+
+<i> Not yet implemented. Arthur doesn't plan on it?</i>
+<h3 id="find-substring-looking-for-an-exact-match"><code>find</code> / substring looking for an exact match<a class="headerlink" href="#find-substring-looking-for-an-exact-match" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: &quot;abcdef&quot;
+ x find &quot;cde&quot; / look for beginning and length of match
+,2 3
+
+ x find &quot;bd&quot; / If there is no match, then is this the return value I want???
+0#,Ø Ø
+
+ y: x, x
+ y
+&quot;abcdefabcdef&quot;
+
+ y find &quot;cde&quot; / get all matches as a list
+2 3
+8 3
+</code></pre>
+
+<h3 id="like-string-match-with-wildcards"><code>like</code>  (string match with wildcards)<a class="headerlink" href="#like-string-match-with-wildcards" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> x: &quot;abcdef&quot;
+ x like &quot;ab&quot;
+0
+
+ x like &quot;ab*&quot; / allows wildcards
+1
+
+ x like &quot;*def&quot;
+1
+
+ x like &quot;*bcd*&quot; / arbitrary length wildcards with *
+1
+
+ x like &quot;?bcd*&quot; / ? is a single character substitution
+1
+</code></pre>
+
+<p>21) abs  (absolute value)</p>
+<pre><code class="kc"> abs -3.2
+3.2
+ abs -3.2 4 5.3
+3.2 4 5.3
+</code></pre>
+
+<h3 id="log-natural-log-also-known-as-ln-or-log-base-e"><code>log</code>  (natural log, also known as ln or log base e)<a class="headerlink" href="#log-natural-log-also-known-as-ln-or-log-base-e" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> log 8
+2.079442
+</code></pre>
+
+<h3 id="exp-exponential-on-e"><code>exp</code> (exponential on e)<a class="headerlink" href="#exp-exponential-on-e" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> exp 1
+2.718282
+
+ exp 3
+20.08554
+
+ log 20.08554
+3f
+</code></pre>
+
+<h3 id="sin-takes-its-argument-in-radians"><code>sin</code> (takes its argument in radians)<a class="headerlink" href="#sin-takes-its-argument-in-radians" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> mypi: 3.14 / a crude approximation of pi
+ sin[mypi] / should be approximately 0
+0.001592653
+
+ sin[mypi % 2] / sin pi/2 is 1, so this is close
+0.9999997
+</code></pre>
+
+<h3 id="cos-also-takes-its-argument-in-radians"><code>cos</code> also takes its argument in radians<a class="headerlink" href="#cos-also-takes-its-argument-in-radians" title="Permanent link">¶</a></h3>
+<pre><code class="kc"> cos[mypi] / close to -1
+-0.9999987
+
+ cos[mypi %2]
+0.0007963267
+</code></pre>
+
+<h2 id="a-gallery-of-exercisesexamples">A gallery of exercises/examples<a class="headerlink" href="#a-gallery-of-exercisesexamples" title="Permanent link">¶</a></h2>
+<p>These examples are going to start from a database of trades.</p>
+<pre><code class="kc"> n: 100
+ secid: n ? (`goog;`facebook;`ibm;`msft)
+ price: 100 + n ? 200
+ vol: 10 + n ? 1000
+ time: !n
+</code></pre>
+
+<p>Find all trades such that the price is over 175.</p>
+<pre><code class="kc"> ii: &amp; price &gt; 175
+ z: secid[ii] ,' price[ii] ,' vol[ii] ,' time[ii] / Your results may differ because of randomness
+ z[5]
+facebook
+199     
+417     
+9   
+</code></pre>
+
+<p>Find the high and low of each security. Your results may differ because of randomness. </p>
+<pre><code class="kc"> mydict: =secid
+ names: ? secid
+ maxmin: {[name] name , (|/price[mydict[name]]), (&amp;/price[mydict[name]])}
+ maxmin'names
+facebook 295 104
+goog     295 104
+ibm      265 104
+msft     294 105
+</code></pre>
+
+</code></pre>
+
+<p>Determining the finishing time of each task if you do them
+in earliest deadline first order.</p>
+<pre><code class="kc"> n: 10
+ taskid: !n
+ tasktime: 2 + n ? 20
+ deadlines: 40 + n ? 50
+
+ tasktime / Your results may differ because of randomness
+17 13 18 7 15 5 3 19 12 9
+
+
+ deadlines
+49 55 78 61 75 66 78 66 51 44
+</code></pre>
+
+<p>/ Put them all together</p>
+<pre><code class="kc"> taskid,'tasktime,'deadlines
+0 17 49
+1 13 55
+2 18 78
+3  7 61
+4 15 75
+5  5 66
+6  3 78
+7 19 66
+8 12 51
+9  9 44
+</code></pre>
+
+<p>/ Now determine the order of deadline indexes
+/ for the deadlines to be in order.</p>
+<pre><code class="kc"> inddead: &lt; deadlines
+ deadlines[inddead]
+44 49 51 55 61 66 66 75 78 78
+</code></pre>
+
+<p>/ Put the tasks in the same order</p>
+<pre><code class="kc"> taskid[inddead]
+9 0 8 1 3 5 7 4 2 6
+</code></pre>
+
+<p>/ Put the task times  in the same order</p>
+<pre><code class="kc"> tasktime[inddead]
+9 17 12 13 7 5 19 15 18 3
+</code></pre>
+
+<p>/ Put all of them in the same order</p>
+<pre><code class="kc"> taskid[inddead],'tasktime[inddead],'deadlines[inddead]
+9  9 44
+0 17 49
+8 12 51
+1 13 55
+3  7 61
+5  5 66
+7 19 66
+4 15 75
+2 18 78
+6  3 78
+</code></pre>
+
+<p>/ Find end point if tasks are executed in this order</p>
+<pre><code class="kc"> +\tasktime[inddead]
+9 26 38 51 58 63 82 97 115 118
+</code></pre>
+
+<p>/ Determine which deadlines are met (1) and which aren't (0)</p>
+<pre><code class="kc"> deadlines[inddead] &gt; +\tasktime[inddead]
+1111110000b
+</code></pre>
+
+<p>/ Determine which taskids have their deadlines met</p>
+<pre><code class="kc"> taskid[inddead][&amp; deadlines[inddead] &gt; +\tasktime[inddead]]
+9 0 8 1 3 5
+</code></pre>
+
+
+            
+              <h2>Navigation</h2>
+
+
+<ul>
+  
+      
+        <li>
+          <a href="">k tutorial</a>
+        </li>
+      
+    
+  </ul>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebarwrapper">
+        
+          
+            
+  <p class="logo">
+    <a href=".">
+      <img class="logo" src="./Shakti-Logo-190208.svg" title="Shakti k tutorial">
+    </a>
+  </p>
+  
+
+
+
+          
+            
+
+
+
+<h3>Table Of Contents</h3>
+
+<nav>
+  
+  
+    <ul>
+    
+      <li><a href="#first-encounter">First encounter</a></li>
+      <ul>
+    
+      <li><a href="#installing-k">Installing k</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#using-k-as-a-calculator">Using k as a calculator</a></li>
+      <ul>
+    
+      <li><a href="#arithmetics">Arithmetics</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#elementary-functions">Elementary functions</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#special-values">Special values</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#unary-operators">Unary operators</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#whetting-your-appetite">Whetting your appetite</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#reference-card">Reference card</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#lists">Lists</a></li>
+      <ul>
+    
+      <li><a href="#generating-lists">Generating lists</a></li>
+      <ul>
+    
+      <li><a href="#zeros">Zeros</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#index">Index</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#random-lists">Random lists</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#saving-your-work">Assignment</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#cut-and-reshape">Cut and reshape</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#enlist-and-join">Lists, enlist, and join</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#lists-from-atoms-and-back">Lists from atoms and back</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#generating-2d-data">Generating 2d data</a></li>
+      <ul>
+    
+      <li><a href="#odometer">Odometer</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#combinatorics">Combinatorics</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#list-operations">List operations</a></li>
+      <ul>
+    
+      <li><a href="#atomic-operations">Atomic operations</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#reduction-operations">Reduction operations</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#full-list-operations">Full list operations</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#selection-operations">Selection operations</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#verbs-adverbs-and-user-defined-functions">Verbs, Adverbs, and User-defined Functions</a></li>
+      <ul>
+    
+      <li><a href="#verbs">Verbs</a></li>
+      <ul>
+    
+      <li><a href="#unary-flip-or-transpose">unary + (flip or transpose)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#binary-plus">binary + (plus)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#over-and-scan">over and scan</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#lambdas">lambdas</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#extended-example-matrix-multiplication">Extended Example: matrix multiplication</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#adverbs-replace-loops">Adverbs Replace Loops</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#beyond-numbers">Beyond numbers</a></li>
+      <ul>
+    
+      <li><a href="#names-characters-and-strings">Names, characters and strings</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#dates-times-and-durations">Dates, times and durations</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#dictionaries-and-tables">Dictionaries and tables</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#control-flow">Control Flow</a></li>
+      <ul>
+    
+      <li><a href="#order-of-operations">Order of operations</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#ctf-conditional">$[c;t;f]    (Conditional)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#xify-replace-the-index-positions-by-what-comes-afterwards">?[x;I;[f;]y] (replace the index positions by what comes afterwards)</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#inputoutput-and-interprocess-communication">Input/Output and Interprocess Communication</a></li>
+      <ul>
+    
+      <li><a href="#1-write-binary-image">1: (write binary image)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#text-inputoutput-is-0">Text input/output is 0:</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#interactive-prompt-is-1">Interactive prompt is 1:</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#data-structures">Data Structures</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#debugging">Debugging</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#scripts-and-meta-functions">Scripts and Meta-functions</a></li>
+      <ul>
+    
+      <li><a href="#l-ak-load">\l a.k  load</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#v-variables-f-functions">\v variables  \f functions</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#w-workspace">\w workspace</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#tables">Tables</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#shortcuts">Shortcuts</a></li>
+      <ul>
+    
+      <li><a href="#eval">Eval</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+      <li><a href="#system-calls-in-progress">System Calls (in progress)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#a-gallery-of-exercisesexamples">A gallery of exercises/examples</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#debugging_1">Debugging</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#order-based-relational-algebra">Order-based Relational Algebra</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#k-reference">k reference</a></li>
+      <ul>
+    
+      <li><a href="#gets">: gets</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#plus-flip">+ plus       flip</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#-minus-negate">- minus      negate</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#times-first">* times      first</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#divide-inverse">% divide     inverse</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#moddiv-enum">! mod|div    enum</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#amp-minand-and-if-1-is-interpreted-as-true-and-0-as-false-where">&amp; min|and (and, if 1 is interpreted as true and 0 as false)   where</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#maxor-reverse">| max|or     reverse</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#lt-less-asc">&lt; less       asc</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#gt-more-dsc">&gt; more       dsc</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#equal-group">= equal      group</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#match-not">~ match      not</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#concat-enlist">, concat     enlist</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#except-null">^ except     null</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#takeshape-count"># take|shape count</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#_-dropcut-floor">_ drop|cut   floor</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#cast-string">$ cast|+/*   string</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#rand-randfind-unique">rand rand|find  unique</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#at-type">@ at         type</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#dot-value">. dot        value</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#log-natural-log-also-known-as-ln-or-log-base-e">log  (natural log, also known as ln or log base e)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#exp-exponential-on-e">exp (exponential on e)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#sin-takes-its-argument-in-radians">sin (takes its argument in radians)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#cos-also-takes-its-argument-in-radians">cos also takes its argument in radians</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#in-membership-test">in (membership test)</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#bin-binary-search-assumes-ascending-sorted-order">bin (binary search assumes ascending sorted order))</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#within">within</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#find-substring-looking-for-an-exact-match">find / substring looking for an exact match</a></li>
+      <ul>
+    
+  </ul>
+    
+      <li><a href="#like-string-match-with-wildcards">like  (string match with wildcards)</a></li>
+      <ul>
+    
+  </ul>
+    
+  </ul>
+    
+  </ul>
+  
+<i> Cool Things to mine [STOP HERE]  </i>
+
+<h3 id="generating-2d-data">Generating 2d data<a class="headerlink" href="#generating-2d-data" title="Permanent link">¶</a></h3>
+<p>Several primitives exist in k to generate lists of lists in a single
+operation:</p>
+<ul>
+<li><code>!v</code> - odometer</li>
+<li><code>prm N</code> - all permutations of numbers from 0 through N-1</li>
+<li><code>M cmb N</code> - all combinations of M numbers drawn from 0 through N-1</li>
+</ul>
+<h4 id="odometer">Odometer<a class="headerlink" href="#odometer" title="Permanent link">¶</a></h4>
+<p>Read this column by column from left to right. The lowest row is counting in
+base 3. The second row is base 2 and the top row is base 1. The second row
+changes its values when the lowest row reaches 10 base 3.</p>
+<pre><code class="kc"> !1 2 3
+^0 0 0 0 0 0
+^0 0 0 1 1 1
+0 1 2 0 1 2
+</code></pre>
+
+<h4 id="combinatorics">Combinatorics<a class="headerlink" href="#combinatorics" title="Permanent link">¶</a></h4>
+<pre><code class="kc">  prm 3
+?0 1 2
+?1 0 2
+?1 2 0
+?0 2 1
+?2 0 1
+?2 1 0
+</code></pre>
+
+<pre><code class="kc"> 2 cmb 3
+0 1
+0 2
+1 2
+</code></pre>
+
+<h2 id="list-operations">List operations<a class="headerlink" href="#list-operations" title="Permanent link">¶</a></h2>
+<h3 id="atomic-operations">Atomic operations<a class="headerlink" href="#atomic-operations" title="Permanent link">¶</a></h3>
+<p>The four arithmetic operator <code>+</code>, <code>-</code>, <code>*</code> and <code>%</code> can operate
+on both scalars and arrays of arbitrary shape.  We call these operator
+"atomic" because for any scalar function that operates on atoms, this operator
+works on each element of an array.</p>
+<p>For example, let's
+create a triangular shape array that we've seen before and give it
+a name <code>b</code>:</p>
+<pre><code class="kc"> b:0 2 6 _ &amp;12
+ b
+0 0
+0 0 0 0
+0 0 0 0 0 0
+</code></pre>
+
+<p>We can add a scalar to <code>b</code> and it will be added to each element</p>
+<pre><code class="kc"> b + 2
+2 2
+2 2 2 2
+2 2 2 2 2 2
+</code></pre>
+
+<p>or we can add a vector and its elements will be added to the rows
+of <code>b</code>:</p>
+<pre><code class="kc"> b + 1 2 3
+1 1
+2 2 2 2
+3 3 3 3 3 3
+</code></pre>
+
+<p>It may take some practice to understand how these rules generalize
+to deeply nested lists.  For example,</p>
+<pre><code class="kc"> (3 2 # !6) + 3 2 2 # &amp;12
+(0 0;1 1)
+(2 2;3 3)
+(4 4;5 5)
+</code></pre>
+
+<p>In addition to the four arithmetic operations, k applies the same rules
+to</p>
+<ul>
+<li><code>&amp;</code> - and/min</li>
+<li><code>|</code> - or/max</li>
+<li><code>&lt;</code>, <code>&gt;</code>, and <code>=</code> - comparison</li>
+</ul>
+<h3 id="reduction-operations">Reduction operations<a class="headerlink" href="#reduction-operations" title="Permanent link">¶</a></h3>
+<p>There are ways to reduce lists to single values.  Thus <code>first</code> and <code>count</code> applied
+to a list return the first element and the count of elements respectively</p>
+<p>(because of the use of randomness, your results may not be
+the same as those you see here)</p>
+<pre><code class="kc"> r: 10 rand 300 / generate randomly with replacement
+ r
+243 125 8 155 17 9 4 36 207 230
+</code></pre>
+
+<pre><code class="kc"> count r / count of elements
+10
+ first r / first element
+243
+ last r  / the last element
+230
+ max r   / the largest element (maximum)
+243
+ min r   / the smallest element (minimum)
+4
+ avg r   / average (arithmetic mean)
+103.4
+</code></pre>
+
+<h3 id="full-list-operations">Full list operations<a class="headerlink" href="#full-list-operations" title="Permanent link">¶</a></h3>
+<p>In k, we rarely need to process lists one element at a time because
+we have powerful operations that can transorm the entire list in one
+go.  Thus you can sort a list in either ascending or descending order</p>
+<pre><code class="kc"> asc r
+^4 8 9 17 36 125 155 207 230 243
+ dsc r
+243 230 207 155 125 36 17 9 8 4
+</code></pre>
+
+<p>or you can reverse the list using <code>|</code> and compare two lists using <code>~</code>:</p>
+<pre><code class="kc"> (dsc r) ~ |asc r
+1
+</code></pre>
+
+<p>note that when we compare two lists using <code>~</code>, we get a single 1 when they
+match and a single 0 when they don't.</p>
+<h3 id="selection-operations">Selection operations<a class="headerlink" href="#selection-operations" title="Permanent link">¶</a></h3>
+<p>There are ways to index arrays.</p>
+<pre><code class="kc"> z: 22 + !10
+ z
+22+!10
+
+ z[0]
+22
+
+ z[3]
+25
+
+ z[3 5]
+25 27
+
+ z[2+!6]
+24 25 26 27 28 29
+
+ z[(#z)-1]
+31
+
+ z[_ (#z) % 2]
+27
+</code></pre>
+
+<p>Now consider multi-dimensional arrays.</p>
+<pre><code class="kc"> mymulti: (1 2 3; 4 5 6; 7 8 9; 10 11 12)
+ mymulti
+1 2 3
+4 5 6
+7 8 9
+10 11 12
+</code></pre>
+
+<p>/ we interpret mymulti as a four row three column matrix</p>
+<pre><code class="kc"> mymulti[0;0]
+1
+
+ mymulti[2;0]
+7
+
+ mymulti[1;2]
+6
+</code></pre>
+
+<p>/ Now we can get full rows</p>
+<pre><code class="kc"> mymulti[1]
+4 5 6
+</code></pre>
+
+<p>/ and full columns</p>
+<pre><code class="kc"> mymulti[;1]
+2 5 8 11
+</code></pre>
+
+
+<p>K's simple syntax for entering lists has one drawback.  It is not obvious how
+to enter lists with zero or one element.  In fact, k offers no literal syntax for
+that and such lists have to be generated.  You already know one method: simply
+reshape an atom to a list using <code>0#</code> or <code>1#</code>.  When you create a list of one element,
+you will see that it is displayed as follows:</p>
+<pre><code class="kc"> 1#42
+,42
+</code></pre>
+
+<p>That leading <code>,</code> in front of the number is the enlist function that turns the
+number <code>42</code> into a 1-element list.  When applied to a list, <code>,</code> turns it into
+a 1-element list containing a list.  Note the difference between</p>
+<pre><code class="kc"> 2#1 2 3    / take first 2 elements
+1 2
+</code></pre>
+
+<p>and</p>
+<pre><code class="kc"> 2#,1 2 3   / repeat twice
+1 2 3
+1 2 3
+</code></pre>
+
+<p>In the first case, <code>2#</code> reshape gets a 3-element list and cuts it to length 2, but
+in the second case it gets a 1-element list, so it recycles the first element (which
+itself is a list <code>1 2 3</code>) and makes a 2 x 3 matrix.</p>
+<p>When <code>,</code> is placed between two lists or between a list and an atom it joins the elements
+together</p>
+<pre><code class="kc"> (1,2 3 4;1 2,3 4;1 2 3,4)
+1 2 3 4
+1 2 3 4
+1 2 3 4
+</code></pre>
+
+<p>Joining lists of lists or matrices joins the rows:</p>
+<pre><code class="kc"> x,x: e:(!3)=/:!3
+1 0 0
+0 1 0
+0 0 1
+1 0 0
+0 1 0
+0 0 1
+</code></pre>
+
+<p>(recall that <code>e:(!3)=/:!3</code> above is a unit 3 x 3 matrix)</p>
+<p>To join columns, we can use the <code>,'</code> operator:</p>
+<pre><code class="kc"> x,'x: e
+1 0 0 1 0 0
+0 1 0 0 1 0
+0 0 1 0 0 1
+</code></pre>
+
+<p>To flatten a list of lists, use the <code>,/</code> function</p>
+<pre><code class="kc"> ,/(1;2 3;4 5 6)
+1 2 3 4 5 6
+</code></pre>
+
+<p>To recursively flatten a nested list, use the <code>,//</code> function. Compare</p>
+<pre><code class="kc"> ,/(1;(0 1;1 0))
+1
+0 1
+1 0
+</code></pre>
+
+<p>and</p>
+<pre><code class="kc"> ,//(1;(0 1;1 0))
+1 0 1 1 0
+</code></pre>
+
+<h4 id="lists-from-atoms-and-back">Lists from atoms and back<a class="headerlink" href="#lists-from-atoms-and-back" title="Permanent link">¶</a></h4>
+<p>We can split integers into digits</p>
+<pre><code class="kc"> 10\:123456789
+1 2 3 4 5 6 7 8 9
+</code></pre>
+
+<p>and put them back together</p>
+<pre><code class="kc"> 10/:1 2 3 4 5 6 7 8 9
+123456789
+</code></pre>
+
+<p>using the pair of vector from scalar (<code>\:</code>) and scalar from vector (<code>/:</code>) operators.</p>
+<p>For binary expansion - just use 2 instead of 10</p>
+<pre><code class="kc-err"> 2\:42
+1 0 1 0 1 0
+</code></pre>
+
+<p>and we can use the same operator to split time in seconds into days, hours and minutes:</p>
+<pre><code class="kc"> 24 60 60\:12345
+3 25 45
+ 24 60 60/:3 25 45
+12345
+</code></pre>
+
+
+
+  
+    <hr>
+    <ul>
+      
+        <li class="toctree-l1"><a href="https://shakti.com">Shakti Software</a></li>
+      
+    </ul>
+  
+</nav>
+          
+            <div id="searchbox" style="display: none;" role="search">
+  <h3>Quick search</h3>
+  <form class="search" action="./search.html" method="get">
+    <input name="q" type="text">
+    <input value="Go" type="submit">
+  </form>
+  <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+  </p>
+</div>
+<script type="text/javascript">
+  document.getElementById("searchbox").style.display = "block";
+</script>
+          
+        
+      </div>
+    </div>
+    <div class="clearer"></div>
+  </div>
+
+  
+    <div class="footer">
+      
+      
+    </div>
+  
+TODO: Types
+
+Integers are whole numbers or the null integer 0N
+
+<pre><code class="kc"> @ 2 / type of 2 is `i
+`i
+
+ @ 34
+`i
+
+ @ Ø
+`i
+</code></pre>
+
+
+
+<pre><code class="kc-nyi"> ^ Ø / Ø is null
+1
+</code></pre>
+
+
+
+<pre><code class="kc-nyi"> ^ 18 / any other integer is not
+0
+</code></pre>
+
+
+float as in any other programming language; 0n is the null
+
+
+<pre><code class="kc"> @ 2.3 / type of 2.3 is `f
+`f
+
+ @ ø / type of ø is also `f
+`f
+</code></pre>
+
+
+
+<pre><code class="kc-nyi"> ^ ø / ø is null
+1
+
+ ^ 2.3 / anything else is not
+0
+</code></pre>
+
+
+<p>Then one with proper datetimestamps called mytradebac2.csv</p>
+<pre><code class="txt">1,goog,15:16:50,1237,100
+2,msft,15:16:51,109,100
+3,goog,15:18:50,1240,200
+4,msft,15:18:52,112,200
+</code></pre>
+
+
+<pre><code class="kc"> &quot;mytradebac2.csv&quot; 1:&quot;1,goog,15:16:50,1237,100\n2,msft,15:16:51,109,100\n3,goog,15:18:50,1240,200\n4,msft,15:18:52,112,200\n&quot;;
+</code></pre>
+
+
+<pre><code class="kc"> mytrade2: +(`tradeid`stock`time`price`vol)!(&quot;intfi&quot;;&quot;,&quot;)0:&quot;mytradebac2.csv&quot;
+
+ select tradeid, time, price, vol from mytrade2  where price &gt; 500
+tradeid time         price vol
+------- ------------ ----- ---
+1       15:16:50.000 1237f 100
+3       15:18:50.000 1240f 200
+</code></pre>
+
+<p>/ Note that it is also possible to import from just a set of lists,
+/ because that is what 0:"somefile.csv" gives.</p>
+<pre><code class="kc"> 0:&quot;mytradebac2.csv&quot;
+1,goog,15:16:50,1237,100
+2,msft,15:16:51,109,100
+3,goog,15:18:50,1240,200
+4,msft,15:18:52,112,200
+</code></pre>
+
+<pre><code class="kc"> select sum price * vol by `minute$time from mytrade2
+time |vol    
+-----|-------
+15:16|134600f
+15:18|270400f
+
+ select `minute$time from mytrade2
+time 
+-----
+15:16
+15:16
+15:18
+15:18
+</code></pre>
+
+<h2 id="order-based-relational-algebra">Order-based Relational Algebra<a class="headerlink" href="#order-based-relational-algebra" title="Permanent link">¶</a></h2>
+<p>This version is build just on arrables (tables consisting of lists of
+ordered lists (arrays)).
+First we review selects, projects, and moving aggregates.
+Then we show equi-joins then general joins.
+file: arrable.k</p>
+<p>/ functions</p>
+<p>/ given a set of indexes give me those values of a vector x</p>
+<pre><code class="kc"> i:1 5 7
+ x:0 10 20 30 40 50 60 70 80
+ x @ i
+10 50 70
+</code></pre>
+
+<p>/ given a bunch of lists alllist
+/ a selection string on alllist selstr
+/ (a typical selstr might be "(alllist[1] &gt; 3 ) &amp; (alllist[0] &lt; 40)" )
+/ and a set of output columns outlist
+/ Output: after selecting based  on selstr, output columns cols of alllist</p>
+<pre><code class="kc"> mysel:{[alllist;selstr;outlist] ii: &amp; . selstr;alllist[outlist]@\:ii}
+</code></pre>
+
+<p>/ given a bunch of lists alllist
+/ a subset to sort by sortby
+/ other lists to follow that sort outlist
+/ Output: based on the sort order of alllist[sortby]
+/ create rows of outlist in order</p>
+<pre><code class="kc"> myasc:{[alllist;sortby;outlist] myind: $[1 &lt; #sortby; &lt; +alllist[sortby]; &lt; alllist[*sortby]]; alllist[outlist]@\:myind}
+</code></pre>
+
+<p>/ This does moving sum on numpoints (e.g. three point moving sum)
+/ of the array myarray
+/ If there are fewer than numpoint in myarray, it does the moving sum up
+/ to the number of points in myarray.</p>
+<pre><code class="kc"> movsum:{[numpoints;myarray] x: +\myarray; xsub: $[numpoints &lt; #myarray;(numpoints # 0),x[!(#x)-numpoints];0]; x - xsub}
+</code></pre>
+
+<p>/ This does moving average on numpoints (e.g. three point moving average)
+/ of the array myarray
+/ If there are fewer than numpoint in myarray, it does the moving average up
+/ to the number of points in myarray.</p>
+<pre><code class="kc"> movavg:{[numpoints;myarray] x: movsum[numpoints; myarray]; mydivs: $[numpoints &lt; #myarray; (1+!numpoints), numpoints _ (#myarray) # numpoints;(1+!#myarray)]; x%mydivs}
+</code></pre>
+
+<pre><code class="txt">/ relational equijoin on one attribute
+/ given two lists of lists LL1 and LL2
+/ index from LL1 indLL1
+/ index from LL2 indLL2
+/ indexes from LL1 outLL1
+/ indexes from LL2 outLL2
+/ Find all indexes of LL1 and indexes of LL2 that match
+/ based on the values in indLL1 and indLL2 and then take the cross product
+/ for the columns outLL1 of LL1 and outLL2 of LL2
+</code></pre>
+
+<pre><code class="kc"> eqjoin:{[LL1;LL2;indLL1;indLL2;outLL1;outLL2] mymatch: &amp;:' LL1[indLL1] =\: LL2[indLL2]; outindLL1: ,/ ((#:')mymatch) #' !#LL1[indLL1]; outindLL2: ,/ mymatch; (LL1[outLL1]@\:outindLL1),LL2[outLL2]@\:outindLL2}
+</code></pre>
+
+<p>/ Below is unused (and needs to be debugged) until we can get longer functions</p>
+<pre><code class="txt">/  mycross:{[pair; mydict1; mydict2] x: pair[0]; y: pair[1]; ,/mydict1[x] ,/:\: mydict2[y]}
+
+/  fin:{[allmatches; Ll1; LL2; outLL1; outLL2] (indtoval[;allmatches[;0]]'LL1[outLL1]), (indtoval[;allmatches[;1]]'LL2[outLL2])}
+
+/  eqjoindict:{[LL1;LL2;indLL1;indLL2;outLL1;outLL2] d1: = LL1[indLL1]; keys1: ! d1; d2: = LL2[indLL2]; keys2: ! d2; mym: keys1 ? keys2; pairs: (mym,'keys2); pairs@: &amp; pairs[;0] &lt; #keys1; mm: ,/mycross[;d1;d2]'(keys1[pairs[;0]],' pairs[;1]); fin[mm; LL1; LL2; outLL1; outLL2]}
+
+</code></pre>
+
+<p>/ data</p>
+<pre><code class="kc"> indata: (3 4 3 4 3 9 9 9 9 9 9;30 40 30 40 30 90 90 90 90 90 90;7 9 1 2 1 2 3 4 8 7 3)
+</code></pre>
+
+<p>/ execution</p>
+<pre><code class="kc"> mysel[indata; &quot;indata[1] &gt; 60 &quot;; 0 1 2]
+9 9 9 9 9 9
+90 90 90 90 90 90
+2 3 4 8 7 3
+ x: myasc[indata; 2 1; ,0]
+ x
+,3 3 4 9 9 9 9 3 9 9 4
+
+ movavg[3;x]
+,3 3 4 9 9 9 9 3 9 9 4f
+</code></pre>
+
+<p>/ can combine these</p>
+<pre><code class="kc"> x1: mysel[indata; &quot;indata[1] &gt; 35 &quot;; 0 1 2]
+ x2: myasc[x1; 2 1; ,0]
+
+ movavg[3;x2]
+,4 9 9 9 9 9 9 4f
+</code></pre>
+
+<p>/ Now look at the equijoin</p>
+<pre><code class="kc"> LL1: indata
+
+ LL2: (300 400 300 400 300 800 800 800 301 401 402;30 40 30 40 30 80 80 80 30 40 40;7 9 1 2 1 2 3 4 8 7 3)
+
+ eqjoin[LL1; LL2; 1; 1; 0 1; 0 1]
+3 3 3 3 4 4 4 4 3 3 3 3 4 4 4 4 3 3 3 3
+30 30 30 30 40 40 40 40 30 30 30 30 40 40 40 40 30 30 30 30
+300 300 300 301 400 400 401 402 300 300 300 301 400 400 401 402 300 300 300 301
+30 30 30 30 40 40 40 40 30 30 30 30 40 40 40 40 30 30 30 30
+</code></pre>
+
+<p>/ Sometimes we want to perform a join, but get results only for one argument
+/ e.g. LL1 in this case:</p>
+<pre><code class="kc"> y1: eqjoin[LL1; LL2; 1; 1; 0 1 2; !0]
+
+ y2: mysel[y1; &quot;y1[1] &gt; 35 &quot;; 0 1 2]
+
+ y3: myasc[y2; 1; ,2]
+
+ movavg[3;y3]
+,9 9 9 9 2 2 2 2f
+</code></pre>
+
+  <!--
+  MkDocs version      : 1.0.4
+  Docs Build Date UTC : 2019-12-04 20:12:51
+  -->
+</body>
+</html>fixed 331 lines
+

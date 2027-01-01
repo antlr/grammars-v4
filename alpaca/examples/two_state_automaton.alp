@@ -1,0 +1,2 @@
+state Zero "0" to One when 1 One;
+state One "1" to Zero when 0 One.

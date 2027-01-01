@@ -1,0 +1,5 @@
+document
+  prefix ex <http://example.org/>
+
+  entity(ex:report, [prov:label="hello"@en])
+endDocument

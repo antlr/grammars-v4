@@ -1,0 +1,9 @@
+interface Navigator {
+    readonly attribute DOMString appName;
+};
+
+interface mixin NavigatorID {
+    readonly attribute DOMString userAgent;
+};
+
+Navigator includes NavigatorID;

@@ -1,0 +1,15 @@
+%rec: Country
+%key: Code
+%mandatory: Name Code
+
+Name: Canada
+Code: CA
+Capital: Ottawa
+
+Name: Japan
+Code: JP
+Capital: Tokyo
+
+Name: Brazil
+Code: BR
+Capital: Brasilia

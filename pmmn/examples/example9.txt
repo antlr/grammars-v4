@@ -1,0 +1,6 @@
+inc(0);
+while(dec(1)) {
+  inc(2);
+  dec(3);
+}
+inc(4);

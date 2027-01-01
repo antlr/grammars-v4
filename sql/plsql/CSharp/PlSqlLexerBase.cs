@@ -7,6 +7,10 @@ using Antlr4.Runtime.Misc;
 public class PlSqlLexerBase : Lexer
 {
     ICharStream myinput;
+    private readonly PlSqlPreprocessor preprocessor = new PlSqlPreprocessor();
+    // The input stream that the preprocessor has seen.
+    private ICharStream preprocessed;
+    private bool reported;
 
     public override string[] RuleNames => throw new NotImplementedException();
 
@@ -26,10 +30,48 @@ public class PlSqlLexerBase : Lexer
         myinput = input;
     }
 
-    public bool IsNewlineAtPos(int pos)
+    // Values for conditional compilation, "debug:true, level:2"; to be set before the first token is read.
+    public void SetPlsqlCcflags(string ccflags)
     {
-        int la = myinput.LA(pos);
-        return la == -1 || la == '\n';
+        preprocessor.SetCcflags(ccflags);
+    }
+
+    public override void Reset()
+    {
+        reported = false;
+        base.Reset();
+    }
+
+    public override void SetInputStream(ICharStream input)
+    {
+        myinput = input;
+        base.SetInputStream(input);
+    }
+
+    // SQL*Plus commands and conditional compilation go before the first token is read.
+    public override IToken NextToken()
+    {
+        if (myinput != preprocessed) {
+            string text = myinput.Size == 0 ? "" : myinput.GetText(Interval.Of(0, myinput.Size - 1));
+            string code = preprocessor.Process(text);
+            if (code != text) {
+                int line = Line;
+                int column = Column;
+                CodePointCharStream replaced = (CodePointCharStream)CharStreams.fromString(code);
+                replaced.name = myinput.SourceName;
+                SetInputStream(replaced);
+                Line = line;
+                Column = column;
+            }
+            preprocessed = myinput;
+        }
+        if (!reported) {
+            reported = true;
+            foreach (PlSqlPreprocessor.Problem problem in preprocessor.GetProblems()) {
+                ErrorListenerDispatch.SyntaxError(ErrorOutput, this, 0, Line + problem.Line - 1, problem.Column, problem.Message, null);
+            }
+        }
+        return base.NextToken();
     }
 
     public bool IsQQuoteDelimiter()

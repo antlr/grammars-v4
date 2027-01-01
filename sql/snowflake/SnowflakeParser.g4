@@ -244,7 +244,6 @@ commit
 
 execute_immediate
     : EXECUTE IMMEDIATE (string | id_ | ID2) (USING '(' id_ (COMMA id_)* ')')?
-    | EXECUTE IMMEDIATE DBL_DOLLAR
     ;
 
 execute_task
@@ -451,8 +450,40 @@ named_stage
     : AT object_name stage_path?
     ;
 
+// A segment is a name (keywords included: /path/, /data/), a number
+// (/2024/) or a file name with extensions (/a.csv, /data.json.gz; file
+// format names such as CSV lex as keywords outside id_). The grammar can't
+// see whitespace, so a name written after a trailing '/' (`@s/dir/ t`)
+// reads as one more segment.
 stage_path
-    : DIVIDE (ID (DIVIDE ID)* DIVIDE?)?
+    : DIVIDE (stage_path_segment (DIVIDE stage_path_segment)* DIVIDE?)?
+    ;
+
+stage_path_segment
+    : stage_path_part (DOT stage_path_part)*
+    ;
+
+stage_path_part
+    : id_
+    | num
+    | type_fileformat
+    ;
+
+// FROM @stage: querying staged files directly.
+// https://docs.snowflake.com/en/user-guide/querying-stage
+stage_location
+    : user_stage
+    | table_stage
+    | named_stage
+    ;
+
+stage_query_options
+    : LR_BRACKET stage_query_option (COMMA stage_query_option)* RR_BRACKET
+    ;
+
+stage_query_option
+    : FILE_FORMAT ASSOC string
+    | PATTERN ASSOC string
     ;
 
 put
@@ -1849,7 +1880,6 @@ virtual_column_decl
 
 function_definition
     : string
-    | DBL_DOLLAR
     ;
 
 create_function
@@ -1967,7 +1997,6 @@ executa_as
 
 procedure_definition
     : string
-    | DBL_DOLLAR
     ;
 
 not_null
@@ -2192,7 +2221,6 @@ service_specification
 
 service_specification_text
     : string
-    | DBL_DOLLAR
     ;
 
 key_value_assoc_list
@@ -3980,8 +4008,11 @@ snowflake_region_id
     : id_
     ;
 
+// A dollar-quoted constant ($$it's$$) is valid wherever a string literal is.
+// https://docs.snowflake.com/en/sql-reference/data-types-text#dollar-quoted-string-constants
 string
     : STRING
+    | DBL_DOLLAR
     ;
 
 string_list
@@ -4007,8 +4038,46 @@ id_
     | builtin_function
     | unary_or_binary_builtin_function
     | binary_builtin_function
+    | join_side_function
+    | join_keyword
     | binary_or_ternary_builtin_function
     | ternary_builtin_function
+    ;
+
+// A table alias is any id_ except the words Snowflake bars as FROM-clause
+// table names/aliases (CROSS, FULL, INNER, JOIN, LATERAL, LEFT, NATURAL,
+// OUTER, RIGHT, USING -- the others aren't in id_). Excluding them keeps
+// `t LEFT JOIN u` a join rather than table t aliased LEFT, while LEFT and
+// RIGHT stay usable as functions and all of them as column names.
+// https://docs.snowflake.com/en/sql-reference/reserved-keywords
+table_alias
+    : ID
+    | ID2
+    | DOUBLE_QUOTE_ID
+    | DOUBLE_QUOTE_BLANK
+    | keyword
+    | non_reserved_words
+    | object_type_plural
+    | data_type
+    | builtin_function
+    | unary_or_binary_builtin_function
+    | binary_builtin_function
+    | binary_or_ternary_builtin_function
+    | ternary_builtin_function
+    ;
+
+join_side_function
+    : LEFT
+    | RIGHT
+    ;
+
+join_keyword
+    : JOIN
+    | OUTER
+    ;
+
+table_as_alias
+    : AS? table_alias
     ;
 
 keyword
@@ -4033,7 +4102,6 @@ keyword
     | IF
     | JOB
     | JOBS
-    | JOIN
     | KEY
     | LAG
     | LANGUAGE
@@ -4042,7 +4110,6 @@ keyword
     | MODE
     | NOORDER
     | ORDER
-    | OUTER
     | POLICY
     | POOL
     | RECURSIVE
@@ -4159,7 +4226,6 @@ non_reserved_words
     | ORGADMIN
     | ORIGIN
     | OUTBOUND
-    | OUTER
     | OWNER
     | PARTITION
     | PASSWORD
@@ -4177,6 +4243,7 @@ non_reserved_words
     | PATH_
     | PATTERN
     | PORT
+    | PRECEDING
     | PRIORITY
     | PROCEDURE_NAME
     | PROPERTY
@@ -4185,6 +4252,7 @@ non_reserved_words
     | QUARTER
     | QUERY
     | QUERY_TAG
+    | RANGE
     | RANK
     | RECURSIVE
     | REFERENCES
@@ -4217,6 +4285,7 @@ non_reserved_words
     | TARGET_LAG
     | TIMEZONE
     | TRANSACTIONS
+    | UNBOUNDED
     | URL
     | USERADMIN
     | USERNAME
@@ -4270,8 +4339,6 @@ binary_builtin_function
     // expr rule use this
     : ifnull = (IFNULL | NVL)
     | GET
-    | LEFT
-    | RIGHT
     | DATE_PART
     | to_date = (TO_DATE | DATE)
     | SPLIT
@@ -4342,9 +4409,12 @@ object_name
     | o = id_
     ;
 
+// IDENTIFIER() takes a string, a bind variable or a session variable
+// ($name, lexed as ID2).
+// https://docs.snowflake.com/en/sql-reference/identifier-literal
 object_name_or_identifier
     : object_name
-    | IDENTIFIER LR_BRACKET string RR_BRACKET
+    | IDENTIFIER LR_BRACKET (string | bind_variable | ID2) RR_BRACKET
     ;
 
 num
@@ -4372,7 +4442,22 @@ expr
     | op = ( PLUS | MINUS) expr
     | expr op = (STAR | DIVIDE | MODULE) expr
     | expr op = (PLUS | MINUS | PIPE_PIPE) expr
+    // Predicates bind tighter than NOT, AND and OR (an earlier alternative
+    // binds tighter), so `a = 1 AND b IS NULL` is `(a = 1) AND (b IS NULL)`.
     | l = expr comparison_operator r = expr
+    // An operand inside a group or optional suffix gets no precedence limit,
+    // so each form whose last element is an operand is its own alternative:
+    // otherwise `b LIKE 'x' AND c = 1` would take `'x' AND c = 1` as the
+    // pattern.
+    | expr IS null_not_null
+    | expr IS not_distinct_from expr
+    | expr NOT? IN LR_BRACKET (subquery | expr_list) RR_BRACKET
+    | expr NOT? ( LIKE | ILIKE) expr ESCAPE expr
+    | expr NOT? ( LIKE | ILIKE) expr
+    | expr NOT? RLIKE expr
+    | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET ESCAPE expr
+    | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET
+    | expr NOT? BETWEEN expr AND expr
     | op = NOT+ expr
     | expr AND expr //bool operation
     | expr OR expr  //bool operation
@@ -4387,11 +4472,7 @@ expr
     | trim_expression
     | function_call
     | subquery
-    | expr IS (null_not_null | not_distinct_from expr)
-    | expr NOT? IN LR_BRACKET (subquery | expr_list) RR_BRACKET
-    | expr NOT? ( LIKE | ILIKE) expr (ESCAPE expr)?
-    | expr NOT? RLIKE expr
-    | expr NOT? (LIKE | ILIKE) ANY LR_BRACKET expr (COMMA expr)* RR_BRACKET (ESCAPE expr)?
+    | bind_variable
     | primitive_expression //Should be latest rule as it's nearly a catch all
     ;
 
@@ -4503,19 +4584,34 @@ order_by_expr
 //    : ORDER BY expr_list
 //    ;
 
-//over_clause_window
-//    : OVER '(' partition_by? order_by_expr (cumulative_frame | sliding_frame)? ')'
-//    ;
-
 asc_desc
     : ASC
     | DESC
     ;
 
 over_clause
-    : OVER '(' window_partition_by order_by_expr? ')'
-    | OVER '(' order_by_expr ')'
+    : OVER '(' window_partition_by (order_by_expr window_frame?)? ')'
+    | OVER '(' order_by_expr window_frame? ')'
     | OVER '(' ')'
+    ;
+
+// https://docs.snowflake.com/en/sql-reference/functions-window-syntax
+// A frame requires ORDER BY. BETWEEN accepts any two bounds, a superset of
+// the combinations Snowflake lists.
+window_frame
+    : (ROWS | RANGE) (BETWEEN window_frame_bound AND window_frame_bound | window_frame_bound)
+    ;
+
+window_frame_bound
+    : UNBOUNDED (PRECEDING | FOLLOWING)
+    | CURRENT ROW
+    | window_frame_offset (PRECEDING | FOLLOWING)
+    ;
+
+// RANGE offsets on a TIMESTAMP/DATE ORDER BY are INTERVAL constants.
+window_frame_offset
+    : num
+    | INTERVAL string
     ;
 
 // Kept separate from partition_by, the unrelated file-layout clause of COPY INTO <location>,
@@ -4527,7 +4623,7 @@ window_partition_by
 function_call
     : round_expr
     | unary_or_binary_builtin_function LR_BRACKET expr (COMMA expr)* RR_BRACKET
-    | binary_builtin_function LR_BRACKET expr COMMA expr RR_BRACKET
+    | (binary_builtin_function | join_side_function) LR_BRACKET expr COMMA expr RR_BRACKET
     | binary_or_ternary_builtin_function LR_BRACKET expr COMMA expr (COMMA expr)* RR_BRACKET
     | ternary_builtin_function LR_BRACKET expr COMMA expr COMMA expr RR_BRACKET
     | ranking_windowed_function
@@ -4569,27 +4665,9 @@ aggregate_function
     )?
     ;
 
-//rows_range
-//    : ROWS | RANGE
-//    ;
-
-//cumulative_frame
-//    : rows_range BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-//    | rows_range BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING
-//    ;
-
-//preceding_following
-//    : PRECEDING | FOLLOWING
-//    ;
-
-//sliding_frame
-//    : ROWS BETWEEN num preceding_following AND num preceding_following
-//    | ROWS BETWEEN UNBOUNDED PRECEDING AND num preceding_following
-//    | ROWS BETWEEN num preceding_following AND UNBOUNDED FOLLOWING
-//    ;
-
 literal
     : STRING // string, date, time, timestamp
+    | DBL_DOLLAR
     | sign? DECIMAL
     | sign? (REAL | FLOAT)
     | true_false
@@ -4647,18 +4725,19 @@ select_statement
 
 set_operators
     : (UNION ALL? by_name? | EXCEPT | MINUS_ | INTERSECT) select_statement_in_parentheses //EXCEPT and MINUS have same SQL meaning
-    | select_statement_in_parentheses
     ;
 
 by_name
     : BY NAME
     ;
 
+// A WITH clause starts a top-level query (query_statement) or a
+// parenthesized one; it isn't a query body by itself.
 select_statement_in_parentheses
     : LR_BRACKET select_statement_in_parentheses RR_BRACKET
+    | LR_BRACKET with_expression select_statement_in_parentheses RR_BRACKET
     | select_statement_in_parentheses set_operators
     | select_statement
-    | with_expression
     ;
 
 select_optional_clauses
@@ -4701,9 +4780,12 @@ column_elem
     | object_name_or_alias? DOLLAR column_position
     ;
 
+// Both alternatives end in DOT: without it on object_name, `a col_a` matched
+// as a qualified column (object_name a, column_name col_a) instead of column a
+// with alias col_a.
 object_name_or_alias
-    : object_name
-    | alias DOT
+    : alias DOT
+    | object_name DOT
     ;
 
 exclude_clause
@@ -4744,6 +4826,17 @@ var
     : COLON id_
     ;
 
+// A value bound when the statement runs: a Snowflake Scripting variable
+// (:name), or a connector/SQL API bind by number (:1) or position (?).
+// https://docs.snowflake.com/en/developer-guide/snowflake-scripting/variables
+// https://docs.snowflake.com/en/developer-guide/sql-api/submitting-requests
+// https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-example
+bind_variable
+    : COLON id_
+    | COLON num
+    | QUESTION
+    ;
+
 from_clause
     : FROM table_sources // object_ref join_clause*
     ;
@@ -4763,15 +4856,13 @@ table_source_item_joined
     ;
 
 object_ref
-    : object_name at_before? changes? match_recognize? pivot_unpivot? as_alias? column_list_in_parentheses? sample?
+    : object_name_or_identifier at_before? changes? match_recognize? pivot_unpivot? table_as_alias? column_list_in_parentheses? sample?
     | object_name START WITH predicate CONNECT BY prior_list?
-    | TABLE '(' function_call ')' pivot_unpivot? as_alias? sample?
+    | TABLE '(' function_call ')' pivot_unpivot? table_as_alias? sample?
     | values_table sample?
-    | LATERAL? '(' subquery ')' pivot_unpivot? as_alias? column_list_in_parentheses?
-    | LATERAL (flatten_table | splited_table) as_alias?
-    //| AT id_ PATH?
-    //    ('(' FILE_FORMAT ASSOC id_ COMMA pattern_assoc ')')?
-    //    as_alias?
+    | LATERAL? '(' subquery ')' pivot_unpivot? table_as_alias? column_list_in_parentheses?
+    | LATERAL (flatten_table | splited_table) table_as_alias?
+    | stage_location stage_query_options? table_as_alias?
     ;
 
 flatten_table_option
@@ -4980,7 +5071,6 @@ subquery
 // For the same reason the quantified-subquery comparison is an optional suffix of that alternative rather than an alternative of its own.
 predicate
     : EXISTS LR_BRACKET subquery RR_BRACKET
-    | expr NOT? BETWEEN expr AND expr
     | expr (comparison_operator (ALL | SOME | ANY) LR_BRACKET subquery RR_BRACKET)?
     ;
 
@@ -5012,8 +5102,10 @@ qualify_clause
     : QUALIFY expr
     ;
 
+// expr covers a name or a column position; listing id_ and num beside it
+// made SLL commit to a bare id_ before a qualified column's '.'.
 order_item
-    : (id_ | num | expr) (ASC | DESC)? (NULLS ( FIRST | LAST))?
+    : expr (ASC | DESC)? (NULLS ( FIRST | LAST))?
     ;
 
 order_by_clause

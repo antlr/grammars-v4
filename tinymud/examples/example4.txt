@@ -1,0 +1,4 @@
+@link door=5
+@link door=north
+@open north;south=3
+

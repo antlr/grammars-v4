@@ -27,7 +27,7 @@ topLevelDecl
     | methodDecl
     | constructorDecl
     | innerClass
-    | 'tool'
+    | 'tool' NEWLINE
     ;
 
 classVarDecl
@@ -141,7 +141,7 @@ forStmt
     ;
 
 matchStmt
-    : 'match' expression NEWLINE INDENT matchBlock DEDENT
+    : 'match' expression ':' NEWLINE INDENT matchBlock DEDENT
     ;
 
 matchBlock

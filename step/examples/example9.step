@@ -1,0 +1,13 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('user_defined_keyword.step','2026-01-01T12:00:00',('Tom Everett'),('khubla.com'),'','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+/* a leading '!' marks a user-defined (as opposed to schema-declared)
+   keyword; empty lists and nested empty lists are also legal */
+#1=!MY_EXTENSION_ENTITY('',(),(()));
+#2=CARTESIAN_POINT('',(0.,0.,0.));
+ENDSEC;
+END-ISO-10303-21;

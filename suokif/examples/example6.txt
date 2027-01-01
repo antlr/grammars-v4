@@ -1,0 +1,6 @@
+(<=>
+ (instance ?X Bachelor)
+ (and
+  (instance ?X Man)
+  (not
+   (attribute ?X Married))))

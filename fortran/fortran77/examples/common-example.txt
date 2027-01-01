@@ -1,0 +1,18 @@
+      program main
+
+c*********************************************************************72
+c
+      implicit none
+
+      common /shared/ x, y
+
+      real x
+      real y
+
+      x = 1.0
+      y = 2.0
+
+      write ( *, '(a)' ) '  Done.'
+
+      stop
+      end

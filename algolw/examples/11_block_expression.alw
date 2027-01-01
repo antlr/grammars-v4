@@ -1,0 +1,10 @@
+begin
+    comment this program exercises block expressions and arithmetic operators;
+    real X, Y, Z;
+    long real W;
+    X := 3.0; Y := 4.0;
+    Z := abs (X - Y) + X ** 2;
+    W := long Z;
+    Y := begin real T; T := X * Y; T + 1.0 end;
+    WRITE(Z, W, Y)
+end.

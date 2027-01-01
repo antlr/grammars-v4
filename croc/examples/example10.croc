@@ -1,0 +1,24 @@
+module example10;
+
+class Base
+{
+	function greet(): string
+	{
+		return "base";
+	}
+}
+
+class Derived : Base
+{
+	override function greet(): string
+	{
+		local s = this.super.greet();
+		return s ~ " derived";
+	}
+}
+
+local d = Derived();
+local msg = d.greet();
+
+local other = msg;
+local same = msg is other;

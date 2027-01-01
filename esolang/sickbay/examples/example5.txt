@@ -1,0 +1,2 @@
+10 DIM RING(10)
+20 END

@@ -1,0 +1,12 @@
+{
+"classname" "worldspawn"
+}
+{
+"classname" "ambient_drone"
+"origin" "0 0 0"
+"noise" "ambience/drone6.wav"
+}
+{
+"classname" "misc_teleporttrain"
+"origin" "100 100 100"
+}

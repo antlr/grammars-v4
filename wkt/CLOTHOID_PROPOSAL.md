@@ -147,13 +147,13 @@ The `CLOTHOID` token is valid **only** in a non-leading `compoundCurveMember` po
 COMPOUNDCURVE (
   (0 0, 100 0),
   CLOTHOID (0, 0.005, 80),
-  CIRCULARSTRING (180.0 0.05333, 196.7 14.4, 195.0 32.5),
+  CIRCULARSTRING (179.68059205 5.31811462, 217.83039435 17.11923139, 252.87522057 36.26430720),
   CLOTHOID (0.005, 0, 80),
-  (231 75, 300 75)
+  (312.20420557 89.71849910, 381.87487650 161.45410819)
 )
 ```
 
-Reads as: a 100-unit straight, an 80-unit entry clothoid taking curvature from 0 to 0.005 (R = 200 inside the bend), a circular arc of radius 200, an 80-unit exit clothoid back to straight, and a final straight. The two `CIRCULARSTRING` and the trailing line-segment start coordinates must agree (within tolerance) with the analytical end of the preceding clothoid.
+Reads as: a 100-unit straight, an 80-unit entry clothoid taking curvature from 0 to 0.005 (R = 200 inside the bend), an 80-unit circular arc of radius 200, an 80-unit exit clothoid back to straight, and a final 100-unit straight. The start coordinates of the `CIRCULARSTRING` and of the trailing line segment must agree (within tolerance) with the analytical end of the preceding clothoid; they are given to eight decimals so that the example passes the checks of §3.3 and §3.4.
 
 ### 4.2 Grammar versus semantics
 

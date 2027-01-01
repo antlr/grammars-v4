@@ -1,0 +1,5 @@
+directive @auth(role: String) on FIELD_DEFINITION | OBJECT
+
+type SecretData {
+  value: String @auth(role: "ADMIN")
+}

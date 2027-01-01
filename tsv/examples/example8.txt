@@ -1,0 +1,4 @@
+path	description
+/usr/local/bin	binaries
+C:\Windows\System32	windows system
+~/Documents	home docs

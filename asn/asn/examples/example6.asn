@@ -1,0 +1,12 @@
+ImportExportModule DEFINITIONS ::=
+BEGIN
+
+EXPORTS MyExportedType;
+
+IMPORTS
+    MyImportedType
+FROM OtherModule;
+
+MyExportedType ::= INTEGER
+
+END

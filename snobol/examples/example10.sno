@@ -1,0 +1,4 @@
+           &Username "J"                                            :F(SKIP)
+ SKIP      OUTPUT = "skipped"                                       :S(END)
+           OUTPUT = date()
+ END

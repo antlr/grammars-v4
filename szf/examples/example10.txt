@@ -1,0 +1,9 @@
+// multi-group file with comments throughout
+<group>
+// brass group defaults
+ampeg_attack=0.02
+
+<region> sample=brass/c3.wav lokey=48 hikey=48
+// end of brass group
+<group>
+<region> sample=woodwind/c3.wav lokey=48 hikey=48

@@ -1,0 +1,17 @@
+module Vehicles
+{
+  interface Movable
+  {
+    void move(in double distance);
+  };
+
+  interface Steerable
+  {
+    void turn(in double angle);
+  };
+
+  interface Car : Movable, Steerable
+  {
+    void honk();
+  };
+};

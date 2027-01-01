@@ -1,0 +1,10 @@
+(define (problem vehicles-problem)
+  (:domain vehicles)
+  (:objects car1 - sedan depot1 - vehicle lot - vehicle)
+  (:init
+    (= (distance car1 lot) 0)
+    (at-location car1 lot)
+  )
+  (:goal (at-location car1 depot1))
+  (:metric minimize (distance car1 lot))
+)

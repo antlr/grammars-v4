@@ -1,0 +1,9 @@
+[Event "Star Tournament"]
+[Site "Online"]
+[Date "2021.03.15"]
+[Round "2"]
+[White "Clara"]
+[Black "David"]
+[Result "*"]
+
+1. 10-14 23-19 2. 7-10 26-23 *

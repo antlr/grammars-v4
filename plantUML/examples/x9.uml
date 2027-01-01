@@ -1,0 +1,6 @@
+@startuml
+abstract class Shape extends Drawable
+class Circle
+Shape <|-- Circle
+(Circle, Shape).Relationship
+@enduml

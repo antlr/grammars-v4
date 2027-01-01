@@ -1,0 +1,22 @@
+duration
+    "P" period
+
+period
+    ""
+    digits "Y" period
+    digits "M" period
+    digits "D" period
+    "T" time
+
+time
+    digits "H" time
+    digits "M" time
+    digits "S" time
+    ""
+
+digits
+    digit
+    digit digits
+
+digit
+    '0' . '9'

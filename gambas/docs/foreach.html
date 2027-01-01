@@ -1,0 +1,602 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" href="/wiki/style.css">
+  <link rel="stylesheet" href="/wiki/style-dark.css">
+  <link rel="stylesheet" href="/wiki/split.css">
+  <link rel="icon" href="/wiki/logo.png" type="image/png">
+  <title>FOR EACH — Gambas Documentation</title>
+  <script type="text/javascript" src="/wiki/common.js"></script>
+  <script type="text/javascript" src="/wiki/split.js"></script>
+  <!--<script type="text/javascript" src="/wiki/playground.js?l="></script>-->
+  </head>
+
+<body>
+
+
+<form name="form" method="post" enctype="multipart/form-data">
+
+<div class="view-frame">
+
+
+
+<div class="index-frame" id="index-frame">
+  
+  <!--<div class="root-title">Gambas Documentation</div>-->
+  
+  <div class="page-index">
+  <div class="entry" style="padding-left:0.5em;"><a href="/wiki">Gambas Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/app">Application Repository</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/snippets">Code Snippets</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/install">Compilation & Installation from source code</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/comp">Components</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/control">Controls pictures</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/comp-deprecated">Deprecated components</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/dev">Developer Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/ide">Development Environment Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/doc">Documents</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/error">Error Messages</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/playground">Gambas Playground</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/howto">How To's</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/lang">Language Index</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/.else">#Else</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/.endif">#Endif</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/.if">#If</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/+inf">+INF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/-inf">-INF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/abs">Abs</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/access">Access</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/acos">ACos</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/acosh">ACosh</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/after">AFTER</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/alloc">Alloc</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/and">AND</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/andif">AND IF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ang">Ang</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/append">APPEND</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/arithop">Arithmetic Operators</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/arraydecl">Array Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/as">AS</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/asc">Asc</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/asin">ASin</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/asinh">ASinh</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/asl">Asl</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/asr">Asr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/assert">ASSERT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/assignop">Assignment Operators</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/assignment">Assignments</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/atan">ATan</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/atan2">ATan2</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/atanh">ATanh</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/base">Base</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/base64">Base64</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/bchg">BChg</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/bclr">BClr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/begins">BEGINS</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/bin">Bin</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/datarep">Binary Data Representation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/bool@">Bool@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/boolean@">Boolean@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/break">BREAK</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/bset">BSet</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/btst">BTst</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/byref">BYREF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/byte@">Byte@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/case">CASE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/catch">CATCH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cbool">CBool</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cbr">Cbr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cbyte">CByte</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cdate">CDate</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ceil">Ceil</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cfloat">CFloat</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/chgrp">CHGRP</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/chmod">CHMOD</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/choose">Choose</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/chown">CHOWN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/chr">Chr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cint">CInt</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cinteger">CInteger</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/clamp">Clamp</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/class">CLASS</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/clong">CLong</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/close">CLOSE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/comp">Comp</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/complex">Complex numbers</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/const">CONST</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/constdecl">Constant Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/constexpr">Constant Expression</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/continue">CONTINUE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/conv">Conv</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/convfunc">Conversion Functions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/copy">COPY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cos">Cos</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cosh">Cosh</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cpointer">CPointer</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/create">CREATE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/createprivate">CREATE PRIVATE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/createstatic">CREATE STATIC</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cshort">CShort</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/csingle">CSingle</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cstr">CStr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cstring">CString</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/cvariant">CVariant</a></div>
+<div class="entry children" style="padding-left:2.5em;"><a href="/wiki/lang/type">Datatypes</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/date">Date</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/date@">Date@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dateadd">DateAdd</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/datediff">DateDiff</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/day">Day</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dconv">DConv</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/debug">DEBUG</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dec">DEC</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dec2">Dec</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/default">DEFAULT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/deg">Deg</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dfree">DFree</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dim">DIM</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/dir">Dir</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/div">DIV</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/do">DO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/downto">DOWNTO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/each">EACH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/else">ELSE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/end">END</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/endif">ENDIF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ends">ENDS</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/endselect">END SELECT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/endstruct">END STRUCT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/endwith">END WITH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/enum">ENUM</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/enumdecl">Enumeration declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/eof">Eof</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/error">ERROR</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/errorto">ERROR TO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/eval">Eval</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/even">Even</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/event">EVENT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/eventloop">Event Loop</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/eventdecl">Events declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/every">EVERY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/exec">EXEC</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/exist">Exist</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/exp">Exp</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/exp2">Exp2</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/exp10">Exp10</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/expm">Expm</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/export">EXPORT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/extern">EXTERN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/extdecl">External Function Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/externfunc">External Function Management</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/false">FALSE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/fast">FAST</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/unsafe">FAST UNSAFE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/path">File & Directory Paths</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/finally">FINALLY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/fix">Fix</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/float@">Float@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/floor">Floor</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/flush">FLUSH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/for">FOR</a></div>
+<div class="entry current" style="padding-left:2.5em;" id="current-entry"><a href="/wiki/lang">FOR EACH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/format">Format</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/frac">Frac</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/free">Free</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/frombase">FromBase</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/frombase64">FromBase64</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/fromhtml">FromHtml</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/fromurl">FromUrl</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/function">FUNCTION</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/specialhandler">Global Special Event Handlers</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/gosub">GOSUB</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/goto">GOTO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/hex">Hex</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/hour">Hour</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/html">Html</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/hyp">Hyp</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/if">IF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/iif">IIf</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/in">IN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/inc">INC</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/include">INCLUDE or #INCLUDE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/inherits">INHERITS</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/array">Inline Arrays</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/collection">Inline Collections</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/input">INPUT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/inputfrom">INPUT FROM</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/instr">InStr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/int">Int</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/int@">Int@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/integer@">Integer@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/is">IS</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isalnum">IsAlnum</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isascii">IsAscii</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isblank">IsBlank</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isboolean">IsBoolean</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isdate">IsDate</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isdigit">IsDigit</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isdir">IsDir</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isfloat">IsFloat</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ishexa">IsHexa</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isinf">IsInf</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isinteger">IsInteger</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/islcase">IsLCase</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isletter">IsLetter</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/islong">IsLong</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/islower">IsLower</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ismissing">IsMissing</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isnan">IsNaN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isnull">IsNull</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isnumber">IsNumber</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ispunct">IsPunct</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isspace">IsSpace</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isucase">IsUCase</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/isupper">IsUpper</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/kill">KILL</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/labels">Labels</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/constants">Language Constants</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/last">LAST</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/lcase">LCase</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/left">Left</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/len">Len</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/let">LET</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/library">LIBRARY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/like">LIKE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/lineinput">LINE INPUT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/link">LINK</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/localize">Localization and Translation Functions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/localdecl">Local Variable Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/lock">LOCK</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/lof">Lof</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/log">Log</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/log2">Log2</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/log10">Log10</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/logicop">Logical Operators</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/logp">Logp</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/long@">Long@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/loop">LOOP</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/lsl">Lsl</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/lsr">Lsr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ltrim">LTrim</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mag">Mag</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/match">MATCH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/max">Max</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/me">ME</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/methoddecl">Method Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mid">Mid</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/min">Min</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/minute">Minute</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkbool">MkBool</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkboolean">MkBoolean</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkbyte">MkByte</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkdate">MkDate</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkdir">MKDIR</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkfloat">MkFloat</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkint">MkInt</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkinteger">MkInteger</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mklong">MkLong</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkpointer">MkPointer</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mkshort">MkShort</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mksingle">MkSingle</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/mod">MOD</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/month">Month</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/move">MOVE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/namedenum">Named enumerations</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/new">NEW</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/next">NEXT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ninstr">NInStr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/not">NOT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/now">Now</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/null">NULL</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/oct">Oct</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/odd">Odd</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ongosub">ON GOSUB</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ongoto">ON GOTO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/open">OPEN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/memory">OPEN MEMORY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/openmemory">OPEN MEMORY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/opennull">OPEN NULL</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/pipe">OPEN PIPE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/openpipe">OPEN PIPE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/openstring">OPEN STRING</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/evalorder">Operator Evaluation Order</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/optional">OPTIONAL</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/or">OR</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/orif">OR IF</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/output">OUTPUT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/outputto">OUTPUT TO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/peek">PEEK</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/pi">Pi</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/pointer@">Pointer@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/print">PRINT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/private">PRIVATE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/procedure">PROCEDURE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/property">PROPERTY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/propdecl">Property Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/public">PUBLIC</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/quit">QUIT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/quote">Quote</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rad">Rad</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/raise">RAISE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rand">Rand</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/randomize">RANDOMIZE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rdir">RDir</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/read">READ</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/realloc">Realloc</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/repeat">REPEAT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/replace">Replace</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/return">RETURN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/right">Right</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rinstr">RInStr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rmdir">RMDIR</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rnd">Rnd</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rol">Rol</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ror">Ror</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/round">Round</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/rtrim">RTrim</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/scan">Scan</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sconv">SConv</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/second">Second</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/seek">SEEK</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/seek2">Seek</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/select">SELECT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sgn">Sgn</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/shell">SHELL</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/shell2">Shell</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/shl">Shl</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/short@">Short@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/shr">Shr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sin">Sin</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/single@">Single@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sinh">Sinh</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sizeof">SizeOf</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sleep">SLEEP</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/space">Space</a></div>
+<div class="entry children" style="padding-left:2.5em;"><a href="/wiki/lang/special">Special Methods</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/split">Split</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sqr">Sqr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/stat">Stat</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/static">STATIC</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/step">STEP</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/stop">STOP</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/stopevent">STOP EVENT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/str">Str</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/str@">Str@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/string">String</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/string@">String@</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/compmethod">String comparison methods</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/stringop">String Operators</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/strptr">StrPtr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/struct">STRUCT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/structdecl">Structure declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/sub">SUB</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/subst">Subst</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/super">SUPER</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/swap">SWAP</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/swap2">Swap</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/tan">Tan</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/tanh">Tanh</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/temp">Temp</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/then">THEN</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/time">Time</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/timer">Timer</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/to">TO</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/tokenize">Tokenize</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/tr">Tr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/trim">Trim</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/true">TRUE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/try">TRY</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/typeof">TypeOf</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/ucase">UCase</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/unbase64">UnBase64</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/unlock">UNLOCK</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/unquote">UnQuote</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/until">UNTIL</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/url">Url</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/use">USE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/userformat">User-defined formats</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/resident">Using reserved keywords as identifiers</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/val">Val</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/vardecl">Variable Declaration</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/varptr">VarPtr</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/wait">WAIT</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/watch">WATCH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/week">Week</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/weekday">WeekDay</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/wend">WEND</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/while">WHILE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/with">WITH</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/write">WRITE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/xor">XOR</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/lang/year">Year</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/cat">Language Overviews</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/changes">Last Changes</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/learn">Learning topics</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/def">Lexicon</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/readme">README</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/search">Search the wiki</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/translate">To Do</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/topic">Topics</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/tutorial">Tutorials</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/license">Wiki License</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/wiki">Wiki Manual</a></div>
+  <script type="text/javascript">
+  try { document.getElementById('current-entry').scrollIntoView({'block':'center'}); } catch(e) {}
+  </script>
+  </div>
+  
+</div>
+
+<div class="page-frame" id="page-frame">
+
+
+    <div class="header header-small">
+    
+    <div class="header-inside">
+    
+      <div class="header-bar">
+                <div class="header-expand"></div>
+                <div class="header-right">
+                  <div class="command"><input type="submit" class="header-button" name="ident" value="Login"></div>
+                <select id="lang" name="lang" onchange="document.form.submit();">
+<option value="ar">ar</option>
+<option value="ca">ca</option>
+<option value="cs">cs</option>
+<option value="de">de</option>
+<option value="en" selected>en</option>
+<option value="eo">eo</option>
+<option value="es">es</option>
+<option value="fa">fa</option>
+<option value="fr">fr</option>
+<option value="hu">hu</option>
+<option value="id">id</option>
+<option value="it">it</option>
+<option value="ja">ja</option>
+<option value="ko">ko</option>
+<option value="mk">mk</option>
+<option value="nl">nl</option>
+<option value="pl">pl</option>
+<option value="pt">pt</option>
+<option value="pt_BR">pt_BR</option>
+<option value="ru">ru</option>
+<option value="sq">sq</option>
+<option value="tr">tr</option>
+<option value="vi">vi</option>
+<option value="zh">zh</option>
+<option value="zh_TW">zh_TW</option>
+</select>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+
+
+
+<div id="page" class="page " tabindex="2">
+
+
+
+
+  <h1>FOR EACH</h1>
+<div class="table syntax"><strong>FOR EACH</strong> <u>Variable</u> <strong>IN</strong> <u>Expression</u>
+  ...
+<strong>NEXT</strong></div>
+<p></p>
+Repeats a loop while enumerating an object.<p></p>
+<u>Expression</u>  must be a reference to an enumerable object: for example, a collection, or an array.<p></p>
+The loop <u>Variable</u> must be a local variable or an argument of the current function.<p></p>
+<h3>Loop variable declaration</h3>
+<div class="since"><div>Since 3.12</div></div><p></p>
+Loop variable can be declared directly by following that syntax:<p></p>
+<div class="table syntax"><strong>FOR EACH</strong> <u>Variable</u> <strong>AS</strong> <u>Datatype</u> <strong>IN</strong> <u>Expression</u>
+  ...
+<strong>NEXT</strong></div>
+<p></p>
+<div class="table warning">The scope of the loop variable is still function-wide. In other words, declaring the loop variable that way has the same effect as declaring it at the beginning of the function, except that you can only use it after the declaration.</div>
+<p></p>
+<div class="table info">You can declare the same loop variable as much time as you want provided that the declaration is the same.</div>
+<p></p>
+<h3>Example</h3>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>DIM</b></span>&nbsp;Dict&nbsp;<span style="color:#3398C3;"><b>AS</b></span>&nbsp;<span style="color:#3398C3;"><b>NEW</b></span>&nbsp;<span style="color:#E67E22;"><b>Collection</b></span><br>
+<span style="color:#3398C3;"><b>DIM</b></span>&nbsp;Element&nbsp;<span style="color:#3398C3;"><b>AS</b></span>&nbsp;<span style="color:#E67E22;"><b>String</b></span><br>
+<br>
+Dict<b>[</b><span style="color:#C000C0;">&quot;Blue&quot;</span><b>]</b>&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">3</span><br>
+Dict<b>[</b><span style="color:#C000C0;">&quot;Red&quot;</span><b>]</b>&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">1</span><br>
+Dict<b>[</b><span style="color:#C000C0;">&quot;Green&quot;</span><b>]</b>&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">2</span><br>
+<br>
+<span style="color:#3398C3;"><b>FOR</b></span>&nbsp;<span style="color:#3398C3;"><b>EACH</b></span>&nbsp;Element&nbsp;<span style="color:#3398C3;"><b>IN</b></span>&nbsp;Dict<br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>PRINT</b></span>&nbsp;Element<b>;;</b><br>
+<span style="color:#3398C3;"><b>NEXT</b></span><br>
+</span></div>
+<div class="table result"><div><pre><code>3 1 2</code></pre></div>
+</div>
+<p></p>
+Or<p></p>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>DIM</b></span>&nbsp;Dict&nbsp;<span style="color:#3398C3;"><b>AS</b></span>&nbsp;<span style="color:#3398C3;"><b>NEW</b></span>&nbsp;<span style="color:#E67E22;"><b>Collection</b></span><br>
+<br>
+Dict<b>[</b><span style="color:#C000C0;">&quot;Blue&quot;</span><b>]</b>&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">3</span><br>
+Dict<b>[</b><span style="color:#C000C0;">&quot;Red&quot;</span><b>]</b>&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">1</span><br>
+Dict<b>[</b><span style="color:#C000C0;">&quot;Green&quot;</span><b>]</b>&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">2</span><br>
+<br>
+<span style="color:#3398C3;"><b>FOR</b></span>&nbsp;<span style="color:#3398C3;"><b>EACH</b></span>&nbsp;Element&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>String</b></span>&nbsp;<span style="color:#3398C3;"><b>IN</b></span>&nbsp;Dict<br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>PRINT</b></span>&nbsp;Element<b>;;</b><br>
+<span style="color:#3398C3;"><b>NEXT</b></span><br>
+</span></div>
+<div class="table result"><div><pre><code>3 1 2</code></pre></div>
+</div>
+<p></p>
+<h1>FOR EACH (2)</h1>
+<div class="table syntax"><strong>FOR EACH</strong> <u>Expression</u>
+  ...
+<strong>NEXT</strong></div>
+<p></p>
+This syntax must be used when <u>Expression</u> is a enumerable object that is not a real container: for example, the result of a database query.<p></p>
+<h3>Example</h3>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>DIM</b></span>&nbsp;Res&nbsp;<span style="color:#3398C3;"><b>AS</b></span>&nbsp;<span style="color:#E67E22;"><b>Result</b></span><br>
+<br>
+Res&nbsp;<b>=</b>&nbsp;DB<b>.</b>Exec<b>(</b><span style="color:#C000C0;">&quot;SELECT&nbsp;*&nbsp;FROM&nbsp;MyTable&quot;</span><b>)</b><br>
+<br>
+<span style="color:#3398C3;"><b>FOR</b></span>&nbsp;<span style="color:#3398C3;"><b>EACH</b></span>&nbsp;Res<br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>PRINT</b></span>&nbsp;Res<b>!</b>Code<b>;</b>&nbsp;<span style="color:#C000C0;">&quot;&nbsp;&quot;</span><b>;</b>&nbsp;Res<b>!</b>Name<br>
+<span style="color:#3398C3;"><b>NEXT</b></span><br>
+</span></div>
+<p></p>
+<div class="table warning">The order of the enumeration in not necessarily predictable. See the documentation of each enumerable class for more details on that.</div>
+<p></p>
+<h3>See also</h3>
+<div class="table seealso"><ul>
+  <li><a href="/wiki/cat/loop">Loop Control Structures</a></li>
+  <li><a href="/wiki/cat/container">Native Container Classes</a></li>
+</ul>
+</div>
+<p></p>
+<p></p>
+<p></p>
+
+  <p></p>
+      <!--<script type="text/javascript">
+      try { document.getElementById('login').focus(); } catch(e) {}
+    </script>-->
+  
+<div></div>
+
+</div>
+</div>
+
+</div>
+
+</form>
+
+<script type="text/javascript">
+  
+  if (document.getElementById('index-frame'))
+  {
+    var sizes = localStorage.getItem('split-sizes');
+
+    if (sizes)
+      sizes = JSON.parse(sizes);
+    else
+      sizes = [15, 85];
+
+    Split(['#index-frame','#page-frame'], 
+      { 
+        sizes: sizes, 
+        maxSize: [512, Infinity], 
+        gutterSize: 8,
+        onDragEnd: function (sizes) { localStorage.setItem('split-sizes', JSON.stringify(sizes)); }
+      });
+  }
+  
+  try {
+    document.getElementById('page').focus();
+    }
+  catch(e) {}
+</script>
+
+</body>
+</html>
+

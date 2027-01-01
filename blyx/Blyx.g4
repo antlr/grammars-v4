@@ -146,6 +146,7 @@ continueStmt
 expression
     : primaryExpr                                                        # PrimaryExpression
     | expression LPAREN argList? RPAREN                                  # CallExpression
+    | expression DOT IDENT                                               # FieldAccessExpression
     | IDENT BANG LPAREN argList? RPAREN                                  # MacroCallExpression
     | (MINUS | BANG) expression                                          # UnaryExpression
     | expression (STAR | SLASH | PERCENT) expression                     # MultiplicativeExpression
@@ -186,6 +187,15 @@ primaryExpr
     | aiExpr
     | orchestrateExpr
     | closureExpr
+    | structLiteral
+    ;
+
+structLiteral
+    : IDENT LBRACE (structFieldInit (COMMA structFieldInit)* COMMA?)? RBRACE
+    ;
+
+structFieldInit
+    : IDENT COLON expression
     ;
 
 blockExpr

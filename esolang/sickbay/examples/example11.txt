@@ -1,0 +1,3 @@
+10 DIM RING(5)
+20 LET X(1) = 7
+30 PRINT X(1)

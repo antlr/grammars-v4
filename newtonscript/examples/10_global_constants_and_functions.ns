@@ -1,0 +1,9 @@
+// Global constant declarations and a global function declaration.
+constant kMaxWidgets := 100, kDefaultName := "widget";
+
+global makeWidget(n)
+    {name: kDefaultName & n, class: 'widget};
+
+local w := makeWidget(1);
+print(w.name);
+print(kMaxWidgets);

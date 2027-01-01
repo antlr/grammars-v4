@@ -1,0 +1,19 @@
+module BankApp
+{
+  exception InsufficientFunds
+  {
+    string message;
+    double shortfall;
+  };
+
+  exception AccountNotFound
+  {
+    string accountId;
+  };
+
+  interface Account
+  {
+    double withdraw(in double amount) raises (InsufficientFunds);
+    double getBalance();
+  };
+};

@@ -104,8 +104,12 @@ tupletyepe
    // use 'U' bc UNIX and ULTRIX are both 'U'
 
 unixtuple
-   : UNIX (BSD | 'U' | AIX | SYSV | HPUX | IRIX | OSF1 | SOLARIS | SCO | NEXT | LINUX)+
+   : UNIX? (BSD | 'U' | AIX | SYSV | HPUX | IRIX | OSF1 | SOLARIS | SCO | NEXT | LINUX)+
    ;
+   // each of BSD/AIX/SYSV/HPUX/IRIX/OSF1/SOLARIS/SCO/NEXT already lexes as its own
+   // 2-char 'U'-prefixed token (maximal munch beats the bare UNIX token), so the
+   // leading UNIX token can never actually precede them - made optional so these
+   // variants are reachable; UNIX? still allows the historical 'UU'/'UL' spellings.
 
 shapetuple
    : 's' sizing? qualifier* (':' sizing? qualifier*)*

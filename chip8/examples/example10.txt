@@ -1,0 +1,5 @@
+LD DT, V1
+LD ST, V2
+ADD I, V3
+LD F, V4
+LD B, V5

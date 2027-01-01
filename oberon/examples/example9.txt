@@ -1,0 +1,19 @@
+MODULE Params;
+  VAR p, q: INTEGER;
+
+  PROCEDURE Swap(VAR a, b: INTEGER);
+  VAR t: INTEGER;
+  BEGIN
+    t := a;
+    a := b;
+    b := t
+  END Swap;
+
+  PROCEDURE Apply(f: INTEGER; x: INTEGER): INTEGER;
+  BEGIN
+    RETURN x
+  END Apply;
+
+BEGIN
+  Swap(p, q)
+END Params.

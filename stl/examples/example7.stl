@@ -1,0 +1,9 @@
+solid DotForms2
+  facet normal .5 .5 1.
+    outer loop
+      vertex 0. 0. 0.
+      vertex 1. 0. 0.
+      vertex .5 1. 0.
+    endloop
+  endfacet
+endsolid DotForms2

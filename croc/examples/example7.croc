@@ -1,0 +1,13 @@
+module example7;
+
+local namespace Shapes
+{
+	radius = 5;
+
+	function area(): float
+	{
+		return 3.14 * radius * radius;
+	}
+}
+
+local a = Shapes.area();

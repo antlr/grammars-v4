@@ -1,0 +1,3 @@
+(=>
+ (instance ?X Dog)
+ (instance ?X Animal))

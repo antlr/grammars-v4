@@ -1,0 +1,7 @@
+func add {a b} {
+    local sum
+    set sum $a
+    print sum is $sum
+}
+
+add three four

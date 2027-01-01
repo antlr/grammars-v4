@@ -1,0 +1,5 @@
+@dump
+@find
+@find Igor
+@force Bob=@dump
+

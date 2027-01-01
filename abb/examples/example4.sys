@@ -1,0 +1,9 @@
+module numbers(sysmodule)
+
+	VAR bool positiveFloat:=TRUE;
+
+	PROC ShowNumbers()
+		Dummy 1, 2, 3;
+	ENDPROC
+
+endmodule

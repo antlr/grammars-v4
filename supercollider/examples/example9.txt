@@ -1,0 +1,6 @@
+(
+var sym, blk;
+sym = \freq;
+blk = { | x, y = 2 | x + y };
+blk.value(3, 4)
+)

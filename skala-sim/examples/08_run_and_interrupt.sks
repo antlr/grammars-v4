@@ -1,0 +1,3 @@
+# Start the DREG-snapshot subprogram, then interrupt program 1
+RUN PROGRAM 1 SUBPROGRAM 0400
+INTERRUPT PROGRAM 1

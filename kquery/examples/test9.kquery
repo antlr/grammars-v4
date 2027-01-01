@@ -1,0 +1,15 @@
+array buf[8] : w32 -> w8 = symbolic
+(query [(Eq true
+             (Eq N0:(Select w32 (Ult w32 (Add w32 1 2) 5)
+                               (Mul w32 3 4)
+                               (UDiv w32 10 2))
+                 N1:(Shl w32 1 2)))
+         (Eq false
+             (Eq (AShr w32 (And w32 (Or w32 7 8) (Xor w32 1 2)) 1)
+                 (LShr w32 N1 1)))
+         (Ule (Concat w16 (Extract w8 0 (Read w8 0 buf))
+                          (Extract w8 0 (Read w8 1 buf)))
+              65535)
+         (Sle (Neg w32 (SRem w32 10 3)) (SDiv w32 -10 3))
+         (Ugt (URem w32 10 3) 0)]
+        false)

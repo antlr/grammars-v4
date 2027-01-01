@@ -1,0 +1,27 @@
+void operators_demo()
+{
+    int a;
+    int b;
+    a += b;
+    a -= b;
+    a *= b;
+    a /= b;
+    a |= b;
+    a &= b;
+    a ^= b;
+    bool c;
+    bool d;
+    a == b;
+    a != b;
+    c && d;
+    c || d;
+    c xor d;
+    a | b;
+    a ^ b;
+    a << b;
+    a >> b;
+}
+
+int x, y, z;
+
+dictionary<string, int> table;

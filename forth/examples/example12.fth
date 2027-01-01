@@ -1,0 +1,16 @@
+\ CREATE ... DOES> defining words, and ?DO / +LOOP
+CREATE SQUARES 10 CELLS ALLOT
+
+: TABLE-OF-SQUARES ( -- )
+  10 0 ?DO
+    I DUP * ,
+  2 +LOOP ;
+
+TABLE-OF-SQUARES
+
+: CONST-MAKER ( n -- )
+  CREATE ,
+  DOES> @ ;
+
+42 CONST-MAKER FORTY-TWO
+FORTY-TWO .

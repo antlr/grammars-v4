@@ -1,2 +1,1 @@
-SELECT f FROM Country
-
+SELECT f FROM Country f

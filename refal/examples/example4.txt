@@ -1,0 +1,5 @@
+$EXTERNAL Prout, Prin;
+
+Go {
+    = <Prout 'multi'>
+}

@@ -1,0 +1,9 @@
+document
+  prefix ex <http://example.org/>
+  prefix xsd <http://www.w3.org/2001/XMLSchema#>
+
+  entity(ex:e1, [ex:count="42" %% xsd:int, ex:label="hello", ex:ref='ex:other'])
+  entity(ex:e2, [ex:note="""a long
+multi-line
+string value"""])
+endDocument

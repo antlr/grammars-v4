@@ -1,0 +1,22 @@
+MODULE Loops;
+  VAR i, s, lo, hi, step, limit: INTEGER;
+
+  PROCEDURE Sum(VAR acc: INTEGER);
+  BEGIN
+    acc := acc + acc
+  END Sum;
+
+BEGIN
+  s := lo;
+  i := lo;
+  WHILE i # hi DO
+    s := s + i;
+    i := i + step
+  END;
+  FOR i := lo TO hi BY step DO
+    s := s + i
+  END;
+  REPEAT
+    s := s - step
+  UNTIL s = limit
+END Loops.

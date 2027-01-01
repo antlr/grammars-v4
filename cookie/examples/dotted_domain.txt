@@ -1,0 +1,1 @@
+sessionid=abc123; Domain=example.com; Path=/

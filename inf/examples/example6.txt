@@ -1,0 +1,6 @@
+;
+; Default install section
+;
+[DefaultInstall]
+CopyFiles=MyDevice.Files
+AddReg=MyDevice.AddReg

@@ -1,0 +1,9 @@
+package app4 {
+
+  enumeration Color {
+    literal red
+    literal green
+    literal blue
+  }
+
+}

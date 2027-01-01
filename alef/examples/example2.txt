@@ -1,0 +1,20 @@
+chan(int) c;
+
+void
+sender(chan(int) c, int n)
+{
+	int i;
+
+	for (i = 0; i < n; i = i + 1)
+		c <- = i;
+}
+
+void
+main()
+{
+	proc sender(c, 10);
+	par
+	{
+		c <- = 1;
+	}
+}

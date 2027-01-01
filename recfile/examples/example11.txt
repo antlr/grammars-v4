@@ -1,0 +1,9 @@
+%rec: Contact
+%doc:
++ This record type stores contact information
++ for people in the address book, including
++ their email address and other free-form notes.
+
+Name: Jane Doe
+Email: jane.doe@example.com
+Note: Prefers email over phone, available Mon-Fri

@@ -1,0 +1,11 @@
+(defparameter *int* 42)
+(defparameter *neg* -17)
+(defparameter *float* 3.14159)
+(defparameter *exp* 6.02e23)
+(defparameter *ratio* 1/3)
+(defparameter *hex* #x1F)
+(defparameter *oct* #o17)
+(defparameter *bin* #b1010)
+(defparameter *radix* #3r21)
+
+(+ *int* *neg* *ratio*)

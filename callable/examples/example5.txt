@@ -1,0 +1,3 @@
+PRINT("one")
+PRINT("two")
+PRINT("three")

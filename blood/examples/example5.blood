@@ -1,0 +1,17 @@
+// Struct definition, struct literal construction, and field mutation.
+struct Star {
+    x: u64,
+    y: u64,
+}
+
+struct Vault {
+    balance: u64,
+}
+
+fn deposit(mut v: Vault, n: u64) {
+    v.balance += n
+}
+
+fn make_star() -> Star {
+    Star { x: 216484190235u64, y: 109257322105u64 }
+}

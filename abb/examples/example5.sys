@@ -1,0 +1,12 @@
+module procs(sysmodule)
+
+	PROC Init()
+		Reset\On;
+	ENDPROC
+
+	PROC Run(toolArg)
+		Start\On;
+		Stop\Off;
+	ENDPROC
+
+endmodule

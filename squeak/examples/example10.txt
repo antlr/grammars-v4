@@ -1,0 +1,12 @@
+proc Compare(a, b) =
+    if a <= b then
+        lt! . Compare(a, b)
+    else
+        if a == b then
+            eq! . Compare(a, b)
+        else
+            gt! . Compare(a, b)
+        fi
+    fi
+
+cmp = Compare(1, 2)

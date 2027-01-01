@@ -35,6 +35,48 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 grammar angelscript;
 
+// A bare string literal used directly in a parser rule (e.g. '=', '&',
+// 'final') creates its own separate implicit token, even when that exact
+// string is already one alternative of a named multi-alternative lexer rule
+// like these -- the two never get unified, and the implicit token always
+// wins lexing for that literal, permanently shadowing the named token's
+// corresponding alternative everywhere else in the grammar. The real fix
+// (applied throughout this grammar) is for every parser rule that needs one
+// of these specific operators/attributes to reference the named token below
+// directly instead of repeating the bare literal (see grammar_bugs_found.md's
+// "angelscript" entry for the original symptoms this caused).
+BITOP
+    : '&'
+    | '|'
+    | '^'
+    | '<<'
+    | '>>'
+    | '>>>'
+    ;
+
+ASSIGNOP
+    : '='
+    | '+='
+    | '-='
+    | '*='
+    | '/='
+    | '|='
+    | '&='
+    | '^='
+    | '%='
+    | '**='
+    | '<<='
+    | '>>='
+    | '>>>='
+    ;
+
+FUNCATTR
+    : 'override'
+    | 'final'
+    | 'explicit'
+    | 'property'
+    ;
+
 start_
     : script EOF
     ;
@@ -57,7 +99,7 @@ script
     ;
 
 class_
-    : ('shared' | 'abstract' | 'final' | 'external')* 'class' IDENTIFIER (
+    : ('shared' | 'abstract' | FUNCATTR | 'external')* 'class' IDENTIFIER (
         ';'
         | (':' IDENTIFIER (',' IDENTIFIER)*)? '{' (virtprop | func_ | var_ | funcdef)* '}'
     )
@@ -72,7 +114,7 @@ namespace
     ;
 
 func_
-    : ('shared' | 'external')* ('private' | 'protected')? (type_ '&'? | '~')? IDENTIFIER paramlist 'const'? FUNCATTR? (
+    : ('shared' | 'external')* ('private' | 'protected')? (type_ BITOP? | '~')? IDENTIFIER paramlist 'const'? FUNCATTR? (
         ';'
         | statblock
     )
@@ -86,29 +128,29 @@ interface_
     ;
 
 var_
-    : ('private' | 'protected')? type_ IDENTIFIER ('=' (initlist | expr) | arglist)? (
-        ',' IDENTIFIER ('=' (initlist | expr) | arglist)?
+    : ('private' | 'protected')? type_ IDENTIFIER (ASSIGNOP (initlist | expr) | arglist)? (
+        ',' IDENTIFIER (ASSIGNOP (initlist | expr) | arglist)?
     )* ';'
     ;
 
 import_
-    : 'import' type_ '&'? IDENTIFIER paramlist FUNCATTR 'from' STRING ';'
+    : 'import' type_ BITOP? IDENTIFIER paramlist FUNCATTR? 'from' LITERAL ';'
     ;
 
 enum_
     : ('shared' | 'external')* 'enum' IDENTIFIER (
         ';'
-        | '{' IDENTIFIER ('=' expr)? (',' IDENTIFIER ('=' expr)?)* '}'
+        | '{' IDENTIFIER (ASSIGNOP expr)? (',' IDENTIFIER (ASSIGNOP expr)?)* '}'
     )
     ;
 
 funcdef
-    : ('external' | 'shared')* 'funcdef' type_ '&'? IDENTIFIER paramlist ';'
+    : ('external' | 'shared')* 'funcdef' type_ BITOP? IDENTIFIER paramlist ';'
     ;
 
 virtprop
-    : ('private' | 'protected')? type_ '&'? IDENTIFIER '{' (
-        ('get' | 'set') 'const'? FUNCATTR (statblock | ';')
+    : ('private' | 'protected')? type_ BITOP? IDENTIFIER '{' (
+        ('get' | 'set') 'const'? FUNCATTR? (statblock | ';')
     )* '}'
     ;
 
@@ -117,7 +159,7 @@ mixin_
     ;
 
 intfmthd
-    : type_ '&'? IDENTIFIER paramlist 'const'? ';'
+    : type_ BITOP? IDENTIFIER paramlist 'const'? ';'
     ;
 
 statblock
@@ -127,12 +169,12 @@ statblock
 paramlist
     : '(' (
         VOID
-        | type_ typemod IDENTIFIER? ('=' expr)? (',' type_ typemod IDENTIFIER? ('=' expr)?)*
+        | type_ typemod IDENTIFIER? (ASSIGNOP expr)? (',' type_ typemod IDENTIFIER? (ASSIGNOP expr)?)*
     )? ')'
     ;
 
 typemod
-    : ('&' ('in' | 'out' | 'inout')?)?
+    : (BITOP ('in' | 'out' | 'inout')?)?
     ;
 
 type_
@@ -217,8 +259,8 @@ expr
     ;
 
 exprterm
-    : (type_ '=')? initlist
-    | EXPRPREOP* exprvalue exprpostop*
+    : (EXPRPREOP | PLUS | MINUS)* exprvalue exprpostop*
+    | (type_ ASSIGNOP)? initlist
     ;
 
 exprvalue
@@ -261,7 +303,7 @@ varaccess
     ;
 
 arglist
-    : '(' (IDENTIFIER ':')? assign (',' (IDENTIFIER ':')? assign)* ')'
+    : '(' ((IDENTIFIER ':')? assign (',' (IDENTIFIER ':')? assign)*)? ')'
     ;
 
 assign
@@ -274,24 +316,15 @@ condition
 
 exprop
     : MATHOP
+    | PLUS
+    | MINUS
     | COMPOP
     | LOGICOP
     | BITOP
     ;
 
-BITOP
-    : '&'
-    | '|'
-    | '^'
-    | '<<'
-    | '>>'
-    | '>>>'
-    ;
-
 MATHOP
-    : PLUS
-    | MINUS
-    | '*'
+    : '*'
     | '/'
     | '\''
     | '**'
@@ -317,22 +350,6 @@ LOGICOP
     | 'xor'
     ;
 
-ASSIGNOP
-    : '='
-    | '+='
-    | '-='
-    | '*='
-    | '/='
-    | '|='
-    | '&='
-    | '^='
-    | '%='
-    | '**='
-    | '<<='
-    | '>>='
-    | '>>>='
-    ;
-
 PRIMTYPE
     : VOID
     | 'int'
@@ -350,17 +367,8 @@ PRIMTYPE
     | 'bool'
     ;
 
-FUNCATTR
-    : 'override'
-    | 'final'
-    | 'explicit'
-    | 'property'
-    ;
-
 EXPRPREOP
-    : MINUS
-    | PLUS
-    | '!'
+    : '!'
     | '++'
     | '--'
     | '~'
@@ -371,11 +379,16 @@ VOID
     : 'void'
     ;
 
-fragment PLUS
+// PLUS/MINUS are their own tokens (not fragments, and not folded into
+// MATHOP/EXPRPREOP) so the same '+'/'-' character can be used in both the
+// binary (exprop) and prefix/unary (exprterm) positions without a lexer-level
+// tie between two different named rules matching identical text -- see
+// grammar_bugs_found.md's "angelscript" entry, defect (5).
+PLUS
     : '+'
     ;
 
-fragment MINUS
+MINUS
     : '-'
     ;
 

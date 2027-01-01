@@ -62,7 +62,7 @@ tuple
     ;
 
 list
-    : '[' values ']'
+    : '[' values? ']'
     ;
 
 struct
@@ -74,7 +74,7 @@ structitem
     ;
 
 map
-    : '{' mapitem (',' mapitem)* '}' ','?
+    : '{' (mapitem (',' mapitem)* ','?)? '}'
     ;
 
 mapitem

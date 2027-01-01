@@ -1,0 +1,5 @@
+10 LET X = 10
+20 LET Y = 3
+30 LET Z = X/Y*2
+40 PRINT Z
+50 END

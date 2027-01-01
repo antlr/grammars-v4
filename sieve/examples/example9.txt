@@ -1,0 +1,13 @@
+require ["fileinto"];
+
+if header :is ["subject"] ["hello", "hi"]
+    {
+    if size :under 10K
+        {
+        fileinto "small";
+        }
+    else
+        {
+        fileinto "large";
+        }
+    }

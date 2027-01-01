@@ -123,14 +123,18 @@
 			<modules>
 				<module>abb</module>
                 <module>abc</module>
+				<module>abc-lang</module>
 				<module>abnf</module>
 				<module>acme</module>
                 <module>action</module>
+                <module>actionscript</module>
 				<module>ada</module>
 				<module>agc</module>
 				<module>alef</module>
                 <module>alf</module>
 				<module>algol60</module>
+				<module>algol68</module>
+				<module>algolw</module>
 				<module>alloy</module>
 				<module>alm</module>
 				<module>alpaca</module>
@@ -142,6 +146,8 @@
 				<module>antlr</module>
 				<module>apex</module>
                 <module>apl</module>
+				<module>aplus</module>
+                <module>applescript</module>
 				<module>apt</module>
 				<module>aql</module>
                 <module>arden</module>
@@ -151,12 +157,13 @@
 				<module>asm</module>
 				<module>asn</module>
 				<!-- AspectJ requires the Java grammar which is not on the AspectJ tree -->
-				<!-- <module>aspectj</module> -->
+				<module>aspectj</module>
                 <module>aterm</module>
 				<module>atl</module>
                 <module>autocode</module>
 				<module>awk</module>
 				<module>b</module>
+				<module>bash</module>
 				<module>basic</module>
 				<module>bcl</module>
 				<module>bcpl</module>
@@ -167,6 +174,7 @@
 				<module>bicep</module>
                 <module>bison</module>
                 <module>bliss</module>
+                <module>blood</module>
                 <module>blueprint</module>
                 <module>blyx</module>
                 <module>bms</module>
@@ -181,16 +189,24 @@
 				<module>cerbac</module>
                 <module>chip8</module>
                 <module>chip8octo</module>
-				<module>clean</module>
+				<module>claire</module>
+				<module>clarion</module>
 				<module>clazz</module>
+				<module>clean</module>
 				<module>clf</module>
 				<module>clif</module>
+				<module>clipper</module>
 				<module>clojure</module>
 				<module>clu</module>
 				<module>cmake</module>
 				<module>cobol85</module>
 				<module>coc</module>
 				<module>codeql</module>
+				<module>coff</module>
+				<module>coldfusion</module>
+				<module>comal</module>
+				<module>comit</module>
+				<module>common-lisp</module>
 				<module>cookie</module>
 				<module>coral66</module>
 				<module>corundum</module>
@@ -218,10 +234,14 @@
 				<module>datalog</module>
 				<module>dcm</module>
 				<module>dds</module>
+				<module>decaf</module>
+				<module>delphi</module>
+				<module>dibol8</module>
 				<module>dice</module>
 				<module>dif</module>
 				<module>doiurl</module>
 				<module>dot</module>
+				<module>dwarf</module>
 				<module>dxf</module>
 				<module>dylan</module>
 				<module>ebnf</module>
@@ -229,12 +249,13 @@
 				<module>edif300</module>
 				<module>edifact</module>
 				<module>edn</module>
-                                <module>eiffel</module>
+                <module>eiffel</module>
 				<module>elixir</module>
 				<module>erlang</module>
 				<module>esolang</module>
 				<module>euclid</module>
 				<module>euler</module>
+				<module>euphoria</module>
 				<module>evm-bytecode</module>
 				<module>falcon</module>
                 <module>fantom</module>
@@ -245,8 +266,12 @@
 				<module>flowmatic</module>
 				<module>focal</module>
 				<module>fol</module>
+				<module>forth</module>
 				<module>fortran</module>
+				<module>fp</module>
+				<module>freedesktop</module>
 				<module>fusion-tables</module>
+				<module>gambas</module>
 				<module>gamegenie</module>
 				<module>gdscript</module>
 				<module>gedcom</module>
@@ -254,22 +279,24 @@
 				<module>gerber</module>
 				<module>gff3</module>
 				<module>gherkin</module>
-				<module>gql</module>
 				<module>glsl</module>
 				<module>gml</module>
 				<module>golang</module>
 				<module>gopher</module>
 				<module>gpss</module>
+				<module>gql</module>
 				<module>graphql</module>
 				<module>graphstream-dgs</module>
+				<module>grass</module>
 				<module>gtin</module>
 				<module>guido</module>
 				<module>guitartab</module>
+				<module>gvpr</module>
                 <module>hals</module>
 				<module>harbour</module>
+				<module>hare</module>
 				<module>harvard-ecl</module>
 				<module>harvard-ppl</module>
-				<module>hare</module>
 				<module>haskell</module>
 				<module>hexpat</module>
 				<module>hope</module>
@@ -284,13 +311,17 @@
 				<module>inf</module>
 				<module>informix</module>
 				<module>infosapient</module>
+				<module>intercal</module>
+				<module>interlisp</module>
 				<module>ipl</module>
 				<module>iri</module>
 				<module>iso8601</module>
 				<module>istc</module>
+				<module>iswim</module>
 				<module>itn</module>
 				<module>iupac-inorganic</module>
                 <module>ixml</module>
+				<module>j</module>
 				<module>jam</module>
 				<module>janus</module>
 				<module>java</module>
@@ -302,16 +333,20 @@
 				<module>jpa</module>
 				<module>json</module>
 				<module>json5</module>
+				<module>k</module>
 				<module>karel</module>
 				<module>kirikiri-tjs</module>
 				<module>koka</module>
 				<module>kotlin</module>
 				<module>kql</module>
-				<module>kuka</module>
 				<module>kquery</module>
+				<module>ksh</module>
+				<module>kuka</module>
 				<module>l</module>
 				<module>lambda</module>
+				<module>langium</module>
 				<module>lark</module>
+				<module>latex</module>
                 <module>lazyk</module>
 				<module>lcc</module>
 				<module>lean</module>
@@ -333,12 +368,14 @@
 				<module>mad</module>
 				<module>makefile</module>
 				<module>maml</module>
+				<module>markiv</module>
 				<module>matlab</module>
 				<module>mckeeman-form</module>
 				<module>mdx</module>
 				<module>memcached_protocol</module>
-				<module>mesa</module>
+				<module>mercury</module>
 				<module>mermaid</module>
+				<module>mesa</module>
 				<module>metamath</module>
 				<module>metric</module>
 				<module>microc</module>
@@ -347,6 +384,7 @@
                 <module>mizar</module>
 				<module>modelica</module>
 				<module>modula2pim4</module>
+				<module>modula3</module>
 				<module>molecule</module>
 				<module>moo</module>
 				<module>morsecode</module>
@@ -357,16 +395,21 @@
 				<module>muparser</module>
 				<module>natural</module>
 				<module>newick</module>
+				<module>newtonscript</module>
 				<module>nock</module>
 				<module>oberon</module>
+				<module>obj</module>
+				<module>objc</module>
+				<module>ocaml</module>
 				<module>occam</module>
 				<module>ocl</module>
                 <module>odin</module>
-                <module>orc</module>
-				<!-- <module>objc</module> -->
 				<module>oncrpc</module>
-                <module>otc</module>
+                <module>opl</module>
+                <module>orc</module>
 				<module>orwell</module>
+                <module>otc</module>
+				<module>oz</module>
 				<module>p</module>
 				<module>parkingsign</module>
 				<module>pascal</module>
@@ -375,30 +418,35 @@
 				<module>pdb</module>
 				<module>pddl</module>
 				<module>pdn</module>
-				<module>peoplecode</module>
-				<module>pf</module>
+				<module>pe</module>
 				<module>pegen</module>
+				<module>peoplecode</module>
+				<module>perl</module>
+				<module>pest</module>
+				<module>pf</module>
 				<module>pgn</module>
 				<module>pharo</module>
 				<module>php</module>
 				<module>pii</module>
+				<module>pike</module>
 				<module>pilot</module>
-				<!-- <module>pike</module> -->
+				<module>pl0</module>
+                <module>pl1/ibm-os-pli</module>
+		        <module>pl1/pli-2000</module>
+                <module>pl1/subset-g</module>
+                <module>pl360</module>
 				<module>plantUML</module>
                 <module>plexil</module>
                 <module>plm</module>
-				<module>pl0</module>
-                <module>pl1/ibm-os-pli</module>
-		<module>pl1/pli-2000</module>
-                <module>pl1/subset-g</module>
-                <module>pl360</module>
+				<module>pls</module>
 				<module>plucid</module>
                 <module>plus</module>
                 <module>pluscal</module>
 				<module>ply</module>
 				<module>pmmn</module>
-				<module>pop2</module>
+				<module>pop1</module>
 				<module>pop11</module>
+				<module>pop2</module>
 				<module>postalcode</module>
 				<module>postscript</module>
 				<module>powerbuilder</module>
@@ -418,37 +466,47 @@
 				<module>racket-bsl</module>
 				<module>racket-isl</module>
                 <module>rapid</module>
+				<module>rapt</module>
 				<module>ratfor</module>
 				<module>rattle</module>
 				<module>rcs</module>
                 <module>reaper</module>
+				<module>rebol</module>
 				<module>recfile</module>
 				<module>redcode</module>
+				<module>redis</module>
 				<module>refal</module>
 				<module>rego</module>
 				<module>restructuredtext</module>
 				<module>rex</module>
 				<module>rexx</module>
-				<module>rfc822</module>
 				<module>rfc1035</module>
 				<module>rfc1960</module>
 				<module>rfc3080</module>
-				<module>robotwars</module>
+				<module>rfc822</module>
                 <module>robotalk</module>
+				<module>robotwars</module>
 				<module>romannumerals</module>
 				<module>ron</module>
 				<module>rpg3</module>
+				<module>rpl</module>
 				<module>rpn</module>
 				<module>ruby</module>
 				<module>ruleworks</module>
 				<module>rust</module>
+                <module>s-lang-bell-labs</module>
+                <module>sako</module>
                 <module>sapf</module>
                 <module>sasl</module>
+                <module>sather</module>
+                <module>scad</module>
                 <module>scala/scala2</module>
 				<module>scala/scala3</module>
+				<module>scheme</module>
 				<module>scotty</module>
 				<module>scss</module>
 				<module>sdl</module>
+				<module>sed</module>
 				<module>self</module>
 				<module>semver</module>
 				<module>setl</module>
@@ -460,6 +518,8 @@
 				<module>sieve</module>
                 <module>simscript</module>
                 <module>simula</module>
+                <module>skala-sim</module>
+                <module>slang</module>
                 <module>small</module>
 				<module>smalltalk</module>
 				<module>smiles</module>
@@ -468,18 +528,21 @@
 				<module>solidity</module>
 				<module>sparql</module>
 				<module>spass</module>
+				<module>speakeasy2</module>
 				<module>spice</module>
                 <module>spk</module>
                 <module>spl</module>
                 <module>spss</module>
-                <module>squeak</module>
                 <module>sql</module>
+                <module>squeak</module>
                 <module>squirrel</module>
 				<module>srt</module>
 				<module>stacktrace</module>
 				<module>standardml</module>
 				<module>star</module>
 				<module>stellaris</module>
+				<module>step</module>
+				<module>step-m</module>
 				<module>stl</module>
 				<module>stringtemplate</module>
 				<module>structuredtext</module>
@@ -502,6 +565,7 @@
 				<module>tinybasic</module>
 				<module>tinyc</module>
 				<module>tinymud</module>
+				<module>tinyos_nesc</module>
 				<module>tl</module>
 				<module>tlaplus</module>
 				<module>tmg</module>
@@ -510,12 +574,15 @@
 				<module>toml</module>
 				<module>trac</module>
 				<module>transactionlogic</module>
+				<module>trapc</module>
 				<module>treecalculus</module>
 				<module>tsv</module>
 				<module>ttm</module>
 				<module>turing</module>
 				<module>turtle</module>
 				<module>turtle-doc</module>
+				<module>tutor</module>
+				<module>tz</module>
 				<module>unicode</module>
                 <module>unlambda</module>
                 <module>unreal_angelscript</module>
@@ -529,6 +596,7 @@
 				<module>vaxscan</module>
 				<module>vb6</module>
 				<module>vba</module>
+				<module>vbscript</module>
 				<module>velocity</module>
 				<module>verilog</module>
 				<module>vhdl/vhdl</module>
@@ -540,12 +608,14 @@
 				<module>wkt</module>
 				<module>wkt-crs-v1</module>
 				<module>wln</module>
+				<module>wolfram</module>
 				<module>wren</module>
 				<module>xml</module>
 				<module>xpath/xpath1</module>
 				<module>xpath/xpath20</module>
 				<module>xpath/xpath31</module>
 				<module>xpath/xpath4</module>
+				<module>xquery/xquery4</module>
 				<module>xsd-regex</module>
 				<module>xyz</module>
 				<module>yara</module>
@@ -554,7 +624,7 @@
 				<module>zig</module>
 				<module>zil</module>
 				<module>zone</module>
-				<module>xquery/xquery4</module>
+				<module>zpl</module>
 			</modules>
 		</profile>
 		<profile>

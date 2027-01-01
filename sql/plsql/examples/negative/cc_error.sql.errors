@@ -1,0 +1,1 @@
+line 5:4 $error 'Set the flag "mode" for ' || $$plsql_unit

@@ -1,0 +1,4 @@
+(: Expect 7 modify_col_domain and no column add or column modify :)
+if (count(//modify_col_domain) = 7 and count(//add_column_clause) = 0 and count(//modify_column_clauses) = 0)
+then ""
+else "MODIFY ADD DOMAIN or DROP DOMAIN not being parsed correctly."

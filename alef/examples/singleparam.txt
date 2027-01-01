@@ -1,0 +1,15 @@
+chan(int) c;
+
+void
+receiver(chan(int) c)
+{
+	int i;
+
+	i <- = c;
+}
+
+void
+main()
+{
+	proc receiver(c);
+}

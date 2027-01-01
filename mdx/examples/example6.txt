@@ -1,0 +1,6 @@
+WITH SET [TopStates] AS
+ Order({[Store].[USA].CHILDREN}, [Measures].[Store Sales])
+SELECT
+    {[Measures].[Store Sales]} ON COLUMNS,
+    [TopStates] ON ROWS
+ FROM Sales

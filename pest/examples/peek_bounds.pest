@@ -1,0 +1,2 @@
+letter = { 'a'..'z' | 'A'..'Z' }
+peek_bounded_test = { PUSH(letter) ~ PUSH(letter) ~ PEEK[0..1] ~ PEEK[1..] ~ PEEK[..1] }

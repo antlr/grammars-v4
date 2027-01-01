@@ -1,0 +1,4 @@
+if not header :contains "subject" "test"
+    {
+    keep;
+    }

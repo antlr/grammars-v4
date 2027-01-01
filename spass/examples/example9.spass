@@ -1,0 +1,25 @@
+begin_problem(Settings).
+
+list_of_descriptions.
+name({* General settings *}).
+author({* Tom *}).
+status(unknown).
+description({* Exercises list_of_general_settings with hypothesis entries. *}).
+end_of_list.
+
+list_of_symbols.
+predicates[p,q,r].
+end_of_list.
+
+list_of_formulae(axioms).
+formula(p,1).
+formula(q,2).
+formula(r,3).
+end_of_list.
+
+list_of_general_settings
+hypothesis[1,2].
+hypothesis[3].
+end_of_list.
+
+end_problem.

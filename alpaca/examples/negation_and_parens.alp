@@ -1,0 +1,1 @@
+state A "a" to B when not (A = B) and false.

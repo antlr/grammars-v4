@@ -1,0 +1,11 @@
+-- data/constructor declaration with case-of pattern matching
+
+data Shape Int Int = Circle Int Square Int Int;
+
+classify :: int 32 -> string;
+classify n = case n of
+ 0 -> "zero" |
+ 1 -> "one" |
+ n -> "many";
+
+expression classify 5;

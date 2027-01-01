@@ -1,0 +1,11 @@
+(define (problem family-problem)
+  (:domain family)
+  (:objects
+    alice bob carol - person
+  )
+  (:init
+    (parent alice bob)
+    (parent bob carol)
+  )
+  (:goal (and (grandparent alice carol) (not (parent alice carol))))
+)

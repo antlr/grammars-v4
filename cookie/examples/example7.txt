@@ -1,0 +1,1 @@
+consent=yes; SameSite=None; Secure

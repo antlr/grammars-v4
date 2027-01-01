@@ -1,0 +1,9 @@
+start: items
+
+items: item*
+
+more_items: item+
+
+opt_item: item?
+
+sep_items: item '.' item+

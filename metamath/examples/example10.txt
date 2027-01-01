@@ -1,0 +1,11 @@
+$( A small propositional-logic-style theory with essential hypotheses $)
+$c wff |- -> ( ) $.
+$v P Q $.
+wp $f wff P $.
+wq $f wff Q $.
+wi $a wff ( P -> Q ) $.
+${
+    min $e |- P $.
+    maj $e |- ( P -> Q ) $.
+    ax-mp $a |- Q $.
+$}

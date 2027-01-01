@@ -1,0 +1,8 @@
+x = "hello"
+y = x + "world"
+
+cc_test {
+    name: "mytest",
+    srcs: [],
+    tags: [],
+}

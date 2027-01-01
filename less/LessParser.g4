@@ -51,6 +51,7 @@ expression
     | identifier IMPORTANT
     | identifier
     | identifier LPAREN values? RPAREN
+    | function_
     | Color
     | StringLiteral
     | url

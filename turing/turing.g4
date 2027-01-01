@@ -57,7 +57,8 @@ constantDeclaration
     ;
 
 initializingValue
-    : expn '(' 'init' (initializingValue (',' initializingValue)* ')')
+    : expn
+    | ('init' '(' expn (',' expn)* ')')
     ;
 
 variableDeclaration
@@ -110,9 +111,8 @@ subprogramDeclaration
     ;
 
 subprogramHeader
-    : 'procedure' id_ ('(' parameterDeclaration (',' parameterDeclaration)* ')')? 'function' id_ (
-        '(' parameterDeclaration (',' parameterDeclaration)* ')'
-    )? ':' typeSpec
+    : 'procedure' id_ ('(' parameterDeclaration (',' parameterDeclaration)* ')')?
+    | 'function' id_ ('(' parameterDeclaration (',' parameterDeclaration)* ')')? ':' typeSpec
     ;
 
 parameterDeclaration
@@ -120,7 +120,7 @@ parameterDeclaration
     ;
 
 parameterType
-    : ':' typeSpec
+    : typeSpec
     | 'string' '(' '*' ')'
     | 'array' compileTimeExpn '..' '*' (',' compileTimeExpn '..' '*')* 'of' typeSpec
     | 'array' compileTimeExpn '..' '*' (',' compileTimeExpn '..' '*')* 'of' string '(' '*' ')'
@@ -283,6 +283,7 @@ explicitConstant
 infixOperator
     : '+'
     | '–'
+    | '-'
     | '*'
     | '/' 'div'
     | 'mod'
@@ -300,6 +301,7 @@ infixOperator
 prefixOperator
     : '+'
     | '–'
+    | '-'
     | 'not'
     ;
 
@@ -308,7 +310,7 @@ substring
     ;
 
 substringPosition
-    : expn ('*' ('–' expn))
+    : expn ('*' ('–' | '-') expn)
     ;
 
 id_

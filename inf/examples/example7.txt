@@ -1,0 +1,3 @@
+[MyDevice.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,mydriver.sys

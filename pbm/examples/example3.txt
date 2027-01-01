@@ -1,0 +1,4 @@
+P2
+# grayscale-looking magic, but table is still just bits
+4 2
+0 1 0 1

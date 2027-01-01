@@ -1,0 +1,33 @@
+-- nested control structures and a function that uses most constructs
+-- (.exw is the conventional extension for Windows GUI-flavored Euphoria
+-- source, but the core language syntax is identical to .ex)
+function classify(sequence items)
+    integer count
+    sequence result
+
+    count = 0
+    result = {}
+
+    for i = 1 to length(items) by 1 do
+        if items[i] > 0 then
+            count = count + 1
+            result = result & {items[i]}
+        elsif items[i] = 0 then
+            puts(1, "zero found")
+        else
+            while count > 0 do
+                count = count - 1
+                if count = 1 then
+                    exit
+                end if
+            end while
+        end if
+    end for
+
+    return result
+end function
+
+sequence data
+data = {1, -2, 0, 3, -4}
+sequence positives
+positives = classify(data)

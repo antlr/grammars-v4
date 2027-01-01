@@ -1,0 +1,11 @@
+procedure main()
+    local i
+    i := 0;
+    repeat {
+        i := i + 1;
+        if i = 5 then
+            break i
+        else
+            write(i)
+    }
+end

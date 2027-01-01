@@ -1,0 +1,14 @@
+module WithUses;
+create OUT: TargetMM from IN: SourceMM;
+
+uses 'MathHelpers';
+
+helper context SourceMM!Element def: computedValue(): Integer =
+	1;
+
+rule Main {
+	from
+		s: SourceMM!Element
+	to
+		t: TargetMM!Element
+}

@@ -1,0 +1,11 @@
+(* arithmetic, min/max, div/mod, exponent *)
+begin new a; new b; new c;
+a <- 7;
+b <- 2;
+c <- a div b;
+c <- a mod b;
+c <- a ** b;
+c <- a min b;
+c <- a max b;
+out c
+end

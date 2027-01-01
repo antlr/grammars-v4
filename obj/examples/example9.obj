@@ -1,0 +1,13 @@
+# Material library and material usage
+mtllib materials.mtl
+o Pyramid
+v 0.0 0.0 0.0
+v 1.0 0.0 0.0
+v 0.5 1.0 0.0
+v 0.5 0.5 1.0
+usemtl Red
+f 1 2 3
+usemtl Blue
+f 1 2 4
+f 2 3 4
+f 3 1 4

@@ -1,0 +1,19 @@
+implement Test;
+
+include "sys.m";
+
+sys: Sys;
+
+print(s: string)
+{
+    sys = load Sys Sys->PATH;
+    sys->print(s);
+}
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+    a, b: int;
+    a = 2;
+    b = 3;
+    a = a + b * 2;
+}

@@ -20,13 +20,17 @@ triple
     ;
 
 FLOAT
-    : FractionalConstant ExponentPart?
-    | [0-9]+ ExponentPart
+    : Sign? FractionalConstant ExponentPart?
+    | Sign? [0-9]+ ExponentPart
     ;
 
 fragment FractionalConstant
     : [0-9]* '.' [0-9]+
     | [0-9]+ '.'
+    ;
+
+fragment Sign
+    : [+-]
     ;
 
 fragment ExponentPart

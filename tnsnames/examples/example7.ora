@@ -1,0 +1,20 @@
+# This file demonstrates IFILE include directives and comments.
+IFILE = /etc/oracle/extra_tnsnames.ora
+
+GLOBALDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = globalhost)(PORT = 1521))
+    (CONNECT_DATA =
+      (GLOBAL_NAME = globaldb.world)
+      (HS = OK)
+    )
+  )
+
+RDBDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = rdbhost)(PORT = 1521))
+    (CONNECT_DATA =
+      (RDB_DATABASE = mf_personal.rdb)
+      (UR = A)
+    )
+  )

@@ -1,1 +1,1 @@
-line 4:57 mismatched input ';' expecting {'$ELSE', '$ELSIF', '$END'}
+line 4:41 '$if' without '$end'

@@ -1,0 +1,19 @@
+enum
+{
+	RED,
+	GREEN,
+	BLUE
+};
+
+int
+colorname(int c, int fallback)
+{
+	switch (c) {
+	case RED:
+		return 1;
+	case GREEN:
+		return 2;
+	default:
+		return fallback;
+	}
+}

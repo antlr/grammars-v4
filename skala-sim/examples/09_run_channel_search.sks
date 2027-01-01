@@ -1,0 +1,2 @@
+# Run the channel-search subprogram under program 4
+RUN PROGRAM 4 SUBPROGRAM 0301

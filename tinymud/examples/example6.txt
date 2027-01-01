@@ -1,0 +1,4 @@
+@pcreate Bob
+@set sword=!1
+@shutdown
+

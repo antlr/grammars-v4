@@ -379,6 +379,7 @@ FIRST                        : 'FIRST';
 FIRST_NAME                   : 'FIRST_NAME';
 FIRST_VALUE                  : 'FIRST_VALUE';
 FLATTEN                      : 'FLATTEN';
+FOLLOWING                    : 'FOLLOWING';
 FOR                          : 'FOR';
 FORCE                        : 'FORCE';
 FOREIGN                      : 'FOREIGN';
@@ -720,6 +721,7 @@ POLICY   : 'POLICY';
 POOL     : 'POOL';
 PORT     : 'PORT';
 // PRECEDING:                                             'PRECEDING';
+PRECEDING                         : 'PRECEDING';
 // PREDICATE:                                             'PREDICATE';
 PREFIX                            : 'PREFIX';
 PRESERVE_SPACE                    : 'PRESERVE_SPACE';
@@ -756,7 +758,7 @@ QUERY_TAG                           : 'QUERY_TAG';
 QUERY_WAREHOUSE                     : 'QUERY_WAREHOUSE';
 QUEUE                               : 'QUEUE';
 QUOTED_IDENTIFIERS_IGNORE_CASE      : 'QUOTED_IDENTIFIERS_IGNORE_CASE';
-// RANGE:                                                 'RANGE';
+RANGE       : 'RANGE';
 RANK        : 'RANK';
 RAW_DEFLATE : 'RAW_DEFLATE';
 READ        : 'READ';
@@ -1093,6 +1095,7 @@ TYPE: 'TYPE';
 // UN:                                                    'UN';
 // UNBOUNDED:                                             'UNBOUNDED';
 // UNCHECKED:                                             'UNCHECKED';
+UNBOUNDED: 'UNBOUNDED';
 // UNCOMMITTED:                                           'UNCOMMITTED';
 UNDROP: 'UNDROP';
 // UNICODE:                                               'UNICODE';
@@ -1225,7 +1228,10 @@ DOUBLE_QUOTE_ID    : '"' (~'"' | '""')+ '"';
 DOUBLE_QUOTE_BLANK : '""';
 SINGLE_QUOTE       : '\'';
 
-ID  : [A-Z_] [A-Z0-9_@$]*;
+// Unquoted identifiers: a letter or underscore, then letters, digits,
+// underscores and dollar signs (no '@').
+// https://docs.snowflake.com/en/sql-reference/identifiers-syntax
+ID  : [A-Z_] [A-Z0-9_$]*;
 ID2 : '$' [A-Z0-9_]*;
 
 S3_PATH    : SINGLE_QUOTE 's3://' Uri SINGLE_QUOTE;
@@ -1288,6 +1294,7 @@ COMMA       : ',';
 SEMI        : ';';
 COLON       : ':';
 COLON_COLON : '::';
+QUESTION    : '?';
 STAR        : '*';
 DIVIDE      : '/';
 MODULE      : '%';

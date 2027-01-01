@@ -1,0 +1,4 @@
+<date> ::= <year> dash <month> dash <day>
+<year> ::= digit digit digit digit
+<month> ::= digit digit
+<day> ::= digit digit

@@ -1,0 +1,10 @@
+      subroutine add(x, y, z)
+
+      real x
+      real y
+      real z
+
+      z = x + y
+
+      return
+      end

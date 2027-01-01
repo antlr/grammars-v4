@@ -1,0 +1,17 @@
+TYPE POINT = CARD x, y
+
+PROC Main()
+   POINT p1
+   CARD POINTER ptr
+   INT n
+
+   p1.x = 10
+   p1.y = 20
+   ptr = @p1.x
+
+   n = -5
+
+   IF n = -5 THEN
+      n = 0
+   FI
+RETURN

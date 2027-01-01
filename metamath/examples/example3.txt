@@ -1,0 +1,5 @@
+$( Declare constants and variables for a small theory $)
+    $c 0 1 + = -> ( ) term wff |- $.
+    $v t r s $.
+    $( Disjoint variable restriction: t and r must not be the same variable $)
+    $d t r $.

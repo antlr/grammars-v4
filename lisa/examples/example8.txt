@@ -1,0 +1,9 @@
+declare{
+ nfa my_nfa;
+ int steps;
+}
+
+program{
+ steps = 1;
+ generate(random, int, int) steps = steps + 1;
+}

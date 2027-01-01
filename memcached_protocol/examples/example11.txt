@@ -1,0 +1,6 @@
+stats
+stats items
+flush_all 30
+version
+verbosity 1
+quit

@@ -1,0 +1,15 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+_:alice a foaf:Person ;
+    foaf:name "Alice" ;
+    foaf:knows _:bob .
+
+_:bob a foaf:Person ;
+    foaf:name "Bob" .
+
+[] foaf:name "Anonymous" .
+
+<http://example.org/carol> foaf:knows [
+    a foaf:Person ;
+    foaf:name "Dave"
+] .

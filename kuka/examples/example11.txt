@@ -1,0 +1,6 @@
+DEF signalExample()
+DECL BOOL flag
+SIGNAL mysig $IN[1] TO $IN[8]
+ANOUT ON $OUT[1]
+ANIN ON $IN[1]
+END

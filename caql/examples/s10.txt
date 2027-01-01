@@ -1,0 +1,1 @@
+find("cpu") | stats:sum() + on(host) find("mem") | stats:sum()

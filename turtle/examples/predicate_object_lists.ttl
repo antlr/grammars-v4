@@ -1,0 +1,9 @@
+@prefix ex: <http://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:widget
+    a ex:Product ;
+    rdfs:label "Widget" , "Gadget" , "Thingamajig" ;
+    ex:price 9.99 ;
+    ex:inStock true ;
+    ex:weight 1.5e2 .

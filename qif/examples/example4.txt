@@ -1,0 +1,13 @@
+!Type:CCard
+D02/01/23
+T-199.99
+C*
+PELECTRONICS STORE
+MNew headphones
+LShopping
+^
+D02/02/23
+T250.00
+PCREDIT CARD PAYMENT
+L[Checking]
+^

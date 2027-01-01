@@ -1,0 +1,9 @@
+"   example8 -- aci strings and the location counter
+    name    example8
+
+msg:
+    aci     'hello world'   "ascii literal
+
+here:
+    equ     here_addr,*     "location counter alone
+    tra     *+2             "relative branch using the location counter

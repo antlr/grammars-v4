@@ -1,0 +1,18 @@
+MODULE Arrays;
+  TYPE
+    Vector = ARRAY n OF INTEGER;
+    Matrix = ARRAY rows, cols OF REAL;
+
+  VAR
+    n, rows, cols: INTEGER;
+    v: Vector;
+    m: Matrix;
+    i, j, val: INTEGER;
+    fval: REAL;
+
+BEGIN
+  i := n;
+  v[i] := val;
+  j := rows;
+  m[i, j] := fval
+END Arrays.

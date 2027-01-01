@@ -1,0 +1,16 @@
+drop sword
+throw rock
+get key
+take lantern
+go north
+goto south
+move east
+look chest
+read sign
+examine door
+give Bob=10
+kill Bob=5
+page Bob=hello there
+whisper Bob=a secret message
+rob Bob
+who Bob

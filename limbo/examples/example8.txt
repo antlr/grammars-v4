@@ -1,0 +1,16 @@
+implement Test;
+
+names: array of string;
+counts: list of int;
+pair: (int, string);
+
+sys: Sys;
+
+worker()
+{
+    exit;
+}
+
+init(nil: ref Draw->Context, nil: list of string)
+{
+}

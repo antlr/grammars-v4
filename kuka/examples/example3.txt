@@ -1,0 +1,8 @@
+DEF loopExample()
+DECL INT i
+i=0
+LOOP
+i=i+1
+EXIT
+ENDLOOP
+END

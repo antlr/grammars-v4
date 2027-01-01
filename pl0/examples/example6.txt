@@ -1,0 +1,21 @@
+VAR x;
+
+PROCEDURE outer;
+VAR y;
+
+PROCEDURE inner;
+BEGIN
+  y := y + 1
+END;
+
+BEGIN
+  y := 0;
+  CALL inner;
+  CALL inner;
+  x := y
+END;
+
+BEGIN
+  CALL outer;
+  WRITE x
+END.

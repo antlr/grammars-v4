@@ -1,0 +1,9 @@
+\ WHILE loop: count how many times x can be divided by 10.
+HOW TO RETURN c digits.in x:
+    PUT 0 IN c
+    WHILE x > 1:
+        PUT x/10, c+1 IN x, c
+    RETURN c
+
+HOW TO EXECUTE demo.while:
+    WRITE digits.in 12345 /

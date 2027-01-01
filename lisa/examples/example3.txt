@@ -1,0 +1,9 @@
+declare{
+ regex my_regex;
+ string my_string;
+}
+
+program{
+ my_string = "hello world";
+ my_regex = readfile(regex,"~/pattern.txt");
+}

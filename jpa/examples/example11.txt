@@ -1,0 +1,1 @@
+SELECT f FROM Country f WHERE EXISTS (SELECT f FROM City f)

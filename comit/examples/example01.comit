@@ -1,0 +1,3 @@
+(Yngve 1958, p.186: delete a word and rearrange the rest. Loops on itself,
+ via the go-to, until no more occurrences of THE MAN IS OLD remain.)
+OLD-MAN THE + MAN + IS + OLD = 1 + 4 + 2 OLD-MAN

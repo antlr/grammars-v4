@@ -1,0 +1,23 @@
+begin_problem(Proof).
+
+list_of_descriptions.
+name({* Proof list *}).
+author({* Tom *}).
+status(unsatisfiable).
+description({* Exercises list_of_proof with a resolution step. *}).
+end_of_list.
+
+list_of_symbols.
+predicates[p,q].
+end_of_list.
+
+list_of_clauses(axioms,cnf).
+clause(or(p,q),1).
+clause(or(not(p),q),2).
+end_of_list.
+
+list_of_proof(SPASS).
+step(1,or(q,q),Inp,[0],[splitlevel:0]).
+end_of_list.
+
+end_problem.

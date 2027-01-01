@@ -1,0 +1,8 @@
+-- Card navigation based on mouse state
+on mouseUp
+    if the mouse is down then
+        go to next card
+    else
+        go to prev card
+    end if
+end mouseUp

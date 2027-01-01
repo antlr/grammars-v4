@@ -1,0 +1,7 @@
+record point(x, y)
+
+procedure main()
+    local p
+    p := point(1, 2);
+    write(p.x)
+end

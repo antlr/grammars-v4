@@ -1,0 +1,1 @@
+find("latency") | stats:sum()[5m:1m]

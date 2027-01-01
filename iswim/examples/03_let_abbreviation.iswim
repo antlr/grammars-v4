@@ -1,0 +1,3 @@
+-- Section 2: 'let' is a textual abbreviation for a where-expression:
+--   let x = a+2b; x(x+1)  ==  x(x+1) where x = a+2b
+Print let x = a+2*b; x(x+1)

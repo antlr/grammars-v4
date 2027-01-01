@@ -1,0 +1,5 @@
+flag_set.
+ready-to-go.
+status(X) :- flag_set, ready-to-go, X = 1.
+status(1)?
+flag_set?

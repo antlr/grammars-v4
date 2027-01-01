@@ -1,0 +1,1 @@
+(upnp:artist contains "X" or upnp:genre contains "Y") and @refID != "abc"

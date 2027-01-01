@@ -1,0 +1,3 @@
+fun double x = + x x
+fun inc x = + x 1
++ ( double 21 ) ( inc 5 )

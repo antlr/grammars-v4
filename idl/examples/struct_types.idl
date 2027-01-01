@@ -1,0 +1,18 @@
+module Geometry
+{
+  struct Point
+  {
+    double x;
+    double y;
+  };
+
+  struct Line
+  {
+    Point start;
+    Point end;
+  };
+
+  const long MAX_POINTS = 100;
+
+  typedef sequence<Point> PointList;
+};

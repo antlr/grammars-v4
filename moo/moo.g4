@@ -85,7 +85,7 @@ propertydecl
     ;
 
 rmpropertydecl
-    : ('@rmproperty' | '@rmprop') name
+    : ('@rmproperty' | '@rmprop') property_
     ;
 
 setpropertydecl
@@ -97,11 +97,11 @@ displaypropertydecl
     ;
 
 kidsdecl
-    : '@kids' name
+    : '@kids' property_
     ;
 
 parentdecl
-    : '@parent' name
+    : '@parent' property_
     ;
 
 describedecl
@@ -109,7 +109,7 @@ describedecl
     ;
 
 contentsdecl
-    : '@contents' name
+    : '@contents' property_
     ;
 
 noteditdecl
@@ -276,7 +276,7 @@ username
     ;
 
 permissions
-    : PERMISSIONS
+    : STRING
     ;
 
 LPAREN
@@ -363,10 +363,6 @@ OBJREF
     : '#' [0-9]+
     ;
 
-PERMISSIONS
-    : [rcxd]+
-    ;
-
 STRING
     : [a-zA-Z] [a-zA-Z0-9!_*]+
     ;
@@ -384,7 +380,7 @@ REAL
     ;
 
 COMMENT
-    : ';' ~ [\r\n]* -> skip
+    : ';' ~ [\r\n \t] ~ [\r\n]* -> skip
     ;
 
 WS

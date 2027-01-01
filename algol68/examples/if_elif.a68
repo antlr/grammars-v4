@@ -1,0 +1,14 @@
+begin
+    int score := 72;
+    string grade;
+    if score >= 90 then
+        grade := "A"
+    elif score >= 80 then
+        grade := "B"
+    elif score >= 70 then
+        grade := "C"
+    else
+        grade := "F"
+    fi;
+    print((grade, newline))
+end

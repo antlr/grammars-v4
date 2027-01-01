@@ -1,0 +1,10 @@
+BYTE ARRAY data(10) = 1 2 3 4 5 6 7 8 9 10
+
+PROC Main()
+   CARD i
+
+   FOR i = 0 TO 9
+   DO
+      PrintF("%U", data(i))
+   OD
+RETURN

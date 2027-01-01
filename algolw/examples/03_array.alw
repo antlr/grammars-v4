@@ -1,0 +1,6 @@
+begin
+    integer array H (1::100);
+    integer I;
+    for I := 1 until 100 do H(I) := I * I;
+    WRITE(H(1), H(50), H(100))
+end.

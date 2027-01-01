@@ -1,0 +1,5 @@
+line 5:0 missing ';' at '/'
+line 10:0 missing ';' at '/'
+line 12:0 '/' is not alone on its line
+line 14:27 '/' is not alone on its line
+line 15:25 '/' is not alone on its line

@@ -1,0 +1,11 @@
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+SELECT ?name ?age
+WHERE {
+  ?person foaf:name ?name .
+  OPTIONAL { ?person foaf:age ?age . }
+  FILTER (?age > 18 || !BOUND(?age))
+  { ?person a foaf:Person } UNION { ?person a foaf:Agent }
+}
+ORDER BY DESC(?name)
+LIMIT 10
+OFFSET 2

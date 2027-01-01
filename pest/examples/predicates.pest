@@ -1,0 +1,4 @@
+letter = { 'a'..'z' | 'A'..'Z' }
+not_digit = { !ASCII_DIGIT ~ ANY }
+peek_test = { PUSH(letter) ~ letter ~ PEEK[..] }
+lookahead = { &letter ~ letter+ }

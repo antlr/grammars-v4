@@ -1,0 +1,2 @@
+iszero 0 = 1
+iszero n = 0

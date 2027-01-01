@@ -1,0 +1,8 @@
+begin
+    var found:int = 0;
+    first i from range(1, 10) suchthat @=(i, 5) then
+        @:=(found, i)
+    else
+        @:=(found, 0)
+    fi
+end

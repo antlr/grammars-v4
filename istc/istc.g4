@@ -36,7 +36,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 grammar istc;
 
 istc
-    : 'ISTC' ' ' registration SEP year SEP work SEP check EOF
+    : 'ISTC' SEP registration SEP year SEP work SEP check EOF
     ;
 
 registration

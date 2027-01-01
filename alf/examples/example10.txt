@@ -1,0 +1,9 @@
+module ops.
+    use 'lib/nats'.
+    export ~, ~ /1, ^^ /2.
+    func ~ : int -> int prefix 900.
+    func ^^ : int, int -> int postfix 200.
+rules.
+    ~ zero = zero.
+    N ^^ = N.
+end ops.

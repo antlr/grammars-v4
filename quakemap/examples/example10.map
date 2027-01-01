@@ -1,0 +1,12 @@
+{
+"classname" "worldspawn"
+"wad" "gfx/base.wad"
+{
+( 0 0 0 ) ( 0 64 0 ) ( 64 0 0 ) concrete1 0 0 0 1 1
+( 0 0 64 ) ( 64 0 64 ) ( 0 64 64 ) concrete1 0 0 0 1 1
+}
+{
+( 0 0 0 ) ( 0 64 0 ) ( 64 0 0 ) concrete1 0 0 0 1 1
+( 0 0 64 ) ( 64 0 64 ) ( 0 64 64 ) concrete1 0 0 0 1 1
+}
+}

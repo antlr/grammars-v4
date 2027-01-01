@@ -1,0 +1,8 @@
+{
+  matrix: [[1, 2], [3, 4], [5, 6],],
+  people: [
+    { name: 'Alice', age: 30 },
+    { name: 'Bob', age: 25 },
+  ],
+  meta: { version: 1, flags: [true, false] },
+}

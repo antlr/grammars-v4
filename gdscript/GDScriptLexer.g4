@@ -104,7 +104,7 @@ fragment STRING_CONTENT : ~[\\\r\n'"] | '\\' [abfnrtv'"\\] | '\\u' HEX HEX HEX H
 INTEGER      : '0' [xX] HEX+ | DEC+ | '0' [bB] [01]+;
 fragment DEC : [0-9];
 fragment HEX : [0-9a-fA-F];
-FLOAT        : DEC? '.' DEC ([eE] [+-] DEC)? | DEC [eE] [+-] DEC;
+FLOAT        : DEC* '.' DEC+ ([eE] [+-]? DEC+)? | DEC+ [eE] [+-]? DEC+;
 
 DOT          : '.';
 COMMA        : ',';

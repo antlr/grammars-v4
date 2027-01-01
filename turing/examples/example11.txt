@@ -1,0 +1,11 @@
+var x : int := 5
+var y : int := x - 3
+put y
+
+procedure PrintHello
+    put "hello"
+end PrintHello
+
+function Square : int
+    put 9
+end Square

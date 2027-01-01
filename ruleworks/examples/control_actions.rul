@@ -1,0 +1,28 @@
+;;; for-each / while / catch / if-else actions
+
+(object-class item
+  ^name)
+
+(entry-block |main|)
+
+(catch oops
+	(write |an error was caught| (crlf)))
+
+(on-entry
+	(bind <i> 0)
+	(while (<i> < 3) do
+		(make item ^name (symbol <i>))
+		(bind <i> (<i> + 1)))
+	(for-each <x> in (compound 1 2 3)
+		(write <x> (crlf))))
+
+(rule show-items
+	(item ^$id <id> ^name <n>)
+      -->
+	(if (<n> == 0) then
+		(write |zero| (crlf))
+	  else
+		(write |nonzero: | <n> (crlf)))
+	(remove <id>))
+
+(end-block |main|)

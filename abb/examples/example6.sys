@@ -1,0 +1,9 @@
+module hexbin(sysmodule)
+
+	VAR clock cTimer;
+
+	PROC SetMask()
+		SetVal 'H1F', 'B1010';
+	ENDPROC
+
+endmodule

@@ -1,0 +1,9 @@
+parent(tom, bob).
+parent(bob, ann).
+sibling(bob, carl).
+
+ancestor(X,Y) :- parent(X,Y).
+ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).
+unrelated(X,Y) :- parent(X,Y), not sibling(X,Y).
+
+unrelated(tom, bob)?

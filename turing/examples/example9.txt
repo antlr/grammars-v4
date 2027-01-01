@@ -1,0 +1,3 @@
+for decreasing i : 10 .. 1 by 2
+    put i
+end for

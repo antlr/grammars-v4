@@ -1,0 +1,13 @@
+ObjectIdentifierModule DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+id-module OBJECT IDENTIFIER ::= { itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) }
+
+id-value OBJECT IDENTIFIER ::= { id-module 5 }
+
+ModuleIdentity ::= SEQUENCE {
+	moduleId	OBJECT IDENTIFIER
+}
+
+END

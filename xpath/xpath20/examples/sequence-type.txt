@@ -1,0 +1,7 @@
+$x instance of xs:integer;
+$x instance of element()*;
+$x treat as xs:string?;
+$x castable as xs:decimal;
+$x cast as xs:double;
+() instance of empty-sequence();
+$n instance of node()+;

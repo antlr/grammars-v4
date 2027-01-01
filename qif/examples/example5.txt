@@ -1,0 +1,6 @@
+!Type:Oth A
+D03/10/23
+T1200.00
+POpening Balance
+LOpening Balance
+^

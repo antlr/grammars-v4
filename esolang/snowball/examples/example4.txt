@@ -1,0 +1,5 @@
+backwardmode (
+    define foo as (
+        true
+    )
+)

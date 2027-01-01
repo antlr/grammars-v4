@@ -1,0 +1,7 @@
+Config(
+    retries: 0x1F,
+    flags: 0b1010,
+    enabled: true,
+    name: "server",
+    tag: 'x',
+)

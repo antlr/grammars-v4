@@ -1,0 +1,1 @@
+lang=en-US; Domain=example-com; Path=/; Expires=Fri, 01 Jan 2027 00:00:00 GMT

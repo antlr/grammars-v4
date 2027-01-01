@@ -1,0 +1,6 @@
+" Derived functions built from the Reduce/Scan ("/", "\\") and Rank
+" ("@") operators.
+data_1 2 3 4 5
+total_+/data
+running_+\data
+r1_+@1 data

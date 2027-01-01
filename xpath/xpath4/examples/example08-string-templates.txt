@@ -1,0 +1,6 @@
+`Hello, world!`;
+`Count: {$n}`;
+`{$first} {$last}`;
+`Price: {{discount}}`;
+concat("a","b","c","d","ef");
+tokenize(normalize-unicode(upper-case($string)),"\s+");

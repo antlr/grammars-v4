@@ -1,0 +1,11 @@
+begin
+  integer n;
+  real x, y;
+  n := 5;
+  x := 2;
+  y := x * 2;
+  comment this is a comment statement;
+  for n := 1 step 1 until 10 do
+    printnln(n);
+  printnln(y)
+end

@@ -1,0 +1,13 @@
+module ints.
+    export zero, succ, ++, <= .
+    datatype int = { zero ; succ(int) }.
+    func ++ : int, int -> int infixleft 600.
+    pred <= : int, int infix.
+rules.
+    zero ++ N = N.
+    succ(M) ++ N = succ(M ++ N).
+    zero <= N.
+    succ(M) <= succ(N) :- M <= N.
+end ints.
+
+?- zero ++ succ(zero) = R, R <= succ(succ(zero)).

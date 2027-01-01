@@ -1,0 +1,8 @@
+var i := 0
+
+loop
+    i := i + 1
+    exit when i = 5
+end loop
+
+put i

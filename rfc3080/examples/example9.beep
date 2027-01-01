@@ -1,0 +1,3 @@
+MSG 3 8 . 300 200
+<message type='tuning'><profile uri='http://iana.org/beep/TLS'/></message>
+END

@@ -1,0 +1,4 @@
+bird(tweety).
+penguin(oswald).
+
+flies(X) :- bird(X), \+ penguin(X).

@@ -222,7 +222,7 @@ whileStatement
    ;
 
 doWhileStatement
-   : 'do' statement 'while' IDENTIFIER? '(' expression ')'
+   : 'do' statement 'while' IDENTIFIER? '(' expression ')' statementTerminator?
    ;
 
 forStatement

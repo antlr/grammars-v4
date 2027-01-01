@@ -1,0 +1,7 @@
+"   example6 -- parenthesized operands, multiplication, division
+    name    example6
+
+start:
+    mlr     (pr,rl),(pr,rl)         "block move with inner operand lists
+    ldaq    table_size/4           "division
+    eax2    row*4+offset           "multiply then add

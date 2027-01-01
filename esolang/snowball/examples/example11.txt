@@ -1,0 +1,7 @@
+booleans ( Y_found )
+
+define foo as (
+    not (
+        set Y_found or unset Y_found
+    )
+)

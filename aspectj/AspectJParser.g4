@@ -28,9 +28,9 @@
 
 /*
    Derived from
-   https://eclipse.org/aspectj/doc/next/quick5.pdf
-   https://eclipse.org/aspectj/doc/next/progguide/starting.html
-   https://eclipse.org/aspectj/doc/next/adk15notebook/grammar.html
+   https://www.eclipse.org/aspectj/doc/released/progguide/quick.html
+   https://www.eclipse.org/aspectj/doc/released/progguide/semantics-pointcuts.html
+   https://www.eclipse.org/aspectj/doc/released/adk15notebook/ataspectj.html
  */
 
 /*
@@ -46,6 +46,7 @@ parser grammar AspectJParser;
 
 options {
     tokenVocab = AspectJLexer;
+    superClass = AspectJParserBase;
 }
 
 import JavaParser;
@@ -92,6 +93,18 @@ memberDeclaration
 
 // ANNOTATIONS
 
+annotationName
+    : qualifiedName
+    ;
+
+elementValuePairs
+    : elementValuePair (',' elementValuePair)*
+    ;
+
+parExpression
+    : '(' expression ')'
+    ;
+
 annotation
     : '@' annotationName ('(' ( elementValuePairs | elementValue)? ')')?
     | '@' 'After' '(' '"' pointcutExpression '"' ')'
@@ -119,7 +132,7 @@ classPatternList
     ;
 
 aspectDeclaration
-    : 'privileged'? modifier* 'aspect' id ('extends' type)? ('implements' typeList)? perClause? aspectBody
+    : 'privileged'? modifier* 'aspect' id ('extends' typeType)? ('implements' typeList)? perClause? aspectBody
     ;
 
 advice
@@ -131,7 +144,7 @@ adviceSpec
     | 'after' formalParameters
     | 'after' formalParameters 'returning' ('(' formalParameter? ')')?
     | 'after' formalParameters 'throwing' ('(' formalParameter? ')')?
-    | (type | 'void') 'around' formalParameters
+    | (typeType | 'void') 'around' formalParameters
     ;
 
 perClause
@@ -187,20 +200,20 @@ referencePointcut
     ;
 
 interTypeMemberDeclaration
-    : modifier* (type | 'void') type '.' id formalParameters ('throws' typeList)? methodBody
-    | modifier* 'abstract' modifier* (type | 'void') type '.' id formalParameters (
+    : modifier* (typeType | 'void') typeType '.' id formalParameters ('throws' typeList)? methodBody
+    | modifier* 'abstract' modifier* (typeType | 'void') typeType '.' id formalParameters (
         'throws' typeList
     )? ';'
-    | modifier* type '.' 'new' formalParameters ('throws' typeList)? methodBody
-    | modifier* (type | 'void') type '.' id ('=' expression)? ';'
+    | modifier* typeType '.' 'new' formalParameters ('throws' typeList)? methodBody
+    | modifier* (typeType | 'void') typeType '.' id ('=' expression)? ';'
     ;
 
 interTypeDeclaration
-    : 'declare' 'parents' ':' typePattern 'extends' type ';'
+    : 'declare' 'parents' ':' typePattern 'extends' typeType ';'
     | 'declare' 'parents' ':' typePattern 'implements' typeList ';'
-    | 'declare' 'warning' ':' pointcutExpression ':' StringLiteral ';'
-    | 'declare' 'error' ':' pointcutExpression ':' StringLiteral ';'
-    | 'declare' 'soft' ':' type ':' pointcutExpression ';'
+    | 'declare' 'warning' ':' pointcutExpression ':' STRING_LITERAL ';'
+    | 'declare' 'error' ':' pointcutExpression ':' STRING_LITERAL ';'
+    | 'declare' 'soft' ':' typeType ':' pointcutExpression ';'
     | 'declare' 'precedence' ':' typePatternList ';'
     | 'declare' '@' 'type' ':' typePattern ':' annotation ';'
     | 'declare' '@' 'method' ':' methodPattern ':' annotation ';'
@@ -221,7 +234,7 @@ simpleTypePattern
     ;
 
 dottedNamePattern
-    : (type | id | '*' | '.' | '..')+
+    : (typeType | id | '*' | '.' | '..')+
     | 'void'
     ;
 
@@ -314,7 +327,7 @@ formalParametersPattern
     ;
 
 typeOrIdentifier
-    : type
+    : typeType
     | variableDeclaratorId
     ;
 
@@ -382,11 +395,11 @@ id
         | WITHIN
         | WITHINCODE
     )
-    | Identifier
+    | IDENTIFIER
     ;
 
 classDeclaration
-    : 'class' id typeParameters? ('extends' type)? ('implements' typeList)? classBody
+    : 'class' id typeParameters? ('extends' typeType)? ('implements' typeList)? classBody
     ;
 
 typeParameter
@@ -406,14 +419,14 @@ interfaceDeclaration
     ;
 
 methodDeclaration
-    : (type | 'void') id formalParameters ('[' ']')* ('throws' qualifiedNameList)? (
+    : (typeType | 'void') id formalParameters ('[' ']')* ('throws' qualifiedNameList)? (
         methodBody
         | ';'
     )
     ;
 
 constructorDeclaration
-    : id formalParameters ('throws' qualifiedNameList)? constructorBody
+    : id formalParameters ('throws' qualifiedNameList)? block
     ;
 
 constantDeclarator
@@ -421,15 +434,11 @@ constantDeclarator
     ;
 
 interfaceMethodDeclaration
-    : (type | 'void') id formalParameters ('[' ']')* ('throws' qualifiedNameList)? ';'
+    : (typeType | 'void') id formalParameters ('[' ']')* ('throws' qualifiedNameList)? ';'
     ;
 
 variableDeclaratorId
     : id ('[' ']')*
-    ;
-
-enumConstantName
-    : id
     ;
 
 classOrInterfaceType
@@ -468,7 +477,7 @@ statement
     | 'break' id? ';'
     | 'continue' id? ';'
     | ';'
-    | statementExpression ';'
+    | expression ';'
     | id ':' statement
     ;
 
@@ -486,7 +495,7 @@ expression
     | expression '[' expression ']'
     | expression '(' expressionList? ')'
     | 'new' creator
-    | '(' type ')' expression
+    | '(' typeType ')' expression
     | expression ('++' | '--')
     | ('+' | '-' | '++' | '--') expression
     | ('~' | '!') expression
@@ -494,7 +503,7 @@ expression
     | expression ('+' | '-') expression
     | expression ('<' '<' | '>' '>' '>' | '>' '>') expression
     | expression ('<=' | '>=' | '>' | '<') expression
-    | expression 'instanceof' type
+    | expression 'instanceof' typeType
     | expression ('==' | '!=') expression
     | expression '&' expression
     | expression '^' expression
@@ -524,7 +533,7 @@ primary
     | 'super'
     | literal
     | id
-    | type '.' 'class'
+    | typeType '.' 'class'
     | 'void' '.' 'class'
     | nonWildcardTypeArguments (explicitGenericInvocationSuffix | 'this' arguments)
     ;

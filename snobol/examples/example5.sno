@@ -1,0 +1,4 @@
+           NAME = "Hello World"
+           N = size(NAME)
+           T = trim(NAME)
+ END

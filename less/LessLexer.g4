@@ -470,6 +470,14 @@ LPAREN_ID: LPAREN -> popMode, type (LPAREN);
 
 RPAREN_ID: RPAREN -> popMode, type (RPAREN);
 
+LBRACK_ID: LBRACK -> popMode, type (LBRACK);
+
+RBRACK_ID: RBRACK -> popMode, type (RBRACK);
+
+EQ_ID: EQ -> popMode, type (EQ);
+
+COLONCOLON_ID: COLONCOLON -> popMode, type (COLONCOLON);
+
 COLON_ID: COLON -> popMode, type (COLON);
 
 COMMA_ID: COMMA -> popMode, type (COMMA);

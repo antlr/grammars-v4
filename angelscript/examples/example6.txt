@@ -1,0 +1,24 @@
+void switch_demo()
+{
+    int x;
+    switch (x)
+    {
+        case x:
+            break;
+        default:
+            break;
+    }
+
+    try
+    {
+        x += x;
+    }
+    catch
+    {
+        x += x;
+    }
+
+    x ? x : x;
+
+    float y = cast<float>(x);
+}

@@ -1,0 +1,4 @@
+// Simple function with an if-expression body.
+fn price(qty: u64) -> u64 {
+    if qty >= 10 { 20 } else { 25 }
+}

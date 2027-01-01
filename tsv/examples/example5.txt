@@ -1,0 +1,3 @@
+"quote"	"note"
+"she said ""hi"""	"ok"
+"plain quoted value"	"fine"

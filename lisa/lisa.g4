@@ -71,7 +71,7 @@ statement
     ;
 
 generating_statement
-    : 'generate' '(' generator_type ',' 'int' ',' 'int' ')' statement
+    : 'generate' '(' generator_type ',' simple_expression ',' simple_expression ')' statement
     ;
 
 generator_type
@@ -126,7 +126,7 @@ relop
     | '=='
     | '!='
     | '>'
-    | '>'
+    | '<'
     ;
 
 add_expression
@@ -194,7 +194,8 @@ WHILE
     ;
 
 INTEGER
-    : [1-9]([0-9]*)
+    : '0'
+    | [1-9][0-9]*
     ;
 
 ID

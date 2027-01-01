@@ -1,0 +1,16 @@
+-- Exercises the offside rule (Section 3): "The southeast quadrant that
+-- just contains the phrase's first symbol must contain the entire
+-- phrase." Instead of joining the simultaneous supporting definitions
+-- with explicit 'and' punctuation, they are laid out one per line,
+-- indented under the column of the first definition -- staying in that
+-- definition's "southeast quadrant" is what keeps them part of the same
+-- where-clause, and the dedent back to column 0 is what ends it.
+Def g(f, p, q) = f(p+2*q, 2*p-q) where
+    f(x) = x(x)
+    p = u/(u+1)
+    q = v/(v+1)
+
+Print g(f, p, q) where
+    f(x) = x(x)
+    p = u/(u+1)
+    q = v/(v+1)

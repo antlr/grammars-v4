@@ -1,0 +1,16 @@
+{
+"classname" "worldspawn"
+"message" "Empty Room"
+{
+( 0 0 0 ) ( 0 128 0 ) ( 128 0 0 ) floor1_2 0 0 0 1 1
+}
+}
+{
+"classname" "monster_army"
+"origin" "64 64 32"
+}
+{
+"classname" "item_health"
+"origin" "32 32 24"
+"spawnflags" "0"
+}

@@ -1,0 +1,4 @@
+<url> ::= <scheme> colon slash slash <host> [ slash <path> ]
+<scheme> ::= http | https | ftp
+<host> ::= hostname
+<path> ::= pathsegment { slash pathsegment }

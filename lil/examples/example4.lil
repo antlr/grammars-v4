@@ -1,0 +1,3 @@
+foreach i {one two three} {
+    print i is $i
+}

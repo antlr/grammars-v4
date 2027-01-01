@@ -28,9 +28,9 @@
 
 /*
    Derived from
-   https://eclipse.org/aspectj/doc/next/quick5.pdf
-   https://eclipse.org/aspectj/doc/next/progguide/starting.html
-   https://eclipse.org/aspectj/doc/next/adk15notebook/grammar.html
+   https://www.eclipse.org/aspectj/doc/released/progguide/quick.html
+   https://www.eclipse.org/aspectj/doc/released/progguide/semantics-pointcuts.html
+   https://www.eclipse.org/aspectj/doc/released/adk15notebook/ataspectj.html
  */
 
 /*
@@ -144,7 +144,7 @@ ARGS1   : ARGS   -> type(ARGS), mode(DEFAULT_MODE);
 TARGET1 : TARGET -> type(TARGET), mode(DEFAULT_MODE);
 THIS1   : THIS   -> type(THIS), mode(DEFAULT_MODE);
 
-Identifier1   : Identifier       -> type(Identifier), mode(DEFAULT_MODE);
+Identifier1   : IDENTIFIER       -> type(IDENTIFIER), mode(DEFAULT_MODE);
 WS1           : [ \t\r\n\u000C]+ -> skip;
 COMMENT1      : '/*' .*? '*/'    -> skip;
 LINE_COMMENT1 : '//' ~[\r\n]*    -> skip;
@@ -240,16 +240,22 @@ WARNING2              : WARNING              -> type(WARNING), mode(DEFAULT_MODE
 WITHIN2               : WITHIN               -> type(WITHIN), mode(DEFAULT_MODE);
 WITHINCODE2           : WITHINCODE           -> type(WITHINCODE), mode(DEFAULT_MODE);
 
-IntegerLiteral2: IntegerLiteral -> type(IntegerLiteral), pushMode(AspectJAnnotationScope);
-FloatingPointLiteral2:
-    FloatingPointLiteral -> type(FloatingPointLiteral), pushMode(AspectJAnnotationScope)
+IntegerLiteral2a      : DECIMAL_LITERAL  -> type(DECIMAL_LITERAL), pushMode(AspectJAnnotationScope);
+IntegerLiteral2b      : HEX_LITERAL      -> type(HEX_LITERAL), pushMode(AspectJAnnotationScope);
+IntegerLiteral2c      : OCT_LITERAL      -> type(OCT_LITERAL), pushMode(AspectJAnnotationScope);
+IntegerLiteral2d      : BINARY_LITERAL   -> type(BINARY_LITERAL), pushMode(AspectJAnnotationScope);
+FloatingPointLiteral2a:
+    FLOAT_LITERAL -> type(FLOAT_LITERAL), pushMode(AspectJAnnotationScope)
 ;
-BooleanLiteral2: BooleanLiteral -> type(BooleanLiteral), pushMode(AspectJAnnotationScope);
+FloatingPointLiteral2b:
+    HEX_FLOAT_LITERAL -> type(HEX_FLOAT_LITERAL), pushMode(AspectJAnnotationScope)
+;
+BooleanLiteral2: BOOL_LITERAL -> type(BOOL_LITERAL), pushMode(AspectJAnnotationScope);
 CharacterLiteral2:
-    CharacterLiteral -> type(CharacterLiteral), pushMode(AspectJAnnotationScope)
+    CHAR_LITERAL -> type(CHAR_LITERAL), pushMode(AspectJAnnotationScope)
 ;
-StringLiteral2  : StringLiteral  -> type(StringLiteral), pushMode(AspectJAnnotationScope);
-NullLiteral2    : NullLiteral    -> type(NullLiteral), pushMode(AspectJAnnotationScope);
+StringLiteral2  : STRING_LITERAL -> type(STRING_LITERAL), pushMode(AspectJAnnotationScope);
+NullLiteral2    : NULL_LITERAL   -> type(NULL_LITERAL), pushMode(AspectJAnnotationScope);
 LPAREN2         : LPAREN         -> type(LPAREN), pushMode(AspectJAnnotationScope);
 RPAREN2         : RPAREN         -> type(RPAREN), mode(DEFAULT_MODE);
 LBRACE2         : LBRACE         -> type(LBRACE), mode(DEFAULT_MODE);
@@ -295,7 +301,7 @@ MOD_ASSIGN2     : MOD_ASSIGN     -> type(MOD_ASSIGN), mode(DEFAULT_MODE);
 LSHIFT_ASSIGN2  : LSHIFT_ASSIGN  -> type(LSHIFT_ASSIGN), mode(DEFAULT_MODE);
 RSHIFT_ASSIGN2  : RSHIFT_ASSIGN  -> type(RSHIFT_ASSIGN), mode(DEFAULT_MODE);
 URSHIFT_ASSIGN2 : URSHIFT_ASSIGN -> type(URSHIFT_ASSIGN), mode(DEFAULT_MODE);
-Identifier2     : Identifier     -> type(Identifier), mode(DEFAULT_MODE);
+Identifier2     : IDENTIFIER     -> type(IDENTIFIER), mode(DEFAULT_MODE);
 
 AT2: AT -> type(AT), mode(Annotation);
 
@@ -325,7 +331,7 @@ POINTCUT3              : POINTCUT               -> type(POINTCUT);
 RETURNING3             : RETURNING              -> type(RETURNING);
 VALUE3                 : ANNOTATION_VALUE       -> type(ANNOTATION_VALUE);
 
-Identifier3   : Identifier       -> type(Identifier);
+Identifier3   : IDENTIFIER       -> type(IDENTIFIER);
 WS3           : [ \t\r\n\u000C]+ -> skip;
 COMMENT3      : '/*' .*? '*/'    -> skip;
 LINE_COMMENT3 : '//' ~[\r\n]*    -> skip;
@@ -398,7 +404,7 @@ WARNING4              : WARNING              -> type(WARNING);
 WITHIN4               : WITHIN               -> type(WITHIN );
 WITHINCODE4           : WITHINCODE           -> type(WITHINCODE);
 
-Identifier4   : Identifier       -> type(Identifier);
+Identifier4   : IDENTIFIER       -> type(IDENTIFIER);
 WS4           : [ \t\r\n\u000C]+ -> skip;
 COMMENT4      : '/*' .*? '*/'    -> skip;
 LINE_COMMENT4 : '//' ~[\r\n]*    -> skip;

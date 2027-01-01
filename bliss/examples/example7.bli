@@ -1,0 +1,13 @@
+MODULE E7 (MAIN = USEMAC) =
+BEGIN
+MACRO
+    SQUARE(X) = .X * .X,
+    TWICE = 2;
+GLOBAL ROUTINE USEMAC =
+    BEGIN
+    LOCAL A;
+    A = 5;
+    A
+    END;
+END
+ELUDOM

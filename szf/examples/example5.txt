@@ -1,0 +1,4 @@
+<group> lovel=0 hivel=63
+<region> sample=soft.wav
+<group> lovel=64 hivel=127
+<region> sample=hard.wav

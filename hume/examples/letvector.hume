@@ -1,0 +1,8 @@
+-- let expression, vector type, float type
+
+type matrix = vector 4 of float 64;
+
+average :: float 64 -> float 64 -> float 64;
+average a b = let sum = a+b in sum/2.0;
+
+expression average 1.5 2.5;

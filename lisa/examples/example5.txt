@@ -1,0 +1,11 @@
+declare{
+ int a;
+ int b;
+ bool result;
+}
+
+program{
+ a = 3;
+ b = 4;
+ result = (a <= b) && (b > a);
+}

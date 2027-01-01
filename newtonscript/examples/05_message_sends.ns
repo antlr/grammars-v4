@@ -1,0 +1,23 @@
+// Message-send operators: plain, conditional, inherited, and self.
+calculator := {
+    total: 0,
+    add: func(n) begin
+        total := total + n;
+        self:report();
+    end,
+    report: func() print(total)
+};
+
+calculator:add(5);
+calculator:add(10);
+calculator:?missingMethod();
+
+betterCalculator := {
+    _proto: calculator,
+    report: func() begin
+        inherited:report();
+        print("(via betterCalculator)");
+    end
+};
+
+betterCalculator:add(3);

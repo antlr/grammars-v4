@@ -1,0 +1,26 @@
+// Enum with struct-like, tuple-like, and unit variants, plus pattern matching.
+enum Action {
+    Deposit(u64),
+    Lock,
+    Named { name: str },
+}
+
+fn describe_action(action: Action) -> str {
+    match action {
+        .Deposit(n) => "deposit",
+        .Lock => "lock",
+        .Named { name } => name,
+    }
+}
+
+enum Option {
+    Some(str),
+    None,
+}
+
+fn unwrap_or(o: Option, fallback: str) -> str {
+    match o {
+        .Some(x) => x,
+        .None => fallback,
+    }
+}

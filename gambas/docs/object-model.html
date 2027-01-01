@@ -1,0 +1,533 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <link rel="stylesheet" href="/wiki/style.css">
+  <link rel="stylesheet" href="/wiki/style-dark.css">
+  <link rel="stylesheet" href="/wiki/split.css">
+  <link rel="icon" href="/wiki/logo.png" type="image/png">
+  <title>Gambas Object Model — Gambas Documentation</title>
+  <script type="text/javascript" src="/wiki/common.js"></script>
+  <script type="text/javascript" src="/wiki/split.js"></script>
+  <!--<script type="text/javascript" src="/wiki/playground.js?l="></script>-->
+  </head>
+
+<body>
+
+
+<form name="form" method="post" enctype="multipart/form-data">
+
+<div class="view-frame">
+
+
+
+<div class="index-frame" id="index-frame">
+  
+  <!--<div class="root-title">Gambas Documentation</div>-->
+  
+  <div class="page-index">
+  <div class="entry" style="padding-left:0.5em;"><a href="/wiki">Gambas Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/app">Application Repository</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/snippets">Code Snippets</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/install">Compilation & Installation from source code</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/comp">Components</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/control">Controls pictures</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/comp-deprecated">Deprecated components</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/dev">Developer Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/ide">Development Environment Documentation</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/doc">Documents</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/formula">About The Best Formula In The World</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/arch">Architecture details</a></div>
+<div class="entry children" style="padding-left:2.5em;"><a href="/wiki/doc/benchmark">Benchmarks</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/book">Books</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/byref">By Reference Argument Passing</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/compat">Compatibility between versions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb-args">Complete guide of gb.args component</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb-highlight">Complete guide of gb.highlight component</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb-pcre">Complete guide of gb.pcre component</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/library">Creating And Using Libraries</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/db-type-mapping">Database Datatype Mapping</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/db-quoting">Database Request Quoting</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/date">Date & time management</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/calendar">Dates and calendars</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/dbus">DBus and Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/shellexec">Differences Between Shell And Exec</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/diffvb">Differences From Visual Basic</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/distro">Distributions & Operating Systems</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/dragndrop">Drag & Drop</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/drawingarea">DrawingArea Internal Behaviour</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/extern">External functions datatype mapping</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/faq">Frequently Asked Questions</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/farmproto">Gambas Farm Server Protocol</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/netiquette">Gambas Mailing List Netiquette</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/markdown">Gambas Markdown Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/convnaming">Gambas Naming Conventions</a></div>
+<div class="entry current" style="padding-left:2.5em;" id="current-entry"><a href="/wiki/doc">Gambas Object Model</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/scripting">Gambas Scripting</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/serverpage">Gambas Server Pages</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/unittesting">Gambas Unit Testing</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/wiki">Gambas Wiki Markup Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/start">Getting Started With Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/startIDE">Getting Started With The IDE</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/halloffame">Hall Of Fame</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/housekeeping">Housekeeping, cleaning up</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/imageconv">Image Management In Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/helpcomments">Including Help Comments in Source Code</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/packages">Installation from binary packages</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/limit">Interpreter limits</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/intro">Introduction</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/jit">Just In Time Compiler</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/oldjit">Just In Time Compiler (old version)</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/license">License</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/locale">Localisation and Internationalization</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/forum">Mailing Lists, Forums & Social networks</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/network">Network Programming</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/odbc">ODBC Component Documentation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/pcre">PCRE Pattern Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/gb2togb3">Porting from Gambas 2 to Gambas 3</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/oldnews">Previous News</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/project-structure">Project Directory Structure</a></div>
+<div class="entry children" style="padding-left:2.5em;"><a href="/wiki/doc/release">Release Notes</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/report">Reporting a problem, a bug or a crash</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/richtext">Rich Text Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/oldrichtext">Rich Text Syntax (old version)</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/screenshot">Screenshots</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/sqlite">SQLite component documentation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/highlight">Text highlighting definition file syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/crash">The Program has stopped unexpectedly by raising signal #11</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/wayland">Wayland and Gambas</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/webpage">WebPage Syntax</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/home">Web site home page</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/whatisgambas">What Is Gambas?</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/window-management">Window & Form Management</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/window-activate">Window Activation & Deactivation</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/window">Window Life Cycle</a></div>
+<div class="entry" style="padding-left:2.5em;"><a href="/wiki/doc/xml">XML APIs</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/error">Error Messages</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/playground">Gambas Playground</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/howto">How To's</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/lang">Language Index</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/cat">Language Overviews</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/changes">Last Changes</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/learn">Learning topics</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/def">Lexicon</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/readme">README</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/search">Search the wiki</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/translate">To Do</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/topic">Topics</a></div>
+<div class="entry children" style="padding-left:1.5em;"><a href="/wiki/tutorial">Tutorials</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/license">Wiki License</a></div>
+<div class="entry" style="padding-left:1.5em;"><a href="/wiki/wiki">Wiki Manual</a></div>
+  <script type="text/javascript">
+  try { document.getElementById('current-entry').scrollIntoView({'block':'center'}); } catch(e) {}
+  </script>
+  </div>
+  
+</div>
+
+<div class="page-frame" id="page-frame">
+
+
+    <div class="header header-small">
+    
+    <div class="header-inside">
+    
+      <div class="header-bar">
+                <div class="header-expand"></div>
+                <div class="header-right">
+                  <div class="command"><input type="submit" class="header-button" name="ident" value="Login"></div>
+                <select id="lang" name="lang" onchange="document.form.submit();">
+<option value="ar">ar</option>
+<option value="ca">ca</option>
+<option value="cs">cs</option>
+<option value="de">de</option>
+<option value="en" selected>en</option>
+<option value="eo">eo</option>
+<option value="es">es</option>
+<option value="fa">fa</option>
+<option value="fr">fr</option>
+<option value="hu">hu</option>
+<option value="id">id</option>
+<option value="it">it</option>
+<option value="ja">ja</option>
+<option value="ko">ko</option>
+<option value="mk">mk</option>
+<option value="nl">nl</option>
+<option value="pl">pl</option>
+<option value="pt">pt</option>
+<option value="pt_BR">pt_BR</option>
+<option value="ru">ru</option>
+<option value="sq">sq</option>
+<option value="tr">tr</option>
+<option value="vi">vi</option>
+<option value="zh">zh</option>
+<option value="zh_TW">zh_TW</option>
+</select>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+
+
+
+<div id="page" class="page " tabindex="2">
+
+
+
+
+  <h1>Gambas Object Model</h1>
+<div class="index">
+<ul>
+  <li><a href="#t1">1. Objects &amp; Classes</a>
+  <ul>
+    <li><a href="#t2">1.1. Classes</a></li>
+    <li><a href="#t3">1.2. Properties, methods and variables</a></li>
+    <li><a href="#t4">1.3. References</a></li>
+    <li><a href="#t5">1.4. Invalid objects</a></li>
+    <li><a href="#t6">1.5. Special methods</a></li>
+  </ul>
+</li>
+  <li><a href="#t7">2. Events &amp; Observers</a>
+  <ul>
+    <li><a href="#t8">2.1. Events</a></li>
+    <li><a href="#t9">2.2. Default parent object (or default default observer)</a></li>
+    <li><a href="#t10">2.3. Locking Objects</a></li>
+    <li><a href="#t11">2.4. Observers</a></li>
+  </ul>
+</li>
+  <li><a href="#t12">3. Inheritance</a>
+  <ul>
+    <li><a href="#t13">3.1. What is inherited?</a></li>
+    <li><a href="#t14">3.2. Which class can be a parent class?</a></li>
+    <li><a href="#t15">3.3. Virtual dispatching</a></li>
+    <li><a href="#t16">3.4. Inheritance and constructor</a></li>
+    <li><a href="#t17">3.5. Symbol Overriding</a></li>
+  </ul>
+</li>
+  <li><a href="#t18">4. Components</a>
+  <ul>
+    <li><a href="#t19">4.1. Default internal component</a></li>
+    <li><a href="#t20">4.2. Symbol tables</a></li>
+    <li><a href="#t21">4.3. Global symbol table</a></li>
+    <li><a href="#t22">4.4. Project symbol table</a></li>
+    <li><a href="#t23">4.5. Namespaces</a></li>
+  </ul>
+</li>
+</ul>
+</div>
+<p></p>
+<h2><a id="t1"></a>1. Objects &amp; Classes</h2>
+An <strong>object</strong> in Gambas is a data structure that provides properties, variables, methods and events.<p></p>
+It is created or <em>instanciated</em> by using the <a href="/wiki/lang/new">NEW</a> operator, a class describing the object (see 1.1), and optional arguments for the object constructor (see 1.5).<p></p>
+Objects are accessed "by reference", i.e. by using a pointer to it, or by using a variable whose value is the address of the object data structure in memory.<p></p>
+<div class="table tip">You can see the address of an object by using the <a href="/wiki/lang/print">PRINT</a> instruction:<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>Dim</b></span>&nbsp;aStr&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#3398C3;"><b>New</b></span>&nbsp;<span style="color:#E67E22;"><b>String[]</b></span><br>
+<br>
+<span style="color:#3398C3;"><b>Print</b></span>&nbsp;aStr<br>
+</span></div>
+<div class="table result"><div><pre><code>(String[] 0x80dccf8)</code></pre></div>
+</div>
+</div>
+<p></p>
+The object data structure is described by its <strong>class</strong>.<p></p>
+<h3><a id="t2"></a>1.1. Classes</h3>
+Each Gambas object has a <strong>class</strong> that describes all its public properties, methods and events.
+This class is a Gambas object too, whose class is the class named <a href="/wiki/comp/gb/class">Class</a>.<p></p>
+A <strong>static class</strong> is a class whose all members are <strong>static</strong> (see below). In Gambas, a static class is also named a <strong>module</strong>.<p></p>
+A static class cannot be instantiated: it would create an object with no dynamic variable, which is useless.<p></p>
+<div class="table box"><strong>Example</strong><p></p>
+The <a href="/wiki/comp/gb.eval/system">System</a> class is a static class: all its methods are static, and you cannot create an object whose class would be <a href="/wiki/comp/gb.eval/system">System</a>.</div>
+<p></p>
+A <strong>virtual</strong> class is an hidden pseudo-class whose objects cannot be explicitly manipulate. They are used internally for giving a different "view" of an already existing normal object.<p></p>
+<h3><a id="t3"></a>1.2. Properties, methods and variables</h3>
+Properties and methods allow to manipulate the data structure.<p></p>
+A <a href="/wiki/def/property">Property</a>, a <a href="/wiki/def/method">Method</a> or a <a href="/wiki/def/variable">Variable</a> can be <strong>static</strong>:
+<ul>
+  <li>A static variable will be shared by all instances of the same class.</li>
+  <li>A static property or method can only access or modify static variables.<p></p>
+</li>
+</ul>
+A method or a variable can be either <strong>public</strong> or <strong>private</strong>. A property is always public.<p></p>
+Private symbols can only be used from the class inside.
+Public symbols can be used everywhere, provided you have a reference pointing at the object.<p></p>
+<h3><a id="t4"></a>1.3. References</h3>
+There is no garbage collector in Gambas. So each object has a <strong>reference counter</strong> that is incremented each time the object is referenced by any variable, array, collection or other object, and decremented when it is released.<p></p>
+This reference counter is zero at object creation, and when it becomes zero again after a reference release, the object is freed.<p></p>
+If an object has created any other objects within itself that raise events (eg. timers, sockets, etc.), references to these other objects must be explicitly freed before the reference to the object itself can be freed. This is because as soon an object A that raises events is created inside another object B, the object A internally references the object B as its "event observer". So B cannot be freed before the object A is freed.<p></p>
+<h3><a id="t5"></a>1.4. Invalid objects</h3>
+An object can become <strong>invalid</strong>. Because, for example, it is linked to an internal object not managed by Gambas that was destroyed (for example, a window).<p></p>
+Trying to use an invalid object raises an error.<p></p>
+<h3><a id="t6"></a>1.5. Special methods</h3>
+Special methods are methods declared in classes, whose name begins with an underscore character, and that are called by the interpreter in the following situations:
+<ul>
+  <li>When an object is created.</li>
+  <li>When an object is freed.</li>
+  <li>When the object class is loaded.</li>
+  <li>When the object class is unloaded.</li>
+  <li>When using an object as if it is an array.</li>
+  <li>When enumerating the object.</li>
+  <li>When using an object as if it is a function.</li>
+  <li>When an object is attached to or detached from its parent.</li>
+  <li>When trying to use an unknown object method or property.</li>
+  <li>To know if that unknown symbol is a method or a property.</li>
+  <li>When an object construction is finished, and is ready to be used.</li>
+  <li>When serializing an object to a stream.</li>
+  <li>When unserializing an object from a stream.<p></p>
+</li>
+</ul>
+See <a href="/wiki/lang/special">Special Methods</a> and <a href="/wiki/dev/api/cat/special" title="For component developers">Special Methods</a> for more information.<p></p>
+<h2><a id="t7"></a>2. Events &amp; Observers</h2>
+<h3><a id="t8"></a>2.1. Events</h3>
+Events are signals sent by an object when something happens on it.<p></p>
+If an object raises events, it will hold a reference on its <em>default observer</em>, or <em>parent object</em>.<p></p>
+This default observer is another object that implements <em>event handlers</em>. An <em><a href="/wiki/def/eventhandler">event handler</a></em> is just a public method
+that is called each time the event is raised.<p></p>
+By default, the observer is the current object where the newly instantiated object is declared.<p></p>
+To raise events, an object <strong>must</strong> have an <em>event name</em>. This event name is assigned at object instantiation,
+when using the <a href="/wiki/lang/new">NEW</a> instruction and the <a href="/wiki/lang/as">AS</a> keyword, and is the prefix of all event handler methods.<p></p>
+<h4>Example</h4>
+This creates a <a href="/wiki/comp/gb.qt4/button">Button</a> control that will raise events.<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>Dim</b></span>&nbsp;hButton&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Button</b></span><br>
+<br>
+hButton&nbsp;<b>=</b>&nbsp;<span style="color:#3398C3;"><b>New</b></span>&nbsp;<span style="color:#E67E22;"><b>Button</b></span><b>(</b><span style="color:#3398C3;"><b>Me</b></span><b>)</b>&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#C000C0;">&quot;ButtonEventName&quot;</span><br>
+<br>
+<span style="color:#3398C3;"><b>Public</b></span>&nbsp;<span style="color:#3398C3;"><b>Sub</b></span>&nbsp;ButtonEventName_Click<b>()</b><br>
+<br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>Print</b></span>&nbsp;<span style="color:#C000C0;">&quot;This&nbsp;is&nbsp;the&nbsp;&#x27;Click&#x27;&nbsp;event&nbsp;handler&nbsp;for&nbsp;the&nbsp;previous&nbsp;button.&quot;</span><br>
+<br>
+<span style="color:#3398C3;"><b>End</b></span><br>
+</span></div>
+<p></p>
+If no event name is specified, then the object won't raise events.<p></p>
+Some events can be cancelled by the event handler, by using the <a href="/wiki/lang/stopevent">STOP EVENT</a> instruction.
+The effect of this cancellation depends on the event. It usually at least stop the possible event propagation.<p></p>
+<h3><a id="t9"></a>2.2. Default parent object (or default default observer)</h3>
+Some objects can have a default parent object if you do not define it by specifying an event name with the <code style="white-space:nowrap;">As &quot;xxx&quot;</code> syntax.<p></p>
+At the moment, the only objects having a default parent object are <a href="/wiki/comp/gb.qt4/form">forms</a>, which use themselves as default parent object.
+This was done to mimic the behaviour of Visual Basic&trade; and help old VB developers.<p></p>
+If you create a Form and specify its event name with the <code style="white-space:nowrap;">As &quot;xxx&quot;</code> syntax, that default behaviour will be overridden.<p></p>
+<h3><a id="t10"></a>2.3. Locking Objects</h3>
+An object can be locked so that it stops raising events, and can be unlocked so that it raises them again.
+See the <a href="/wiki/comp/gb/object/lock">Object.Lock</a> and <a href="comp/gb/object/unlock">Object.Unlock</a> methods.<p></p>
+<div class="table warning">An object is automatically locked during the execution of its constructor: he cannot send nor receive any events.</div>
+<p></p>
+<h3><a id="t11"></a>2.4. Observers</h3>
+<a href="/wiki/comp/gb/observer">Observers</a> are objects that allow you to intercept events raised by other objects. They "observe" them.<p></p>
+You can intercept events just before they have been raised, or just after.<p></p>
+For each intercepted event, the observer will raise an event with the same name and the same arguments.
+These events are raised in addition of the original event handled by the <em>parent object</em>.<p></p>
+If you use <a href="/wiki/lang/stopevent">STOP EVENT</a> inside an observer event handler, the original event is cancelled.<p></p>
+<h4>Example</h4>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>Private</b></span>&nbsp;$hButton&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Button</b></span><br>
+<span style="color:#3398C3;"><b>Private</b></span>&nbsp;$hObserver&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Observer</b></span><br>
+<br>
+<span style="color:#3398C3;"><b>Public</b></span>&nbsp;<span style="color:#3398C3;"><b>Sub</b></span>&nbsp;Form_Open<b>()</b><br>
+<br>
+&nbsp;&nbsp;$hButton&nbsp;<b>=</b>&nbsp;<span style="color:#3398C3;"><b>New</b></span>&nbsp;<span style="color:#E67E22;"><b>Button</b></span><b>(</b><span style="color:#3398C3;"><b>Me</b></span><b>)</b>&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#C000C0;">&quot;Button&quot;</span><br>
+&nbsp;&nbsp;$hButton<b>.</b>Text&nbsp;<b>=</b>&nbsp;<span style="color:#C000C0;">&quot;&amp;Click&quot;</span><br>
+&nbsp;&nbsp;$hButton<b>.</b>Height&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">28</span><br>
+&nbsp;&nbsp;$hButton<b>.</b>Width&nbsp;<b>=</b>&nbsp;<span style="color:#E62222;">80</span><br>
+&nbsp;&nbsp;$hObserver&nbsp;<b>=</b>&nbsp;<span style="color:#3398C3;"><b>New</b></span>&nbsp;<span style="color:#E67E22;"><b>Observer</b></span><b>(</b>$hButton<b>)</b>&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#C000C0;">&quot;Observer&quot;</span><br>
+<br>
+<span style="color:#3398C3;"><b>End</b></span><br>
+<br>
+<span style="color:#3398C3;"><b>Public</b></span>&nbsp;<span style="color:#3398C3;"><b>Sub</b></span>&nbsp;Observer_Click<b>()</b><br>
+<br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>Debug</b></span>&nbsp;<span style="color:#C000C0;">&quot;The&nbsp;button&nbsp;has&nbsp;been&nbsp;clicked.&nbsp;I&nbsp;have&nbsp;cancelled&nbsp;the&nbsp;event!&quot;</span><br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>Stop</b></span>&nbsp;<span style="color:#3398C3;"><b>Event</b></span><br>
+<br>
+<span style="color:#3398C3;"><b>End</b></span><br>
+&nbsp;<br>
+<span style="color:#3398C3;"><b>Public</b></span>&nbsp;<span style="color:#3398C3;"><b>Sub</b></span>&nbsp;Button_Click<b>()</b><br>
+<br>
+&nbsp;&nbsp;<span style="color:#3398C3;"><b>Debug</b></span>&nbsp;<span style="color:#C000C0;">&quot;If&nbsp;you&nbsp;see&nbsp;me&nbsp;this&nbsp;is&nbsp;a&nbsp;bug!&quot;</span><br>
+<br>
+<span style="color:#3398C3;"><b>End</b></span><br>
+</span></div>
+<p></p>
+<h2><a id="t12"></a>3. Inheritance</h2>
+Inheritance is the way for a class to become a specialized version of another class.<p></p>
+<h3><a id="t13"></a>3.1. What is inherited?</h3>
+The class inherits from its parent every method, property, constant
+and event.<p></p>
+<div class="table warning">You must use the <a href="/wiki/lang/me">ME</a> keyword to access the inherited elements from the class implementation code.</div>
+<p></p>
+<h3><a id="t14"></a>3.2. Which class can be a parent class?</h3>
+You can inherit any class, even a native one!<p></p>
+For example, you can create
+a custom MyListBox class that inherits <a href="/wiki/comp/gb.qt4/listbox">ListBox</a>
+but allows to associate a tag with each list item.<p></p>
+Note that you cannot use <code style="white-space:nowrap;"><a href="/wiki/lang/inherits">INHERITS</a></code> in a form class file, because forms already
+inherit the <a href="/wiki/comp/gb.qt4/form">Form</a> class. It's the same constraint for every other types of forms, like <a href="/wiki/comp/gb.report2/report">Report</a>, <a href="/wiki/comp/gb.web.form/webform">WebForm</a>...<p></p>
+<div class="table warning">The inheritance tree depth cannot be greater than 16. This is a constant hard-coded inside the Gambas interpreter.</div>
+<p></p>
+<h3><a id="t15"></a>3.3. Virtual dispatching</h3>
+When calling a method or accessing a property from an object reference, Gambas always
+uses <strong>virtual dispatching</strong>.<p></p>
+It means that the real class of the object is always used, and
+not the type of the variable that references the object - as it was in Gambas 1.0.<p></p>
+<h3><a id="t16"></a>3.4. Inheritance and constructor</h3>
+Contrary to all the object languages I am aware of, each class in the inheritance
+hierarchy consumes the parameters passed to the constructor.<p></p>
+Let's suppose we have the following inheritance tree:<p></p>
+<div><pre><code>MyListBox ➞ ListBox ➞ Control</code></pre></div>
+<p></p>
+<ul>
+  <li><a href="/wiki/comp/gb.gtk/control">Control</a>._new() does not exist.</li>
+  <li><a href="/wiki/comp/gb.qt4/listbox">ListBox</a>._new() takes one parameter: the parent control.</li>
+  <li>MyListBox._new() takes one parameter: a name - It is just an example.<p></p>
+</li>
+</ul>
+So <code style="white-space:nowrap;"><a href="/wiki/lang/new">NEW</a> MyListBox</code> will take two parameters.<p></p>
+<ul>
+  <li>The first will be sent to <a href="/wiki/comp/gb.qt4/listbox">ListBox</a>._new().</li>
+  <li>The second to MyListBox._new().<p></p>
+</li>
+</ul>
+Be careful: the <a href="/wiki/comp/gb.qt4/listbox">ListBox</a>._new() will be called first,
+so that you are sure that the <a href="/wiki/comp/gb.qt4/listbox">ListBox</a> control exists
+when you are in MyListBox._new().<p></p>
+<p></p>
+Then you will create a MyListBox control this way:<p></p>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;">hMyListBox&nbsp;<b>=</b>&nbsp;<span style="color:#3398C3;"><b>NEW</b></span>&nbsp;<span style="color:#E67E22;"><b>MyListBox</b></span><b>(</b>hContainer<b>,</b>&nbsp;<span style="color:#C000C0;">&quot;Name&quot;</span><b>)</b><br>
+</span></div>
+<p></p>
+So the order of arguments is the following:<p></p>
+<p></p>
+<ul>
+  <li>Mandatory arguments are consumed first, and then optional arguments if they are available.</li>
+  <li>The arguments of elder classes are specified first.<p></p>
+</li>
+</ul>
+<div class="table warning">In Gambas 2.0, the arguments order was reversed!</div>
+<p></p>
+For example, if you have the following inheritance:<p></p>
+<div><pre><code>MyForm ➞ Form ➞ Window</code></pre></div>
+<p></p>
+with the MyForm constructor being:<p></p>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>Sub</b></span>&nbsp;_new<b>(</b>FirstArg&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>String</b></span><b>,</b>&nbsp;SecondArg&nbsp;<span style="color:#3398C3;"><b>as</b></span>&nbsp;<span style="color:#E67E22;"><b>Integer</b></span><b>,</b>&nbsp;<span style="color:#3398C3;"><b>Optional</b></span>&nbsp;ThirdArg&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Integer</b></span><b>)</b><br>
+</span></div>
+<p></p>
+Note: the <a href="/wiki/comp/gb.qt4/form">Form</a> constructor takes no argument, and the <a href="/wiki/comp/gb.qt4/window">Window</a> constructor takes an
+optional parent argument.<p></p>
+The signature of the final constructor will be:<p></p>
+<div class="table code gambas"><span style="color:#000000;font-family:monospace;"><span style="color:#3398C3;"><b>New</b></span>&nbsp;<span style="color:#E67E22;"><b>MyForm</b></span><b>(</b>FirstArg&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>String</b></span><b>,</b>&nbsp;SecondArg&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Integer</b></span><b>,</b>&nbsp;<span style="color:#3398C3;"><b>Optional</b></span>&nbsp;Parent&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Control</b></span><b>,</b>&nbsp;<span style="color:#3398C3;"><b>Optional</b></span>&nbsp;ThirdArg&nbsp;<span style="color:#3398C3;"><b>As</b></span>&nbsp;<span style="color:#E67E22;"><b>Integer</b></span><b>)</b><br>
+</span></div>
+<p></p>
+In a more general way, the order of arguments for a three level inheritance tree is:<p></p>
+<ul>
+  <li>Mandatory arguments of the grand-parent constructor.</li>
+  <li>Mandatory arguments of the parent constructor.</li>
+  <li>Mandatory arguments of the final constructor.</li>
+  <li>Optional arguments of the grand-parent constructor.</li>
+  <li>Optional arguments of the parent constructor.</li>
+  <li>Optional arguments of the final constructor.<p></p>
+</li>
+</ul>
+<h3><a id="t17"></a>3.5. Symbol Overriding</h3>
+The rules for symbol overriding are the following:<p></p>
+<ul>
+  <li>A dynamic symbol must be overridden by a dynamic symbol, a static one by a static one.</li>
+  <li>A method must be overridden by a method with exactly the same signature.</li>
+  <li>A read/write property must be overridden by a read/write property.</li>
+  <li>A read-only property must be overridden by a read-only property.</li>
+  <li>A constant can be overridden by another constant.</li>
+  <li>Variables cannot be inherited. <div class="since"><div>Since 3.12</div></div><p></p>
+</li>
+</ul>
+Moreover, the signature of the symbol in the child class must be <em>compatible</em> with the signature of the symbol in the parent class.
+<ul>
+  <li>For properties and constants, it means that the child datatype must be compatible with the parent datatype.</li>
+  <li>For methods, it means that the child return datatype and arguments datatypes must be compatible with the parent return datatype and arguments datatypes.<p></p>
+</li>
+</ul>
+A child datatype is compatible with its parent datatype when either:
+<ul>
+  <li>They are exactly the same.</li>
+  <li>The parent datatype is <a href="/wiki/lang/type/object">Object</a> and the child datatype is any class.</li>
+  <li>The parent datatype is a class, and the child datatype is another class that inherits the parent class.<p></p>
+<p></p>
+</li>
+</ul>
+<h2><a id="t18"></a>4. Components</h2>
+Gambas component are external shared libraries written in C, C++ or in Gambas that add new functions and/or classes to the Gambas interpreter.<p></p>
+<a href="/wiki/comp/gb/classes">Classes</a> are grouped according to the component they come from.<p></p>
+<h3><a id="t19"></a>4.1. Default internal component</h3>
+The interpreter includes an internal component named <a href="/wiki/comp/gb">gb</a> that defines all standard classes of the language.<p></p>
+This component is always loaded by default, and can be considered as part of the language.<p></p>
+<h3><a id="t20"></a>4.2. Symbol tables</h3>
+Each component has its own private class symbol table, so that class names do not conflict.<p></p>
+<h3><a id="t21"></a>4.3. Global symbol table</h3>
+So that components can work together, there is a global symbol table, where all classes exported by components and all classes exported by the current project are stored.<p></p>
+If there is a name conflict in this global symbol table, the last loaded class overrides the
+previous loaded class with the same
+name, by using inheritance. In other words, the overriding class extends the overridden one.<p></p>
+This last feature can be used for:
+<ul>
+  <li>Extending an already declared class by adding new methods or properties to it. For example, the <code style="white-space:nowrap;"><a href="/wiki/comp/gb.qt4">gb.qt4</a></code> <a href="/wiki/comp/gb.qt4/application">Application</a> class reimplements the <code style="white-space:nowrap;"><a href="/wiki/comp/gb/gb">gb</a></code> <a href="/wiki/comp/gb/application">Application</a> class.</li>
+  <li>Overriding the methods of an already declared class. For example, the <code style="white-space:nowrap;"><a href="/wiki/comp/gb.form.dialog">gb.form.dialog</a></code> component replaces most of the static methods of the <a href="/wiki/comp/gb.qt4/dialog">Dialog</a> class.<p></p>
+</li>
+</ul>
+<h3><a id="t22"></a>4.4. Project symbol table</h3>
+Your project has its own private symbol, like any component, and can export any of its classes to the global symbol table
+by using the <a href="/wiki/lang/export">EXPORT</a> keyword.<p></p>
+The project classes are loaded after all components. So your exported class can override any exported classes declared in any component.<p></p>
+<h3><a id="t23"></a>4.5. Namespaces</h3>
+<div class="since"><div>Since 3.17</div></div><p></p>
+Namespaces allow to choose the name of a class when it is exported.<p></p>
+In that public name, it is now possible to insert a colon, where the part before the colon is the "namespace".<p></p>
+For the Gambas interpreter, namespaces are just a convention. It only deals with the full exported name of the class.<p></p>
+That feature allows to create a library without worrying about possible class name conflicts with other libraries.<p></p>
+See the documentation of <a href="/wiki/lang/export">EXPORT</a> for more details.<p></p>
+<h3>See also</h3>
+<div class="table seealso"><ul>
+  <li><a href="/wiki/comp/gb/object">Object</a></li>
+  <li><a href="/wiki/comp/gb/class">Class</a></li>
+  <li><a href="/wiki/lang/export">EXPORT</a></li>
+</ul>
+</div>
+
+  <p></p>
+      <!--<script type="text/javascript">
+      try { document.getElementById('login').focus(); } catch(e) {}
+    </script>-->
+  
+<div></div>
+
+</div>
+</div>
+
+</div>
+
+</form>
+
+<script type="text/javascript">
+  
+  if (document.getElementById('index-frame'))
+  {
+    var sizes = localStorage.getItem('split-sizes');
+
+    if (sizes)
+      sizes = JSON.parse(sizes);
+    else
+      sizes = [15, 85];
+
+    Split(['#index-frame','#page-frame'], 
+      { 
+        sizes: sizes, 
+        maxSize: [512, Infinity], 
+        gutterSize: 8,
+        onDragEnd: function (sizes) { localStorage.setItem('split-sizes', JSON.stringify(sizes)); }
+      });
+  }
+  
+  try {
+    document.getElementById('page').focus();
+    }
+  catch(e) {}
+</script>
+
+</body>
+</html>
+

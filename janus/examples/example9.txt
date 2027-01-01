@@ -1,0 +1,6 @@
+; this is a comment
+PROCEDURE main
+  FROM i = 0
+  LOOP
+    i += 1
+  UNTIL i = 9

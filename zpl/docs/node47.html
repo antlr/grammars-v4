@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<TITLE>Reductions and Scans</TITLE>
+<META NAME="description" CONTENT="Reductions and Scans">
+<META NAME="keywords" CONTENT="paper">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="paper.css">
+</HEAD>
+<BODY LANG="EN">
+ <A NAME="tex2html1017" HREF="node48.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="/pub/icons/latex2html/next_motif.gif"></A> <A NAME="tex2html1015" HREF="node43.html"><IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="/pub/icons/latex2html/up_motif.gif"></A> <A NAME="tex2html1009" HREF="node46.html"><IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="/pub/icons/latex2html/previous_motif.gif"></A> <A NAME="tex2html1019" HREF="node1.html"><IMG WIDTH=65 HEIGHT=24 ALIGN=BOTTOM ALT="contents" SRC="/pub/icons/latex2html/contents_motif.gif"></A> <A NAME="tex2html1020" HREF="node102.html"><IMG WIDTH=43 HEIGHT=24 ALIGN=BOTTOM ALT="index" SRC="/pub/icons/latex2html/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME="tex2html1018" HREF="node48.html">Partial Scans.</A>
+<B>Up:</B> <A NAME="tex2html1016" HREF="node43.html">Expressions and Operators</A>
+<B> Previous:</B> <A NAME="tex2html1010" HREF="node46.html">Logical Negation</A>
+<BR> <P>
+<H2><A NAME="SECTION00062000000000000000">Reductions and Scans</A></H2>
+<P>
+<A NAME="secreduce">&#160;</A>
+<P>
+<A NAME="499">&#160;</A>
+<A NAME="500">&#160;</A>
+<P>
+ZPL provides a set of reduction and scan operators which can be applied to
+parallel expressions.  A complete reduction reduces a parallel expression to
+a sequential one, while a partial reduction reduces the dimension of a
+parallel expression.  For example, the maximum reduction (<TT>
+max <IMG WIDTH=6 HEIGHT=24 ALIGN=MIDDLE ALT="tex2html_wrap_inline2299" SRC="img3.gif"  > </TT>) of a parallel array expression evaluates to the value of
+the largest element of the array expression, as shown below.
+<P>
+<PRE>[R] s := max&lt;&lt; A;             -- assign to s the largest value in A</PRE>
+The syntax of the reduction, scan and flood operators (these last two are
+described below), has been chosen to reflect the effect on the rank of
+the resulting expression.  The reduction operators produce lower dimensional
+expressions, the scan does not change the rank of the expression, and the
+flood produces higher dimensional expressions.
+<P>
+The scan operators compute the parallel prefix of a parallel expression.
+Each element is the reduction of the values that precede it.  The order
+of ``precedes'' is, by default, row major order.  The order can be defined
+by the user by specifying the order of the dimensions as optional parameters.
+For example, the following performs a scan in the opposite order from the
+default.
+<P>
+<PRE>    A := +|| [-2][-1] A;      -- compute parallel prefix in reverse order</PRE>
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME="tex2html1021" HREF="node48.html#SECTION00062010000000000000">Partial Scans.</A>
+<LI> <A NAME="tex2html1022" HREF="node49.html#SECTION00062020000000000000">Partial Reductions.</A>
+<LI> <A NAME="tex2html1023" HREF="node50.html#SECTION00062030000000000000">Floods.</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Kay Nettle <BR>
+Fri Feb 21 21:14:29 CST 1997</I>
+</ADDRESS>
+</BODY>
+</HTML>

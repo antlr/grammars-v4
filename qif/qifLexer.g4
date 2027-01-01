@@ -70,7 +70,7 @@ EOL: [\r\n]+ -> skip, popMode;
 mode ACCTCATE;
 LB: '[';
 
-ACCNTCATNAME: [a-zA-Z0-9 ]+;
+ACCNTCATNAME: [a-zA-Z0-9 :]+;
 
 RB: ']';
 

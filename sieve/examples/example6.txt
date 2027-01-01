@@ -1,0 +1,6 @@
+require ["fileinto"];
+
+if allof (header :contains "from" "boss@example.com", header :contains "subject" "urgent")
+    {
+    fileinto "urgent";
+    }

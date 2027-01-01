@@ -1,0 +1,8 @@
+if exists ["From", "Date"]
+    {
+    keep;
+    }
+else
+    {
+    discard;
+    }

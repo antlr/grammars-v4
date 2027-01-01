@@ -1,0 +1,4 @@
+" The dyadic "do" control statement: evaluate the right expression once
+" for each integer from 0 up to (but not including) the left count.
+n_5
+x_n do n

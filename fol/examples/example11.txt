@@ -1,0 +1,1 @@
+Exists(?x) !_isHuman(?x) ^ _isRobot(?x)

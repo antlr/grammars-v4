@@ -1,0 +1,13 @@
+#
+# Example Sieve Filter using an explicit :comparator argument
+#
+require ["fileinto"];
+
+if header :comparator "i;ascii-casemap" :is "Subject" "hello"
+    {
+    fileinto "greetings";
+    }
+else
+    {
+    keep;
+    }

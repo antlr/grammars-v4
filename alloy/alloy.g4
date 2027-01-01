@@ -36,11 +36,11 @@ alloyModule
     ;
 
 moduleDecl
-    : 'module' qualName name (',' name)*
+    : 'module' qualName ('[' name (',' name)* ']')?
     ;
 
 import_
-    : 'open' qualName (',' qualName)* ('as' name)?
+    : 'open' qualName ('[' qualName (',' qualName)* ']')? (',' qualName)* ('as' name)?
     ;
 
 paragraph
@@ -84,8 +84,8 @@ funDecl
     ;
 
 paraDecls
-    : '(' decl (',' decl)* ')'
-    | '[' decl (',' decl)* ']'
+    : '(' (decl (',' decl)*)? ')'
+    | '[' (decl (',' decl)*)? ']'
     ;
 
 assertDecl

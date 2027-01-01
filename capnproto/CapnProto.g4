@@ -18,7 +18,7 @@ using_import
     ;
 
 namespace_
-    : '$' NAME '.namespace' '(' TEXT ')' ';'
+    : '$' NAME '.' NAME '(' TEXT ')' ';'
     ;
 
 document_content

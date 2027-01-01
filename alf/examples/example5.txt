@@ -1,0 +1,8 @@
+module queue(elem, (pred eq : elem, elem infix)).
+    export empty, enqueue, front.
+    datatype queue = { empty ; enqueue(elem, queue) }.
+    func front : queue -> elem partial.
+rules.
+    front(enqueue(X, empty)) = X.
+    front(enqueue(X, enqueue(Y, Q))) = front(enqueue(Y, Q)).
+end queue.

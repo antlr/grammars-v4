@@ -45,6 +45,7 @@ documentationContent
     : description skipWhitespace*
     | skipWhitespace* tagSection
     | description NEWLINE+ skipWhitespace* tagSection
+    |
     ;
 
 skipWhitespace

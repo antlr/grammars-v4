@@ -1,0 +1,26 @@
+comment Exercises constructs that previously could never parse: plain integer
+    and decimal literals reaching an expression (Unsigned_integer/Unsigned_number
+    lexer tie), relational comparisons on a bare variable (Relational_operator
+    shadowed by Eq_/Gt_/etc.), and an if-then-else used directly as the right
+    hand side of an assignment (arithmetic/boolean ambiguity at assignment_statement);
+
+begin
+    integer n, m;
+    real pi, half;
+    boolean flag;
+
+    n := 42;
+    pi := 3.14159;
+    half := 0.5;
+
+    m := if n > 0 then n * 2 else -n;
+    flag := n = 42;
+
+    if n > 0 then
+        m := m + 1
+    else
+        m := m - 1;
+
+    if pi >= half then
+        n := n + 1;
+end

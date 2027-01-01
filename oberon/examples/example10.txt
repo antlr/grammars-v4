@@ -1,0 +1,16 @@
+MODULE Imports;
+  IMPORT Out, Files, M := MathLib;
+
+  VAR hexVal, bits: INTEGER;
+
+  PROCEDURE Total(VAR items: ARRAY OF INTEGER): INTEGER;
+  VAR i, s: INTEGER;
+  BEGIN
+    s := i;
+    RETURN s
+  END Total;
+
+BEGIN
+  hexVal := bits;
+  bits := hexVal
+END Imports.

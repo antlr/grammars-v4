@@ -263,26 +263,6 @@ jobs:
         fi
         bash _scripts/test.sh -f diff "$Before" "$After"
 
-  stale-links:
-    runs-on: ubuntu-latest
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-      with:
-        fetch-depth: 0
-    - name: Check for stale links
-      shell: bash
-      run: |
-        if [ "${{github.event_name}}" == "pull_request" ]; then
-            Before="${{github.event.pull_request.base.sha}}"
-            After="${{github.event.pull_request.head.sha}}"
-        else
-            Before="${{github.event.before}}"
-            After="${{github.event.after}}"
-        fi
-        chmod +x _scripts/find-stale-links.sh _scripts/find-stale-link-grammars.sh
-        bash _scripts/find-stale-link-grammars.sh $Before $After
-
   static-check:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -354,6 +334,46 @@ jobs:
             After="${{github.event.after}}"
         fi
         bash _scripts/test-static-checks.sh -t ${{matrix.test}} -f diff $Before $After
+
+  grammars-json:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Test Dotnet
+      run: |
+        dotnet --version
+        dotnet --info
+        dotnet --list-runtimes
+        dotnet --list-sdks
+    - name: Install Python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.10'
+    - name: Install Trash
+      shell: bash
+      run: |
+        dotnet tool restore
+    - name: Regenerate grammars.json
+      shell: bash
+      run: |
+        cd _scripts
+        bash reindex.sh
+    - name: Open PR if grammars.json changed
+      uses: peter-evans/create-pull-request@v7
+      with:
+        commit-message: "Regenerate grammars.json"
+        title: "Regenerate grammars.json"
+        body: "grammars.json was out of date after the last merge to ${{ github.ref_name }}. This PR was opened automatically by the grammars-json CI job."
+        branch: grammars-json-update
+        delete-branch: true
+        add-paths: grammars.json
 
   maven:
     runs-on: ubuntu-latest

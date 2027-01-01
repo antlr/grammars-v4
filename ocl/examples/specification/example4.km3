@@ -1,0 +1,9 @@
+package app3 {
+
+  interface Shape {
+
+    attribute area : double;
+
+  }
+
+}

@@ -1,0 +1,19 @@
+* Multiple response handling and sequencing, Chapter 1, pp. 19-21.
+unit    geometry
+next    moregeom
+back    intro
+help    thelp1
+at      1812
+write   What is this figure?
+draw    510;1510;1540;510
+arrow   2015
+answer  <it,is,a> (right,rt) triangle
+write   Exactly right!
+wrong   <it,is,a> square
+write   Count the sides!
+nextnow treview
+
+unit    moregeom
+at      1215
+write   Good, let us continue.
+arrow   3101

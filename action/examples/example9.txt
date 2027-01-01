@@ -1,0 +1,3 @@
+PROC DoIt()
+   $EA $EA $EA
+RETURN

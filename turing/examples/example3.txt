@@ -1,0 +1,7 @@
+var arr : array 1 .. 10 of int
+
+for i : 1 .. 10
+    arr (i) := i
+end for
+
+put arr (1)

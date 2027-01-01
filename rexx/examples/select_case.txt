@@ -1,0 +1,10 @@
+x = 3
+
+select
+   when x = 1 then
+      say 'one'
+   when x = 2 then
+      say 'two'
+   otherwise
+      say 'other'
+end

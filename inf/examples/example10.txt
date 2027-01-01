@@ -1,0 +1,5 @@
+[Manufacturer]
+%ProviderName%=MyDevice,NTamd64
+
+[MyDevice.NTamd64]
+%MyDevice.DeviceDesc%=MyDevice_Install,USB\VID_1234&PID_5678

@@ -1,0 +1,10 @@
+var day := 3
+
+case day of
+    label 1, 2, 3, 4, 5 :
+        put "Weekday"
+    label 6, 7 :
+        put "Weekend"
+    label :
+        put "Invalid"
+end case

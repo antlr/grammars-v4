@@ -1,0 +1,5 @@
+(exists (?X ?Y)
+ (and
+  (instance ?X Person)
+  (instance ?Y Person)
+  (likes ?X ?Y)))

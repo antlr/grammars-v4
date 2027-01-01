@@ -1,0 +1,19 @@
+begin
+  own integer counter;
+  procedure INCR(n);
+    integer n;
+  begin
+    counter := counter + n;
+    printnln(counter)
+  end INCR;
+  Boolean procedure ISPOS(x);
+    value x;
+    real x;
+  ISPOS := x > 0;
+
+  counter := 0;
+  INCR(1);
+  INCR(2);
+  if ISPOS(counter) then
+    printnln(counter)
+end

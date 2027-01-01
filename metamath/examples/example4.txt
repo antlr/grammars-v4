@@ -1,0 +1,8 @@
+$c term wff -> ( ) = $.
+$v t r s $.
+tt $f term t $.
+tr $f term r $.
+ts $f term s $.
+$( A disjointness statement over three variables $)
+$d t r s $.
+weq $a wff t = r $.

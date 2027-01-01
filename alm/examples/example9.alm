@@ -1,0 +1,9 @@
+"   example9 -- chained based addressing and declarations
+    name    example9
+    segdef  my_table
+    segref  ext_table
+
+start:
+    cmpq    bp|offset|further   "chained based addressing
+    dec     -17
+    bss     8

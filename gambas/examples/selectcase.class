@@ -1,0 +1,18 @@
+' Gambas class file
+
+Public Sub Main()
+
+  Dim iDay As Integer
+
+  iDay = 3
+
+  Select Case iDay
+    Case 1, 7
+      Print "Weekend"
+    Case 2 To 6
+      Print "Weekday"
+    Case Else
+      Print "Invalid"
+  End Select
+
+End

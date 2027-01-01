@@ -1,0 +1,8 @@
+looper = proc (n: int) returns (int)
+    i: int := n
+    while i do
+        i := i
+        break
+    end
+    return (i)
+end looper

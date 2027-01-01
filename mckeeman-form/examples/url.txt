@@ -1,0 +1,31 @@
+url
+    scheme "://" host path
+
+scheme
+    "http"
+    "https"
+    "ftp"
+
+host
+    label
+    label '.' host
+
+label
+    letter
+    letter label
+
+letter
+    'a' . 'z'
+    'A' . 'Z'
+
+path
+    ""
+    '/' segments
+
+segments
+    segment
+    segment '/' segments
+
+segment
+    letter
+    letter segment

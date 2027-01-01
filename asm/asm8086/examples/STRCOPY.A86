@@ -1,0 +1,21 @@
+	title	'Copy a Zero Terminated String'
+
+cseg
+
+	org	100h
+
+start:
+	mov	si,offset src
+	mov	di,offset dst
+	cld
+copy:
+	lodsb
+	stosb
+	or	al,al
+	jnz	copy
+	ret
+
+src	db	'HELLO, WORLD',0
+dst	rb	20
+
+	end
