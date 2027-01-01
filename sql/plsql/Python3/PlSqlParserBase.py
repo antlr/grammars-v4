@@ -52,3 +52,18 @@ class PlSqlParserBase(Parser):
         lt1 = self._input.LT(1)
         lt2 = self._input.LT(2)
         return lt1.type != _Lexer.BULK or lt2.type != _Lexer.COLLECT
+
+    # Oracle reads ADD PARTITION with at most one word after it as a partition add, unless that word is one of the
+    # type keywords below. NATURALN, NULL and UNIQUE keep the column reading too: partition_name cannot take them.
+    def isNotBarePartitionAdd(self):
+        from PlSqlLexer import PlSqlLexer as _Lexer
+        if self._input.LA(1) != _Lexer.ADD or self._input.LA(2) != _Lexer.PARTITION:
+            return True
+        ends = (Token.EOF, _Lexer.SEMICOLON, _Lexer.SOLIDUS, _Lexer.ENABLE, _Lexer.DISABLE)
+        column_words = (_Lexer.CHAR, _Lexer.DATE, _Lexer.DECIMAL, _Lexer.FLOAT, _Lexer.INTEGER, _Lexer.LONG,
+                        _Lexer.MLSLABEL, _Lexer.NUMBER, _Lexer.RAW, _Lexer.ROWID, _Lexer.SMALLINT, _Lexer.VARCHAR,
+                        _Lexer.VARCHAR2, _Lexer.NATURALN, _Lexer.NULL_, _Lexer.UNIQUE)
+        la3 = self._input.LA(3)
+        if la3 in ends:
+            return False
+        return la3 in column_words or self._input.LA(4) not in ends

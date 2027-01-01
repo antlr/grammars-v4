@@ -3858,7 +3858,15 @@ range_values_list
     ;
 
 list_values_clause
-    : VALUES '(' (literal (',' literal)* | TIMESTAMP literal (',' TIMESTAMP literal)* | DEFAULT) ')'
+    : VALUES '(' (
+        (literal | NULL_ | TIMESTAMP literal) (',' (literal | NULL_ | TIMESTAMP literal))*
+        | DEFAULT
+        | list_values_tuple (',' list_values_tuple)*
+    ) ')'
+    ;
+
+list_values_tuple
+    : '(' (literal | NULL_ | TIMESTAMP literal) (',' (literal | NULL_ | TIMESTAMP literal))* ')'
     ;
 
 table_partition_description
@@ -5099,7 +5107,7 @@ alter_table_body
 alter_table_action
     : alter_table_properties
     | constraint_clauses
-    | column_clauses
+    | {this.isNotBarePartitionAdd()}? column_clauses
     | alter_table_partitioning
     //TODO      | alter_external_table
     | move_table_clause
@@ -5123,6 +5131,7 @@ alter_table_properties
     | REKEY CHAR_STRING
     | NO? ROW ARCHIVAL
     | annotations_clause
+    | add_overflow_clause
     ;
 
 alter_table_partitioning
