@@ -76,7 +76,7 @@ order="grammar"
 failed=()
 succeeded=()
 skipped=""
-grammars=()
+grammars=( abb )
 targets=()
 tests=()
 table_time_rows=()
@@ -236,7 +236,7 @@ if (( $# > 0 )); then
     exit 0
 fi
 
-rm -rf `find . -name 'Generated*' -type d`
+rm -rf abb/Generated*
 
 # Pre-process long options not handled by getopts.
 antlr_version=""
