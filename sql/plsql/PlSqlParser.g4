@@ -3858,7 +3858,15 @@ range_values_list
     ;
 
 list_values_clause
-    : VALUES '(' (literal (',' literal)* | TIMESTAMP literal (',' TIMESTAMP literal)* | DEFAULT) ')'
+    : VALUES '(' (
+        (literal | NULL_ | TIMESTAMP literal) (',' (literal | NULL_ | TIMESTAMP literal))*
+        | DEFAULT
+        | list_values_tuple (',' list_values_tuple)*
+    ) ')'
+    ;
+
+list_values_tuple
+    : '(' (literal | NULL_ | TIMESTAMP literal) (',' (literal | NULL_ | TIMESTAMP literal))* ')'
     ;
 
 table_partition_description
