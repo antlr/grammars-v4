@@ -75,4 +75,43 @@ abstract class PlSqlParserBase extends Parser
         var lt2 = stream.LT(2);
         return lt1!.type != PlSqlLexer.TOKEN_BULK || lt2!.type != PlSqlLexer.TOKEN_COLLECT;
     }
+
+    // Oracle reads ADD PARTITION with at most one word after it as a partition add, unless that word is one of the
+    // type keywords below. NATURALN, NULL and UNIQUE keep the column reading too: partition_name cannot take them.
+    bool isNotBarePartitionAdd() {
+        var stream = tokenStream as CommonTokenStream;
+        if (stream.LA(1) != PlSqlLexer.TOKEN_ADD || stream.LA(2) != PlSqlLexer.TOKEN_PARTITION)
+            return true;
+        var la3 = stream.LA(3)!;
+        if (_isEndOfAlterTableAction(la3))
+            return false;
+        return _isColumnWordAfterPartition(la3) || !_isEndOfAlterTableAction(stream.LA(4)!);
+    }
+
+    static bool _isColumnWordAfterPartition(int type) {
+        return type == PlSqlLexer.TOKEN_CHAR ||
+               type == PlSqlLexer.TOKEN_DATE ||
+               type == PlSqlLexer.TOKEN_DECIMAL ||
+               type == PlSqlLexer.TOKEN_FLOAT ||
+               type == PlSqlLexer.TOKEN_INTEGER ||
+               type == PlSqlLexer.TOKEN_LONG ||
+               type == PlSqlLexer.TOKEN_MLSLABEL ||
+               type == PlSqlLexer.TOKEN_NUMBER ||
+               type == PlSqlLexer.TOKEN_RAW ||
+               type == PlSqlLexer.TOKEN_ROWID ||
+               type == PlSqlLexer.TOKEN_SMALLINT ||
+               type == PlSqlLexer.TOKEN_VARCHAR ||
+               type == PlSqlLexer.TOKEN_VARCHAR2 ||
+               type == PlSqlLexer.TOKEN_NATURALN ||
+               type == PlSqlLexer.TOKEN_NULL_ ||
+               type == PlSqlLexer.TOKEN_UNIQUE;
+    }
+
+    static bool _isEndOfAlterTableAction(int type) {
+        return type == Token.EOF ||
+               type == PlSqlLexer.TOKEN_SEMICOLON ||
+               type == PlSqlLexer.TOKEN_SOLIDUS ||
+               type == PlSqlLexer.TOKEN_ENABLE ||
+               type == PlSqlLexer.TOKEN_DISABLE;
+    }
 }

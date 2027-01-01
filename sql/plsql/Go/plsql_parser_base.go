@@ -87,3 +87,36 @@ func (p *PlSqlParserBase) isNotBulkCollect() bool {
     lt2 := stream.LT(2)
     return lt1.GetTokenType() != PlSqlParserBULK || lt2.GetTokenType() != PlSqlParserCOLLECT
 }
+
+// Oracle reads ADD PARTITION with at most one word after it as a partition add, unless that word is one of the
+// type keywords below. NATURALN, NULL and UNIQUE keep the column reading too: partition_name cannot take them.
+func (p *PlSqlParserBase) isNotBarePartitionAdd() bool {
+    stream := p.GetTokenStream().(*antlr.CommonTokenStream)
+    if stream.LA(1) != PlSqlParserADD || stream.LA(2) != PlSqlParserPARTITION {
+        return true
+    }
+    la3 := stream.LA(3)
+    if isEndOfAlterTableAction(la3) {
+        return false
+    }
+    return isColumnWordAfterPartition(la3) || !isEndOfAlterTableAction(stream.LA(4))
+}
+
+func isColumnWordAfterPartition(tokenType int) bool {
+    switch tokenType {
+    case PlSqlParserCHAR, PlSqlParserDATE, PlSqlParserDECIMAL, PlSqlParserFLOAT, PlSqlParserINTEGER,
+        PlSqlParserLONG, PlSqlParserMLSLABEL, PlSqlParserNUMBER, PlSqlParserRAW, PlSqlParserROWID,
+        PlSqlParserSMALLINT, PlSqlParserVARCHAR, PlSqlParserVARCHAR2, PlSqlParserNATURALN, PlSqlParserNULL_,
+        PlSqlParserUNIQUE:
+        return true
+    }
+    return false
+}
+
+func isEndOfAlterTableAction(tokenType int) bool {
+    return tokenType == antlr.TokenEOF ||
+        tokenType == PlSqlParserSEMICOLON ||
+        tokenType == PlSqlParserSOLIDUS ||
+        tokenType == PlSqlParserENABLE ||
+        tokenType == PlSqlParserDISABLE
+}

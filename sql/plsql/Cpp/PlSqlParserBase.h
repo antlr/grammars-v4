@@ -47,6 +47,13 @@ class PlSqlParserBase : public antlr4::Parser
     bool isNotStartOfJoin();
 
     bool isNotBulkCollect();
+
+    bool isNotBarePartitionAdd();
+
+private:
+    static bool isColumnWordAfterPartition(size_t type);
+
+    static bool isEndOfAlterTableAction(size_t type);
 };
 
 #endif

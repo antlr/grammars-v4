@@ -5099,7 +5099,7 @@ alter_table_body
 alter_table_action
     : alter_table_properties
     | constraint_clauses
-    | column_clauses
+    | {this.isNotBarePartitionAdd()}? column_clauses
     | alter_table_partitioning
     //TODO      | alter_external_table
     | move_table_clause
@@ -5123,6 +5123,7 @@ alter_table_properties
     | REKEY CHAR_STRING
     | NO? ROW ARCHIVAL
     | annotations_clause
+    | add_overflow_clause
     ;
 
 alter_table_partitioning
