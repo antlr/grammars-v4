@@ -10,7 +10,7 @@ The root directory name is the all-lowercase name of the language or file format
 
 ## Performance
 
-For the latest on the performance and general properties of the grammars, see [_performance](https://github.com/antlr/grammars-v4/blob/master/_performance/README.md).
+For the latest on the performance and general properties of the grammars, see [_performance](./_performance/README.md).
 
 ## FAQ
 
