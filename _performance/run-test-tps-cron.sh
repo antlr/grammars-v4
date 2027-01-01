@@ -1,40 +1,39 @@
 #!/usr/bin/env bash
-# Copy this file alongside test-tps.sh in ~/_performance and schedule it with cron.
-# The caller can redirect stdout/stderr to a persistent log.
+# Run this tracked script from cron inside an existing grammars-v4 clone.
 set -euo pipefail
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-cd "$script_dir"
-
-# Cron starts with a small PATH; include common user-level tool locations.
-export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.dotnet/tools:$HOME/.cargo/bin:/usr/local/go/bin:/snap/bin:$PATH"
-export GIT_TERMINAL_PROMPT=0
-
-benchmark="$script_dir/test-tps.sh"
-checkout="$script_dir/grammars-v4"
-if [[ ! -f "$benchmark" ]]; then
-    echo "Missing benchmark script: $benchmark" >&2
+repo_root=$(CDPATH= cd -- "$script_dir/.." && pwd -P)
+runner="$script_dir/$(basename -- "${BASH_SOURCE[0]}")"
+git_prefix=$(git -C "$repo_root" rev-parse --show-prefix)
+if [[ -n "$git_prefix" || ! -f "$script_dir/test-tps.sh" ]]; then
+    echo "Expected a grammars-v4 clone with _performance/test-tps.sh: $repo_root" >&2
     exit 1
 fi
 
-# Do not let a later cron run remove a checkout while a benchmark is active.
-if command -v flock >/dev/null 2>&1; then
-    exec 9>"$script_dir/.run-test-tps.lock"
-    if ! flock -n 9; then
-        echo "A performance run is already active." >&2
-        exit 1
-    fi
-fi
+# Cron usually supplies a minimal PATH.
+export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.dotnet/tools:$HOME/.cargo/bin:/usr/local/go/bin:/snap/bin:$PATH"
+export GIT_TERMINAL_PROMPT=0
 
-if [[ -e "$checkout" || -L "$checkout" ]]; then
-    # Only remove the expected clone, never an unrelated directory or symlink.
-    if [[ -L "$checkout" || ! -d "$checkout/.git" ]]; then
-        echo "Refusing to remove non-clone path: $checkout" >&2
-        exit 1
-    fi
-    rm -rf -- "$checkout"
-fi
-
-git clone https://github.com/antlr/grammars-v4.git "$checkout"
-cd "$checkout"
-bash "$benchmark"
+case "${1:-}" in
+    "")
+        # flock keeps the lock while this script refreshes and restarts itself.
+        git_dir=$(git -C "$repo_root" rev-parse --absolute-git-dir)
+        exec flock -n "$git_dir/run-test-tps-cron.lock" bash "$runner" --refresh
+        ;;
+    --refresh)
+        cd "$repo_root"
+        git reset --hard
+        git clean -f
+        git fetch
+        git pull
+        exec bash "$runner" --run
+        ;;
+    --run)
+        exec bash "$script_dir/test-tps.sh"
+        ;;
+    *)
+        echo "Usage: bash $runner" >&2
+        exit 2
+        ;;
+esac
