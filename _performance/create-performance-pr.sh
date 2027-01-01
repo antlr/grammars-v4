@@ -43,6 +43,13 @@ source_branch=$(git -C "$repo_root" symbolic-ref --quiet --short HEAD) || {
     exit 1
 }
 source_commit=$(git -C "$repo_root" rev-parse HEAD)
+git -C "$repo_root" fetch --no-tags https://github.com/antlr/grammars-v4.git master
+upstream_commit=$(git -C "$repo_root" rev-parse FETCH_HEAD)
+if ! git -C "$repo_root" merge-base --is-ancestor "$source_commit" "$upstream_commit"; then
+    echo "Current branch $source_branch has commits outside antlr/grammars-v4 master." >&2
+    echo "A PR from it would include more than the four performance reports; refusing to publish." >&2
+    exit 1
+fi
 source_label=$(printf '%s' "$source_branch" | sed 's/[^A-Za-z0-9._-]/-/g')
 branch="perf-tables-${source_label}-$(date -u +%Y%m%dT%H%M%SZ)-$RANDOM"
 pr_created=false
