@@ -1,17 +1,18 @@
 # Luasing Grammar
 
-[Luasing](https://github.com/kagravashkelia-bit/Luasing-Compiler) is a compact,
-English-like systems programming language compiled directly to native x86-64
-code (Windows PE, UEFI, and static Linux ELF) by a dependency-free Rust
-compiler, `lsgc`. Despite the name, it is not a Lua dialect or a
-Lua-embedded DSL - it is its own standalone language, with typed pointers, a
-heap allocator, records, unions, enums, aliases, explicit casts, function
-pointers, and mutable globals. Source files use the `.lsg` extension
+[Luasing](https://github.com/GMKagravashkelia/Luasing-Compiler) is a compact,
+English-like systems programming language compiled directly to native
+x86-64 and ARM64 code (Windows PE, UEFI, static Linux ELF, and macOS
+Mach-O) by a dependency-free Rust compiler, `lsgc`. Despite the name, it is
+not a Lua dialect or a Lua-embedded DSL - it is its own standalone
+language, with typed pointers, a heap allocator, records, unions, enums,
+aliases, explicit casts, function pointers, and mutable globals. Source
+files use the `.lsg` extension
 (`.lsgh` for headers).
 
 ## Source
 
-https://github.com/kagravashkelia-bit/Luasing-Compiler
+https://github.com/GMKagravashkelia/Luasing-Compiler
 
 ## Specification
 
