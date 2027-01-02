@@ -3,4 +3,5 @@
    <antlr-version>^4.10</antlr-version>
    <!-- TODO move back Go once the grammar slowness issue it fixed -->
    <targets>CSharp;Cpp;Dart;Java</targets>
+   <entry-point>root</entry-point>
 </desc>
