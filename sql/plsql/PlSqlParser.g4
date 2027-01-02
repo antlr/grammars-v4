@@ -5268,9 +5268,10 @@ truncate_table_partition
 // The syntax diagram puts CASCADE last, but Oracle rejects CASCADE after the index clause (ORA-14126).
 exchange_table_partition
     : EXCHANGE (
-        PARTITION (partition_name | FOR '(' partition_key_value (',' partition_key_value)* ')')
+        PARTITION (partition_name | '(' partition_name ')' | FOR '(' partition_key_value (',' partition_key_value)* ')')
         | SUBPARTITION (
             subpartition_name
+            | '(' subpartition_name ')'
             | FOR '(' subpartition_key_value (',' subpartition_key_value)* ')'
         )
     ) WITH TABLE tableview_name ((INCLUDING | EXCLUDING) INDEXES)? ((WITH | WITHOUT) VALIDATION)? exceptions_clause? CASCADE? (
@@ -5338,11 +5339,13 @@ set_subpartition_template
     : SET subpartition_template
     ;
 
+// In this rule and the next, the syntax diagram takes names and FOR items in any order, but Oracle refuses a name before a FOR item (ORA-14764).
 partition_extended_names
     : (PARTITION | PARTITIONS) (
         partition_name (',' partition_name)*
         | '(' partition_name (',' partition_name)* ')'
         | FOR '('? partition_key_value (',' partition_key_value)* ')'?
+        | FOR '(' partition_key_value (',' partition_key_value)* ')' (',' partition_or_key_value)+
     )
     ;
 
@@ -5351,6 +5354,8 @@ subpartition_extended_names
         partition_name (UPDATE INDEXES)?
         | '(' partition_name (',' partition_name)* ')'
         | FOR '('? subpartition_key_value (',' subpartition_key_value)* ')'?
+        | partition_name (',' partition_name)+
+        | FOR '(' subpartition_key_value (',' subpartition_key_value)* ')' (',' subpartition_or_key_value)+
     )
     ;
 
