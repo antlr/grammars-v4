@@ -5,20 +5,6 @@
 
 date
 
-myrealpath ()                                                                                                                                                                                   
-{                                                                                                                                                                                             
-    f=$@;                                                                                                                                                                                     
-    if [ -d "$f" ]; then                                                                                                                                                                      
-        base="";                                                                                                                                                                              
-        dir="$f";                                                                                                                                                                             
-    else                                                                                                                                                                                      
-        base="/$(basename "$f")";                                                                                                                                                             
-        dir=$(dirname "$f");                                                                                                                                                                  
-    fi;                                                                                                                                                                                       
-    dir=$(cd "$dir" && /bin/pwd);                                                                                                                                                             
-    echo "$dir$base"                                                                                                                                                                          
-}
-
 # true or false
 quiet=true
 
@@ -26,10 +12,6 @@ quiet=true
 N=3
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
-
-# Get full path of this script.
-full_path_script=$(myrealpath $0)
-full_path_templates=$(dirname $full_path_script)/templates
 
 # Sanity checks for required environment.
 unameOut="$(uname -s)"
@@ -100,37 +82,23 @@ tests=()
 table_time_rows=()
 table_rate_rows=()
 
-# Get "root" of the repo clone.
-cwd=`pwd`
-prefix=`pwd`
-pushd $prefix > /dev/null 2>&1
-while true
-do
-    if [ -f `pwd`/_scripts/test.sh ]
-    then
-        break
-    elif [ `pwd` == "/" ]
-    then
-        break
-    fi
-    cd ..
-done
-if [ ! -f `pwd`/_scripts/test.sh ]
-then
-    echo "Not in repo."
+# Resolve paths from this script, regardless of the caller's working directory.
+script_dir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+prefix=$(CDPATH= cd -- "$script_dir/.." && pwd -P)
+if [[ ! -f "$prefix/_scripts/test.sh" ]]; then
+    echo "Not in a grammars-v4 clone: $prefix" >&2
     exit 1
 fi
-prefix=`pwd`
-popd > /dev/null 2>&1
+cd "$prefix"
 
 # Recompute grammar metadata in existing reports without rerunning benchmarks.
 if [[ "${1:-}" == --left-factorable-only ]]; then
     values="$tmpdir/left-factorable.tsv"
-    python3 -B "$prefix/scan_left_factorable.py" --output "$values" || exit 1
+    python3 -B "$script_dir/scan_left_factorable.py" --output "$values" || exit 1
     current_commit=$(git -C "$prefix" rev-parse HEAD) || exit 1
-    python3 "$prefix/update_perf_tables.py" factorable --values "$values" --head "$current_commit" || exit 1
-    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf1.md" || exit 1
-    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf2.md" || exit 1
+    python3 "$script_dir/update_perf_tables.py" factorable --values "$values" --head "$current_commit" || exit 1
+    python3 "$script_dir/md_to_sortable_html.py" "$script_dir/perf1.md" || exit 1
+    python3 "$script_dir/md_to_sortable_html.py" "$script_dir/perf2.md" || exit 1
     exit 0
 fi
 
@@ -149,7 +117,7 @@ if (( $# > 0 )); then
         fi
     done
     report_rows="$tmpdir/report-rows.tsv"
-    if ! python3 "$prefix/update_perf_tables.py" list > "$report_rows"; then
+    if ! python3 "$script_dir/update_perf_tables.py" list > "$report_rows"; then
         exit 1
     fi
     IFS=$'\t' read -r marker report_commit < "$report_rows"
@@ -262,9 +230,9 @@ if (( $# > 0 )); then
             fi
         done
     done < "$report_rows"
-    python3 "$prefix/update_perf_tables.py" merge "${selected_targets[@]}" --values "$values" --head "$current_commit" || exit 1
-    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf1.md" || exit 1
-    python3 "$prefix/md_to_sortable_html.py" "$prefix/perf2.md" || exit 1
+    python3 "$script_dir/update_perf_tables.py" merge "${selected_targets[@]}" --values "$values" --head "$current_commit" || exit 1
+    python3 "$script_dir/md_to_sortable_html.py" "$script_dir/perf1.md" || exit 1
+    python3 "$script_dir/md_to_sortable_html.py" "$script_dir/perf2.md" || exit 1
     exit 0
 fi
 
@@ -461,7 +429,7 @@ do
 
         left_factorable='n.a.'
         left_factor_log="$tmpdir/$(echo "$testname" | tr '/' '_')_left_factorable.log"
-        if left_factorable=$(bash "$prefix/check-left-factorable.sh" "$prefix/$testname" "$prefix/factor-common-ends.xq" 2> "$left_factor_log"); then
+        if left_factorable=$(bash "$script_dir/check-left-factorable.sh" "$prefix/$testname" "$script_dir/factor-common-ends.xq" 2> "$left_factor_log"); then
             echo "$testname: Left-Factorable $left_factorable"
         else
             echo "Left-factorability check failed for $testname; see $left_factor_log" >&2
@@ -749,7 +717,7 @@ EOF
 |---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_time_rows[@]}"
-    } > "$prefix/perf1.md"
+    } > "$script_dir/perf1.md"
 
     {
         write_common_header 'Parse rate'
@@ -769,12 +737,12 @@ EOF
 |---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 EOF
         printf '%s\n' "${table_rate_rows[@]}"
-    } > "$prefix/perf2.md"
+    } > "$script_dir/perf2.md"
 
-    if ! python3 "$prefix/md_to_sortable_html.py" "$prefix/perf1.md"; then
+    if ! python3 "$script_dir/md_to_sortable_html.py" "$script_dir/perf1.md"; then
         failed+=( "perf1.html" )
     fi
-    if ! python3 "$prefix/md_to_sortable_html.py" "$prefix/perf2.md"; then
+    if ! python3 "$script_dir/md_to_sortable_html.py" "$script_dir/perf2.md"; then
         failed+=( "perf2.html" )
     fi
 fi

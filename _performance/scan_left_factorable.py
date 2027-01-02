@@ -27,8 +27,8 @@ def bash_path(path):
 
 def classify(grammar):
     command = [BASH, bash_path(ROOT / "check-left-factorable.sh"),
-               bash_path(ROOT / grammar), bash_path(ROOT / "factor-common-ends.xq")]
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+               bash_path(ROOT.parent / grammar), bash_path(ROOT / "factor-common-ends.xq")]
+    result = subprocess.run(command, cwd=ROOT.parent, capture_output=True, text=True)
     answer = result.stdout.strip()
     if result.returncode or answer not in {"yes", "no"}:
         print(f"{grammar}: left-factorability check failed: {result.stderr.strip()}",

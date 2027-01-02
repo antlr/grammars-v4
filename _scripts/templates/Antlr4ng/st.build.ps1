@@ -1,27 +1,23 @@
 # Generated from trgen <version>
 
 if (Test-Path -Path transformGrammar.py -PathType Leaf) {
-    $(& python3 transformGrammar.py ) 2>&1 | Write-Host
-}
-
-$(& npm install -g typescript tsx ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
-if($compile_exit_code -ne 0){
-    exit $compile_exit_code
+    & python3 transformGrammar.py
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE \}
 \}
 
-$(& npm install ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
-if($compile_exit_code -ne 0){
-    exit $compile_exit_code
-\}
+# The antlr-ng tool and target generators are local to the same project.
+# Generation-only runs need these packages too.
+& npm install
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE \}
 
-$jarFile = Get-ChildItem ./node_modules/antlr4ng-cli/*.jar
 <tool_grammar_tuples:{x |
-$(& tsx $HOME/antlr-ng/cli/runner.ts --encoding <antlr_encoding> -Dlanguage=TypeScript <x.AntlrArgs> <antlr_tool_args:{y | <y> } >  <x.GrammarFileNameTarget> ; $compile_exit_code = $LASTEXITCODE) | Write-Host
-if($compile_exit_code -ne 0){
-    exit $compile_exit_code
-\}
+$env:TRASH_ANTLR_NG_GRAMMAR = '<x.GrammarFileNameTarget>'
+& npx --no-install antlr-ng -c antlr-ng.config.mjs
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE \}
 }>
+Remove-Item Env:TRASH_ANTLR_NG_GRAMMAR -ErrorAction SilentlyContinue
 
-$(& tsc -p tsconfig.json --pretty ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
+if ($env:ANTLR_GENERATION_ONLY -eq '1') { exit 0 \}
 
-exit $compile_exit_code
+& npx --no-install tsc -p tsconfig.json --pretty
+exit $LASTEXITCODE

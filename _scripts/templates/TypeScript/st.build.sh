@@ -31,7 +31,6 @@ antlr4 -v $version -encoding <antlr_encoding> -Dlanguage=TypeScript <x.AntlrArgs
 
 if [ "${ANTLR_GENERATION_ONLY:-0}" = "1" ]; then exit 0; fi
 
-npm install -g typescript tsx
 npm install
-tsc -p tsconfig.json --pretty
+npx --no-install tsc -p tsconfig.json --pretty
 exit 0

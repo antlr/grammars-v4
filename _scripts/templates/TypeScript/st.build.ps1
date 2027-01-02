@@ -35,16 +35,11 @@ if($compile_exit_code -ne 0){
 \}
 }>
 
-$(& npm install -g typescript tsx ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
-if($compile_exit_code -ne 0){
-    exit $compile_exit_code
-\}
-
 $(& npm install ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
 if($compile_exit_code -ne 0){
     exit $compile_exit_code
 \}
 
-$(& tsc -p tsconfig.json --pretty ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
+$(& npx --no-install tsc -p tsconfig.json --pretty ; $compile_exit_code = $LASTEXITCODE ) | Write-Host
 
 exit $compile_exit_code
