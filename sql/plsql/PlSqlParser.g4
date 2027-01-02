@@ -5169,22 +5169,35 @@ merge_table_partition
     | MERGE PARTITIONS partition_or_key_value (
         (',' partition_or_key_value)+
         | TO partition_or_key_value
-    ) (INTO PARTITION partition_name? table_partition_description)? (
-        filter_condition
-        | update_index_clauses
-        | parallel_clause
-        | allow_or_disallow CLUSTERING
-        | ONLINE
+    ) (
+        INTO PARTITION partition_name? table_partition_description (
+            '(' (
+                range_subpartition_desc (',' range_subpartition_desc)*
+                | list_subpartition_desc (',' list_subpartition_desc)*
+                | individual_hash_subparts (',' individual_hash_subparts)*
+            ) ')'
+            | hash_subparts_by_quantity
+        )?
+    )? (
+        (
+            filter_condition
+            | update_index_clauses
+            | parallel_clause
+            | allow_or_disallow CLUSTERING
+            | ONLINE
+        ) segment_attributes_clause?
     )*
     | MERGE SUBPARTITIONS subpartition_or_key_value (
         (',' subpartition_or_key_value)+
         | TO subpartition_or_key_value
     ) (INTO SUBPARTITION subpartition_name? partitioning_storage_clause?)? (
-        filter_condition
-        | update_index_clauses
-        | parallel_clause
-        | allow_or_disallow CLUSTERING
-        | ONLINE
+        (
+            filter_condition
+            | update_index_clauses
+            | parallel_clause
+            | allow_or_disallow CLUSTERING
+            | ONLINE
+        ) segment_attributes_clause?
     )*
     ;
 
